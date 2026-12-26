@@ -4,6 +4,7 @@
   "homepage": "https://drsiroukane.github.io/rubiks-cube-siroukane",
   "version": "0.0.72",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
   "dependencies": {
     "@emotion/cache": "^11.14.0",

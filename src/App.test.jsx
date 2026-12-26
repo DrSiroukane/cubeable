@@ -4436,10 +4436,14 @@ describe("main menu: progress", () => {
     openApp();
     openTab("Me");
     expect(screen.getByText(/^Made by DrSiroukane/)).toBeInTheDocument();
-    expect(screen.getByText(/by Jonathan Taylor/)).toBeInTheDocument();
-    expect(
-      screen.getByText("Copyright (c) 2023 Jonathan Taylor")
-    ).toBeInTheDocument();
+    expect(screen.getByText(/^The 3D cube began as/)).toBeInTheDocument();
+    // Both licences, and the one of the first cube word for word.
+    for (const text of [
+      "Copyright (c) 2026 DrSiroukane. All rights reserved.",
+      "Copyright (c) 2023 Jonathan Taylor",
+      /^The above copyright notice and this permission notice/,
+    ])
+      expect(screen.getByText(text)).toBeInTheDocument();
   });
 });
 

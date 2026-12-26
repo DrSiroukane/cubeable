@@ -419,8 +419,16 @@ export const StyledLicense = styled.details`
     cursor: pointer;
   }
 
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+  }
+  p + h3 {
+    margin-top: 1.25rem;
+  }
   p {
     margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
     font-size: 0.8rem;
     opacity: 0.8;
   }

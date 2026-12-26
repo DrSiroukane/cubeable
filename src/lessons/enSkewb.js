@@ -73,7 +73,7 @@ export const skewbLessons = {
       shape: {
         title: "A cube that turns askew",
         text: [
-          "This is the Skewb. It has 6 colours like a cube, but it is cut in another way: from edge to edge, right through its middle.",
+          "This is the Skewb. It has 6 colours like a cube, but it is cut in another way: askew, right through its middle.",
           "So it does not turn its sides. It turns around its corners, and that looks wild at first.",
           "It is easier than it looks: you only need a few short moves. Have a real one? Take it in your hand and compare.",
         ],

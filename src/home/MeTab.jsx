@@ -168,13 +168,20 @@ const MeTab = ({ onSelectTab }) => {
             <Version />
             <StyledLicense>
               <summary>{app.license}</summary>
-              {/* Its lines are made for a wide page, so only its paragraphs stay. */}
-              {license
-                .trim()
-                .split(/(?:\r?\n){2,}/)
-                .map((text) => (
-                  <p key={text}>{text}</p>
-                ))}
+              {/* Its lines are made for a wide page, so only its paragraphs stay. The
+                  ones with a # are headings. */}
+              <div dir="ltr" lang="en">
+                {license
+                  .trim()
+                  .split(/(?:\r?\n){2,}/)
+                  .map((text) =>
+                    text.startsWith("#") ? (
+                      <h3 key={text}>{text.replace(/^#+ /, "")}</h3>
+                    ) : (
+                      <p key={text}>{text}</p>
+                    )
+                  )}
+              </div>
             </StyledLicense>
           </CardContent>
         </Card>

@@ -148,14 +148,16 @@ Then open the address that it shows.
 
 ## Credits
 
-This project is based on [rubiks-cube](https://github.com/taylorjg/rubiks-cube) by [Jonathan Taylor](https://github.com/taylorjg), who made the 3D cube and its animations, and who [kindly agreed](https://github.com/taylorjg/rubiks-cube/issues/4) to a new app based on it. Thank you, Jonathan!
+Cubeable is made by [DrSiroukane](https://github.com/DrSiroukane): the lessons in three languages, the solvers, the trainer, the timer, the cheat sheets, the pages for coaches and the design.
 
-The lessons, the step player, the solvers for each level and the phone layout were added by [DrSiroukane](https://github.com/DrSiroukane).
+It began with [rubiks-cube](https://github.com/taylorjg/rubiks-cube) by [Jonathan Taylor](https://github.com/taylorjg), who made the 3D cube and its animations, and who [kindly agreed](https://github.com/taylorjg/rubiks-cube/issues/4) to a new app based on it. Thank you, Jonathan!
 
 It is built with [three.js](https://threejs.org/), [React](https://react.dev/) and [MUI](https://mui.com/). The computer solver uses the [two-phase algorithm](https://kociemba.org/cube.htm) of Herbert Kociemba, and the tests compare it with [rubik-solver](https://www.npmjs.com/package/rubik-solver), which solved the cubes here before.
 
 ## Licence
 
-[MIT](LICENSE.md) © Jonathan Taylor
+© 2026 DrSiroukane. All rights reserved. You may use the app for free, to learn and to teach, and hand out its cheat sheets, but not copy the project into another product.
+
+The parts that come from [rubiks-cube](https://github.com/taylorjg/rubiks-cube) are © 2023 Jonathan Taylor, under the MIT licence. Both are in [the licence](LICENSE.md).
 
 <sub>Rubik's Cube is a trademark of its owner. This project is not connected with or approved by them.</sub>

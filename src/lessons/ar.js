@@ -521,7 +521,7 @@ export const app = {
   about: "حول التطبيق",
   trademark:
     "Rubik’s Cube علامة تجارية لمالكها. هذا التطبيق مستقل: لم يصنعه المالك ولم يوافق عليه.",
-  madeBy: "من صنع DrSiroukane.",
+  madeBy: "من صنع DrSiroukane. © 2026، جميع الحقوق محفوظة.",
   credits: "بدأ المكعب 3D من rubiks-cube، من صنع Jonathan Taylor.",
   license: "الرخصة",
 };

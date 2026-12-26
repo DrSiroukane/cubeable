@@ -532,7 +532,7 @@ export const app = {
   about: "About",
   trademark:
     "Rubik’s Cube is a trademark of its owner. This app is independent: they did not make it or approve it.",
-  madeBy: "Made by DrSiroukane.",
+  madeBy: "Made by DrSiroukane. © 2026, all rights reserved.",
   credits: "The 3D cube began as rubiks-cube by Jonathan Taylor.",
   license: "Licence",
 };
