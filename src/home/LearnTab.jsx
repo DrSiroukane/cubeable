@@ -26,7 +26,7 @@ import {
 import {
   BLIND_PUZZLES,
   LESSONS,
-  PUZZLES,
+  NORMAL_PUZZLES,
   PUZZLE_LEVELS,
   STEPS,
   countDoneSteps,
@@ -205,10 +205,6 @@ const Level = ({ level, isOpen, ...props }) => {
     </Accordion>
   );
 };
-
-const NORMAL_PUZZLES = PUZZLES.filter(
-  (puzzle) => !BLIND_PUZZLES.includes(puzzle)
-);
 
 // Puzzles that need what another one teaches. They are not locked, as some people know
 // it already.

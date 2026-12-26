@@ -1,80 +1,14 @@
-import { useState, useSyncExternalStore } from "react";
-import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Card,
-  List,
-  Typography,
-} from "@mui/material";
-import { app, lessons as lessonTexts, ui } from "../lessons/words";
-import { LEVELS, STEPS, isExercise } from "../lessons/lessons";
+import { useSyncExternalStore } from "react";
+import { Card, Typography } from "@mui/material";
+import { app, ui } from "../lessons/words";
+import { EXERCISES, STEPS, getPuzzle } from "../lessons/lessons";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import TimerCard from "../timer/TimerCard";
 import PairCard from "../trainer/PairCard";
 import TrainerCard from "../trainer/TrainerCard";
 import { chooseCubeSize } from "../trainer/trainerResults";
-import { WIDE, useIsDesktop } from "../wide";
 import { StyledCards } from "./Home.styles";
-import LevelList from "./LevelList";
-import ShowAllButton from "./ShowAllButton";
-import StepRow from "./StepRow";
-
-const EXERCISES = STEPS.filter(isExercise);
-
-const ExerciseList = ({ steps, doneSteps, onOpenStep }) => (
-  <List
-    disablePadding
-    sx={{
-      [WIDE]: {
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(20rem, 1fr))",
-      },
-    }}
-  >
-    {steps.map((step) => {
-      const text = lessonTexts[step.lesson.id];
-      return (
-        <StepRow
-          key={step.key}
-          title={text.title}
-          details={text.steps[step.id].title}
-          isDone={doneSteps.includes(step.key)}
-          onClick={() => onOpenStep(step)}
-        />
-      );
-    })}
-  </List>
-);
-
-const getExercises = (level) =>
-  EXERCISES.filter(({ lesson }) => lesson.level === level);
-
-const describeExercises = (steps, doneSteps) =>
-  app.exercisesDone(
-    steps.filter(({ key }) => doneSteps.includes(key)).length,
-    steps.length
-  );
-
-const LevelExercises = ({ level, isOpen, ...props }) => {
-  const { steps, doneSteps } = props;
-  return (
-    <Accordion defaultExpanded={isOpen} disableGutters elevation={0}>
-      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <div>
-          <Typography>{ui.levels[level]}</Typography>
-          <Typography variant="body2" color="text.secondary">
-            {describeExercises(steps, doneSteps)}
-          </Typography>
-        </div>
-      </AccordionSummary>
-      <AccordionDetails sx={{ p: 0 }}>
-        <ExerciseList {...props} />
-      </AccordionDetails>
-    </Accordion>
-  );
-};
+import PractiseList, { ExerciseList } from "./PractiseList";
 
 // The first exercise that is not solved yet, from the level of the last lesson on.
 const findNextExercise = (lastLevel, doneSteps) => {
@@ -99,8 +33,6 @@ const PractiseTab = ({ onOpenScreen, onOpenStep }) => {
   );
   const lastLevel = STEPS.find(({ key }) => key === lastStep)?.lesson.level;
   const next = findNextExercise(lastLevel, doneSteps);
-  const [isOpen, setIsOpen] = useState(false);
-  const isDesktop = useIsDesktop();
 
   return (
     <>
@@ -126,55 +58,23 @@ const PractiseTab = ({ onOpenScreen, onOpenStep }) => {
         />
       </StyledCards>
       <Typography color="text.secondary">{app.practiseIntro}</Typography>
-      {/* Hidden parts would keep the exercises from staying in view. */}
-      <Card sx={{ overflow: "clip" }}>
-        {!isOpen && next && (
-          <>
-            <Typography sx={{ p: 2, pb: 0.5 }}>
-              {ui.levels[next.lesson.level]}
-            </Typography>
-            <ExerciseList
-              steps={[next]}
-              doneSteps={doneSteps}
-              onOpenStep={onOpenStep}
-            />
-          </>
-        )}
-        {isOpen && isDesktop && (
-          <LevelList
-            levels={LEVELS.map((level) => ({
-              level,
-              details: describeExercises(getExercises(level), doneSteps),
-            }))}
-            firstLevel={next?.lesson.level}
-          >
-            {(level) => (
-              <ExerciseList
-                steps={getExercises(level)}
-                doneSteps={doneSteps}
-                onOpenStep={onOpenStep}
-              />
-            )}
-          </LevelList>
-        )}
-        {isOpen &&
-          !isDesktop &&
-          LEVELS.map((level) => (
-            <LevelExercises
-              key={level}
-              level={level}
-              steps={getExercises(level)}
-              doneSteps={doneSteps}
-              isOpen={level === next?.lesson.level}
-              onOpenStep={onOpenStep}
-            />
-          ))}
-        <ShowAllButton
-          label={app.showAllExercises(EXERCISES.length)}
-          isOpen={isOpen}
-          onToggle={() => setIsOpen(!isOpen)}
-        />
-      </Card>
+      {next && (
+        <Card>
+          <Typography sx={{ p: 2, pb: 0.5 }}>
+            {ui.levels[next.lesson.level]}
+          </Typography>
+          <ExerciseList
+            steps={[next]}
+            doneSteps={doneSteps}
+            onOpenStep={onOpenStep}
+          />
+        </Card>
+      )}
+      <PractiseList
+        firstPuzzle={next && getPuzzle(next.lesson)}
+        doneSteps={doneSteps}
+        onOpenStep={onOpenStep}
+      />
     </>
   );
 };

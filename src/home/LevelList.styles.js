@@ -47,7 +47,7 @@ export const StyledLevelButton = styled.button`
     outline-offset: 2px;
   }
 
-  > span:last-of-type {
+  > .MuiTypography-root + span {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

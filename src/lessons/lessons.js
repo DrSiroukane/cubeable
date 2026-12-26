@@ -292,10 +292,11 @@ export const BLIND_LEVELS = BLIND_PUZZLES.flatMap(
 );
 
 // In the order in which the lessons follow each other. Most are the size of a cube.
-export const PUZZLES = [
+export const NORMAL_PUZZLES = [
   ...[3, 2, pyramidMoves.PYRAMID, skewbMoves.SKEWB, 4, 5],
-  ...BLIND_PUZZLES,
 ];
+
+export const PUZZLES = [...NORMAL_PUZZLES, ...BLIND_PUZZLES];
 
 export const LEVELS = PUZZLES.flatMap((puzzle) => PUZZLE_LEVELS[puzzle]);
 
@@ -2372,6 +2373,8 @@ export const isPractice = ({ cases, mixedStage }) =>
 // Reading or watching these is not enough for a tick.
 export const isExercise = (step) =>
   isPractice(step) || Boolean(step.questions || step.task);
+
+export const EXERCISES = STEPS.filter(isExercise);
 
 export const isGoalReached = (goal, cube) =>
   goal === SOLVED

@@ -1114,14 +1114,11 @@ describe("lessons", () => {
     it("shows the levels beside the exercises of one of them", () => {
       openApp();
       openTab("Practise");
-      fireEvent.click(screen.getByText(/^Show all \d+ exercises$/));
-      fireEvent.click(
-        screen.getByRole("button", { name: /^Level 2: Solve faster/ })
-      );
-      const exercises = within(
-        screen.getByRole("region", { name: "Level 2: Solve faster" })
-      );
-      expect(exercises.getAllByRole("button")).toHaveLength(19);
+      fireEvent.click(screen.getByRole("button", { name: /^2x2 cube/ }));
+      const levels = within(screen.getByRole("region", { name: "2x2 cube" }));
+      // The one to go on with is open.
+      expect(levels.getByText("2x2: Solve faster")).toBeInTheDocument();
+      expect(levels.getAllByRole("button")).toHaveLength(2 + 7);
     });
 
     it("tells which keys turn the cube, until there is a solution", async () => {
@@ -3693,7 +3690,7 @@ describe("main menu", () => {
     expect(
       await screen.findByText(/^Your progress is back!/)
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByText("Show every level"));
+    fireEvent.click(screen.getByRole("button", { name: /^3x3 cube/ }));
     expect(screen.getByText("1 of 18 steps")).toBeInTheDocument();
     vi.unstubAllGlobals();
   });
@@ -4410,9 +4407,9 @@ describe("main menu", () => {
   it("goes straight to an exercise", async () => {
     openApp();
     openTab("Practise");
-    // Only the next one, until the user wants to see all.
+    // Only the next one, until the user opens a puzzle.
     expect(screen.queryByText("Level 2: Solve faster")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByText(/^Show all \d+ exercises$/));
+    fireEvent.click(screen.getByRole("button", { name: /^3x3 cube/ }));
     fireEvent.click(screen.getByText("Level 2: Solve faster"));
     const [exercise] = screen.getAllByRole("button", {
       name: /^4. The yellow face/,
@@ -4421,6 +4418,28 @@ describe("main menu", () => {
     await wait(100);
     expect(screen.getByLabelText("Lesson")).toHaveValue("yellowFace");
     expect(screen.getByText("Solve it to get the ✓")).toBeInTheDocument();
+  });
+});
+
+describe("main menu: progress", () => {
+  it("shows each puzzle, which opens to show its levels", async () => {
+    openApp();
+    openTab("Me");
+    expect(screen.getByText("Blindfolded")).toBeInTheDocument();
+    expect(screen.queryByText("Skewb: Your first solve")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Skewb/ }));
+    expect(screen.getByText("Skewb: Your first solve")).toBeInTheDocument();
+    expect(screen.queryByText("2x2: Your first solve")).toBeNull();
+  });
+
+  it("says who made it, and names the author of the first cube", () => {
+    openApp();
+    openTab("Me");
+    expect(screen.getByText(/^Made by DrSiroukane/)).toBeInTheDocument();
+    expect(screen.getByText(/by Jonathan Taylor/)).toBeInTheDocument();
+    expect(
+      screen.getByText("Copyright (c) 2023 Jonathan Taylor")
+    ).toBeInTheDocument();
   });
 });
 

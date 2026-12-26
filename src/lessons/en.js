@@ -451,8 +451,6 @@ export const app = {
   // Below a list that only shows where the user is.
   showLess: "Show less",
   showAllLessons: (count) => `Show all ${count} lessons`,
-  showAllExercises: (count) => `Show all ${count} exercises`,
-  showAllLevels: "Show every level",
   whereYouStopped: "Where you stopped",
   start: "Start",
   continue: "Continue",
@@ -534,7 +532,8 @@ export const app = {
   about: "About",
   trademark:
     "Rubik’s Cube is a trademark of its owner. This app is independent: they did not make it or approve it.",
-  credits: "Based on rubiks-cube by Jonathan Taylor.",
+  madeBy: "Made by DrSiroukane.",
+  credits: "The 3D cube began as rubiks-cube by Jonathan Taylor.",
   license: "Licence",
 };
 

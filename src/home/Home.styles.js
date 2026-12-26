@@ -360,6 +360,35 @@ export const StyledPuzzleHeader = styled.div`
   }
 `;
 
+// The same in a row that opens, or in a button of a list.
+export const StyledPuzzleTitle = styled.span`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-inline-end: 0.5rem;
+
+  > span {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.125rem;
+  }
+  .MuiLinearProgress-root {
+    margin-top: 0.25rem;
+  }
+`;
+
+// How much of each level is done.
+export const StyledLevels = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1rem 1.25rem;
+  display: grid;
+  gap: 1rem;
+`;
+
 // Above the cards of another way to solve.
 export const StyledPartHeader = styled.div`
   padding: 1rem 0.25rem 0;
@@ -390,10 +419,8 @@ export const StyledLicense = styled.details`
     cursor: pointer;
   }
 
-  pre {
-    margin: 0;
-    white-space: pre-wrap;
-    font: inherit;
+  p {
+    margin: 0 0 0.75rem;
     font-size: 0.8rem;
     opacity: 0.8;
   }
