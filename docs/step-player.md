@@ -9,7 +9,7 @@ On every cube screen but the playground, **Scramble** scrambles the cube and fin
 - **Expert** — the four stages of Level 4: cross, pairs, the yellow top and the last pieces (CFOP), in about 60 moves.
 - **Computer** — [Kociemba's algorithm](solving.md#the-computer-solver), in about 20 moves.
 
-The 2×2 has three of them: **Beginner** in about 85 moves, **Faster** in about 25, and **Computer**, which finds the shortest way and never needs more than 11. The 4×4 has **Beginner** in about 340, **Faster** in about 200 and **Computer** in about 60. The 5×5 has **Beginner** in about 430, **Faster** in about 340 and **Computer** in about 85. The pyramid has **Beginner** in about 29, **Faster** in about 23 and **Computer** in about 11, with the tips. The browser remembers the method for each size of cube (`src/solveMethods.js`).
+The 2×2 has three of them: **Beginner** in about 85 moves, **Faster** in about 25, and **Computer**, which finds the shortest way and never needs more than 11. The 4×4 has **Beginner** in about 340, **Faster** in about 200 and **Computer** in about 60. The 5×5 has **Beginner** in about 430, **Faster** in about 340 and **Computer** in about 85. The pyramid has **Beginner** in about 29, **Faster** in about 23 and **Computer** in about 11, with the tips. The Skewb has **Beginner** in about 41 and **Computer** in at most 11. The browser remembers the method for each size of cube (`src/solveMethods.js`).
 
 You can also turn the cube yourself. If you make the next move of the solution, it moves on. If you swipe another way, **Solve** finds a new solution from there.
 

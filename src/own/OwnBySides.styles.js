@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import { LOW } from "../Screen.styles";
 import { BESIDE } from "../wide";
 
-// The four sides as they are around the front, to go from one to another.
+// All the sides as they are around the front, to go from one to another.
 export const StyledSides = styled.div`
   grid-area: net;
   height: clamp(4.5rem, 16vh, 10rem);
@@ -45,11 +45,33 @@ export const StyledSides = styled.div`
   }
 `;
 
-// One side, big enough to tap each sticker.
-export const StyledTriangle = styled.div`
+// One side, and maybe a button beside it.
+export const StyledBigRow = styled.div`
   grid-area: side;
   align-self: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.25rem;
 
+  > div {
+    grid-area: 1 / 2;
+  }
+  > div:only-child {
+    grid-column: 1 / -1;
+  }
+  > button {
+    grid-column: 3;
+    justify-self: center;
+    min-width: 0;
+    flex-direction: column;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+`;
+
+// Big enough to tap each sticker.
+export const StyledBigSide = styled.div`
   svg {
     display: block;
     width: min(100%, 36vh, 26rem);
@@ -69,6 +91,17 @@ export const StyledTriangle = styled.div`
   ${LOW} {
     svg {
       width: min(100%, 46vh);
+    }
+  }
+
+  &[data-turns="true"] svg {
+    width: min(48vw, 25vh, 22rem);
+
+    ${BESIDE} {
+      width: min(34vw, 50vh, 26rem);
+    }
+    ${LOW} {
+      width: min(28vw, 46vh);
     }
   }
 

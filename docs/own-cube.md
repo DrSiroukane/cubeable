@@ -2,9 +2,9 @@
 
 [← Back to the README](../README.md)
 
-On the **Solve** tab, **My own cube** takes the colours of a real cube and then shows how to solve it. It works from the 2×2 to the 5×5 and for the [pyramid](#a-pyramid), with the usual colours: yellow opposite white, green opposite blue, orange opposite red.
+On the **Solve** tab, **My own cube** takes the colours of a real cube and then shows how to solve it. It works from the 2×2 to the 5×5 and for the [pyramid](#a-pyramid) and the [Skewb](#a-skewb), with the usual colours: yellow opposite white, green opposite blue, orange opposite red.
 
-The lessons of Level 1 lead there too: **Lost with your real cube?** opens it for a 3×3, and the way back goes to the same step of the lesson.
+The lessons of Level 1 lead there too: **Lost with your real cube?** opens it for a 3×3, a pyramid or a Skewb, and the way back goes to the same step of the lesson.
 
 ## Typing in the colours
 
@@ -18,13 +18,21 @@ A 3×3 and a 5×5 are held with their centres in fixed places. A 2×2 has no cen
 
 ## A pyramid
 
-The last choice at the top is the Pyraminx. `OwnPyramid.jsx` asks for its four sides: around it first, and then the bottom, which is drawn upside down, as somebody sees it who tips it up from the front.
+Beside the cubes at the top is the Pyraminx. `OwnPyramid.jsx` says what `OwnBySides.jsx` needs to know to ask for its four sides: around it first, and then the bottom, which is drawn upside down, as somebody sees it who tips it up from the front.
 
 Every centre stays at its corner. So the colour that a centre does not have belongs on the side opposite of that corner, and `pyramidFacelets.js` knows from the four centres which colour belongs where, however the pyramid is held. If yellow does not belong below, the app shows it held in the right way, and the first question says how. On some pyramids red and blue have changed places. That is seen from the centres too, and then the 3D pyramid and the words have them the other way round.
 
 If some sides were held in another way or came in another order, the app tries them all and puts them right, but only if there is a single way that fits. A tip or a centre can never be twisted wrongly, so only an edge can be flipped, or two edges swapped, on a pyramid that was put together wrongly.
 
 There is no camera for it yet, and no search for a single wrong move. If yours looks different, the app asks for the colours again.
+
+## A Skewb
+
+The last choice at the top is the Skewb. `OwnSkewb.jsx` uses the same screen as the pyramid, with six sides in the same order as those of a cube. Its centres move, so any side can be the front, and **Turn this side** helps if one was typed in while the Skewb was held in another way.
+
+`skewbFacelets.js` checks the colours. If all the pieces are there, `skewbSearch.js` knows whether turns can lead to that position. Four corners that are not next to each other always stay among themselves. So if somebody has twisted a corner by hand, only the four of the same kind can put it right, and the app marks them. If other colours are opposite each other than on the usual Skewb, the app says so, but it cannot solve such a Skewb yet.
+
+Sides that were held in another way or that came in another order are put right as for the pyramid. There is no camera for it yet either.
 
 ## With the camera
 
@@ -113,5 +121,8 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 | `src/own/slips.js`               | Finds the mistake, and the way back                              |
 | `src/own/useRealCube.js`         | What is asked, and what the answers do                           |
 | `src/own/RealCubeCheck.jsx`      | The questions                                                    |
-| `src/pyramid/OwnPyramid.jsx`     | The screen for the colours of a pyramid                          |
+| `src/own/OwnBySides.jsx`         | The screen for the colours of a pyramid or a Skewb               |
+| `src/skewb/OwnSkewb.jsx`         | What it needs to know about a Skewb                              |
+| `src/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
+| `src/pyramid/OwnPyramid.jsx`     | What it needs to know about a pyramid                            |
 | `src/pyramid/pyramidFacelets.js` | Its stickers, the checks, and the moves that scramble it         |

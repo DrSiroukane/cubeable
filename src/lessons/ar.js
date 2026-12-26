@@ -23,7 +23,12 @@ import {
   pyramidLessons,
   pyramidQuestions,
 } from "./arPyramid.js";
-import { skewbExplanations, skewbLessons, skewbQuestions } from "./arSkewb.js";
+import {
+  ownSkewb,
+  skewbExplanations,
+  skewbLessons,
+  skewbQuestions,
+} from "./arSkewb.js";
 import { makeYauExplanations, yauLessons } from "./arYau.js";
 
 // Two signs that nobody sees. Without them, the ' of R' is on the wrong side.
@@ -136,6 +141,7 @@ export const ui = {
   // Opens "My own cube".
   lostWithRealCube: "هل ضعت مع مكعبك الحقيقي؟",
   lostWithRealPyramid: "هل ضعت مع هرمك الحقيقي؟",
+  lostWithRealSkewb: "هل ضعت مع Skewb الحقيقي؟",
   withoutHint: "أحسنت! جرّب الآن مكعبًا آخر دون الضوء.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -480,13 +486,14 @@ export const app = {
     edgePairs: { title: "أزواج الأحرف: الحوافّ" },
     own: {
       title: "مكعبي أنا",
-      details: "أدخل ألوانه، وشاهد كيف يُحلّ خطوة بخطوة. وللهرم أيضًا.",
+      details: "أدخل ألوانه، وشاهد كيف يُحلّ خطوة بخطوة. وللهرم و Skewb أيضًا.",
     },
     own2: { title: "مكعبي أنا" },
     own3: { title: "مكعبي أنا" },
     own4: { title: "مكعبي أنا" },
     own5: { title: "مكعبي أنا" },
     ownpyraminx: { title: "هرمي أنا" },
+    ownskewb: { title: "Skewb الذي معي" },
     replay2: { title: "حلّ هذه الخلطة" },
     replay3: { title: "حلّ هذه الخلطة" },
     replay4: { title: "حلّ هذه الخلطة" },
@@ -502,6 +509,10 @@ export const app = {
     cubepyraminx: {
       title: "الهرم (Pyraminx)",
       details: "4 أوجه فقط: اخلطه وأدره، وشاهد كيف يُحلّ",
+    },
+    cubeskewb: {
+      title: "مكعب Skewb",
+      details: "يدور حول زواياه: اخلطه وأدره، وشاهد كيف يُحلّ",
     },
     cube4: {
       title: "مكعب 4x4",
@@ -685,6 +696,7 @@ export const review = {
 
 export const own = {
   pyramid: ownPyramid,
+  skewb: ownSkewb,
   allSides: "كل الأوجه",
   sides: {
     F: "الأمام",

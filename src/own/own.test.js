@@ -35,6 +35,8 @@ import {
 } from "./ownCube.js";
 import { readPyramidStickers } from "../pyramid/pyramidFacelets.js";
 import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
+import { readSkewbStickers } from "../skewb/skewbFacelets.js";
+import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves.js";
 import { putTogether, swapSides } from "./arrange.js";
 import { straighten, turnFace } from "./straighten.js";
 import { addWayBack, findSlips, matchSlips } from "./slips.js";
@@ -475,6 +477,19 @@ describe("what the browser remembers of it", () => {
     chooseOwnSize(3);
   });
 
+  it("keeps a Skewb too, and how far it is", async () => {
+    chooseOwnSize(SKEWB);
+    setStickers(readSkewbStickers(makeSkewb("x R L' U")));
+    const setup = await findSetup(getOwnCube().stickers[SKEWB], SKEWB);
+    const next = makeSkewb(`${setup} U' L`);
+    saveCube(next, `${setup} U' L`);
+    expect(getOwnCube().stickers[SKEWB]).toEqual(
+      readSkewbStickers(makeSkewb("x R"))
+    );
+    clearStickers();
+    expect(getOwnCube().stickers[SKEWB]).toEqual(Array(30).fill(null));
+  });
+
   it("ignores what cannot be", () => {
     window.localStorage.setItem(
       "rubiks-cube-own",
@@ -488,7 +503,10 @@ describe("what the browser remembers of it", () => {
     expect(cubeSize).toBe(3);
     // The centre stays what it is.
     expect(stickers[3].slice(0, 5)).toEqual([null, "U", null, "U", "U"]);
-    expect(setups).toEqual({ 2: "", 3: "", 4: "", 5: "", pyraminx: "" });
+    expect(setups).toEqual({
+      ...{ 2: "", 3: "", 4: "", 5: "" },
+      ...{ pyraminx: "", skewb: "" },
+    });
     expect(stickers[4]).toEqual(makeEmpty(4));
     expect(COLOURS).toHaveLength(6);
   });

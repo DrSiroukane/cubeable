@@ -14,6 +14,8 @@ import { prepareHugeInBackground } from "../lessons/hugeInBackground";
 import { initializeSolver } from "../logic/solver";
 import OwnPyramid from "../pyramid/OwnPyramid";
 import { PYRAMID } from "../pyramid/pyramidMoves";
+import OwnSkewb from "../skewb/OwnSkewb";
+import { SKEWB } from "../skewb/skewbMoves";
 import { app, own } from "../lessons/words";
 import CameraScan from "./CameraScan";
 import { putTogether, swapSides } from "./arrange";
@@ -396,6 +398,9 @@ const EntryPanel = ({ stickers, cubeSize, onSolve }) => {
   );
 };
 
+// The screens of the puzzles that are no cubes.
+const OTHERS = { [PYRAMID]: OwnPyramid, [SKEWB]: OwnSkewb };
+
 // Here the user types in the colours of a real cube, side after side.
 const OwnCubeScreen = ({ onBack, onOpenSolution }) => {
   const { cubeSize, stickers } = useSyncExternalStore(
@@ -406,7 +411,7 @@ const OwnCubeScreen = ({ onBack, onOpenSolution }) => {
   // There is enough time for that while the user enters all the colours.
   useEffect(() => {
     if (cubeSize === 5) prepareHugeInBackground();
-    else if (cubeSize !== PYRAMID) initializeSolver();
+    else if (!OTHERS[cubeSize]) initializeSolver();
   }, [cubeSize]);
 
   const solve = async () => {
@@ -414,8 +419,8 @@ const OwnCubeScreen = ({ onBack, onOpenSolution }) => {
     onOpenSolution(cubeSize);
   };
 
-  const isPyramid = cubeSize === PYRAMID;
-  const { title } = app.screens[isPyramid ? `own${PYRAMID}` : "own"];
+  const Other = OTHERS[cubeSize];
+  const { title } = app.screens[Other ? `own${cubeSize}` : "own"];
   return (
     <StyledScreen>
       <TopBar title={title} onBack={onBack} />
@@ -427,8 +432,8 @@ const OwnCubeScreen = ({ onBack, onOpenSolution }) => {
             onChange={chooseOwnSize}
           />
         </StyledSize>
-        {isPyramid ? (
-          <OwnPyramid
+        {Other ? (
+          <Other
             stickers={stickers[cubeSize]}
             onChange={setStickers}
             onClear={clearStickers}

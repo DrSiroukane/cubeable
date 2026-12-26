@@ -196,10 +196,13 @@ const PART_SOLVERS = {
 // No Skewb needs nearly this many parts.
 const MAX_PARTS = 40;
 
-export const solveSkewb = (skewb, lastStage = SKEWB_STAGES.at(-1).id) => {
+export const solveSkewbView = (
+  scrambled,
+  lastStage = SKEWB_STAGES.at(-1).id
+) => {
   const numStages = SKEWB_STAGES.findIndex(({ id }) => id === lastStage) + 1;
   const parts = [];
-  let view = viewStickers(skewb);
+  let view = scrambled;
   for (;;) {
     const numDone = countStagesInView(view, SKEWB_STAGES);
     if (numDone >= numStages) return parts;
@@ -210,3 +213,6 @@ export const solveSkewb = (skewb, lastStage = SKEWB_STAGES.at(-1).id) => {
     view = turnSkewb(view, part.moves);
   }
 };
+
+export const solveSkewb = (skewb, lastStage) =>
+  solveSkewbView(viewStickers(skewb), lastStage);

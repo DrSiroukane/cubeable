@@ -456,3 +456,40 @@ export const skewbLessons = {
     },
   },
 };
+
+export const ownSkewb = {
+  howToHold: {
+    F: "Hold it like a cube, with one side facing you. Any side can be the front, but remember it, and remember what is on top.",
+    R: "Turn the whole Skewb to the left, so that its right side faces you. The top stays on top.",
+    B: "Turn it to the left again. The top stays on top.",
+    L: "Turn it to the left again. The top stays on top.",
+    U: "Go back to the front. Then tip the top towards you.",
+    D: "Go back to the front. Then tip the bottom towards you.",
+  },
+  confirmClear: "Remove all the colours of this Skewb?",
+  solveNow: "Compare it with your Skewb, and then solve it.",
+  problems: {
+    tooMany: (colour, count, needed) =>
+      `${colour} is there ${count} times, but it must be ${needed} times. Compare each side with your Skewb again.`,
+    noSuchPiece:
+      'The marked stickers have colours that are never together like this on one corner. Compare them with your Skewb again. If a whole side is turned, tap "Turn this side".',
+    twice:
+      "Two of the marked pieces have the same colours, but there is only one of each piece. Compare them with your Skewb again.",
+    otherColours:
+      "On your Skewb, other colours are opposite each other than on the usual one. The app only knows the usual one yet: yellow opposite white, green opposite blue, orange opposite red. If yours is like that, compare each side with it again.",
+    twistedCorner:
+      "All the pieces are there, but one of the marked corners is twisted, and no turn can do that. Compare them with your Skewb again. If they are right, somebody has twisted a corner by hand. Twist any of the marked ones, and correct its colours here. If it still does not fit, twist it once more.",
+    swappedPieces:
+      "All the pieces are there, but some of them have changed places, and no turn can do that. Compare each side with your Skewb again. If all is right, somebody has taken it apart and put it together in another way.",
+  },
+  finished: "This Skewb is solved. To solve another one, change the colours.",
+  check: {
+    holdMiniAtStart:
+      "Hold your Skewb with the side that you chose in front, as at the start. The label shows which one is the front.",
+    holdMini: "Hold your Skewb the same way as this one.",
+    look: "Compare all the sides that you see. The button beside the Skewb shows the others.",
+    lostTitle: "Then we start from your Skewb",
+    lostWithoutCentres:
+      "That does not matter. Type in all the colours again, and the app finds the way from there.",
+  },
+};

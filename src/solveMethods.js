@@ -2,6 +2,7 @@
 // solves a 4x4 the faster way may still want the beginner method for a 3x3.
 import { createSavedState } from "./lessons/savedState.js";
 import { PYRAMID } from "./pyramid/pyramidMoves.js";
+import { SKEWB } from "./skewb/skewbMoves.js";
 
 export const METHODS = {
   2: ["beginner", "fast", "computer"],
@@ -9,6 +10,7 @@ export const METHODS = {
   4: ["beginner", "fast", "computer"],
   5: ["beginner", "fast", "computer"],
   [PYRAMID]: ["beginner", "fast", "computer"],
+  [SKEWB]: ["beginner", "computer"],
 };
 
 const DEFAULT = Object.fromEntries(

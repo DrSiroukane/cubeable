@@ -51,6 +51,8 @@ For a 2×2, `src/lessons/miniShortest.js` finds the shortest solution, which nev
 
 For a pyramid, `src/pyramid/pyramidShortest.js` turns the tips first, and then finds the shortest way for the rest, which never needs more than 11 moves. It tries 0 moves, then 1, then 2 and so on. A table of how many moves the edges alone need ends most of the ways early, so it takes less than a tenth of a second.
 
+For a Skewb, `src/skewb/skewbShortest.js` never needs more than 11 turns either. The corner that points at you never moves, so `skewbSearch.js` can number all the 3,149,280 positions from there. Like for a 2×2, the search starts from both ends until they meet.
+
 For a 4×4, `src/lessons/bigShortest.js` finds about 60 turns in about half a second on a computer. First it makes the 4×4 into a 3×3 in about 38 turns, and Kociemba's algorithm does the rest:
 
 1. The centres of two opposite colours come to the left and the right.
@@ -71,6 +73,7 @@ That takes one or two seconds on a computer, and several on a phone. The first t
 | **2×2**      | The same as for the 3×3                                 | [The shortest one](#the-computer-solver)                                                           |
 | **4×4**      | Random slice moves                                      | [The way of the lessons](#solutions-like-a-person), or the [computer solver](#the-computer-solver) |
 | **5×5**      | Random slice moves                                      | The same as for the 4×4                                                                            |
+| **Skewb**    | 25 random turns                                         | The way of the lessons, or [the shortest one](#the-computer-solver)                                |
 | **Pyraminx** | Random corners, and then the tips                       | The way of the lessons, or [the shortest one](#the-computer-solver)                                |
 
 For 3×3, the solver replays the scramble on an internal cube model, runs Kociemba search, and returns a move sequence (typically 19–21 face turns). Scrambles and solutions are logged to the browser console in Singmaster notation (e.g. `R U R' U'`).

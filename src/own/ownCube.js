@@ -17,6 +17,13 @@ import {
 } from "../pyramid/pyramidFacelets.js";
 import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
 import {
+  SKEWB_COLOURS,
+  findSkewbSetup,
+  makeEmptySkewb,
+  readSkewbStickers,
+} from "../skewb/skewbFacelets.js";
+import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves.js";
+import {
   COLOURS,
   FACES,
   ROTATIONS,
@@ -28,16 +35,34 @@ import {
   readStickersHeldNormally,
 } from "./facelets.js";
 
-export const OWN_SIZES = [3, 2, 4, 5, PYRAMID];
+export const OWN_SIZES = [3, 2, 4, 5, PYRAMID, SKEWB];
+
+// What is not the same for a puzzle that is no cube.
+const OTHERS = {
+  [PYRAMID]: {
+    colours: PYRAMID_COLOURS,
+    makeEmpty: makeEmptyPyramid,
+    makePuzzle: makePyramid,
+    findSetup: findPyramidSetup,
+    readStickers: (pyramid) =>
+      readPyramidStickers(pyramid, isOwnPyramidSwapped()),
+  },
+  [SKEWB]: {
+    colours: SKEWB_COLOURS,
+    makeEmpty: makeEmptySkewb,
+    makePuzzle: makeSkewb,
+    findSetup: findSkewbSetup,
+    readStickers: readSkewbStickers,
+  },
+};
 
 const forEachSize = (getOne) =>
   Object.fromEntries(OWN_SIZES.map((size) => [size, getOne(size)]));
 
 const makeEmptyOf = (cubeSize) =>
-  cubeSize === PYRAMID ? makeEmptyPyramid() : makeEmpty(cubeSize);
+  OTHERS[cubeSize]?.makeEmpty() ?? makeEmpty(cubeSize);
 
-const getColoursOf = (cubeSize) =>
-  cubeSize === PYRAMID ? PYRAMID_COLOURS : COLOURS;
+const getColoursOf = (cubeSize) => OTHERS[cubeSize]?.colours ?? COLOURS;
 
 const EMPTY = {
   cubeSize: OWN_SIZES[0],
@@ -55,7 +80,7 @@ const parseStickers = (saved, cubeSize) =>
 const parseSetup = (saved, cubeSize) => {
   const setup = saved?.[cubeSize];
   try {
-    if (cubeSize === PYRAMID) makePyramid(setup);
+    if (OTHERS[cubeSize]) OTHERS[cubeSize].makePuzzle(setup);
     else if (cubeSize > 3) getBigMoves(cubeSize).parseAlgorithm(setup);
     else makeCube(setup);
     return setup;
@@ -133,7 +158,7 @@ const findBigSetup = (stickers, cubeSize) => {
 
 // The moves that mix a solved cube like this one: the way back from its solution.
 export const findSetup = async (stickers, cubeSize) => {
-  if (cubeSize === PYRAMID) return findPyramidSetup(stickers);
+  if (OTHERS[cubeSize]) return OTHERS[cubeSize].findSetup(stickers);
   if (cubeSize > 3) return findBigSetup(stickers, cubeSize);
   const facelets = completeFacelets(stickers, cubeSize);
   const isSolved = facelets === FACES.map((face) => face.repeat(9)).join("");
@@ -159,8 +184,8 @@ export const saveSetup = (setup) => saveOf("setups", setup);
 export const saveCube = (cube, setup) => {
   saveSetup(setup);
   const { cubeSize } = getOwnCube();
-  if (cubeSize === PYRAMID) {
-    saveOf("stickers", readPyramidStickers(cube, isOwnPyramidSwapped()));
+  if (OTHERS[cubeSize]) {
+    saveOf("stickers", OTHERS[cubeSize].readStickers(cube));
     return;
   }
   saveOf(

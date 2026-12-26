@@ -25,7 +25,9 @@ import { useFrontLabel } from "./useFrontLabel";
 import { useWakeLock } from "./useWakeLock";
 import { useHasMouse } from "./wide";
 import RealCubeCheck from "./own/RealCubeCheck";
+import { getOwnWords } from "./own/ownWords";
 import { useRealCube } from "./own/useRealCube";
+import { SKEWB } from "./skewb/skewbMoves";
 
 const MethodPicker = ({ cubeSize, value, disabled, onChange }) => (
   <TextField
@@ -62,6 +64,8 @@ const MovePlayer = ({
   const isSolving = settings.scrambleEnabled;
   const { cubeSize } = settings;
   const isPyramid = cubeSize === PYRAMID;
+  // It turns around its corners, so nobody would know what is in front.
+  const hasCornerTurns = isPyramid || cubeSize === SKEWB;
   const { hasSolution, notations, currentIndex } = playerState;
   const keys = useSolvingKeys(hasSolution);
   const realCube = useRealCube({ isOn: isOwnCube, cubeSize, playerState });
@@ -78,7 +82,10 @@ const MovePlayer = ({
   }, [isLong]);
   useWakeLock(isOwnCube || isReplay);
   useFrontLabel(
-    isOwnCube || isReplay || isPyramid || settings.solveMethod === "beginner"
+    isOwnCube ||
+      isReplay ||
+      hasCornerTurns ||
+      settings.solveMethod === "beginner"
   );
 
   if (realCube.isAsking) {
@@ -109,7 +116,7 @@ const MovePlayer = ({
         )}
         {isOwnCube && playerState.isSolved && (
           <Typography sx={{ textAlign: "center" }}>
-            {isPyramid ? own.pyramid.finished : own.finished}
+            {getOwnWords(cubeSize)?.finished ?? own.finished}
           </Typography>
         )}
         {isReplay && hasSolution && playerState.position === 0 && (
@@ -120,7 +127,7 @@ const MovePlayer = ({
         {playerState.solutionParts.length > 0 && (
           <SolutionGuide playerState={playerState} />
         )}
-        {!hasSolution && <KeysHelp hasTurns isPyramid={isPyramid} />}
+        {!hasSolution && <KeysHelp hasTurns hasCornerTurns={hasCornerTurns} />}
       </StyledWords>
       <StyledControls>
         <MoveList playerState={playerState} isTall={!keys.isOpen} />

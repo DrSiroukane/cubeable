@@ -23,7 +23,12 @@ import {
   pyramidLessons,
   pyramidQuestions,
 } from "./frPyramid.js";
-import { skewbExplanations, skewbLessons, skewbQuestions } from "./frSkewb.js";
+import {
+  ownSkewb,
+  skewbExplanations,
+  skewbLessons,
+  skewbQuestions,
+} from "./frSkewb.js";
 import { makeYauExplanations, yauLessons } from "./frYau.js";
 
 const plural = (count, one, many) => `${count} ${count > 1 ? many : one}`;
@@ -136,6 +141,7 @@ export const ui = {
   // Opens "My own cube".
   lostWithRealCube: "Perdu avec ton vrai cube ?",
   lostWithRealPyramid: "Perdu avec ta vraie pyramide ?",
+  lostWithRealSkewb: "Perdu avec ton vrai Skewb ?",
   withoutHint: "Bravo ! Essaie maintenant un autre cube sans la lumière.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -501,13 +507,14 @@ export const app = {
     own: {
       title: "Mon propre cube",
       details:
-        "Entre ses couleurs, et vois comment le résoudre pas à pas. Aussi pour une pyramide.",
+        "Entre ses couleurs, et vois comment le résoudre pas à pas. Aussi pour une pyramide ou un Skewb.",
     },
     own2: { title: "Mon propre cube" },
     own3: { title: "Mon propre cube" },
     own4: { title: "Mon propre cube" },
     own5: { title: "Mon propre cube" },
     ownpyraminx: { title: "Ma propre pyramide" },
+    ownskewb: { title: "Mon propre Skewb" },
     replay2: { title: "Résoudre ce mélange" },
     replay3: { title: "Résoudre ce mélange" },
     replay4: { title: "Résoudre ce mélange" },
@@ -526,6 +533,11 @@ export const app = {
       title: "Pyramide (Pyraminx)",
       details:
         "Seulement 4 faces : mélange-la, tourne-la, et regarde comment on la résout",
+    },
+    cubeskewb: {
+      title: "Skewb",
+      details:
+        "Il tourne autour de ses coins : mélange-le, tourne-le, et regarde comment on le résout",
     },
     cube4: {
       title: "Cube 4x4",
@@ -715,6 +727,7 @@ export const review = {
 
 export const own = {
   pyramid: ownPyramid,
+  skewb: ownSkewb,
   allSides: "Toutes les faces",
   sides: {
     F: "Avant",

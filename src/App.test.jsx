@@ -33,6 +33,12 @@ import {
   readPyramidStickers,
 } from "./pyramid/pyramidFacelets";
 import { makeCube as makePyramid } from "./pyramid/pyramidMoves";
+import {
+  SKEWB_SIDES,
+  getSkewbSpots,
+  readSkewbStickers,
+} from "./skewb/skewbFacelets";
+import { makeCube as makeSkewb } from "./skewb/skewbMoves";
 import AppearanceProvider from "./AppearanceProvider";
 import LanguageProvider from "./LanguageProvider";
 import {
@@ -2210,16 +2216,20 @@ describe("lessons", () => {
       expect(
         screen.getByText("1. White centre and one corner")
       ).toBeInTheDocument();
-      // Nobody can type in the colours of a real one yet.
-      expect(
-        screen.queryByText(/^Lost with your real/)
-      ).not.toBeInTheDocument();
       click("Show me");
       await wait(100);
       expect(screen.getByLabelText("Moves")).toBeInTheDocument();
       expect(document.querySelector("[data-note]").textContent).toMatch(
         /white|corner|centre/
       );
+    });
+
+    it("helps with a real Skewb", async () => {
+      await openSkewb("skewbLayer/practice");
+      click("Lost with your real Skewb?");
+      await wait(100);
+      expect(screen.getByText("My own Skewb")).toBeInTheDocument();
+      expect(screen.getByText("Side 1 of 6: Front")).toBeInTheDocument();
     });
   });
 
@@ -3599,6 +3609,73 @@ describe("main menu", () => {
     expect(count).toBeLessThanOrEqual(15);
     // It has no stages to explain.
     expect(screen.queryByRole("group", { name: "Stages" })).toBeNull();
+  });
+
+  it("solves the user's own Skewb from its colours", async () => {
+    const click = (text) => fireEvent.click(screen.getByText(text));
+    const stickers = readSkewbStickers(makeSkewb("x y R U' L"));
+    const names = {
+      ...{ U: "Yellow", D: "White", F: "Green" },
+      ...{ B: "Blue", R: "Orange", L: "Red" },
+    };
+    const paint = (colour) =>
+      fireEvent.click(
+        within(screen.getByRole("group", { name: "Colours" })).getByLabelText(
+          new RegExp(`^${names[colour]}`)
+        )
+      );
+    await openScreen("My own cube", "?animationSpeed=10");
+    fireEvent.click(screen.getByLabelText("Skewb"));
+    expect(screen.getByText("My own Skewb")).toBeInTheDocument();
+    expect(screen.getByText("Turn this side")).toBeDisabled();
+    for (const [index, side] of SKEWB_SIDES.entries()) {
+      expect(
+        screen.getByText(new RegExp(`^Side ${index + 1} of 6`))
+      ).toBeInTheDocument();
+      getSkewbSpots(side).forEach((spot) => paint(stickers[spot]));
+      // One side is held in another way.
+      if (index === 1) click("Turn this side");
+      if (index < 5) click("Next side");
+    }
+    click("Solve it");
+    expect(
+      screen.getByText("Some sides were held another way")
+    ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("Compare it with your Skewb");
+    click("Solve it");
+    expect(
+      await screen.findByText("Does yours look like this?")
+    ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("Hold your Skewb with the side");
+    click("Yes, go on");
+    expect(screen.getByText(/^Next move 1 of/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Method"), {
+      target: { value: "computer" },
+    });
+    // Three turns bring it back.
+    expect(
+      await screen.findByText("Next move 1 of 3: L'", {}, { timeout: 5_000 })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Play"));
+    expect(
+      await screen.findByText("Is yours solved too?", {}, { timeout: 10_000 })
+    ).toBeInTheDocument();
+    click("Yes, solved!");
+    expect(document.body).toHaveTextContent("This Skewb is solved.");
+  }, 40_000);
+
+  it("scrambles a Skewb, and shows how to solve it", async () => {
+    await openScreen("Skewb", "?animationSpeed=60");
+    fireEvent.click(screen.getByText("Scramble"));
+    expect(
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 5_000 })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Stages" })).toBeInTheDocument();
+    const method = screen.getByLabelText("Method");
+    expect([...method.options].map(({ text }) => text)).toEqual([
+      "Beginner",
+      "Computer",
+    ]);
   });
 
   it("counts the days of practice, and never takes one away", async () => {

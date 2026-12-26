@@ -19,6 +19,7 @@ import { createPyramidShape } from "./pyramid/pyramidShape";
 import { solvePyramid, solvePyramidFast } from "./pyramid/pyramidSolver";
 import * as skewbMoves from "./skewb/skewbMoves";
 import { createSkewbShape } from "./skewb/skewbShape";
+import { solveSkewbShortest } from "./skewb/skewbShortest";
 import { solveSkewb } from "./skewb/skewbSolver";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
@@ -1155,6 +1156,9 @@ const threeApp = ({
       }
       if (globals.cubeSize === pyramidMoves.PYRAMID) {
         return cubeMoves.parseAlgorithm(solvePyramidShortest(globals.cube));
+      }
+      if (globals.cubeSize === skewbMoves.SKEWB) {
+        return cubeMoves.parseAlgorithm(solveSkewbShortest(globals.cube));
       }
       return isMini
         ? cubeMoves.parseAlgorithm(solveMiniShortest(globals.cube))

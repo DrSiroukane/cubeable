@@ -462,3 +462,41 @@ export const skewbLessons = {
     },
   },
 };
+
+export const ownSkewb = {
+  howToHold: {
+    F: "Tiens-le comme un cube, avec une face devant toi. N'importe quelle face peut être l'avant, mais retiens-la, et retiens ce qui est en haut.",
+    R: "Tourne tout le Skewb vers la gauche, pour avoir sa face droite devant toi. Le haut reste en haut.",
+    B: "Tourne-le encore vers la gauche. Le haut reste en haut.",
+    L: "Tourne-le encore vers la gauche. Le haut reste en haut.",
+    U: "Reviens à l'avant. Puis bascule le haut vers toi.",
+    D: "Reviens à l'avant. Puis bascule le bas vers toi.",
+  },
+  confirmClear: "Effacer toutes les couleurs de ce Skewb ?",
+  solveNow: "Compare avec ton Skewb, puis lance la résolution.",
+  problems: {
+    tooMany: (colour, count, needed) =>
+      `${colour} : cette couleur est là ${count} fois, mais il en faut ${needed}. Compare encore chaque face avec ton Skewb.`,
+    noSuchPiece:
+      "Les autocollants marqués ont des couleurs qui ne sont jamais ensemble comme ça sur un coin. Compare-les encore avec ton Skewb. Si toute une face est tournée, touche « Tourner cette face ».",
+    twice:
+      "Deux des pièces marquées ont les mêmes couleurs, mais chaque pièce n'existe qu'une fois. Compare-les encore avec ton Skewb.",
+    otherColours:
+      "Sur ton Skewb, d'autres couleurs sont opposées que sur le modèle habituel. L'application ne connaît encore que celui-là : le jaune opposé au blanc, le vert au bleu, l'orange au rouge. Si le tien est comme ça, compare encore chaque face.",
+    twistedCorner:
+      "Toutes les pièces sont là, mais un des coins marqués est mal orienté, et aucun mouvement ne peut faire ça. Compare-les encore avec ton Skewb. S'ils sont justes, quelqu'un a tordu un coin à la main. Tords n'importe lequel des coins marqués, et corrige ses couleurs ici. Si ça ne va toujours pas, tords-le encore une fois.",
+    swappedPieces:
+      "Toutes les pièces sont là, mais certaines ont échangé leurs places, et aucun mouvement ne peut faire ça. Compare encore chaque face avec ton Skewb. Si tout est juste, quelqu'un l'a démonté et remonté autrement.",
+  },
+  finished:
+    "Ce Skewb est résolu. Pour en résoudre un autre, change les couleurs.",
+  check: {
+    holdMiniAtStart:
+      "Tiens ton Skewb avec la face que tu as choisie devant, comme au début. L'étiquette montre où est l'avant.",
+    holdMini: "Tiens ton Skewb de la même façon que celui-ci.",
+    look: "Compare toutes les faces que tu vois. Le bouton à côté du Skewb montre les autres.",
+    lostTitle: "Alors on repart de ton Skewb",
+    lostWithoutCentres:
+      "Ce n'est pas grave. Entre encore toutes les couleurs, et l'application trouve le chemin à partir de là.",
+  },
+};

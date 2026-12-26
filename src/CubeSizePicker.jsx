@@ -1,7 +1,10 @@
 import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import PuzzleIcon from "./home/PuzzleIcon";
-import { app, ui } from "./lessons/words";
-import { PYRAMID } from "./pyramid/pyramidMoves";
+import { ui } from "./lessons/words";
+import { getPuzzleName } from "./home/puzzleName";
+
+// The others have a name and a picture.
+const isCube = (size) => typeof size === "number";
 
 const CubeSizePicker = ({ sizes, value, onChange }) => (
   <ToggleButtonGroup
@@ -19,13 +22,13 @@ const CubeSizePicker = ({ sizes, value, onChange }) => (
         key={size}
         value={size}
         sx={{ minHeight: 44, textTransform: "none" }}
-        {...(size === PYRAMID && {
-          title: app.pyramid,
-          "aria-label": app.pyramid,
+        {...(!isCube(size) && {
+          title: getPuzzleName(size),
+          "aria-label": getPuzzleName(size),
           sx: { minHeight: 44, "& svg": { width: "1.5rem", height: "1.5rem" } },
         })}
       >
-        {size === PYRAMID ? <PuzzleIcon puzzle={size} /> : ui.cubeSize(size)}
+        {isCube(size) ? ui.cubeSize(size) : <PuzzleIcon puzzle={size} />}
       </ToggleButton>
     ))}
   </ToggleButtonGroup>

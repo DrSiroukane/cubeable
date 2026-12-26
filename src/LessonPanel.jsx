@@ -112,8 +112,14 @@ const LEVELS_WITH_HINTS = [1, PYRAMID_LEVEL, SKEWB_LEVEL];
 // Where a beginner solves a real cube along with the lessons: at the beginning of each
 // stage, and in the exercises.
 const hasWayBack = ({ id, lesson }) =>
-  [1, PYRAMID_LEVEL].includes(lesson.level) &&
+  [1, PYRAMID_LEVEL, SKEWB_LEVEL].includes(lesson.level) &&
   ["goal", "practice", "mixed", "full"].includes(id);
+
+const getLostWords = ({ level }) =>
+  ({
+    [PYRAMID_LEVEL]: ui.lostWithRealPyramid,
+    [SKEWB_LEVEL]: ui.lostWithRealSkewb,
+  })[level] ?? ui.lostWithRealCube;
 
 // What the panel is about. Beginners start an exercise with the light on, to get used
 // to what they have to look at. When they have solved it once, they try without it.
@@ -492,9 +498,7 @@ const LessonPanel = ({ puzzle, onBack, onOpenOwnCube }) => {
               sx={{ alignSelf: "flex-start", flexShrink: 0 }}
               onClick={onOpenOwnCube}
             >
-              {lesson.level === PYRAMID_LEVEL
-                ? ui.lostWithRealPyramid
-                : ui.lostWithRealCube}
+              {getLostWords(lesson)}
             </Button>
           )}
         </StyledWords>
