@@ -23,6 +23,7 @@ import {
   pyramidLessons,
   pyramidQuestions,
 } from "./arPyramid.js";
+import { skewbExplanations, skewbLessons, skewbQuestions } from "./arSkewb.js";
 import { makeYauExplanations, yauLessons } from "./arYau.js";
 
 // Two signs that nobody sees. Without them, the ' of R' is on the wrong side.
@@ -78,6 +79,7 @@ export const ui = {
     "دون نظر: مكعب 5x5 كامل",
     "Pyraminx: أول حلّ لك",
     "Pyraminx: حلّ أسرع",
+    "Skewb: أول حلّ لك",
   ],
   language: "اللغة",
   step: (number, total) => `الخطوة ${number} من ${total}`,
@@ -221,6 +223,16 @@ export const ui = {
       `الحركة التالية هي ${keepLeftToRight(notation)}. ولتسلك طريقًا آخر، اسحب بإصبعك أو بالفأرة.`,
   },
   turn: (notation) => `أدر ${keepLeftToRight(notation)}`,
+  // The corners around which half of a Skewb turns, and the whole of it.
+  skewbLayers: {
+    U: "الزاوية العلوية الخلفية",
+    L: "الزاوية السفلية اليسرى",
+    R: "الزاوية السفلية اليمنى",
+    B: "الزاوية السفلية الخلفية",
+    x: "Skewb كله، نحو الخلف",
+    y: "Skewb كله، على الطاولة",
+    z: "Skewb كله، مثل عجلة",
+  },
   // The corners of a pyramid, and their tips.
   pyramidLayers: {
     U: "الزاوية العلوية",
@@ -442,6 +454,7 @@ export const app = {
   blindfoldedFor: "لمن يعرف كيف يحلّ مكعبًا",
   blindPuzzle: (size) => `${size}x${size} دون نظر`,
   pyramid: "الهرم (Pyraminx)",
+  skewb: "مكعب Skewb",
   puzzleBefore: {
     blind3: "ابدأ بمكعب 2x2 دون نظر، ففيه تتعلّم الأحرف والزوايا.",
     blind4: "ابدأ بمكعب 3x3 دون نظر، حتى M2. ستحتاج إليها هنا.",
@@ -1125,6 +1138,7 @@ export const questions = {
   ...makeQuestions(nameColours),
   ...makeBlindQuestions(nameColours),
   ...pyramidQuestions,
+  ...skewbQuestions,
 };
 
 export const explanations = {
@@ -1303,6 +1317,7 @@ export const explanations = {
   ...winterExplanations,
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
+  ...skewbExplanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -2964,6 +2979,7 @@ export const lessons = {
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,
+  ...skewbLessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

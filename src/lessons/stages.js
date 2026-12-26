@@ -44,6 +44,13 @@ import {
   FAST_PYRAMID_STAGES,
   PYRAMID_STAGES,
 } from "../pyramid/pyramidStages.js";
+import {
+  isSkewb,
+  isSkewbView,
+  markAsSkewb,
+  nameAfterCorners,
+} from "../skewb/skewbMoves.js";
+import { SKEWB_STAGES } from "../skewb/skewbStages.js";
 
 const { areThreeWhiteEdgesDone, isWhiteCrossDone } = bigWhiteEdges;
 
@@ -109,9 +116,10 @@ export const viewStickers = (cube) => {
     const { readColours } = cube.length > NUM_PIECES_4X4 ? huge : big;
     return { colours: readColours(cube) };
   }
-  return Object.fromEntries(
+  const view = Object.fromEntries(
     cube.map((piece) => [getPieceName(piece), getStickerFaces(piece)])
   );
+  return isSkewb(cube) ? markAsSkewb(view) : view;
 };
 
 // The same, but faces are named after their centres. So it does not matter how
@@ -119,6 +127,7 @@ export const viewStickers = (cube) => {
 const nameAfterCentres = (view) => {
   if (view.colours) return view;
   if (isPyramidView(view)) return nameAfterColours(view);
+  if (isSkewbView(view)) return nameAfterCorners(view);
   const centres = Object.fromEntries(
     [...FACE_LETTERS].map((letter) => [view[letter][letter], letter])
   );
@@ -824,6 +833,7 @@ const ALL_STAGES = [
   ...HUGE_YAU_STAGES,
   ...PYRAMID_STAGES,
   FAST_PYRAMID_STAGES.at(-1),
+  ...SKEWB_STAGES,
 ];
 
 export const getStage = (id) => ALL_STAGES.find((stage) => stage.id === id);
@@ -857,6 +867,7 @@ export const getStagesOf = (ids) =>
     HUGE_YAU_STAGES_IN_PARTS,
     PYRAMID_STAGES,
     FAST_PYRAMID_STAGES,
+    SKEWB_STAGES,
   ].find((stages) =>
     ids.every((id) => stages.some((stage) => stage.id === id))
   );

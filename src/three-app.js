@@ -17,6 +17,9 @@ import { getShownLetter } from "./pyramid/pyramidColours";
 import * as pyramidMoves from "./pyramid/pyramidMoves";
 import { createPyramidShape } from "./pyramid/pyramidShape";
 import { solvePyramid, solvePyramidFast } from "./pyramid/pyramidSolver";
+import * as skewbMoves from "./skewb/skewbMoves";
+import { createSkewbShape } from "./skewb/skewbShape";
+import { solveSkewb } from "./skewb/skewbSolver";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
@@ -216,6 +219,7 @@ const SOLVERS = {
   4: { beginner: solveBig, fast: solveYau },
   5: { beginner: solveHuge, fast: solveHugeYau },
   [pyramidMoves.PYRAMID]: { beginner: solvePyramid, fast: solvePyramidFast },
+  [skewbMoves.SKEWB]: { beginner: solveSkewb },
 };
 
 const threeApp = ({
@@ -229,8 +233,14 @@ const threeApp = ({
   axesEnabled = false,
   showMoveLabels = true,
 } = {}) => {
-  // What is not the same for a pyramid.
-  const shape = cubeSize === pyramidMoves.PYRAMID ? createPyramidShape() : null;
+  // What is not the same for a pyramid or a Skewb.
+  const isPyramid = cubeSize === pyramidMoves.PYRAMID;
+  const isSkewb = cubeSize === skewbMoves.SKEWB;
+  const shape = isPyramid
+    ? createPyramidShape()
+    : isSkewb
+      ? createSkewbShape()
+      : null;
 
   // Not shiny, as a light that shines on a sticker makes it look white.
   const pieceMaterial =
@@ -303,13 +313,18 @@ const threeApp = ({
   const getLogicSize = () => (isMini ? 3 : globals.cubeSize);
 
   const getSolvedPieces = () =>
-    shape ? pyramidMoves.getSolvedPyramid() : L.getSolvedCube(getLogicSize());
+    isPyramid
+      ? pyramidMoves.getSolvedPyramid()
+      : isSkewb
+        ? skewbMoves.getSolvedSkewb()
+        : L.getSolvedCube(getLogicSize());
 
   // For the distance of the camera.
   const getWidth = () => shape?.size ?? globals.cubeSize;
 
   const pickMoves = () => {
-    if (shape) return pyramidMoves;
+    if (isPyramid) return pyramidMoves;
+    if (isSkewb) return skewbMoves;
     return playerEnabled && globals.cubeSize > 3
       ? getBigMoves(globals.cubeSize)
       : moves3x3;
@@ -442,7 +457,7 @@ const threeApp = ({
     });
 
   const pickColorTable = () => {
-    if (shape) {
+    if (isPyramid) {
       return Object.fromEntries(
         Object.keys(PYRAMID_COLOR_TABLE).map((letter) => [
           letter,
@@ -616,7 +631,7 @@ const threeApp = ({
     const isEvenSizedCube = globals.cubeSize % 2 === 0;
     const adjustValue = (v) =>
       isMini ? v / 2 : isEvenSizedCube ? (v < 0 ? v + 0.5 : v - 0.5) : v;
-    // The pieces of a pyramid are made where they belong, and only turn.
+    // The pieces of the other shapes are made where they belong, and only turn.
     if (!shape) {
       uiPiece.position.x = adjustValue(piece.x);
       uiPiece.position.y = adjustValue(piece.y);
@@ -1194,7 +1209,7 @@ const threeApp = ({
   };
 
   const makeScramble = () => {
-    if (shape) return pyramidMoves.makeScramble();
+    if (shape) return cubeMoves.makeScramble();
     return getLogicSize() === 3
       ? N.generateFaceTurnScramble(globals.scrambleMoves)
       : L.generateRandomScramble(globals.cubeSize, globals.scrambleMoves);

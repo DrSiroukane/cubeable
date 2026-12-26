@@ -20,6 +20,7 @@
 // - words: the words to use, if they are not under the id of the question.
 import { CORNERS, OPPOSITE_CORNERS } from "../pyramid/pyramidMoves.js";
 import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages.js";
+import { ALL_SKEWB_STICKERS } from "../skewb/skewbStages.js";
 import { DAISY } from "./algorithms.js";
 import { LETTER_SETS, describePart, findLetter } from "./blindLetters.js";
 import { getHour, getSideOfHour } from "./clock.js";
@@ -174,6 +175,15 @@ const makeCornerQuestion = (letters) => ({
   letters: PYRAMID_CORNERS.filter((letter) => letters.includes(letter)),
   isAnswer: (piece, { letter }) => isAtCorner(piece, letter),
 });
+
+const makeSkewbQuestion = (numLetters) => ({
+  mixedStage: "skewbStart",
+  shown: ALL_SKEWB_STICKERS,
+  isAnswer: ({ name }) => name.length === numLetters,
+});
+
+// Where the corner is around which each letter turns. The one at the back cannot be seen.
+const SKEWB_PLACES = { R: "DRB", L: "DLF", U: "ULB" };
 
 const FLIPPED_PETAL = `${DAISY} R' F'`;
 
@@ -336,6 +346,18 @@ export const QUESTIONS = {
   pyraEdge: makePyramidQuestion(2),
   pyraFrontCorner: makeCornerQuestion("LR"),
   pyraFarCorner: makeCornerQuestion("UB"),
+
+  skewbCorner: makeSkewbQuestion(3),
+  skewbCentre: makeSkewbQuestion(1),
+  skewbTurns: {
+    shown: ALL_SKEWB_STICKERS,
+    letters: Object.keys(SKEWB_PLACES),
+    isAnswer: ({ place }, { letter }) => place === SKEWB_PLACES[letter],
+  },
+  skewbStays: {
+    shown: ALL_SKEWB_STICKERS,
+    isAnswer: ({ place }) => place === "URF",
+  },
 };
 
 // With all the pieces of a 3x3, every edge is only one.

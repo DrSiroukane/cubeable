@@ -85,6 +85,8 @@ import { useQuestion } from "./useQuestion";
 import { useFrontLabel } from "./useFrontLabel";
 import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
 import { FAST_PYRAMID_STAGES, PYRAMID_STAGES } from "./pyramid/pyramidStages";
+import { SKEWB_LEVEL } from "./skewb/skewbLessons";
+import { SKEWB_STAGES } from "./skewb/skewbStages";
 import { findBasicId } from "./trainer/basicCases";
 import { saveReviewed } from "./trainer/reviews";
 import { useWatched } from "./useWatched";
@@ -102,9 +104,10 @@ const STAGES_BY_LEVEL = {
   11: HUGE_YAU_STAGES,
   [PYRAMID_LEVEL]: PYRAMID_STAGES,
   [PYRAMID_FAST_LEVEL]: FAST_PYRAMID_STAGES,
+  [SKEWB_LEVEL]: SKEWB_STAGES,
 };
 
-const LEVELS_WITH_HINTS = [1, PYRAMID_LEVEL];
+const LEVELS_WITH_HINTS = [1, PYRAMID_LEVEL, SKEWB_LEVEL];
 
 // Where a beginner solves a real cube along with the lessons: at the beginning of each
 // stage, and in the exercises.

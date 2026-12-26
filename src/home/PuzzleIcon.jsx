@@ -1,5 +1,6 @@
 import { BLIND_PUZZLES, getSizeOfPuzzle } from "../lessons/lessons";
 import { PYRAMID } from "../pyramid/pyramidMoves";
+import { SKEWB } from "../skewb/skewbMoves";
 import { StyledPuzzleIcon } from "./Home.styles";
 
 const COLOURS = ["#ffff00", "#ff8c00", "#008000", "#ff0000", "#0060ff"];
@@ -41,9 +42,34 @@ const PyramidIcon = () => (
   </StyledPuzzleIcon>
 );
 
+// One face of a Skewb: a square that stands on a corner, and four triangles around it.
+const SKEWB_SHAPES = [
+  { points: "1.5,0.33 2.67,1.5 1.5,2.67 0.33,1.5", colour: "#ffff00" },
+  { points: "0,0 1.16,0 0,1.16", colour: "#008000" },
+  { points: "3,0 3,1.16 1.84,0", colour: "#ff0000" },
+  { points: "3,3 1.84,3 3,1.84", colour: "#0060ff" },
+  { points: "0,3 0,1.84 1.16,3", colour: "#ff8c00" },
+];
+
+const SkewbIcon = () => (
+  <StyledPuzzleIcon viewBox="-0.1 -0.1 3.2 3.2" aria-hidden="true">
+    {SKEWB_SHAPES.map(({ points, colour }) => (
+      <polygon
+        key={points}
+        points={points}
+        fill={colour}
+        stroke="var(--sticker-line)"
+        strokeWidth={0.04}
+        strokeLinejoin="round"
+      />
+    ))}
+  </StyledPuzzleIcon>
+);
+
 // One face of a cube with this many stickers on each side. Blindfolded, they are dark.
 const PuzzleIcon = ({ puzzle }) => {
   if (puzzle === PYRAMID) return <PyramidIcon />;
+  if (puzzle === SKEWB) return <SkewbIcon />;
   const size = getSizeOfPuzzle(puzzle);
   const colours = BLIND_PUZZLES.includes(puzzle) ? BLIND_COLOURS : COLOURS;
   return (

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 import { makeCube } from "../logic/moves3x3.js";
 import { questions as words } from "./en.js";
 import {
@@ -44,7 +45,9 @@ describe("questions", () => {
       expect(lessonIds).toContain(lesson.id);
     }
     for (const { lesson } of QUIZZES) {
-      expect([3, PYRAMID, ...BLIND_PUZZLES]).toContain(getPuzzle(lesson));
+      expect([3, PYRAMID, SKEWB, ...BLIND_PUZZLES]).toContain(
+        getPuzzle(lesson)
+      );
     }
   });
 
@@ -60,7 +63,8 @@ describe("questions", () => {
     (_name, step, id) => {
       for (const { question, places, answers, shown } of makeCases(step, id)) {
         expect(answers.length).toBeGreaterThan(0);
-        expect(answers.length).toBeLessThan(places.length / 2 + 1);
+        // More than half of the pieces of a Skewb are corners.
+        expect(answers.length).toBeLessThan(places.length * 0.6);
         if (question.asked) {
           // A centre piece can go to several places of its side.
           const isCentre = /centres$/i.test(question.asked.part?.kind);

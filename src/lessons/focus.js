@@ -3,6 +3,7 @@
 // every method and every size.
 import { LETTER_SETS, describePart } from "./blindLetters.js";
 import { isPyramidView } from "../pyramid/pyramidMoves.js";
+import { isSkewb, isSkewbView, markAsSkewb } from "../skewb/skewbMoves.js";
 import { turnStickers } from "./stickerMoves.js";
 import {
   YELLOW_CORNERS,
@@ -46,8 +47,12 @@ const HOLD_NOTES = ["whiteBelow", "yauWhiteLeft"];
 const KINDS_WITH_PARTS = ["halves", "centres", "edgeCentres", "middleEdges"];
 
 // { id: { D: "U", F: "F" }, ... }
-const viewPieces = (cube) =>
-  Object.fromEntries(cube.map((piece) => [piece.id, getStickerFaces(piece)]));
+const viewPieces = (cube) => {
+  const view = Object.fromEntries(
+    cube.map((piece) => [piece.id, getStickerFaces(piece)])
+  );
+  return isSkewb(cube) ? markAsSkewb(view) : view;
+};
 
 // A 2x2 is a 3x3 of which only the corners count.
 export const getDrawnPieces = (cubeSize, cube) =>
@@ -114,6 +119,8 @@ const findDifferent = (before, after, letters) =>
 // moves only turned the top.
 const findChanged = (before, after, letters) => {
   const changed = findDifferent(before, after, letters);
+  // No layer of a Skewb is only the top.
+  if (isSkewbView(after)) return changed;
   const topTurns = isPyramidView(after) ? PYRAMID_TOP_TURNS : TOP_TURNS;
   return topTurns
     .map((turn) => findDifferent(before, turnStickers(after, turn), letters))

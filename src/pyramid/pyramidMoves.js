@@ -171,6 +171,9 @@ export const invertAlgorithm = (algorithm) =>
     .map(({ oppositeMoveId }) => oppositeMoveId)
     .join(" ");
 
+// How many turns bring a layer back to where it was.
+export const countTurnsAround = () => 3;
+
 // There are no half turns.
 export const splitHalfTurn = () => null;
 
@@ -218,9 +221,14 @@ export const makeScramble = (random = Math.random) => {
 
 const NUM_PIECES = SOLVED_PYRAMID.length;
 
-// The corners and the centres of a cube are as many, but one of those is called "U".
-export const isPyramidView = (view) =>
-  Object.keys(view).length === NUM_PIECES && !("U" in view);
+// A Skewb has as many pieces, but some of those have only one sticker.
+export const isPyramidView = (view) => {
+  const pieces = Object.values(view);
+  return (
+    pieces.length === NUM_PIECES &&
+    pieces.every((stickers) => Object.keys(stickers).length > 1)
+  );
+};
 
 const NEXT_FACES = Object.fromEntries(
   CORNER_LETTERS.map((letter) => [

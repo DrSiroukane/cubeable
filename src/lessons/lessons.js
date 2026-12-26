@@ -82,6 +82,9 @@ import {
 } from "../pyramid/pyramidLessons.js";
 import * as pyramidMoves from "../pyramid/pyramidMoves.js";
 import { solvePyramid, solvePyramidFast } from "../pyramid/pyramidSolver.js";
+import { SKEWB_LESSONS, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
+import * as skewbMoves from "../skewb/skewbMoves.js";
+import { solveSkewb } from "../skewb/skewbSolver.js";
 import {
   ALL_STICKERS,
   CENTRES,
@@ -268,6 +271,7 @@ export const PUZZLE_LEVELS = {
   4: [7, 9],
   5: [8, 11],
   [pyramidMoves.PYRAMID]: [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
+  [skewbMoves.SKEWB]: [SKEWB_LEVEL],
   blind2: [13, 14],
   blind3: [15, 16, 17, 18, 19, 20],
   blind4: [21, 22, 23],
@@ -288,7 +292,10 @@ export const BLIND_LEVELS = BLIND_PUZZLES.flatMap(
 );
 
 // In the order in which the lessons follow each other. Most are the size of a cube.
-export const PUZZLES = [3, 2, pyramidMoves.PYRAMID, 4, 5, ...BLIND_PUZZLES];
+export const PUZZLES = [
+  ...[3, 2, pyramidMoves.PYRAMID, skewbMoves.SKEWB, 4, 5],
+  ...BLIND_PUZZLES,
+];
 
 export const LEVELS = PUZZLES.flatMap((puzzle) => PUZZLE_LEVELS[puzzle]);
 
@@ -2224,6 +2231,7 @@ export const LESSONS = [
   },
   ...MINI_LESSONS,
   ...PYRAMID_LESSONS,
+  ...SKEWB_LESSONS,
   ...BIG_LESSONS,
   ...YAU_LESSONS,
   ...HUGE_LESSONS,
@@ -2401,10 +2409,12 @@ const SOLVERS = {
   11: solveHugeYau,
   [PYRAMID_LEVEL]: solvePyramid,
   [PYRAMID_FAST_LEVEL]: solvePyramidFast,
+  [SKEWB_LEVEL]: solveSkewb,
 };
 
 export const getMovesOfSize = (size) => {
   if (size === pyramidMoves.PYRAMID) return pyramidMoves;
+  if (size === skewbMoves.SKEWB) return skewbMoves;
   return size > 3 ? getBigCube(size) : moves3x3;
 };
 

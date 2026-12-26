@@ -2174,6 +2174,58 @@ describe("lessons", () => {
     });
   });
 
+  describe("on a Skewb", () => {
+    const openSkewb = async (lastStep) => {
+      window.localStorage.setItem(
+        "rubiks-cube-lessons",
+        JSON.stringify({ lastStep })
+      );
+      await openLessons("?animationSpeed=60");
+    };
+
+    it("solves an exercise with the keys", async () => {
+      fake.cases = [];
+      await openSkewb("skewbLayer/practice");
+      expect(screen.getByText("Practise: one corner")).toBeInTheDocument();
+      expect(countPieces()).toBe(14);
+      const step = STEPS.find(({ key }) => key === "skewbLayer/practice");
+      const { solution } = solveFrom(step, fake.cases[0], []);
+      const { ui } = await import("./lessons/words");
+      const press = (letter, isBack) =>
+        fireEvent.click(
+          screen.getByTitle(
+            `${ui.skewbLayers[letter]}, ${isBack ? "counter-clockwise" : "clockwise"}`
+          )
+        );
+      for (const [letter, end] of solution.split(" ")) {
+        press(letter, end === "'");
+        if (end === "2") press(letter, false);
+      }
+      await waitFor(
+        () => expect(getDoneSteps()).toEqual(["skewbLayer/practice"]),
+        { timeout: 15_000 }
+      );
+    }, 20_000);
+
+    it("shows how to finish", async () => {
+      fake.cases = [];
+      await openSkewb("skewbSolve/full");
+      expect(
+        screen.getByText("1. White centre and one corner")
+      ).toBeInTheDocument();
+      // Nobody can type in the colours of a real one yet.
+      expect(
+        screen.queryByText(/^Lost with your real/)
+      ).not.toBeInTheDocument();
+      click("Show me");
+      await wait(100);
+      expect(screen.getByLabelText("Moves")).toBeInTheDocument();
+      expect(document.querySelector("[data-note]").textContent).toMatch(
+        /white|corner|centre/
+      );
+    });
+  });
+
   it("measures the longest pause between two moves", async () => {
     await openLesson("lookAhead");
     for (let i = 0; i < 2; i++) click("Next");

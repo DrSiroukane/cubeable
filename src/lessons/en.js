@@ -24,6 +24,7 @@ import {
   pyramidLessons,
   pyramidQuestions,
 } from "./enPyramid.js";
+import { skewbExplanations, skewbLessons, skewbQuestions } from "./enSkewb.js";
 import { makeYauExplanations, yauLessons } from "./enYau.js";
 
 // The same words for every exercise from memory.
@@ -76,6 +77,7 @@ export const ui = {
     "Blindfolded: The whole 5x5",
     "Pyraminx: Your first solve",
     "Pyraminx: Solve faster",
+    "Skewb: Your first solve",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,
@@ -224,6 +226,16 @@ export const ui = {
       `The next move is ${notation}. To go another way, swipe or drag with the mouse.`,
   },
   turn: (notation) => `Turn ${notation}`,
+  // The corners around which half of a Skewb turns, and the whole of it.
+  skewbLayers: {
+    U: "Corner on top at the back",
+    L: "Corner below on the left",
+    R: "Corner below on the right",
+    B: "Corner below at the back",
+    x: "Whole Skewb, backwards",
+    y: "Whole Skewb, on the table",
+    z: "Whole Skewb, like a wheel",
+  },
   // The corners of a pyramid, and their tips.
   pyramidLayers: {
     U: "Top corner",
@@ -449,6 +461,7 @@ export const app = {
   blindfoldedFor: "If you can already solve a cube",
   blindPuzzle: (size) => `${size}x${size} blindfolded`,
   pyramid: "Pyramid (Pyraminx)",
+  skewb: "Skewb",
   // For who opens a puzzle before the one that it needs.
   puzzleBefore: {
     blind3:
@@ -1172,6 +1185,7 @@ export const questions = {
   ...makeQuestions(nameColours),
   ...makeBlindQuestions(nameColours),
   ...pyramidQuestions,
+  ...skewbQuestions,
 };
 
 export const explanations = {
@@ -1354,6 +1368,7 @@ export const explanations = {
   ...winterExplanations,
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
+  ...skewbExplanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -3046,6 +3061,7 @@ export const lessons = {
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,
+  ...skewbLessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

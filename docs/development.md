@@ -22,6 +22,7 @@ You need the Node.js version in `.nvmrc`.
 | `src/swipe.js`                          | Turns a swipe over the cube into a move                                   |
 | `src/lessons/`                          | [Lessons](lessons.md), their words and the solvers with reasons           |
 | `src/pyramid/`                          | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons |
+| `src/skewb/`                            | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons     |
 | `src/trainer/`                          | The [algorithm trainer](trainer.md)                                       |
 | `src/own/`                              | [My own cube](own-cube.md): its colours, and if they can be right         |
 | `src/signs/`                            | The sign of each colour, on the cube and in the drawings                  |

@@ -23,6 +23,7 @@ import {
   pyramidLessons,
   pyramidQuestions,
 } from "./frPyramid.js";
+import { skewbExplanations, skewbLessons, skewbQuestions } from "./frSkewb.js";
 import { makeYauExplanations, yauLessons } from "./frYau.js";
 
 const plural = (count, one, many) => `${count} ${count > 1 ? many : one}`;
@@ -77,6 +78,7 @@ export const ui = {
     "À l'aveugle : le 5x5 entier",
     "Pyraminx : ta première résolution",
     "Pyraminx : résoudre plus vite",
+    "Skewb : ta première résolution",
   ],
   language: "Langue",
   step: (number, total) => `Étape ${number} sur ${total}`,
@@ -222,6 +224,16 @@ export const ui = {
       `Le prochain mouvement est ${notation}. Pour faire autrement, glisse avec le doigt ou la souris.`,
   },
   turn: (notation) => `Tourner ${notation}`,
+  // The corners around which half of a Skewb turns, and the whole of it.
+  skewbLayers: {
+    U: "Coin en haut derrière",
+    L: "Coin en bas à gauche",
+    R: "Coin en bas à droite",
+    B: "Coin en bas derrière",
+    x: "Skewb entier, vers l'arrière",
+    y: "Skewb entier, posé sur la table",
+    z: "Skewb entier, comme une roue",
+  },
   // The corners of a pyramid, and their tips.
   pyramidLayers: {
     U: "Coin du haut",
@@ -455,6 +467,7 @@ export const app = {
   blindfoldedFor: "Pour ceux qui savent déjà résoudre un cube",
   blindPuzzle: (size) => `${size}x${size} à l'aveugle`,
   pyramid: "Pyramide (Pyraminx)",
+  skewb: "Skewb",
   puzzleBefore: {
     blind3:
       "Commence par le 2x2 à l'aveugle. Il t'apprend les lettres et les coins.",
@@ -1177,6 +1190,7 @@ export const questions = {
   ...makeQuestions(nameColours),
   ...makeBlindQuestions(nameColours),
   ...pyramidQuestions,
+  ...skewbQuestions,
 };
 
 export const explanations = {
@@ -1359,6 +1373,7 @@ export const explanations = {
   ...winterExplanations,
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
+  ...skewbExplanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -3057,6 +3072,7 @@ export const lessons = {
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,
+  ...skewbLessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

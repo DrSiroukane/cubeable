@@ -21,7 +21,7 @@ From your first look at a 3×3 cube to a fast solve, then the 2×2, 4×4 and 5×
 
 ## What you can do
 
-- **Learn** — short lessons that show each case, play the moves and say why they work. They start from zero: the cube turns to show what the text is about, and colours and new words stand out. Small questions, answered by tapping the cube, show whether you got it. There are lessons for the cubes from 2×2 to 5×5, and for the pyramid, the Pyraminx.
+- **Learn** — short lessons that show each case, play the moves and say why they work. They start from zero: the cube turns to show what the text is about, and colours and new words stand out. Small questions, answered by tapping the cube, show whether you got it. There are lessons for the cubes from 2×2 to 5×5, for the pyramid, the Pyraminx, and for the Skewb, a cube that turns around its corners.
 - **See what matters** — the pieces of each step light up, and arrows show the next turn, while the app turns the cube slowly. The camera goes to the side where it happens. In an exercise, the light bulb shows which ones come next, and with a second tap the next move.
 - **Recognise the case** — on the last layer, a small flat picture shows the top from above, with yellow bars or arrows, like the ones that cubers use everywhere. The lessons also say the real names, such as F2L, OLL and PLL.
 - **Practise** — solve random cases yourself, by swiping on the cube like on a real one. The app notices when you get it right, and helps from wherever you are. Some exercises ask for a move sequence from memory, and there is a trophy for a whole cube without any help.
@@ -80,6 +80,12 @@ The pyramid (Pyraminx):
 | ----- | ---------------- | ---------------------------------------------------------------------------------------------------- |
 | **1** | Your first solve | The tips and centres, the yellow side, and then the last three edges in two stages                   |
 | **2** | Solve faster     | The last three edges in one go (L3E): five cases, told apart by the colours in one row below the tip |
+
+The Skewb, a cube that turns around its corners:
+
+| Level | Goal             | What you learn                                                                                                |
+| ----- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| **1** | Your first solve | The white side with one simple rule, and then two short move sequences for the yellow corners and the centres |
 
 Blindfolded, for people who can already solve a cube, first with a 2×2:
 

@@ -20,10 +20,11 @@ import {
 } from "./lessons/lookRound";
 import { makeStickerFilter } from "./lessons/stages";
 import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
+import { SKEWB_LEVEL } from "./skewb/skewbLessons";
 
 // Where beginners still have to get used to how the cube is held.
 export const FRONT_LEVELS = [
-  ...[0, 1, 5, PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
+  ...[0, 1, 5, PYRAMID_LEVEL, PYRAMID_FAST_LEVEL, SKEWB_LEVEL],
   ...BLIND_LEVELS,
 ];
 

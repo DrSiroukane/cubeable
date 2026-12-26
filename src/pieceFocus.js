@@ -23,7 +23,7 @@ import { getGroupIndex, getGroupRange } from "./lessons/moveGroups";
 import { getStage, getStagesOf } from "./lessons/stages";
 import { findBestSide, findTurnedSide } from "./lessons/viewSide";
 import { GO_BACK, SLIP } from "./own/checks";
-import { PYRAMID } from "./pyramid/pyramidMoves";
+import { isSkewb } from "./skewb/skewbMoves";
 import { getWatching, subscribeToWatching } from "./watching";
 
 const makeMoves = (cubeSize, cube, algorithm) =>
@@ -158,6 +158,7 @@ const findSideOfUser = (playerState, startSide) => {
   const { hasSolution, notations, position, direction } = playerState;
   if (position === 0 && direction === 0) return startSide;
   if (hasSolution) return null;
+  if (isSkewb(playerState.cube)) return "right";
   return findTurnedSide(notations.slice(0, position + Math.max(0, direction)));
 };
 
@@ -328,8 +329,8 @@ const addNextMove = (hint, step, currentCase, movesMade) => {
     newPart = findNextPart(step, currentCase, movesMade);
     return newPart?.plan;
   };
-  const around = getCubeSize(step.lesson) === PYRAMID ? 3 : 4;
-  const next = findNextMove(hint.plan, movesMade, findPlan, around);
+  const { countTurnsAround } = getMovesOfSize(getCubeSize(step.lesson));
+  const next = findNextMove(hint.plan, movesMade, findPlan, countTurnsAround);
   if (!next) return hint;
   const { plan, notation, isBack } = next;
   const isNew = plan !== hint.plan;

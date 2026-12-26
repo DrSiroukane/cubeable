@@ -1,5 +1,6 @@
 // From which side the cube is seen best. The front and the top can always be seen,
 // and also the right side or the left one.
+import { isSkewb } from "../skewb/skewbMoves.js";
 import { getStickerFaces } from "./stages.js";
 
 const SIDES = [
@@ -20,6 +21,8 @@ const getPart = (list, isTrue) =>
 // null if it does not matter. The cubes are before and after the moves. From a far
 // side the pieces at the back can be seen too.
 export const findBestSide = ({ moves, ids, cube, endCube }) => {
+  // Its letters are for a Skewb whose corner points at the user.
+  if (isSkewb(cube)) return "right";
   const notations = moves.split(" ").filter(Boolean);
   const sideTurns = notations.filter((notation) => /[lr]/i.test(notation));
   // Turning the whole cube brings the pieces to where they can be seen.

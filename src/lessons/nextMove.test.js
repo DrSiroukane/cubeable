@@ -10,6 +10,7 @@ import {
 } from "./lessons";
 import { findNextMove, joinTurns } from "./nextMove";
 import { PYRAMID } from "../pyramid/pyramidMoves";
+import { SKEWB } from "../skewb/skewbMoves";
 
 describe("findNextMove", () => {
   const plan = { start: 0, moves: "R U2 R' F" };
@@ -63,13 +64,18 @@ describe("findNextMove", () => {
 
 describe("the next move on a pyramid", () => {
   const next = (moves, ...movesMade) =>
-    findNextMove({ start: 0, moves }, movesMade, () => undefined, 3);
+    findNextMove(
+      { start: 0, moves },
+      movesMade,
+      () => undefined,
+      () => 3
+    );
 
   it("counts three turns as none", () => {
-    expect(joinTurns(["R", "R", "R", "U"], 3)).toEqual([
+    expect(joinTurns(["R", "R", "R", "U"], () => 3)).toEqual([
       { layer: "U", turns: 1 },
     ]);
-    expect(joinTurns(["R'", "R"], 3)).toEqual([]);
+    expect(joinTurns(["R'", "R"], () => 3)).toEqual([]);
   });
 
   it("knows that two turns are one the other way", () => {
@@ -91,14 +97,16 @@ describe("the arrow of a hint", () => {
       isPractice(step) && step.lesson.level > 0 && step.focus?.length !== 0
   );
   const WRONG_MOVES = ["U", "R'", "F", "y", "D", "L"];
-  const WRONG_MOVES_OF_PYRAMID = ["U", "R'", "b", "y", "l'", "L"];
+  const WRONG_MOVES_BY_PUZZLE = {
+    [PYRAMID]: ["U", "R'", "b", "y", "l'", "L"],
+    [SKEWB]: ["U", "R'", "B", "y", "L'", "x"],
+  };
 
   // Always makes the move of the arrow, but sometimes another one.
   const followArrows = (step, wrongAt) => {
     const cubeSize = getCubeSize(step.lesson);
     const cubeMoves = getMovesOfSize(cubeSize);
-    const isPyramid = cubeSize === PYRAMID;
-    const wrongMoves = isPyramid ? WRONG_MOVES_OF_PYRAMID : WRONG_MOVES;
+    const wrongMoves = WRONG_MOVES_BY_PUZZLE[cubeSize] ?? WRONG_MOVES;
     const currentCase = makeCase(step);
     const made = [];
     const findPlan = () => ({
@@ -120,7 +128,12 @@ describe("the arrow of a hint", () => {
         turn(wrongMoves[(i + step.number) % wrongMoves.length]);
         continue;
       }
-      const next = findNextMove(plan, made, findPlan, isPyramid ? 3 : 4);
+      const next = findNextMove(
+        plan,
+        made,
+        findPlan,
+        cubeMoves.countTurnsAround
+      );
       expect(next).not.toBe(null);
       ({ plan } = next);
       // The user has only quarter turns.

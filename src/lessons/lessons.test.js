@@ -26,6 +26,7 @@ import {
   makeCase,
 } from "./lessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 import { getGroupIndex, getGroupRange } from "./moveGroups.js";
 import {
   STAGES,
@@ -40,7 +41,8 @@ import {
 
 const isBig = ({ lesson }) => getCubeSize(lesson) > 3;
 
-const isPyramid = ({ lesson }) => getCubeSize(lesson) === PYRAMID;
+const isOtherShape = ({ lesson }) =>
+  [PYRAMID, SKEWB].includes(getCubeSize(lesson));
 
 const getMoves = ({ lesson }) => getMovesOfSize(getCubeSize(lesson));
 
@@ -154,7 +156,7 @@ describe("steps", () => {
         expect(locateStickers(end)).toEqual(locateStickers(makeCube(step.end)));
       } else if (getCubeSize(step.lesson) === 2) {
         expect(isMiniSolved(end)).toBe(true);
-      } else if (isPyramid(step)) {
+      } else if (isOtherShape(step)) {
         expect(isSolvedHoweverHeld(end)).toBe(true);
       } else {
         expect(countStages(end)).toBe(STAGES.length);
@@ -167,10 +169,10 @@ describe("steps", () => {
     "%s has cases that need every earlier stage and reach the goal",
     (_name, step) => {
       const { invertAlgorithm, makeCube } = getMoves(step);
-      // The first turn of a pyramid can be of anything.
-      const isFirstTurn = step.lesson.id === "pyraMoves";
+      // The first turn of a pyramid or of a Skewb can be of anything.
+      const isFirstTurn = ["pyraMoves", "skewbMoves"].includes(step.lesson.id);
       for (const algorithm of step.cases) {
-        const setup = invertAlgorithm(algorithm);
+        const setup = `${step.end ?? ""} ${invertAlgorithm(algorithm)}`;
         const start = makeCube(setup);
         expect(isGoalReached(step.goal, start)).toBe(false);
         expect(
