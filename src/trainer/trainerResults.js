@@ -27,11 +27,12 @@ const parseChosenCases = (chosenCases) =>
     Object.entries(
       Array.isArray(chosenCases) ? { 3: chosenCases } : (chosenCases ?? {})
     )
-      .filter(
-        ([size, ids]) =>
-          TRAINER_SIZES.includes(Number(size)) && Array.isArray(ids)
-      )
-      .map(([size, ids]) => [size, ids.filter(isOfSize(Number(size)))])
+      .map(([key, ids]) => [
+        TRAINER_SIZES.find((size) => String(size) === key),
+        ids,
+      ])
+      .filter(([size, ids]) => size && Array.isArray(ids))
+      .map(([size, ids]) => [size, ids.filter(isOfSize(size))])
   );
 
 const parseFirstLetters = (firstLetters) =>

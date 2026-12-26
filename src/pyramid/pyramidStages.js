@@ -1,8 +1,18 @@
-// The stages of the way for beginners. Pieces are named after their colours, with the
+// The stages of the way for beginners, and of the faster one. Pieces are named after their colours, with the
 // letters of the faces in the order of stages.js. The names of the tips begin with "t".
 
 export const CYCLE = "R U R' U R U R'";
 export const FLIP = "R' L R L' U L' U' L";
+
+// All that can be left of the last three edges, each with one algorithm. The first two
+// only move them round. The next two also flip two of them on the way.
+export const LAST_THREE = {
+  roundRight: CYCLE,
+  roundLeft: "R U' R' U' R U' R'",
+  mixedRight: "R' L' U' L U R",
+  mixedLeft: "L R U R' U' L'",
+  flip: FLIP,
+};
 
 const TIPS_OF_CENTRES = { DLF: "tDLF", DRF: "tDRF", DLR: "tDLR", LRF: "tLRF" };
 
@@ -60,6 +70,9 @@ const fromEachSide = (algorithms) =>
     `y' ${algorithm} y`,
   ]);
 
+const isFinished = (view) =>
+  areEdgesPlaced(view) && ALL_PYRAMID_STICKERS.every(isRight(view));
+
 const ALL_TURNS = [..."ULRBulrb"].flatMap((letter) => [letter, `${letter}'`]);
 
 // Each one starts with the stages before it done. The mixers keep those.
@@ -92,8 +105,19 @@ export const PYRAMID_STAGES = [
     id: "pyraFlip",
     sidesMatter: true,
     shown: ALL_PYRAMID_STICKERS,
-    isReached: (view) =>
-      areEdgesPlaced(view) && ALL_PYRAMID_STICKERS.every(isRight(view)),
+    isReached: isFinished,
     mixers: fromEachSide([FLIP]),
+  },
+];
+
+// The faster way finishes the last three edges with one algorithm.
+export const FAST_PYRAMID_STAGES = [
+  ...PYRAMID_STAGES.slice(0, 2),
+  {
+    id: "pyraEdges",
+    sidesMatter: true,
+    shown: ALL_PYRAMID_STICKERS,
+    isReached: isFinished,
+    mixers: ["U", "U'", CYCLE, ...fromEachSide([FLIP])],
   },
 ];

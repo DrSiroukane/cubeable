@@ -1,4 +1,4 @@
-// The lessons of Level 1 for a pyramid. The words are in enPyramid.js, under the same
+// The lessons for a pyramid: the first way, and a faster one. The words are in enPyramid.js, under the same
 // ids. What a step can have is explained in lessons.js.
 import { invertAlgorithm } from "./pyramidMoves.js";
 import { PUT_FROM_LEFT, PUT_FROM_RIGHT } from "./pyramidInserts.js";
@@ -6,6 +6,7 @@ import {
   ALL_PYRAMID_STICKERS,
   CYCLE,
   FLIP,
+  LAST_THREE,
   PYRAMID_CENTRES,
   PYRAMID_EDGES,
   PYRAMID_STAGES,
@@ -13,6 +14,7 @@ import {
 } from "./pyramidStages.js";
 
 export const PYRAMID_LEVEL = 26;
+export const PYRAMID_FAST_LEVEL = 27;
 
 const TWICE = `${CYCLE} ${CYCLE}`;
 
@@ -137,8 +139,84 @@ const LESSONS = [
   },
 ];
 
-export const PYRAMID_LESSONS = LESSONS.map((lesson) => ({
+const { roundRight, roundLeft, mixedRight, mixedLeft } = LAST_THREE;
+
+// The last three edges in one go. The steps with an algorithm have the names of the cases,
+// so that the trainer finds them.
+const makeCaseLesson = (id, steps) => ({
+  id,
+  steps: steps.map((step) => ({ goal: "pyraEdges", ...step })),
+});
+
+const FAST_LESSONS = [
+  makeCaseLesson("pyraRound", [
+    { id: "idea", tour: "aside", setup: invertAlgorithm(mixedRight) },
+    { id: "look", tour: "aside", setup: invertAlgorithm(roundRight) },
+    { id: "roundRight", moves: ["R U R'", "U", "R U R'"] },
+    { id: "roundLeft", moves: ["R U' R'", "U'", "R U' R'"] },
+    { id: "turnFirst", moves: ["U'", roundLeft] },
+    {
+      id: "practice",
+      cases: [roundRight, roundLeft].flatMap((algorithm) => [
+        algorithm,
+        `U ${algorithm}`,
+        `U' ${algorithm}`,
+      ]),
+    },
+  ]),
+  makeCaseLesson("pyraMixed", [
+    { id: "own", tour: "aside", setup: invertAlgorithm(mixedRight) },
+    { id: "mixedRight", moves: ["R'", "L' U' L U", "R"] },
+    { id: "mixedLeft", moves: ["L", "R U R' U'", "L'"] },
+    { id: "holding", moves: ["y", mixedRight] },
+    {
+      id: "practice",
+      cases: [mixedRight, mixedLeft].flatMap((algorithm) => [
+        algorithm,
+        `y ${algorithm}`,
+        `y' ${algorithm}`,
+        `U y ${algorithm}`,
+      ]),
+    },
+  ]),
+  makeCaseLesson("pyraEdges", [
+    { id: "flip", moves: ["R' L R L'", "U L' U' L"] },
+    { id: "decide", tour: "aside", setup: invertAlgorithm(`y ${mixedLeft}`) },
+    {
+      id: "practice",
+      cases: Object.values(LAST_THREE).flatMap((algorithm, index) => [
+        algorithm,
+        `${["U y", "U' y'"][index % 2]} ${algorithm}`,
+      ]),
+    },
+    { id: "mixed", mixedStage: "pyraEdges" },
+  ]),
+  {
+    id: "pyraSolveFaster",
+    steps: [
+      {
+        id: "start",
+        shown: [...PYRAMID_TIPS, ...PYRAMID_CENTRES],
+        moves: ["R r", "L' l'", "B"],
+      },
+      {
+        id: "full",
+        goal: "pyraEdges",
+        mixedStage: "pyraTips",
+        showStages: true,
+        showPauses: true,
+      },
+    ],
+  },
+];
+
+const addLevel = (level) => (lesson) => ({
   ...lesson,
-  level: PYRAMID_LEVEL,
+  level,
   steps: lesson.steps.map((step) => ({ shown: ALL_PYRAMID_STICKERS, ...step })),
-}));
+});
+
+export const PYRAMID_LESSONS = [
+  ...LESSONS.map(addLevel(PYRAMID_LEVEL)),
+  ...FAST_LESSONS.map(addLevel(PYRAMID_FAST_LEVEL)),
+];

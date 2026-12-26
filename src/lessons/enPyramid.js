@@ -64,6 +64,14 @@ export const pyramidExplanations = {
     "No edge on top is in its final place. Do `R U R' U R U R'` and look again. This time it takes the moves twice.",
   pyraFlipTwo: () =>
     "Two edges are flipped. Hold them on the left and on the right of the front, with the finished edge at the back. Then do `R' L R L' U L' U' L`.",
+  pyraRoundRight: () =>
+    "In the upper row, no edge has the colour of the centre beside it, and the front looks like the right side. All three edges go round: `R U R' U R U R'`.",
+  pyraRoundLeft: () =>
+    "In the upper row, no edge has the colour of the centre beside it, and the front looks like the left side. All three edges go round: `R U' R' U' R U' R'`.",
+  pyraMixedRight: () =>
+    "On two sides, the right edge has the same colour as the centre beside it. Hold these two in front and on the right. Then do `R' L' U' L U R`.",
+  pyraMixedLeft: () =>
+    "On two sides, the left edge has the same colour as the centre beside it. Hold these two in front and on the left. Then do `L R U R' U' L'`.",
 };
 
 const quiz = {
@@ -409,6 +417,186 @@ export const pyramidLessons = {
           "You know every stage now. Here is a scrambled pyramid: solve it from start to finish.",
           "The list shows which stages are done. A tick can go away in the middle of a sequence and come back at the end.",
           "Have a real one? Scramble it, and do the same in your hands.",
+        ],
+      },
+    },
+  },
+  pyraRound: {
+    title: "Last edges: all three go round",
+    steps: {
+      idea: {
+        title: "One look instead of two stages",
+        text: [
+          "Until now, the last three edges took two stages: first bring them to their final places, and then flip two of them.",
+          "Now you look once, and one algorithm does both. There are only five cases, and you already know the moves for two of them.",
+          "Cubers call this step L3E: the last 3 edges.",
+        ],
+      },
+      look: {
+        title: "Look at the upper row",
+        text: [
+          "Just below the top tip, every side has a row of three stickers: an edge, a centre and an edge. That is the upper row.",
+          "When the top is turned right, this centre has the colour of its side. So you only ask: which edges have the same colour as the centre beside them?",
+          "Here it is none of them, on no side.",
+        ],
+      },
+      roundRight: {
+        title: "None matches, the front looks like the right side",
+        text: [
+          "No edge matches its centre, and both edge stickers in front have the colour of the right side. Then the three edges only have to go round: `R U R' U R U R'`.",
+          "You know these moves already. Any side can be in front, as all three look like this.",
+        ],
+        notes: [
+          "`R U R'`: the edges leave their places.",
+          "`U` turns the top on.",
+          "`R U R'` again. Solved!",
+        ],
+      },
+      roundLeft: {
+        title: "None matches, the front looks like the left side",
+        text: [
+          "Now both edge stickers in front have the colour of the left side. The edges have to go round the other way: `R U' R' U' R U' R'`.",
+          "Only the top turns the other way: like the right side means `U`, like the left side means `U'`. Before, you had to do the first algorithm twice here.",
+        ],
+        notes: [
+          "`R U' R'`: the edges leave their places.",
+          "`U'` turns the top on.",
+          "`R U' R'` again. Solved!",
+        ],
+      },
+      turnFirst: {
+        title: "Always turn the top right first",
+        text: [
+          "Here the centre on top does not match the sides below yet. The upper row would fool you now.",
+          "So first turn the top until its centre matches. Only then look at the edges.",
+        ],
+        notes: [
+          "`U'`: the centre matches. Now you see that the front looks like the left side.",
+          "So it is `R U' R' U' R U' R'`.",
+        ],
+      },
+      practice: {
+        title: "Practise: which way round?",
+        text: [
+          "Turn the top until its centre matches. Then look at the front.",
+          "Like the right side: `R U R' U R U R'`. Like the left side: `R U' R' U' R U' R'`.",
+        ],
+      },
+    },
+  },
+  pyraMixed: {
+    title: "Last edges: round and flipped",
+    steps: {
+      own: {
+        title: "Two sides with a match",
+        text: [
+          "Now the edges have to go round, and two of them are also flipped. The upper row shows it at once.",
+          "Here two sides have an edge with the same colour as the centre beside it: green on the green side, and blue on the blue side. Both times it is the right edge.",
+          "On the red side, no edge matches.",
+        ],
+      },
+      mixedRight: {
+        title: "Both on the right",
+        text: [
+          "Hold the two sides with a match in front and on the right. Then do `R' L' U' L U R`.",
+          "`R'` opens, and `R` closes at the end. In between: `L' U' L U`.",
+        ],
+        notes: [
+          "`R'`: the right corner opens the way.",
+          "`L' U' L U`: left, top, left back, top back.",
+          "`R` closes it again. Solved!",
+        ],
+      },
+      mixedLeft: {
+        title: "Both on the left: the mirror image",
+        text: [
+          "Now the matching edges are on the left. Hold these two sides in front and on the left. Then do `L R U R' U' L'`.",
+          "Easy to remember: matches on the right begin with `R'`, and those on the left with `L`.",
+        ],
+        notes: [
+          "`L`: the left corner opens the way.",
+          "`R U R' U'`: right, top, right back, top back.",
+          "`L'` closes it again. Solved!",
+        ],
+      },
+      holding: {
+        title: "Hold it the right way first",
+        text: [
+          "Here the front has no match. The two other sides have one, both on the right.",
+          "Turn the whole pyramid until these two are in front and on the right. The side without a match is then on the left.",
+        ],
+        notes: [
+          "`y` brings the green side to the left.",
+          "Now it looks as before: `R' L' U' L U R`.",
+        ],
+      },
+      practice: {
+        title: "Practise: right or left?",
+        text: [
+          "Find the two sides with a match, and look from all sides.",
+          "Matches on the right: hold them in front and on the right, `R' L' U' L U R`. Matches on the left: in front and on the left, `L R U R' U' L'`.",
+        ],
+      },
+    },
+  },
+  pyraEdges: {
+    title: "The last three edges in one go",
+    steps: {
+      flip: {
+        title: "One on the left, one on the right",
+        text: [
+          "The fifth case is an old friend. Two sides have a match, but one is on the left and the other one on the right. Together they are a finished edge, so the two others are flipped.",
+          "Hold the side without a match in front. Then do `R' L R L' U L' U' L`.",
+        ],
+        notes: [
+          "`R' L R L'`: right, left, right back, left back.",
+          "`U L' U' L`: top, left, top back, left back. Solved!",
+        ],
+      },
+      decide: {
+        title: "How to decide",
+        text: [
+          "First turn the top until its centre matches. Then look for matches in the upper row, on all sides.",
+          "No match: all three go round. The front tells you which way.",
+          "Two matches, both on the right: begin with `R'`. Both on the left: begin with `L`. One on each: flip two.",
+          "Try it here. Which case is it? Two matches, both on the left.",
+        ],
+      },
+      practice: {
+        title: "Practise: all five",
+        text: [
+          "Turn the top right, count the matches, hold the pyramid for your algorithm, and solve it.",
+          "Forgotten one? There is no shame in “Show me”.",
+        ],
+      },
+      mixed: {
+        title: "Practise: random pyramids",
+        text: [
+          "The yellow side is done. Finish the pyramid with one algorithm. The algorithm trainer has these cases with a clock.",
+        ],
+      },
+    },
+  },
+  pyraSolveFaster: {
+    title: "Your faster pyramid solve",
+    steps: {
+      start: {
+        title: "Plan the start before you turn",
+        text: [
+          "You may look at the pyramid before you begin: at a competition, for 15 seconds. That is enough to plan all the tips and centres, as each needs one turn at most.",
+          "Turn a corner and its tip together, without letting go. And if you can, already look for the first yellow edge.",
+        ],
+        notes: [
+          "The right corner, and its tip with the same grip.",
+          "The left corner, and its tip.",
+          "The corner at the back. Its tip already matches.",
+        ],
+      },
+      full: {
+        title: "Solve the whole pyramid",
+        text: [
+          "Tips and centres, then the yellow side, and then one algorithm for the last three edges.",
+          "Your moves and your longest pause are shown below. About 25 moves is very good.",
         ],
       },
     },

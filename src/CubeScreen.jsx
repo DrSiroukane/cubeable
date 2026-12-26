@@ -18,6 +18,7 @@ import { setSwappedColours } from "./pyramid/pyramidColours";
 import { PYRAMID } from "./pyramid/pyramidMoves";
 import threeApp from "./three-app";
 import TrainerPanel from "./trainer/TrainerPanel";
+import { useTrainerView } from "./trainer/useTrainerView";
 import { FreeTurnMode } from "./TurnMode";
 import { setHasTips } from "./wideLetters";
 
@@ -61,7 +62,7 @@ const CubeControls = ({
 );
 
 // givenSetup: the moves that mix the cube, to solve it at once.
-const CubeScreen = ({
+const CubeView = ({
   screenId,
   options,
   showSettings,
@@ -70,7 +71,7 @@ const CubeScreen = ({
   isCoach = false,
   session,
   startRound,
-  trainerSource,
+  trainer,
   givenSetup,
   isReplay = false,
   onOpenOwnCube,
@@ -85,7 +86,7 @@ const CubeScreen = ({
   const containerRef = useRef(null);
   const [initialOptions] = useState(options);
   const [initialSetup] = useState(givenSetup);
-  const hasSidePanel = showLessons || isCoach || Boolean(trainerSource);
+  const hasSidePanel = showLessons || isCoach || Boolean(trainer);
   // Only the free cubes have a choice.
   const [initialMethod] = useState(
     options.playerEnabled && !hasSidePanel
@@ -169,8 +170,8 @@ const CubeScreen = ({
               onBack={backToMainMenu}
             />
           )}
-          {trainerSource && (
-            <TrainerPanel source={trainerSource} onBack={backToMainMenu} />
+          {trainer && (
+            <TrainerPanel trainer={trainer} onBack={backToMainMenu} />
           )}
           {!hasSidePanel && (
             <CubeControls
@@ -189,5 +190,21 @@ const CubeScreen = ({
     </StyledScreen>
   );
 };
+
+const TrainerView = ({ trainerSource, options, ...props }) => {
+  const trainer = useTrainerView(trainerSource);
+  const { isPyramid } = trainer;
+  return (
+    <CubeView
+      key={isPyramid ? PYRAMID : "cube"}
+      options={isPyramid ? { ...options, cubeSize: PYRAMID } : options}
+      trainer={trainer}
+      {...props}
+    />
+  );
+};
+
+const CubeScreen = (props) =>
+  props.trainerSource ? <TrainerView {...props} /> : <CubeView {...props} />;
 
 export default CubeScreen;

@@ -145,6 +145,11 @@ export const sheet = {
       "Les dessins montrent le haut vu d'en haut, avec l'avant en bas. Tourne seulement le haut jusqu'à ce qu'il ressemble au dessin.",
       "Avec deux rangées de barres, celles de l'intérieur sont l'étage du haut et celles de l'extérieur l'étage du bas. Deux couleurs égales côte à côte sont une paire. Tes couleurs peuvent être différentes.",
     ],
+    pyraFast: [
+      "Quand le côté jaune est fait, l'un de ces cinq algorithmes finit la pyramide. Tourne d'abord seulement le haut jusqu'à ce que son centre corresponde aux côtés en dessous.",
+      "Juste sous la pointe du haut, chaque côté a une rangée : arête, centre, arête. C'est la rangée du haut. Une arête de la même couleur que le centre à côté est une bonne arête.",
+      "Compte les bonnes arêtes de tous les côtés. Puis tourne toute la pyramide jusqu'à ce qu'elle ressemble au dessin. Les dessins la montrent vue d'en haut, avec l'avant en bas.",
+    ],
   },
   legends: {
     firstLayers: [

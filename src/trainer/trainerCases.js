@@ -47,6 +47,9 @@ import { TOP_CORNERS } from "../lessons/topCorners.js";
 import { WHOLE_TOP } from "../lessons/wholeTop.js";
 import { WINTER_TOP } from "../lessons/winterTop.js";
 import { solveYau } from "../lessons/yauSolver.js";
+import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { solvePyramidFast } from "../pyramid/pyramidSolver.js";
+import { LAST_THREE } from "../pyramid/pyramidStages.js";
 import {
   HOLDS,
   TOP_TURNS,
@@ -88,12 +91,13 @@ const SETS = {
   },
   hugeYauSides: ADD_CORNER_PIECE,
   hugeYauRest: SINGLE_LAST_EDGES,
+  pyraEdges: LAST_THREE,
 };
 
-export const TRAINER_SIZES = [2, 3, 4, 5];
+export const TRAINER_SIZES = [2, 3, 4, 5, PYRAMID];
 
 // How the names of the stages start, if they are not for a 3x3.
-const SIZES = { mini: 2, big: 4, yau: 4, huge: 5 };
+const SIZES = { mini: 2, big: 4, yau: 4, huge: 5, pyra: PYRAMID };
 
 const getSize = (stageId) =>
   SIZES[Object.keys(SIZES).find((start) => stageId.startsWith(start))] ?? 3;
@@ -161,6 +165,10 @@ const LESSON_STEPS = {
   "hugeYauRest/frontToLeft": "hugeYauRest/others",
   "hugeYauRest/opposite": "hugeYauRest/others",
   "hugeYauRest/neighbours": "hugeYauRest/others",
+  "pyraEdges/roundRight": "pyraRound/roundRight",
+  "pyraEdges/roundLeft": "pyraRound/roundLeft",
+  "pyraEdges/mixedRight": "pyraMixed/mixedRight",
+  "pyraEdges/mixedLeft": "pyraMixed/mixedLeft",
 };
 
 export const getLessonStep = (id) => LESSON_STEPS[id] ?? id;
@@ -251,6 +259,7 @@ const SOLVERS = {
   hugeLast: solveHuge,
   hugeYauSides: solveHugeYau,
   hugeYauRest: solveHugeYau,
+  pyraEdges: solvePyramidFast,
 };
 
 const PAIR_SOLVERS = { corners: solveBlindPairs, m2: solveBlindEdgePairs };
@@ -265,6 +274,10 @@ const TURNS = {
   // From the other two sides, the moves would be mirrored.
   hugeSides: ["", "x'"],
   hugeYauSides: ["", "x", "x'", "x2"],
+  // A corner of a pyramid only has three positions.
+  pyraEdges: ["", "U", "U'"].flatMap((turn) =>
+    ["", "y", "y'"].map((hold) => join(turn, hold))
+  ),
   // The letters are only right when the cube is held like this.
   blindOdd: [""],
 };

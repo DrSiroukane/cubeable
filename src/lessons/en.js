@@ -75,6 +75,7 @@ export const ui = {
     "Blindfolded: The edge centres of a 5x5",
     "Blindfolded: The whole 5x5",
     "Pyraminx: Your first solve",
+    "Pyraminx: Solve faster",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,
@@ -584,6 +585,7 @@ export const trainer = {
     hugeLast: "Complete the last edges.",
     hugeYauSides: "Complete the centres and keep the white edges together.",
     hugeYauRest: "Put the last edges in their places.",
+    pyraEdges: "Finish the last three edges with one algorithm.",
   },
   cases: {
     "fastYellowCross/line": "Line",
@@ -664,6 +666,11 @@ export const trainer = {
     "hugeYauRest/frontToLeft": "Front goes left",
     "hugeYauRest/opposite": "Opposite sides",
     "hugeYauRest/neighbours": "Neighbours",
+    "pyraEdges/roundRight": "No match, front like the right side",
+    "pyraEdges/roundLeft": "No match, front like the left side",
+    "pyraEdges/mixedRight": "Two matches, both on the right",
+    "pyraEdges/mixedLeft": "Two matches, both on the left",
+    "pyraEdges/flip": "One match on the left, one on the right",
   },
 };
 
@@ -1106,6 +1113,8 @@ export const timer = {
       "Now the number of moves counts. Putting the corners and the edges in together saves the most, and then the last layer.",
     moreAlgorithms:
       "You are fast. Every case that you solve with one algorithm instead of two saves a second or more.",
+    lastThree:
+      "Now the number of moves counts. Finishing the last three edges with one algorithm instead of two saves the most.",
     lookAhead:
       "You know the moves. Now look for the next edge while your hands still turn. And before you start, plan the tips, the centres and the first edge.",
     bothLayers:

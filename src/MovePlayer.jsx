@@ -77,7 +77,9 @@ const MovePlayer = ({
     if (isLong) prepareHugeInBackground();
   }, [isLong]);
   useWakeLock(isOwnCube || isReplay);
-  useFrontLabel(isOwnCube || isReplay || settings.solveMethod === "beginner");
+  useFrontLabel(
+    isOwnCube || isReplay || isPyramid || settings.solveMethod === "beginner"
+  );
 
   if (realCube.isAsking) {
     return (

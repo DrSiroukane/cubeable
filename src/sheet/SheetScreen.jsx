@@ -14,12 +14,12 @@ import { getProgress } from "../lessons/progress";
 import { getLevelName } from "../lessons/realNames";
 import { app, lessons as lessonTexts, sheet, ui } from "../lessons/words";
 import { makeCube } from "../logic/moves3x3";
+import PyramidPicture from "../pyramid/PyramidPicture";
 import { CORNERS, PYRAMID } from "../pyramid/pyramidMoves";
 import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages";
 import CaseList from "./CaseList";
 import CubePicture from "./CubePicture";
 import LetterPage from "./LetterPage";
-import PyramidPicture from "./PyramidPicture";
 import {
   StyledCases,
   StyledGoal,
@@ -242,12 +242,15 @@ const PyramidKey = () => (
 
 // The same in a few lines, for who has read them often.
 const Letters = ({ shown }) => {
-  const { letters, moves, otherLetters } = sheet;
+  const { letters, moves, otherLetters, pyramid } = sheet;
+  const isPyramid = shown.puzzle === PYRAMID;
   return (
     <StyledLetters>
       {[
-        ...SIDES.map((side) => `\`${side}\` ${letters[side]}`),
-        ...Object.values(moves),
+        ...(isPyramid ? Object.keys(CORNERS) : SIDES).map(
+          (side) => `\`${side}\` ${letters[side]}`
+        ),
+        ...Object.values(isPyramid ? pyramid.moves : moves),
         ...findOtherLetters(shown).map(
           (letter) => `\`${letter}\` ${otherLetters[letter]}`
         ),
@@ -316,11 +319,11 @@ const ListPage = ({ shown, page, index }) => (
   </>
 );
 
-// With few cases, all of them are bigger.
+// With few cases, all of them are bigger, and with very few even more.
 const MAX_FOR_BIG = 14;
+const MAX_FOR_HUGE = 6;
 
-const hasRoom = ({ groups }) =>
-  groups.flatMap(({ cases }) => cases).length <= MAX_FOR_BIG;
+const countCases = ({ groups }) => groups.flatMap(({ cases }) => cases).length;
 
 // The sheets for solving blindfolded have the words of several levels.
 const getTitle = ({ puzzle, level, letterKind }) =>
@@ -337,7 +340,8 @@ const Page = ({ shown, page, index }) => {
   const Title = index === 0 ? "h1" : "p";
   return (
     <StyledPage
-      data-is-roomy={isListPage && hasRoom(page)}
+      data-is-roomy={isListPage && countCases(page) <= MAX_FOR_BIG}
+      data-has-few={isListPage && countCases(page) <= MAX_FOR_HUGE}
       data-is-dense={isDense || (isList && !isListPage)}
     >
       <StyledPageHeader>

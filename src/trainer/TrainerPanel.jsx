@@ -30,10 +30,10 @@ import {
   isGoalReached,
   needsMiddle,
 } from "../lessons/lessons";
-import { getProgress } from "../lessons/progress";
 import { countQuarterTurns } from "../lessons/solverTools";
 import { getStage, makeStickerFilter } from "../lessons/stages";
 import { usePieceFocus } from "../pieceFocus";
+import { PYRAMID } from "../pyramid/pyramidMoves";
 import { usePracticeKeys } from "../turnKeys";
 import { useFrontLabel } from "../useFrontLabel";
 import { usePlayer } from "../usePlayer";
@@ -42,48 +42,20 @@ import ReviewDone from "./ReviewDone";
 import { getBasicName } from "./basicCases";
 import { saveForgotten, saveReviewed } from "./reviews";
 import { createStopwatch, formatTime } from "./stopwatch";
+import { MAX_LEVEL } from "./trainerCases";
 import {
-  ALL_CASES,
-  MAX_LEVEL,
-  findPairsToTrain,
-  makeTrainerCube,
-  pickCase,
-} from "./trainerCases";
-import {
-  getChosenCases,
-  getFirstLetters,
   getTrainerState,
   saveCleanSolve,
   saveNeededHelp,
 } from "./trainerResults";
-import { readDueCases, useReviews } from "./useReviews";
+import { useReviews } from "./useReviews";
+import { makeView } from "./useTrainerView";
 
 // Turning the top and the cube first can always be done in other ways.
 const EXTRA_TURNS = 4;
 
 // While the clock is running.
 const FAST = 150;
-
-const findCase = (id) => ALL_CASES.find((other) => other.id === id);
-
-// A review can have cases of two cubes. Stay with one of them as long as there is
-// another case of it.
-const preferSameCube = (ids, previousCase) => {
-  if (!previousCase) return ids;
-  const sameCube = ids.filter(
-    (id) => findCase(id).cubeSize === previousCase.cubeSize
-  );
-  return sameCube.some((id) => id !== previousCase.id) ? sameCube : ids;
-};
-
-const FIND_CASES = {
-  chosen: () => getChosenCases(getProgress().doneSteps),
-  review: readDueCases,
-};
-
-const findCases = (source) =>
-  FIND_CASES[source]?.() ??
-  findPairsToTrain(source, getFirstLetters(source), getTrainerState().results);
 
 const getTitle = (source) =>
   ({ chosen: trainer.title, review: review.title })[source] ??
@@ -104,24 +76,6 @@ const getTexts = ({ id, stageId, letters, letterKind, step }) => {
     };
   }
   return { name: trainer.cases[id], goal: trainer.goals[stageId] };
-};
-
-// Gives null when every review of today is done.
-const makeView = (source, previousCase) => {
-  const { results } = getTrainerState();
-  const ids = findCases(source);
-  if (ids.length === 0) return null;
-  const trainerCase = pickCase(
-    preferSameCube(ids, previousCase),
-    results,
-    previousCase?.id
-  );
-  return {
-    trainerCase,
-    cube: makeTrainerCube(trainerCase),
-    isShowingMoves: false,
-    hadHelp: false,
-  };
 };
 
 // Remembers how it went, and says so.
@@ -155,8 +109,9 @@ const CasePanel = ({ view, setView, source, onBack }) => {
     : needsMiddle({ id: stageId });
   const isReview = source === "review";
   const texts = getTexts(trainerCase);
-  // Letters only fit when the cube is held in one way.
-  useFrontLabel(Boolean(letterKind));
+  // Letters only fit when the cube is held in one way. And on a pyramid, two sides look
+  // like the front.
+  useFrontLabel(Boolean(letterKind) || cubeSize === PYRAMID);
 
   useEffect(() => {
     const { cube } = view;
@@ -361,15 +316,12 @@ const CasePanel = ({ view, setView, source, onBack }) => {
   );
 };
 
-// source: "chosen" for the cases that the learner chose, "review" for those of today, or
-// the kind of the letters for two of them at once.
-const TrainerPanel = ({ source = "chosen", onBack }) => {
-  const [view, setView] = useState(() => makeView(source));
-  return view ? (
+// trainer: from useTrainerView.
+const TrainerPanel = ({ trainer: { view, setView, source }, onBack }) =>
+  view ? (
     <CasePanel view={view} setView={setView} source={source} onBack={onBack} />
   ) : (
     <ReviewDone onBack={onBack} />
   );
-};
 
 export default TrainerPanel;

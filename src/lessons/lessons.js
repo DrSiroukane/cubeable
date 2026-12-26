@@ -75,9 +75,13 @@ import { turnStickers } from "./stickerMoves.js";
 import { CORNER_PACKS, TOP_CORNERS } from "./topCorners.js";
 import { TOP_PACKS, WHOLE_TOP } from "./wholeTop.js";
 import { WINTER_PACKS, WINTER_TOP } from "./winterTop.js";
-import { PYRAMID_LESSONS, PYRAMID_LEVEL } from "../pyramid/pyramidLessons.js";
+import {
+  PYRAMID_FAST_LEVEL,
+  PYRAMID_LESSONS,
+  PYRAMID_LEVEL,
+} from "../pyramid/pyramidLessons.js";
 import * as pyramidMoves from "../pyramid/pyramidMoves.js";
-import { solvePyramid } from "../pyramid/pyramidSolver.js";
+import { solvePyramid, solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import {
   ALL_STICKERS,
   CENTRES,
@@ -263,7 +267,7 @@ export const PUZZLE_LEVELS = {
   3: [0, 1, 2, 3, 4, 10, 12],
   4: [7, 9],
   5: [8, 11],
-  [pyramidMoves.PYRAMID]: [PYRAMID_LEVEL],
+  [pyramidMoves.PYRAMID]: [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
   blind2: [13, 14],
   blind3: [15, 16, 17, 18, 19, 20],
   blind4: [21, 22, 23],
@@ -2396,6 +2400,7 @@ const SOLVERS = {
   9: solveYau,
   11: solveHugeYau,
   [PYRAMID_LEVEL]: solvePyramid,
+  [PYRAMID_FAST_LEVEL]: solvePyramidFast,
 };
 
 export const getMovesOfSize = (size) => {

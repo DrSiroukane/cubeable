@@ -30,6 +30,10 @@ const CORNER_LETTERS = Object.keys(CORNERS);
 // Each face is opposite one corner.
 export const OPPOSITE_CORNERS = { F: "B", D: "U", L: "R", R: "L" };
 
+export const FACES_BY_CORNER = Object.fromEntries(
+  Object.entries(OPPOSITE_CORNERS).map(([face, corner]) => [corner, face])
+);
+
 const FACE_LETTERS = Object.keys(OPPOSITE_CORNERS);
 
 const NORMALS = Object.fromEntries(
@@ -228,10 +232,6 @@ const NEXT_FACES = Object.fromEntries(
       ])
     ),
   ])
-);
-
-const FACES_BY_CORNER = Object.fromEntries(
-  Object.entries(OPPOSITE_CORNERS).map(([face, corner]) => [corner, face])
 );
 
 const turnView = (view, notation) => {

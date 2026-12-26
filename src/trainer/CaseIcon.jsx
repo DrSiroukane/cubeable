@@ -1,6 +1,11 @@
 import { invertAlgorithm } from "../logic/moves3x3";
 import { ALL_STICKERS, getStage, parseSticker } from "../lessons/stages";
 import { turnStickers } from "../lessons/stickerMoves";
+import PyramidPicture from "../pyramid/PyramidPicture";
+import {
+  PYRAMID,
+  invertAlgorithm as invertPyramidMoves,
+} from "../pyramid/pyramidMoves";
 import { getBigStickers } from "./bigIcon";
 
 const COLOURS = {
@@ -93,6 +98,15 @@ const getViewBox = ({ cubeSize, stageId }) => {
 const STICKERS = new Map();
 
 const CaseIcon = ({ trainerCase }) => {
+  if (trainerCase.cubeSize === PYRAMID) {
+    return (
+      <PyramidPicture
+        setup={invertPyramidMoves(trainerCase.algorithm)}
+        shown={getStage(trainerCase.stageId).shown}
+        width={52}
+      />
+    );
+  }
   if (!STICKERS.has(trainerCase.id)) {
     STICKERS.set(trainerCase.id, getStickers(trainerCase));
   }

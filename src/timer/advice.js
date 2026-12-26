@@ -1,7 +1,10 @@
 // What would save the most time now, as the timer and the lessons know it.
 import { LESSONS, getNextStep, isLessonDone } from "../lessons/lessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { PYRAMID_LEVEL } from "../pyramid/pyramidLessons.js";
+import {
+  PYRAMID_FAST_LEVEL,
+  PYRAMID_LEVEL,
+} from "../pyramid/pyramidLessons.js";
 import { getAverage } from "./timerStats.js";
 
 export const SOLVES_NEEDED = 5;
@@ -27,9 +30,17 @@ const ADVICE = {
     { id: "whiteEdgesFirst", from: 0, levels: [11, 8] },
   ],
   [PYRAMID]: [
-    { id: "knowTheMoves", from: 30_000, levels: [PYRAMID_LEVEL] },
-    // There is no level after the first one yet.
-    { id: "lookAhead", from: 0, levels: [] },
+    {
+      id: "knowTheMoves",
+      from: 30_000,
+      levels: [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
+    },
+    {
+      id: "lastThree",
+      from: 10_000,
+      levels: [PYRAMID_FAST_LEVEL, PYRAMID_LEVEL],
+    },
+    { id: "lookAhead", from: 0, levels: [PYRAMID_FAST_LEVEL] },
   ],
 };
 

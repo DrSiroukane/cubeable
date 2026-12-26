@@ -413,12 +413,7 @@ describe("what to learn next", () => {
     for (const size of TIMER_SIZES) {
       for (const seconds of [200, 60, 30, 10]) {
         const { step } = getAdvice(makeSolves(seconds), [], size);
-        if (size === PYRAMID && seconds < 30) {
-          // They know the only level that there is.
-          expect(step).toBeUndefined();
-        } else {
-          expect(getCubeSize(step.lesson)).toBe(size);
-        }
+        expect(getCubeSize(step.lesson)).toBe(size);
       }
     }
   });

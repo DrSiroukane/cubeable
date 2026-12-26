@@ -8,7 +8,7 @@ export const METHODS = {
   3: ["beginner", "fast", "full", "computer"],
   4: ["beginner", "fast", "computer"],
   5: ["beginner", "fast", "computer"],
-  [PYRAMID]: ["beginner"],
+  [PYRAMID]: ["beginner", "fast", "computer"],
 };
 
 const DEFAULT = Object.fromEntries(

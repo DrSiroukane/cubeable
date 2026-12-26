@@ -9,6 +9,7 @@ import {
   isGoalReached,
 } from "../lessons/lessons.js";
 import { countStages, getStagesOf } from "../lessons/stages.js";
+import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { getBigStickers } from "./bigIcon.js";
 import { createStopwatch, formatTime } from "./stopwatch.js";
 import {
@@ -43,8 +44,8 @@ describe("trainer cases", () => {
   it("are the algorithms of the lessons, with their words", () => {
     const countCases = (size) =>
       TRAINER_CASES.filter(({ cubeSize }) => cubeSize === size).length;
-    expect(TRAINER_SIZES.map(countCases)).toEqual([12, 141, 5, 11]);
-    expect(IDS).toHaveLength(169);
+    expect(TRAINER_SIZES.map(countCases)).toEqual([12, 141, 5, 11, 5]);
+    expect(IDS).toHaveLength(174);
     expect(Object.keys(trainerTexts.cases).sort()).toEqual([...IDS].sort());
     expect(Object.keys(trainerTexts.goals)).toEqual(
       TRAINER_SETS.map(({ stageId }) => stageId)
@@ -89,7 +90,9 @@ describe("trainer cases", () => {
           expect(explanations[note.id](note)).toBeTruthy();
         }
       }
-      expect(setups.size).toBe({ miniEnds: 32, hugeSides: 2 }[stageId] ?? 4);
+      expect(setups.size).toBe(
+        { miniEnds: 32, hugeSides: 2, pyraEdges: 9 }[stageId] ?? 4
+      );
     }
   );
 
@@ -130,7 +133,9 @@ describe("trainer cases", () => {
     // Every case can be reached this way.
     const allSteps = STEPS.map(({ key }) => key);
     expect(
-      [3, 2, 4, 5].flatMap((cubeSize) => getDefaultCases(allSteps, cubeSize))
+      [3, 2, 4, 5, PYRAMID].flatMap((cubeSize) =>
+        getDefaultCases(allSteps, cubeSize)
+      )
     ).toEqual(IDS);
   });
 });
@@ -247,6 +252,11 @@ describe("results", () => {
     expect(getChosenCases([])).toHaveLength(7);
     chooseCases(["miniTop/sune"]);
     expect(getChosenCases([])).toEqual(["miniTop/sune"]);
+    chooseCubeSize(PYRAMID);
+    expect(getChosenCases([])).toHaveLength(5);
+    chooseCases(["pyraEdges/flip"]);
+    addSavedTrainerState(JSON.parse(JSON.stringify(getTrainerState())));
+    expect(getChosenCases([])).toEqual(["pyraEdges/flip"]);
     chooseCubeSize(3);
     expect(getChosenCases([])).toEqual([id]);
   });
@@ -255,7 +265,7 @@ describe("results", () => {
     "nonsense",
     "null",
     '{"chosenCases":3,"results":null}',
-    '{"cubeSize":7,"chosenCases":{"2":5,"9":[]}}',
+    '{"cubeSize":7,"chosenCases":{"2":5,"9":[],"pyramid":["pyraEdges/flip"]}}',
     '{"results":{"yellowFace/sune":{"level":99,"best":"x"}}}',
     '{"firstLetters":{"corners":"12","centres":"A"}}',
   ])("ignore damaged data: %s", (text) => {

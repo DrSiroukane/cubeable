@@ -1,12 +1,14 @@
-// Solves a pyramid like the lessons of Level 1, one part after the other. The words for
-// the notes are under the same ids in enPyramid.js.
+// Solves a pyramid like the lessons, one part after the other. The words for the notes are
+// under the same ids in enPyramid.js.
 import { countStagesInView, viewStickers } from "../lessons/stages.js";
 import { join } from "../lessons/solverTools.js";
 import { PUT_FROM_LEFT, PUT_FROM_RIGHT } from "./pyramidInserts.js";
 import { nameAfterColours, turnPyramid } from "./pyramidMoves.js";
 import {
   CYCLE,
+  FAST_PYRAMID_STAGES,
   FLIP,
+  LAST_THREE,
   LOWER_CENTRES,
   LOWER_EDGES,
   PYRAMID_STAGES,
@@ -111,13 +113,13 @@ const areInPlace = (view) =>
     Object.values(getNamed(view, name)).every((face) => name.includes(face))
   );
 
+const matchTop = (view) => ({
+  note: { id: "pyraMatch", pieces: [TOP_CENTRE] },
+  moves: findTurn("U", (move) => isRight(turnPyramid(view, move), TOP_CENTRE)),
+});
+
 const solvePlaces = (view) => {
-  if (!isRight(view, TOP_CENTRE)) {
-    const moves = findTurn("U", (move) =>
-      isRight(turnPyramid(view, move), TOP_CENTRE)
-    );
-    return { note: { id: "pyraMatch", pieces: [TOP_CENTRE] }, moves };
-  }
+  if (!isRight(view, TOP_CENTRE)) return matchTop(view);
   const isOnce = areInPlace(turnPyramid(view, CYCLE));
   return {
     note: { id: isOnce ? "pyraCycle" : "pyraCycleTwice", pieces: TOP_EDGES },
@@ -138,36 +140,65 @@ const solveFlip = (view) => {
   };
 };
 
+const NOTES_OF_LAST_THREE = {
+  roundRight: "pyraRoundRight",
+  roundLeft: "pyraRoundLeft",
+  mixedRight: "pyraMixedRight",
+  mixedLeft: "pyraMixedLeft",
+  flip: "pyraFlipTwo",
+};
+
+const solveEdges = (view) => {
+  if (!isRight(view, TOP_CENTRE)) return matchTop(view);
+  const solves = (moves) =>
+    TOP_EDGES.every((name) => isRight(turnPyramid(view, moves), name));
+  const [part] = HOLDS.flatMap((hold) =>
+    Object.entries(LAST_THREE)
+      .map(([name, algorithm]) => ({
+        note: {
+          id: NOTES_OF_LAST_THREE[name],
+          pieces: TOP_EDGES.filter((edge) => !isRight(view, edge)),
+        },
+        moves: join(hold, algorithm),
+      }))
+      .filter(({ moves }) => solves(moves))
+  );
+  return part;
+};
+
 const PART_SOLVERS = {
   pyraTips: solveTips,
   pyraBottom: solveBottom,
   pyraPlaces: solvePlaces,
   pyraFlip: solveFlip,
+  pyraEdges: solveEdges,
 };
 
 // No pyramid needs nearly this many parts.
 const MAX_PARTS = 40;
 
-// startView: what viewStickers gives, or the same from the colours of a real pyramid.
-export const solvePyramidView = (
-  startView,
-  lastStage = PYRAMID_STAGES.at(-1).id
-) => {
-  const numStages = PYRAMID_STAGES.findIndex(({ id }) => id === lastStage) + 1;
+const solveInStages = (startView, stages, lastStage = stages.at(-1).id) => {
+  const numStages = stages.findIndex(({ id }) => id === lastStage) + 1;
   const parts = [];
   let view = startView;
   for (;;) {
-    const numDone = countStagesInView(view, PYRAMID_STAGES);
+    const numDone = countStagesInView(view, stages);
     if (numDone >= numStages) return parts;
     if (parts.length === MAX_PARTS) {
       throw new Error("Cannot solve this pyramid");
     }
-    const { id } = PYRAMID_STAGES[numDone];
+    const { id } = stages[numDone];
     const part = { stage: id, ...PART_SOLVERS[id](view) };
     parts.push(part);
     view = turnPyramid(view, part.moves);
   }
 };
 
+// view: what viewStickers gives, or the same from the colours of a real pyramid.
+export const solvePyramidView = (view) => solveInStages(view, PYRAMID_STAGES);
+
 export const solvePyramid = (pyramid, lastStage) =>
-  solvePyramidView(viewStickers(pyramid), lastStage);
+  solveInStages(viewStickers(pyramid), PYRAMID_STAGES, lastStage);
+
+export const solvePyramidFast = (pyramid, lastStage) =>
+  solveInStages(viewStickers(pyramid), FAST_PYRAMID_STAGES, lastStage);

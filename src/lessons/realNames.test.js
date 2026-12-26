@@ -33,6 +33,7 @@ describe("the names that cubers use", () => {
           "Winter Variation",
           "Ortega",
           "Yau",
+          "L3E",
         ]) {
           const isExplained = LESSONS.some(
             (lesson) =>

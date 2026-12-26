@@ -87,11 +87,17 @@ describe("the lists of cases", () => {
       "mini",
     ]);
     expect(getSheetsOf(3)[0].id).toBe("beginner");
+    expect(getSheetsOf(PYRAMID).map(({ id }) => id)).toEqual([
+      "pyraBeginner",
+      "pyraFast",
+    ]);
   });
 
-  it("have every case of the trainer for a 2x2 and a 3x3", () => {
+  it("have every case of the trainer for a 2x2, a 3x3 and a pyramid", () => {
     const listed = LISTS.flatMap(getCases).map(({ id }) => id);
-    const wanted = TRAINER_CASES.filter(({ cubeSize }) => cubeSize <= 3);
+    const wanted = TRAINER_CASES.filter(({ cubeSize }) =>
+      [2, 3, PYRAMID].includes(cubeSize)
+    );
     expect(wanted.filter(({ id }) => !listed.includes(id))).toEqual([]);
   });
 

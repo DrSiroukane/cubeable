@@ -147,6 +147,11 @@ export const sheet = {
       "The pictures show the top from above, with the front below. Turn only the top until it looks like the picture.",
       "With two rows of bars, the inner ones are the top layer and the outer ones the layer below. Two equal colours next to each other are a pair. Your colours can be others.",
     ],
+    pyraFast: [
+      "When the yellow side is done, one of these five algorithms finishes the pyramid. First turn only the top until its centre matches the sides below.",
+      "Just below the top tip, every side has a row: edge, centre, edge. That is the upper row. An edge with the same colour as the centre beside it is a match.",
+      "Count the matches on all sides. Then turn the whole pyramid until it looks like the picture. The pictures show it from above, with the front below.",
+    ],
   },
   legends: {
     firstLayers: [

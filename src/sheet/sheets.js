@@ -1,6 +1,9 @@
 // All the cheat sheets. Those of the beginner methods have stages with instructions. The
 // others are lists of cases, with the pictures and the moves of the trainer.
-import { PYRAMID_LEVEL } from "../pyramid/pyramidLessons.js";
+import {
+  PYRAMID_FAST_LEVEL,
+  PYRAMID_LEVEL,
+} from "../pyramid/pyramidLessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { TRAINER_GROUPS } from "../trainer/trainerCases.js";
 import { FAST_STAGES } from "./fastStages.js";
@@ -60,6 +63,12 @@ const LISTS = [
     ],
   },
   { id: "mini", puzzle: 2, level: 6, pages: [["miniTop", "miniEnds"]] },
+  {
+    id: "pyraFast",
+    puzzle: PYRAMID,
+    level: PYRAMID_FAST_LEVEL,
+    pages: [["pyraEdges"]],
+  },
 ];
 
 const findGroup = (lessonId, without = []) => {

@@ -16,7 +16,8 @@ import { solveMini, solveMiniFast } from "./lessons/miniSolver";
 import { getShownLetter } from "./pyramid/pyramidColours";
 import * as pyramidMoves from "./pyramid/pyramidMoves";
 import { createPyramidShape } from "./pyramid/pyramidShape";
-import { solvePyramid } from "./pyramid/pyramidSolver";
+import { solvePyramid, solvePyramidFast } from "./pyramid/pyramidSolver";
+import { solvePyramidShortest } from "./pyramid/pyramidShortest";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
 import { createMovePlayer } from "./logic/movePlayer";
@@ -214,7 +215,7 @@ const SOLVERS = {
   3: { beginner: solveLikeBeginner, fast: solveFast, full: solveFully },
   4: { beginner: solveBig, fast: solveYau },
   5: { beginner: solveHuge, fast: solveHugeYau },
-  [pyramidMoves.PYRAMID]: { beginner: solvePyramid },
+  [pyramidMoves.PYRAMID]: { beginner: solvePyramid, fast: solvePyramidFast },
 };
 
 const threeApp = ({
@@ -1136,6 +1137,9 @@ const threeApp = ({
         const solveShortest =
           globals.cubeSize === 4 ? solveBigShortest : solveHugeInBackground;
         return cubeMoves.parseAlgorithm(await solveShortest(colours));
+      }
+      if (globals.cubeSize === pyramidMoves.PYRAMID) {
+        return cubeMoves.parseAlgorithm(solvePyramidShortest(globals.cube));
       }
       return isMini
         ? cubeMoves.parseAlgorithm(solveMiniShortest(globals.cube))

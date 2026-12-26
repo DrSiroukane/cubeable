@@ -1,9 +1,18 @@
 import { FIGURE_COLOURS, FIGURE_HIDDEN } from "../figureColours";
-import { toPoints } from "../pyramid/triangles";
 import { Sign } from "../signs/Sign";
 import { drawPyramid, findCorners, findTurnArrow } from "./drawPyramid";
+import { makeCube } from "./pyramidMoves";
+import { toPoints } from "./triangles";
 
 const DARK = "#16202c";
+
+// As a style, which is stronger than those for all the lines in the pictures of a cube.
+const getLine = (stroke, strokeWidth) => ({
+  fill: "none",
+  stroke,
+  strokeWidth,
+  strokeLinecap: "round",
+});
 
 // Between two points. The heads stop a bit before the end, as two arrows can meet there.
 const Arrow = ({ from, to, gap = 0, head = 0.24 }) => {
@@ -17,11 +26,9 @@ const Arrow = ({ from, to, gap = 0, head = 0.24 }) => {
     <g
       data-arrow
       transform={`translate(${from}) rotate(${angle}) translate(${gap} 0)`}
-      fill="none"
-      strokeLinecap="round"
     >
-      <path d={path} stroke={DARK} strokeWidth={0.2} />
-      <path d={path} stroke="#ffffff" strokeWidth={0.09} />
+      <path d={path} style={getLine(DARK, 0.2)} />
+      <path d={path} style={getLine("#ffffff", 0.09)} />
     </g>
   );
 };
@@ -30,13 +37,7 @@ const Arrow = ({ from, to, gap = 0, head = 0.24 }) => {
 const Tick = ({ at }) => (
   <g data-tick transform={`translate(${at})`}>
     <circle r={0.21} fill="#ffffff" stroke={DARK} strokeWidth={0.035} />
-    <path
-      d="M-0.1,0.01 L-0.025,0.09 L0.11,-0.08"
-      fill="none"
-      stroke={DARK}
-      strokeWidth={0.06}
-      strokeLinecap="round"
-    />
+    <path d="M-0.1,0.01 L-0.025,0.09 L0.11,-0.08" style={getLine(DARK, 0.06)} />
   </g>
 );
 
@@ -73,18 +74,21 @@ const Letter = ({ letter, at }) => {
   );
 };
 
-// Like CubePicture, for a pyramid. view: "above", "below" or "front". turn: "corner",
+// Like CubePicture, for a pyramid: one from the 3D view, or else as it is after the moves
+// of setup. view: "above", "below" or "front". turn: "corner",
 // "back" or "tip" for an arrow at the right corner.
 const PyramidPicture = ({
   setup,
+  pyramid = makeCube(setup),
   shown,
   view = "above",
   label,
   turn,
   hasWays,
   hasLetters,
+  width,
 }) => {
-  const { sides, stickers, arrows, ticks } = drawPyramid(setup, shown, {
+  const { sides, stickers, arrows, ticks } = drawPyramid(pyramid, shown, {
     view,
     hasWays,
   });
@@ -99,6 +103,7 @@ const PyramidPicture = ({
       {...(label
         ? { role: "img", "aria-label": label }
         : { "aria-hidden": true })}
+      width={width}
       strokeLinejoin="round"
     >
       {sides.map(({ key, points }) => (

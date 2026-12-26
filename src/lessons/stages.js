@@ -40,7 +40,10 @@ import {
   isPyramidView,
   nameAfterColours,
 } from "../pyramid/pyramidMoves.js";
-import { PYRAMID_STAGES } from "../pyramid/pyramidStages.js";
+import {
+  FAST_PYRAMID_STAGES,
+  PYRAMID_STAGES,
+} from "../pyramid/pyramidStages.js";
 
 const { areThreeWhiteEdgesDone, isWhiteCrossDone } = bigWhiteEdges;
 
@@ -820,6 +823,7 @@ const ALL_STAGES = [
   ...HUGE_STAGES,
   ...HUGE_YAU_STAGES,
   ...PYRAMID_STAGES,
+  FAST_PYRAMID_STAGES.at(-1),
 ];
 
 export const getStage = (id) => ALL_STAGES.find((stage) => stage.id === id);
@@ -852,6 +856,7 @@ export const getStagesOf = (ids) =>
     HUGE_YAU_STAGES,
     HUGE_YAU_STAGES_IN_PARTS,
     PYRAMID_STAGES,
+    FAST_PYRAMID_STAGES,
   ].find((stages) =>
     ids.every((id) => stages.some((stage) => stage.id === id))
   );

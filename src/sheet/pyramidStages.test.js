@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { viewStickers } from "../lessons/stages";
 import { getSideOfSpot } from "../pyramid/pyramidFacelets";
 import { makeCube, nameAfterColours } from "../pyramid/pyramidMoves";
+import { drawPyramid } from "../pyramid/drawPyramid";
 import { ALL_PYRAMID_STICKERS, PYRAMID_STAGES } from "../pyramid/pyramidStages";
-import { drawPyramid } from "./drawPyramid";
 import { PYRAMID_SHEET_STAGES } from "./pyramidStages";
 
 const isReached = (stageId, moves) =>
@@ -48,16 +48,18 @@ describe("the sheet of the pyramid", () => {
 describe("the drawn pyramid", () => {
   const draw = (id, options) => {
     const { setup, shown } = CASES.find((one) => one.id === id);
-    return drawPyramid(setup, shown, options);
+    return drawPyramid(makeCube(setup), shown, options);
   };
   const getSides = (view) =>
-    drawPyramid("", ALL_PYRAMID_STICKERS, { view }).sides.map(({ key }) => key);
+    drawPyramid(makeCube(""), ALL_PYRAMID_STICKERS, { view }).sides.map(
+      ({ key }) => key
+    );
 
   it("shows all sides but the bottom from above", () => {
     expect(getSides("above")).toEqual(["F", "R", "L"]);
     expect(getSides("below")).toEqual(["F", "D"]);
     expect(getSides("front")).toEqual(["F", "R"]);
-    const { stickers } = drawPyramid("", ALL_PYRAMID_STICKERS);
+    const { stickers } = drawPyramid(makeCube(""), ALL_PYRAMID_STICKERS);
     expect(stickers).toHaveLength(27);
     expect(stickers.filter(({ letter }) => letter === "F")).toHaveLength(9);
   });

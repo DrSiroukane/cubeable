@@ -66,6 +66,14 @@ export const pyramidExplanations = {
     "Aucune arête du haut n'est à sa place finale. Fais `R U R' U R U R'` et regarde de nouveau. Cette fois, il faut faire les mouvements deux fois.",
   pyraFlipTwo: () =>
     "Deux arêtes sont retournées. Tiens-les à gauche et à droite de la face avant, avec l'arête finie derrière. Puis fais `R' L R L' U L' U' L`.",
+  pyraRoundRight: () =>
+    "Dans la rangée du haut, aucune arête n'a la couleur du centre à côté d'elle, et la face avant ressemble au côté droit. Les trois arêtes tournent en rond : `R U R' U R U R'`.",
+  pyraRoundLeft: () =>
+    "Dans la rangée du haut, aucune arête n'a la couleur du centre à côté d'elle, et la face avant ressemble au côté gauche. Les trois arêtes tournent en rond : `R U' R' U' R U' R'`.",
+  pyraMixedRight: () =>
+    "Sur deux côtés, l'arête de droite a la même couleur que le centre à côté d'elle. Tiens ces deux côtés devant et à droite. Puis fais `R' L' U' L U R`.",
+  pyraMixedLeft: () =>
+    "Sur deux côtés, l'arête de gauche a la même couleur que le centre à côté d'elle. Tiens ces deux côtés devant et à gauche. Puis fais `L R U R' U' L'`.",
 };
 
 const quiz = {
@@ -417,6 +425,186 @@ export const pyramidLessons = {
           "Tu connais maintenant toutes les étapes. Voici une pyramide mélangée : résous-la du début à la fin.",
           "La liste montre quelles étapes sont faites. Une coche peut disparaître au milieu d'une suite de mouvements et revenir à la fin.",
           "Tu en as une vraie ? Mélange-la, et fais pareil dans tes mains.",
+        ],
+      },
+    },
+  },
+  pyraRound: {
+    title: "Dernières arêtes : les trois tournent en rond",
+    steps: {
+      idea: {
+        title: "Un seul regard au lieu de deux étapes",
+        text: [
+          "Jusqu'ici, les trois dernières arêtes demandaient deux étapes : d'abord les amener à leur place finale, puis en retourner deux.",
+          "Maintenant, tu regardes une fois, et un seul algorithme fait les deux. Il n'y a que cinq cas, et tu connais déjà les mouvements pour deux d'entre eux.",
+          "Les cubeurs appellent cette étape L3E (last 3 edges) : les trois dernières arêtes.",
+        ],
+      },
+      look: {
+        title: "Regarde la rangée du haut",
+        text: [
+          "Juste sous la pointe du haut, chaque côté a une rangée de trois autocollants : une arête, un centre et une arête. C'est la rangée du haut.",
+          "Quand le haut est bien tourné, ce centre a la couleur de son côté. Tu te demandes donc seulement : quelles arêtes ont la même couleur que le centre à côté d'elles ?",
+          "Ici, aucune, sur aucun côté.",
+        ],
+      },
+      roundRight: {
+        title: "Aucune ne va, l'avant ressemble au côté droit",
+        text: [
+          "Aucune arête n'a la couleur de son centre, et les deux autocollants d'arête devant ont la couleur du côté droit. Les trois arêtes doivent seulement tourner en rond : `R U R' U R U R'`.",
+          "Tu connais déjà ces mouvements. N'importe quel côté peut être devant, car les trois se ressemblent.",
+        ],
+        notes: [
+          "`R U R'` : les arêtes quittent leur place.",
+          "`U` fait avancer le haut.",
+          "Encore `R U R'`. Résolu !",
+        ],
+      },
+      roundLeft: {
+        title: "Aucune ne va, l'avant ressemble au côté gauche",
+        text: [
+          "Maintenant, les deux autocollants d'arête devant ont la couleur du côté gauche. Les arêtes doivent tourner dans l'autre sens : `R U' R' U' R U' R'`.",
+          "Seul le haut tourne dans l'autre sens : comme le côté droit, c'est `U`, comme le côté gauche, c'est `U'`. Avant, il fallait faire ici deux fois le premier algorithme.",
+        ],
+        notes: [
+          "`R U' R'` : les arêtes quittent leur place.",
+          "`U'` fait avancer le haut.",
+          "Encore `R U' R'`. Résolu !",
+        ],
+      },
+      turnFirst: {
+        title: "D'abord, toujours bien tourner le haut",
+        text: [
+          "Ici, le centre du haut ne correspond pas encore aux côtés en dessous. La rangée du haut te tromperait.",
+          "Tourne donc d'abord le haut jusqu'à ce que son centre soit bon. Ensuite seulement, regarde les arêtes.",
+        ],
+        notes: [
+          "`U'` : le centre est bon. Maintenant, tu vois que l'avant ressemble au côté gauche.",
+          "C'est donc `R U' R' U' R U' R'`.",
+        ],
+      },
+      practice: {
+        title: "Entraînement : dans quel sens ?",
+        text: [
+          "Tourne le haut jusqu'à ce que son centre soit bon. Puis regarde devant.",
+          "Comme le côté droit : `R U R' U R U R'`. Comme le côté gauche : `R U' R' U' R U' R'`.",
+        ],
+      },
+    },
+  },
+  pyraMixed: {
+    title: "Dernières arêtes : en rond et retournées",
+    steps: {
+      own: {
+        title: "Deux côtés avec une bonne arête",
+        text: [
+          "Maintenant, les arêtes doivent tourner en rond, et deux d'entre elles sont aussi retournées. La rangée du haut le montre tout de suite.",
+          "Ici, deux côtés ont une arête de la même couleur que le centre à côté : du vert sur le côté vert, et du bleu sur le côté bleu. Les deux fois, c'est l'arête de droite.",
+          "Sur le côté rouge, aucune arête ne va.",
+        ],
+      },
+      mixedRight: {
+        title: "Les deux à droite",
+        text: [
+          "Tiens les deux côtés qui ont une bonne arête devant et à droite. Puis fais `R' L' U' L U R`.",
+          "`R'` ouvre, et `R` referme à la fin. Entre les deux : `L' U' L U`.",
+        ],
+        notes: [
+          "`R'` : le coin droit ouvre le passage.",
+          "`L' U' L U` : gauche, haut, retour à gauche, retour en haut.",
+          "`R` le referme. Résolu !",
+        ],
+      },
+      mixedLeft: {
+        title: "Les deux à gauche : comme dans un miroir",
+        text: [
+          "Maintenant, les bonnes arêtes sont à gauche. Tiens ces deux côtés devant et à gauche. Puis fais `L R U R' U' L'`.",
+          "Facile à retenir : à droite, on commence par `R'`, et à gauche par `L`.",
+        ],
+        notes: [
+          "`L` : le coin gauche ouvre le passage.",
+          "`R U R' U'` : droite, haut, retour à droite, retour en haut.",
+          "`L'` le referme. Résolu !",
+        ],
+      },
+      holding: {
+        title: "D'abord, bien la tenir",
+        text: [
+          "Ici, la face avant n'a pas de bonne arête. Les deux autres côtés en ont une, chaque fois à droite.",
+          "Tourne toute la pyramide jusqu'à ce que ces deux côtés soient devant et à droite. Le côté sans bonne arête est alors à gauche.",
+        ],
+        notes: [
+          "`y` amène le côté vert à gauche.",
+          "Maintenant, c'est comme avant : `R' L' U' L U R`.",
+        ],
+      },
+      practice: {
+        title: "Entraînement : droite ou gauche ?",
+        text: [
+          "Trouve les deux côtés qui ont une bonne arête, et regarde de tous les côtés.",
+          "À droite : tiens-les devant et à droite, `R' L' U' L U R`. À gauche : devant et à gauche, `L R U R' U' L'`.",
+        ],
+      },
+    },
+  },
+  pyraEdges: {
+    title: "Les trois dernières arêtes d'un coup",
+    steps: {
+      flip: {
+        title: "Une à gauche, une à droite",
+        text: [
+          "Le cinquième cas, tu le connais. Deux côtés ont une bonne arête, mais l'une est à gauche et l'autre à droite. Ensemble, elles sont une arête finie, donc les deux autres sont retournées.",
+          "Tiens devant toi le côté sans bonne arête. Puis fais `R' L R L' U L' U' L`.",
+        ],
+        notes: [
+          "`R' L R L'` : droite, gauche, retour à droite, retour à gauche.",
+          "`U L' U' L` : haut, gauche, retour en haut, retour à gauche. Résolu !",
+        ],
+      },
+      decide: {
+        title: "Comment choisir",
+        text: [
+          "Tourne d'abord le haut jusqu'à ce que son centre soit bon. Puis cherche les bonnes arêtes dans la rangée du haut, de tous les côtés.",
+          "Aucune : les trois tournent en rond. La face avant te dit dans quel sens.",
+          "Deux, toutes les deux à droite : commence par `R'`. Toutes les deux à gauche : commence par `L`. Une de chaque : retournes-en deux.",
+          "Essaie ici. Quel cas est-ce ? Deux bonnes arêtes, toutes les deux à gauche.",
+        ],
+      },
+      practice: {
+        title: "Entraînement : les cinq",
+        text: [
+          "Tourne bien le haut, compte les bonnes arêtes, tiens la pyramide comme il faut pour ton algorithme, et résous-la.",
+          "Tu en as oublié un ? Il n'y a pas de honte à toucher « Montre-moi ».",
+        ],
+      },
+      mixed: {
+        title: "Entraînement : pyramides au hasard",
+        text: [
+          "Le côté jaune est fait. Finis la pyramide avec un seul algorithme. L'entraîneur d'algorithmes a ces cas avec un chronomètre.",
+        ],
+      },
+    },
+  },
+  pyraSolveFaster: {
+    title: "Ta résolution plus rapide de la pyramide",
+    steps: {
+      start: {
+        title: "Prévois le début avant de tourner",
+        text: [
+          "Tu peux regarder la pyramide avant de commencer : en compétition, pendant 15 secondes. C'est assez pour prévoir toutes les pointes et tous les centres, car chacun demande un tour au plus.",
+          "Tourne un coin et sa pointe ensemble, sans lâcher. Et si tu peux, cherche déjà la première arête jaune.",
+        ],
+        notes: [
+          "Le coin droit, et sa pointe dans la même prise.",
+          "Le coin gauche, et sa pointe.",
+          "Le coin de derrière. Sa pointe est déjà bonne.",
+        ],
+      },
+      full: {
+        title: "Résous toute la pyramide",
+        text: [
+          "Les pointes et les centres, puis le côté jaune, et enfin un seul algorithme pour les trois dernières arêtes.",
+          "Tes mouvements et ta plus longue pause sont affichés en dessous. Environ 25 mouvements, c'est très bien.",
         ],
       },
     },

@@ -3222,6 +3222,67 @@ describe("algorithm trainer", () => {
     expect(screen.getByText("3 of 141 cases chosen")).toBeInTheDocument();
   });
 
+  it("goes from a cube to a pyramid and back in one review", async () => {
+    window.localStorage.setItem(
+      "rubiks-cube-trainer",
+      JSON.stringify({
+        results: {
+          "yellowFace/sune": { level: 1, best: null },
+          "pyraEdges/flip": { level: 1, best: null },
+          "yauRest/swap": { level: 1, best: null },
+        },
+      })
+    );
+    mockRandom();
+    openApp("?animationSpeed=100");
+    fireEvent.click(screen.getByText("Start the review"));
+    await wait(100);
+    const solutions = {
+      "Turn all the yellow stickers up.": SUNE,
+      "Finish the last three edges with one algorithm.": "R' L R L' U L' U' L",
+      "Finish the cube.": "r2 F2 U2 r2 R2 U2 F2 r2",
+    };
+    const goals = new Set();
+    for (const left of [3, 2, 1]) {
+      expect(screen.getByText(`${left} to go`)).toBeInTheDocument();
+      const goal = Object.keys(solutions).find((text) =>
+        screen.queryByText(text)
+      );
+      expect(countPieces() === 14).toBe(goal.includes("three edges"));
+      await turn(solutions[goal]);
+      expect(screen.getByText("Well done!")).toBeInTheDocument();
+      goals.add(goal);
+      fireEvent.click(screen.getByText("Next"));
+      await wait(100);
+    }
+    expect(goals.size).toBe(3);
+    expect(screen.getByText("All done for today!")).toBeInTheDocument();
+  });
+
+  it("trains the last edges of a pyramid", async () => {
+    mockRandom();
+    openApp("?animationSpeed=100");
+    openTab("Practise");
+    fireEvent.click(screen.getAllByLabelText("Pyramid (Pyraminx)")[0]);
+    fireEvent.click(screen.getByText("Choose the cases"));
+    expect(screen.getByText("5 of 5 cases chosen")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByLabelText("Choose none: The last three edges in one go")
+    );
+    fireEvent.click(
+      screen.getByText("One match on the left, one on the right")
+    );
+    fireEvent.click(screen.getByText("Start training"));
+    await wait(100);
+    expect(countPieces()).toBe(14);
+    expect(
+      screen.getByRole("img", { name: "The top, seen from above" })
+    ).toBeInTheDocument();
+    await turn("R' L R L' U L' U' L");
+    expect(screen.getByText("Well done!")).toBeInTheDocument();
+    expect(getResults()["pyraEdges/flip"].level).toBe(1);
+  });
+
   it("does not offer a review before there is something to repeat", () => {
     openApp();
     expect(screen.queryByText("Daily review")).not.toBeInTheDocument();
@@ -3450,7 +3511,7 @@ describe("main menu", () => {
     click("Yes, go on");
     expect(screen.getByText(/^Next move 1 of/)).toBeInTheDocument();
     expect(screen.queryByText("Scramble")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Method")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Method").value).toBe("beginner");
     fireEvent.click(screen.getByLabelText("Play"));
     expect(
       await screen.findByText("Is yours solved too?", {}, { timeout: 10_000 })
@@ -3467,6 +3528,28 @@ describe("main menu", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Stages" })).toBeInTheDocument();
     expect(document.body).toHaveTextContent("1. Tips and centres");
+  });
+
+  it("knows the shortest way for a pyramid, in 11 turns and the tips", async () => {
+    await openScreen("Pyramid (Pyraminx)", "?animationSpeed=60");
+    const method = screen.getByLabelText("Method");
+    expect([...method.options].map(({ text }) => text)).toEqual([
+      "Beginner",
+      "Faster",
+      "Computer",
+    ]);
+    fireEvent.change(method, { target: { value: "computer" } });
+    fireEvent.click(screen.getByText("Scramble"));
+    const status = await screen.findByText(
+      /^Next move 1 of/,
+      {},
+      { timeout: 5_000 }
+    );
+    const count = Number(/of (\d+)/.exec(status.textContent)[1]);
+    expect(count).toBeGreaterThan(0);
+    expect(count).toBeLessThanOrEqual(15);
+    // It has no stages to explain.
+    expect(screen.queryByRole("group", { name: "Stages" })).toBeNull();
   });
 
   it("counts the days of practice, and never takes one away", async () => {
@@ -4659,10 +4742,14 @@ describe("solve timer", () => {
     expect(screen.queryByText(/^1 solve · Best: /)).not.toBeInTheDocument();
   });
 
+  // The trainer comes first, and then the timer.
+  const choosePyramid = (index) =>
+    fireEvent.click(screen.getAllByLabelText("Pyramid (Pyraminx)")[index]);
+
   it("times a pyramid too, with a hint and the way to solve it", async () => {
     openApp();
     openTab("Practise");
-    fireEvent.click(screen.getByLabelText("Pyramid (Pyraminx)"));
+    choosePyramid(1);
     fireEvent.click(screen.getByText("Start the timer"));
     await screen.findByLabelText(/^The scrambled pyramid/, {}, waitLong);
     expect(screen.getByText("Pyraminx timer")).toBeInTheDocument();
@@ -4695,19 +4782,20 @@ describe("solve timer", () => {
     expect(getScramble()).toBe("R U' l");
   }, 60_000);
 
-  it("knows how to get faster with a pyramid, without a trainer", async () => {
+  it("knows how to get faster with a pyramid", () => {
     window.localStorage.setItem(
       "rubiks-cube-timer",
       JSON.stringify({
         cubeSize: "pyraminx",
-        solves: { pyraminx: Array(5).fill({ time: 9000, penalty: null }) },
+        solves: { pyraminx: Array(5).fill({ time: 15_000, penalty: null }) },
       })
     );
     openApp();
     openTab("Practise");
-    expect(screen.getByText(/You know the moves\. Now look/)).toBeVisible();
-    expect(screen.queryByText("Train the cases")).not.toBeInTheDocument();
-    expect(screen.queryByText(/^Next: /)).not.toBeInTheDocument();
+    expect(screen.getByText(/last three edges with one/)).toBeVisible();
+    expect(
+      screen.getByText("Next: Last edges: all three go round")
+    ).toBeInTheDocument();
   });
 
   it("says what to learn next", async () => {
@@ -4883,6 +4971,14 @@ describe("cheat sheet", () => {
     expect(screen.getByText("1 / 1")).toBeInTheDocument();
     expect(screen.getByText(/^only the tip/)).toBeInTheDocument();
     expect(document.title).toBe("Pyraminx: Your first solve");
+
+    const picker = screen.getByLabelText("Which sheet");
+    fireEvent.change(picker, { target: { value: picker.options[1].value } });
+    expect(getHeadings()).toEqual(["The last three edges in one go"]);
+    expect(screen.getAllByText(/^Two matches, both on/)).toHaveLength(2);
+    // Its corners, and no sides of a cube.
+    expect(screen.getByText(/^only the tip/)).toBeInTheDocument();
+    expect(screen.queryByText("D")).not.toBeInTheDocument();
   });
 
   it.each([

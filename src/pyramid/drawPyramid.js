@@ -8,10 +8,10 @@ import {
   getSideOfSpot,
   isUpsideDown,
   readPyramidStickers,
-} from "../pyramid/pyramidFacelets.js";
-import { OPPOSITE_CORNERS, makeCube } from "../pyramid/pyramidMoves.js";
-import { TOP_EDGES } from "../pyramid/pyramidStages.js";
-import { SIDE_WIDTH, drawSideBetween } from "../pyramid/triangles.js";
+} from "./pyramidFacelets.js";
+import { OPPOSITE_CORNERS } from "./pyramidMoves.js";
+import { TOP_EDGES } from "./pyramidStages.js";
+import { SIDE_WIDTH, drawSideBetween } from "./triangles.js";
 
 // Its corners in space, with yellow below and green in front. It turns around its middle.
 const RADIUS = SIDE_WIDTH / Math.sqrt(3);
@@ -112,9 +112,12 @@ export const findTurnArrow = (viewId, isTip) => {
 // Gives the sides in sight and their stickers: { key, letter, points, middle }, with the
 // letters that the colours have on a cube, or none for those that do not matter. hasWays:
 // with the arrows and the ticks for the edges on top.
-export const drawPyramid = (setup, shown, { view = "above", hasWays } = {}) => {
+export const drawPyramid = (
+  pyramid,
+  shown,
+  { view = "above", hasWays } = {}
+) => {
   const project = makeProject(view);
-  const pyramid = makeCube(setup);
   const colours = readPyramidStickers(pyramid);
   const shownSpots = findPyramidSpots(pyramid, shown);
   const sides = PYRAMID_SIDES.map((key) => ({

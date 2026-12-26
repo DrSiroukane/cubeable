@@ -83,8 +83,8 @@ import { useDemo } from "./useDemo";
 import { usePlayer } from "./usePlayer";
 import { useQuestion } from "./useQuestion";
 import { useFrontLabel } from "./useFrontLabel";
-import { PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
-import { PYRAMID_STAGES } from "./pyramid/pyramidStages";
+import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
+import { FAST_PYRAMID_STAGES, PYRAMID_STAGES } from "./pyramid/pyramidStages";
 import { findBasicId } from "./trainer/basicCases";
 import { saveReviewed } from "./trainer/reviews";
 import { useWatched } from "./useWatched";
@@ -101,6 +101,7 @@ const STAGES_BY_LEVEL = {
   10: FULL_STAGES,
   11: HUGE_YAU_STAGES,
   [PYRAMID_LEVEL]: PYRAMID_STAGES,
+  [PYRAMID_FAST_LEVEL]: FAST_PYRAMID_STAGES,
 };
 
 const LEVELS_WITH_HINTS = [1, PYRAMID_LEVEL];

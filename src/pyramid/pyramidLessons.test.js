@@ -6,8 +6,17 @@ import {
   locateStickers,
   viewStickers,
 } from "../lessons/stages.js";
-import { makeCube } from "./pyramidMoves.js";
 import {
+  getPlaceOnSide,
+  getPyramidSpots,
+  readPyramidStickers,
+} from "./pyramidFacelets.js";
+import { invertAlgorithm, makeCube } from "./pyramidMoves.js";
+import { findPyramidFigure } from "./pyramidFigure.js";
+import { solvePyramid, solvePyramidFast } from "./pyramidSolver.js";
+import {
+  FAST_PYRAMID_STAGES,
+  LAST_THREE,
   LOWER_CENTRES,
   LOWER_EDGES,
   PYRAMID_STAGES,
@@ -147,5 +156,161 @@ describe("what the lessons of the pyramid say", () => {
       const flips = makeCube(makeCase(getStep("pyraFlip/mixed")).setup);
       expect(TOP_EDGES.filter((name) => !isRight(flips, name))).toHaveLength(2);
     }
+  });
+});
+
+// The three stickers just below the top tip, from the left: an edge, a centre and an edge.
+const readUpperRow = (pyramid, side) => {
+  const stickers = readPyramidStickers(pyramid);
+  return getPyramidSpots(side)
+    .filter((spot) => [1, 2, 3].includes(getPlaceOnSide(spot)))
+    .map((spot) => stickers[spot]);
+};
+
+// Like the lessons tell it: where an edge has the colour of the centre beside it, and
+// which side the front looks like.
+const describeRows = (pyramid) => {
+  const rows = Object.fromEntries(
+    [..."FRL"].map((side) => [side, readUpperRow(pyramid, side)])
+  );
+  const matches = Object.fromEntries(
+    Object.entries(rows).map(([side, [left, centre, right]]) => [
+      side,
+      [left === centre && "left", right === centre && "right"].filter(Boolean),
+    ])
+  );
+  const like = ["R", "L"].find((side) =>
+    [rows.F[0], rows.F[2]].every((colour) => colour === rows[side][1])
+  );
+  return { matches, like };
+};
+
+const HOLDS = ["", "y", "y'"];
+
+describe("what the lessons of the faster way say", () => {
+  const see = (key, numGroups) => describeRows(makeStepPyramid(key, numGroups));
+  const none = { F: [], R: [], L: [] };
+
+  it("no match: any side can be in front, and it looks like another one", () => {
+    for (const [name, like] of [
+      ["roundRight", "R"],
+      ["roundLeft", "L"],
+    ]) {
+      for (const hold of HOLDS) {
+        const setup = invertAlgorithm(LAST_THREE[name]);
+        expect(describeRows(makeCube(`${setup} ${hold}`.trim()))).toEqual({
+          matches: none,
+          like,
+        });
+      }
+    }
+    expect(see("pyraRound/look").matches).toEqual(none);
+    expect(see("pyraRound/roundRight").like).toBe("R");
+    expect(see("pyraRound/roundLeft").like).toBe("L");
+  });
+
+  it("turnFirst: only after the turn, the front looks like the left side", () => {
+    const key = "pyraRound/turnFirst";
+    expect(isRight(makeStepPyramid(key), "LRF")).toBe(false);
+    expect(isRight(makeStepPyramid(key, 1), "LRF")).toBe(true);
+    expect(see(key, 1)).toEqual({ matches: none, like: "L" });
+  });
+
+  it("two matches: where they are, and how to hold them", () => {
+    const onTheRight = { F: ["right"], R: ["right"], L: [] };
+    expect(see("pyraMixed/own").matches).toEqual(onTheRight);
+    expect(see("pyraMixed/mixedRight").matches).toEqual(onTheRight);
+    expect(see("pyraMixed/mixedLeft").matches).toEqual({
+      F: ["left"],
+      R: [],
+      L: ["left"],
+    });
+    expect(see("pyraMixed/holding").matches).toEqual({
+      F: [],
+      R: ["right"],
+      L: ["right"],
+    });
+    expect(see("pyraMixed/holding", 1).matches).toEqual(onTheRight);
+    expect(see("pyraEdges/flip").matches).toEqual({
+      F: [],
+      R: ["right"],
+      L: ["left"],
+    });
+    const decide = Object.values(see("pyraEdges/decide").matches).flat();
+    expect(decide).toEqual(["left", "left"]);
+  });
+
+  it("there are no other cases than these five", () => {
+    const seen = new Set();
+    for (let number = 0; number < 200; number++) {
+      const { setup } = makeCase(getStep("pyraEdges/mixed"));
+      const pyramid = makeCube(setup);
+      const parts = solvePyramidFast(pyramid);
+      // One turn of the top at most, and one algorithm.
+      expect(parts.length).toBeLessThanOrEqual(2);
+      const last = parts.at(-1);
+      if (last.note.id === "pyraMatch") continue;
+      seen.add(last.note.id);
+      const before = makeCube(
+        [setup, ...parts.slice(0, -1).map(({ moves }) => moves)].join(" ")
+      );
+      const { matches, like } = describeRows(before);
+      const all = Object.values(matches).flat().sort().join();
+      expect([last.note.id, all, all ? null : like]).toEqual(
+        {
+          pyraRoundRight: ["pyraRoundRight", "", "R"],
+          pyraRoundLeft: ["pyraRoundLeft", "", "L"],
+          pyraMixedRight: ["pyraMixedRight", "right,right", null],
+          pyraMixedLeft: ["pyraMixedLeft", "left,left", null],
+          pyraFlipTwo: ["pyraFlipTwo", "left,right", null],
+        }[last.note.id]
+      );
+    }
+    expect(seen.size).toBe(5);
+  });
+
+  it("start: each turn makes a corner with its tip right", () => {
+    const step = getStep("pyraSolveFaster/start");
+    expect(step.moves.map((moves) => moves.split(" ").length)).toEqual([
+      2, 2, 1,
+    ]);
+    const getWrong = (n) =>
+      LOWER_CENTRES.flatMap((name) => [name, `t${name}`]).filter(
+        (name) => !isRight(makeStepPyramid(step.key, n), name)
+      ).length;
+    expect([0, 1, 2, 3].map(getWrong)).toEqual([6, 4, 2, 0]);
+  });
+
+  it("full: about 25 moves, and fewer than before", () => {
+    const countTurns = (parts) =>
+      parts
+        .flatMap(({ moves }) => moves.split(" "))
+        .filter((move) => !move.startsWith("y")).length;
+    let [numFast, numSlow] = [0, 0];
+    for (let number = 0; number < 100; number++) {
+      const pyramid = makeCube(makeCase(getStep("pyraSolveFaster/full")).setup);
+      numFast += countTurns(solvePyramidFast(pyramid));
+      numSlow += countTurns(solvePyramid(pyramid));
+    }
+    expect(numFast / 100).toBeGreaterThan(19);
+    expect(numFast / 100).toBeLessThan(26);
+    expect(numSlow / 100).toBeGreaterThan(numFast / 100 + 4);
+  });
+});
+
+describe("the picture beside a pyramid", () => {
+  it("stays as it was in the middle of the moves", () => {
+    const setup = invertAlgorithm(LAST_THREE.mixedRight);
+    expect(findPyramidFigure(makeCube(setup), "pyraEdges")).toMatchObject({
+      isFinished: false,
+      hasWays: false,
+    });
+    expect(findPyramidFigure(makeCube(`${setup} R'`), "pyraEdges")).toBeNull();
+    expect(findPyramidFigure(makeCube("y"), "pyraEdges").isFinished).toBe(true);
+    expect(countStages(makeCube("y"), FAST_PYRAMID_STAGES)).toBe(3);
+    // Every edge is in its final place, but two are flipped.
+    const flipped = makeCube(invertAlgorithm(LAST_THREE.flip));
+    expect(findPyramidFigure(flipped, "pyraPlaces").isFinished).toBe(true);
+    expect(findPyramidFigure(flipped, "pyraFlip").isFinished).toBe(false);
   });
 });

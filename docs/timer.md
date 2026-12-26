@@ -104,7 +104,7 @@ After five solves with a cube, the card on the **Practise** tab says what would 
 | 45 seconds or more    | The same from Level 2, as fewer moves count the most now                                   |
 | Less                  | The algorithms of Level 3 and Level 4, then the rest of Level 2, and the extra levels last |
 
-For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it opens the lessons from 30 seconds. Below that it only gives advice, as there is no next level yet.
+For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead.
 
 The limits are in `src/timer/advice.js`.
 

@@ -379,6 +379,9 @@ export const StyledGroup = styled.section`
     height: auto;
     --sticker-line: #444c58;
   }
+  [data-has-few="true"] > & li > svg {
+    width: 7rem;
+  }
   ${FIGURE_LINES}
   p {
     margin: 0;
@@ -424,6 +427,20 @@ export const StyledGroup = styled.section`
       code {
         padding-inline: 0.5mm;
         font-size: 0.92em;
+      }
+    }
+    [data-has-few="true"] > && > ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    [data-has-few="true"] > & {
+      li {
+        gap: 4mm;
+      }
+      li > svg {
+        width: 40mm;
+      }
+      p {
+        margin-bottom: 1.5mm;
       }
     }
     /* The box to tick. */

@@ -74,7 +74,9 @@ The Pyraminx has its own files in `src/pyramid/`, so that the code of the cubes 
 
 - `pyramidMoves.js` has the pieces and the moves, in the same form as those of a cube. The four corners are every second corner of a cube, and the six edges are in the middle of its faces, so a third of a turn only needs whole numbers. `U`, `L`, `R` and `B` turn a corner, a small letter only its tip, and `y` the whole pyramid. A turn only has `'` behind it, as two turns are one turn the other way.
 - `pyramidShape.js` is all that `three-app.js` asks when it does not show a cube: how the pieces look, where the arrows and signs go, what a swipe turns, and from where the camera looks. Each piece is a block of its own with round edges. The space between two stickers is as wide as on a cube, so that both look as if they were made in the same way.
-- `pyramidStages.js`, `pyramidSolver.js` and `pyramidLessons.js` have the four stages, a solution with a reason for each part, and the lessons. The words are in `src/lessons/enPyramid.js`, `frPyramid.js` and `arPyramid.js`.
+- `pyramidStages.js`, `pyramidSolver.js` and `pyramidLessons.js` have the stages, a solution with a reason for each part, and the lessons, each for both levels. Level 1 solves the last three edges in two stages, and Level 2 (L3E) in one: `LAST_THREE` has its five algorithms. The words are in `src/lessons/enPyramid.js`, `frPyramid.js` and `arPyramid.js`.
+- `pyramidFigure.js` finds the picture from above beside the 3D pyramid, which only shows two sides at once. `drawPyramid.js` finds out what is in sight there, and `PyramidPicture.jsx` draws it, also for the cheat sheets and the trainer.
+- `pyramidShortest.js` has [the shortest solution](solving.md#the-computer-solver), and `pyramidScramble.js` the scrambles of the timer. Both search with `pyramidSearch.js`.
 
 `pyramidLessons.test.js` checks that what the lessons say is true for the pyramid beside them.
 
@@ -239,6 +241,7 @@ When you change an English text, change it in the other languages too. The tests
 | 2×2, Level 1                      | 1     | The whole beginner method                         |
 | 2×2, faster                       | 1     | Ortega                                            |
 | Pyramid (Pyraminx)                | 1     | The whole beginner method                         |
+| Pyramid, faster                   | 1     | The five cases of the last three edges (L3E)      |
 | 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has |
 | 4×4, faster                       | 2     | Yau                                               |
 | 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges   |
@@ -265,7 +268,7 @@ The others are lists of cases, in the order of their lessons: the picture, the n
 
 - `src/sheet/sheetStages.js` has the cases, and says which stages are on which page. So a page always ends where a part of the method ends. Most cubes come from the steps of the lessons, and `sheetStages.test.js` checks that the moves do what the sheet says.
 - `src/sheet/otherStages.js` has the same for the other sizes, `yauStages.js` for the faster way of the big ones, and `fastStages.js` for the first page of Level 2, with `otherStages.test.js`.
-- `src/sheet/pyramidStages.js` has the same for the pyramid, with `pyramidStages.test.js`. `drawPyramid.js` finds out what is in sight, and `PyramidPicture.jsx` draws it.
+- `src/sheet/pyramidStages.js` has the same for the pyramid, with `pyramidStages.test.js`. The pictures are those of `src/pyramid/PyramidPicture.jsx`.
 - `src/sheet/openSides.js` says which pictures open which hidden sides. `drawCube.js` finds the stickers that matter there, and `sheets.test.js` checks that no side is open for nothing.
 - `src/sheet/letterSheets.js` has the blindfolded sheets. The turns are those of `src/lessons/blindSolver.js`, the pairs those of `blindPairs.js`, and `letterSheets.test.js` solves cubes with nothing but what is on the sheets. `LetterPage.jsx` shows them.
 - `src/sheet/sheets.js` has all the sheets, and says which lessons of a list are on which page. The cases come from the [trainer](trainer.md), so a new case there only needs its lesson on a page. `CaseList.jsx` shows them.

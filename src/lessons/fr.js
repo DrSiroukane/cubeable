@@ -76,6 +76,7 @@ export const ui = {
     "À l'aveugle : les centres d'arête d'un 5x5",
     "À l'aveugle : le 5x5 entier",
     "Pyraminx : ta première résolution",
+    "Pyraminx : résoudre plus vite",
   ],
   language: "Langue",
   step: (number, total) => `Étape ${number} sur ${total}`,
@@ -597,6 +598,7 @@ export const trainer = {
     hugeLast: "Complète les dernières arêtes.",
     hugeYauSides: "Complète les centres sans séparer les arêtes blanches.",
     hugeYauRest: "Mets les dernières arêtes à leur place.",
+    pyraEdges: "Termine les trois dernières arêtes avec un seul algorithme.",
   },
   cases: {
     "fastYellowCross/line": "Ligne",
@@ -677,6 +679,11 @@ export const trainer = {
     "hugeYauRest/frontToLeft": "Celle de devant va à gauche",
     "hugeYauRest/opposite": "Côtés opposés",
     "hugeYauRest/neighbours": "Voisines",
+    "pyraEdges/roundRight": "Aucune bonne arête, l'avant comme le côté droit",
+    "pyraEdges/roundLeft": "Aucune bonne arête, l'avant comme le côté gauche",
+    "pyraEdges/mixedRight": "Deux bonnes arêtes, toutes les deux à droite",
+    "pyraEdges/mixedLeft": "Deux bonnes arêtes, toutes les deux à gauche",
+    "pyraEdges/flip": "Une bonne arête à gauche, une à droite",
   },
 };
 
@@ -1111,6 +1118,8 @@ export const timer = {
       "Maintenant, c'est le nombre de mouvements qui compte. Insérer les coins et les arêtes ensemble fait gagner le plus, et ensuite le dernier étage.",
     moreAlgorithms:
       "Tu es rapide. Chaque cas résolu avec un algorithme au lieu de deux fait gagner une seconde ou plus.",
+    lastThree:
+      "Maintenant, c'est le nombre de mouvements qui compte. Finir les trois dernières arêtes avec un seul algorithme au lieu de deux fait gagner le plus.",
     lookAhead:
       "Tu connais les mouvements. Cherche maintenant l'arête suivante pendant que tes mains tournent encore. Et avant de partir, prévois les pointes, les centres et la première arête.",
     bothLayers:
