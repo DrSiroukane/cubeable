@@ -509,6 +509,8 @@ export const app = {
     replay3: { title: "Solve this scramble" },
     replay4: { title: "Solve this scramble" },
     replay5: { title: "Solve this scramble" },
+    replaypyraminx: { title: "Solve this scramble" },
+    replayskewb: { title: "Solve this scramble" },
     cube3: {
       title: "3x3 cube",
       details: "Scramble it, turn it, and see how it is solved step by step",
@@ -902,13 +904,13 @@ export const own = {
 };
 
 const namePuzzle = (size) =>
-  size === "pyraminx" ? "Pyraminx" : `${size}x${size}`;
+  ({ pyraminx: "Pyraminx", skewb: "Skewb" })[size] ?? `${size}x${size}`;
 
 export const timer = {
   title: "Solve timer",
   titleOf: (size) => `${namePuzzle(size)} timer`,
   intro:
-    "Scramble your own cube or pyramid, solve it, and see how fast you are. It keeps your best time and averages.",
+    "Scramble your own cube, pyramid or Skewb, solve it, and see how fast you are. It keeps your best time and averages.",
   start: "Start the timer",
   summary: (count, best) =>
     `${count} ${count === 1 ? "solve" : "solves"} · Best: ${best}`,
@@ -1000,6 +1002,15 @@ export const timer = {
       centres: (moves) =>
         `Now the centres at the bottom. Turn their corners until their yellow is below: \`${moves}\`. Then go on with the edges.`,
     },
+    skewb: {
+      count: (count) =>
+        `The white side can be finished in ${count} ${count === 1 ? "turn" : "turns"}, with the right colours around it. Do you see how?`,
+      done: "The white side is already finished! So go on with the yellow corners.",
+      side: () =>
+        "These 5 pieces belong to it: the white centre and the four corners with white. One of these corners points at you and never moves, so the white side will be on top.",
+      turns: (moves) =>
+        `Hold your Skewb like for the scramble, and do \`${moves}\`. Then go on with the yellow corners.`,
+    },
     cross: {
       count: (count) =>
         `The white cross can be made in ${count} ${count === 1 ? "move" : "moves"}. Do you see how?`,
@@ -1026,6 +1037,20 @@ export const timer = {
       "Type or paste the scramble for a Pyraminx. Hold it with yellow at the bottom and green in front.",
     wrongMove: (part) =>
       `“${part}” is no move of the pyramid. Use the letters U, L, R and B, or small ones for the tips, with ' behind them to turn back.`,
+  },
+
+  // The same for the Skewb.
+  skewb: {
+    howToHold:
+      "Hold your Skewb with white on top and a corner pointing at you: green in front on the left, red on the right. Then do these moves, and compare it with the picture.",
+    picture:
+      "The scrambled Skewb, folded open with white on top and green in front",
+    replay:
+      "To follow with your own Skewb, scramble it the same way first, with white on top and green in front.",
+    useScramble:
+      "Type or paste the scramble for a Skewb. Hold it with white on top and green in front on the left.",
+    wrongMove: (part) =>
+      `“${part}” is no move of the Skewb. Use the letters R, L, U and B, with ' behind them to turn back.`,
   },
 
   // Before the solve, as at a competition.
@@ -1080,7 +1105,7 @@ export const timer = {
       tooOld: (count) =>
         `Left out: ${count} of the oldest ones. The timer keeps the last 5000 solves of each puzzle.`,
       other: (count) =>
-        `Left out: ${count} of other puzzles, or of another category such as one-handed. This timer is for the 2x2 to the 5x5 and the Pyraminx.`,
+        `Left out: ${count} of other puzzles, or of another category such as one-handed. This timer is for the 2x2 to the 5x5, the Pyraminx and the Skewb.`,
       see: "See your times",
     },
     challenge: {
@@ -1142,6 +1167,8 @@ export const timer = {
       "Now the number of moves counts. Finishing the last three edges with one algorithm instead of two saves the most.",
     lookAhead:
       "You know the moves. Now look for the next edge while your hands still turn. And before you start, plan the tips, the centres and the first edge.",
+    planWhiteSide:
+      "You know the moves. Now plan the whole white side before you start. And while you put in its last corner, look where the yellow ones are.",
     bothLayers:
       "Now each stage should be one algorithm. Turning the whole top yellow at once, and then finishing both layers together, saves the most.",
     bigStages:

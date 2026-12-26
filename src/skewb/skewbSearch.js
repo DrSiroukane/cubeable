@@ -12,7 +12,7 @@ const FACES = [..."UDFBRL"];
 const OPPOSITES = { U: "D", D: "U", F: "B", B: "F", R: "L", L: "R" };
 
 // Which sticker of which place: the faces of the place, with that of the sticker first.
-const getSpot = (face, faces) =>
+export const getSpot = (face, faces) =>
   face +
   faces
     .filter((one) => one !== face)
@@ -34,7 +34,7 @@ const NORMALS = {
 };
 
 // Where each sticker goes with a turn. One that the turn does not move is not there.
-const makeSpotsAfter = (move) => {
+export const makeSpotsAfter = (move) => {
   const { turnFace, coordsList } = parseMove(move);
   const isMoved = (faces) => {
     const place = [0, 1, 2].map((axis) =>
@@ -124,7 +124,12 @@ export const readSkewbPosition = (view) => {
     : corner * centres.numbers.size + centre;
 };
 
-const getNext = (position, turn) => {
+export const countPositions = () => {
+  const { corners, centres } = getTables();
+  return corners.numbers.size * centres.numbers.size;
+};
+
+export const getNext = (position, turn) => {
   const { corners, centres } = getTables();
   const numCentres = centres.numbers.size;
   const centre = position % numCentres;

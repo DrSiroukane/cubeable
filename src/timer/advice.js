@@ -5,6 +5,8 @@ import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
 } from "../pyramid/pyramidLessons.js";
+import { SKEWB_LEVEL } from "../skewb/skewbLessons.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 import { getAverage } from "./timerStats.js";
 
 export const SOLVES_NEEDED = 5;
@@ -41,6 +43,10 @@ const ADVICE = {
       levels: [PYRAMID_FAST_LEVEL, PYRAMID_LEVEL],
     },
     { id: "lookAhead", from: 0, levels: [PYRAMID_FAST_LEVEL] },
+  ],
+  [SKEWB]: [
+    { id: "knowTheMoves", from: 30_000, levels: [SKEWB_LEVEL] },
+    { id: "planWhiteSide", from: 0, levels: [SKEWB_LEVEL] },
   ],
 };
 

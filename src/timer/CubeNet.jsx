@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { timer } from "../lessons/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
+import { SKEWB } from "../skewb/skewbMoves";
 import PyramidNet from "./PyramidNet";
+import SkewbNet from "./SkewbNet";
 import { readFaces } from "./timerScramble";
 
 // Scrambles are made with white on top and green in front.
@@ -60,6 +62,8 @@ const SixFaces = ({ cubeSize, scramble, marked }) => {
 const CubeNet = ({ cubeSize, ...props }) =>
   cubeSize === PYRAMID ? (
     <PyramidNet {...props} />
+  ) : cubeSize === SKEWB ? (
+    <SkewbNet {...props} />
   ) : (
     <SixFaces cubeSize={cubeSize} {...props} />
   );

@@ -68,6 +68,7 @@ const SCREENS = [
     hasPlayer: true,
     isReplay: true,
   },
+  { id: `replay${SKEWB}`, cubeSize: SKEWB, hasPlayer: true, isReplay: true },
   ...SHEET_PUZZLES.map((puzzle) => ({
     id: `sheet${puzzle}`,
     puzzle,

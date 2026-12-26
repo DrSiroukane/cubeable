@@ -6,6 +6,11 @@ import { makeCube } from "../logic/moves3x3.js";
 import { findPyramidSpots } from "../pyramid/pyramidFacelets.js";
 import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
 import { solvePyramid } from "../pyramid/pyramidSolver.js";
+import { findSkewbSpots } from "../skewb/skewbFacelets.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
+import { findWhiteSide } from "../skewb/skewbSide.js";
+import { WHITE_SIDE } from "../skewb/skewbStages.js";
+import { makeTimedSkewb } from "./timerScramble.js";
 
 // A mix is made with white on top, and solved with white at the bottom. The cubes of the
 // app begin with white at the bottom.
@@ -84,8 +89,26 @@ const planPyramid = (scramble) => {
   };
 };
 
+// The corner that points at you has white on top and never moves, so the white side will
+// be on top. steps: which pieces belong to it, and then the turns.
+const planSkewb = (scramble) => {
+  const skewb = makeTimedSkewb(scramble);
+  const moves = findWhiteSide(viewStickers(skewb));
+  const marked = findSkewbSpots(skewb, WHITE_SIDE);
+  return {
+    kind: "skewb",
+    moves,
+    steps: ["side", "turns"].map((id) => ({ id, moves, marked })),
+  };
+};
+
 // The first stage of a big cube is no matter of a few moves, so it has no hint.
-const PLANS = { 2: planLayer, 3: planCross, [PYRAMID]: planPyramid };
+const PLANS = {
+  2: planLayer,
+  3: planCross,
+  [PYRAMID]: planPyramid,
+  [SKEWB]: planSkewb,
+};
 
 export const planStart = (cubeSize, scramble) =>
   PLANS[cubeSize]?.(scramble) ?? { kind: "big" };

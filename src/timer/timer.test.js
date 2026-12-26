@@ -19,6 +19,7 @@ import {
   makeCube as makePyramid,
   turnPyramid,
 } from "../pyramid/pyramidMoves.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 import { timer as texts } from "../lessons/en.js";
 import { STEPS, getCubeSize } from "../lessons/lessons.js";
 import { getAdvice } from "./advice.js";
@@ -53,6 +54,7 @@ import {
   canMix,
   makeTimerScramble,
   readFaces,
+  readTimedSkewb,
 } from "./timerScramble.js";
 import {
   getChange,
@@ -469,6 +471,22 @@ describe("hint for the start", () => {
     expect(planStart(PYRAMID, "b").steps.map(({ id }) => id)).toEqual(["tips"]);
   });
 
+  it("knows the shortest white side of a Skewb", () => {
+    expect(planStart(SKEWB, "")).toMatchObject({ kind: "skewb", moves: [] });
+    const { moves, steps } = planStart(SKEWB, "R U'");
+    // There is another way than back.
+    expect(moves).toEqual(["L'", "U"]);
+    expect(steps.map(({ id }) => id)).toEqual(["side", "turns"]);
+    expect(readTimedSkewb(`R U' ${moves.join(" ")}`).slice(20, 25)).toEqual(
+      Array(5).fill("D")
+    );
+    // The white centre and four corners, on the picture of the scrambled Skewb.
+    const { marked } = steps[0];
+    expect(marked).toHaveLength(13);
+    const colours = readTimedSkewb("R U'");
+    expect(marked.filter((spot) => colours[spot] === "D")).toHaveLength(5);
+  });
+
   it("only says where to begin on a big cube", () => {
     expect(planStart(5, "R")).toEqual({ kind: "big" });
   });
@@ -569,6 +587,8 @@ describe("what somebody types", () => {
     [PYRAMID, "R U\u2019Lb l'", "R U' L b l'"],
     [PYRAMID, "R2 u2' B'2", "R' u B"],
     [PYRAMID, "R F", null],
+    [SKEWB, "R U\u2019Lb'", null],
+    [SKEWB, "R U\u2019LB2 L2'", "R U' L B' L"],
   ])("is read as the turns of a %s: %s", (size, text, turns) => {
     expect(readTurns(text, size).turns ?? null).toBe(turns);
   });
@@ -614,6 +634,11 @@ describe("challenge", () => {
     expect(
       readLink(new URL(makeLink(PYRAMID, ofPyramid, page)).search)
     ).toMatchObject({ cubeSize: PYRAMID, scramble: "R' U L u b'" });
+    const ofSkewb = { ...solve, scramble: "R' U L B'" };
+    expect(
+      readLink(new URL(makeLink(SKEWB, ofSkewb, page)).search)
+    ).toMatchObject({ cubeSize: SKEWB, scramble: "R' U L B'" });
+    expect(readLink("?challenge=clock.2345.R")).toBeNull();
   });
 
   it.each([
@@ -653,7 +678,8 @@ describe("solves from another timer", () => {
     ["333", "One-handed", 30000, DATE + 3, "F", 0, ""],
     ["444", "Normal", 62800, DATE + 4, "Rw2 B Fw'", 0, ""],
     ["pyra", "Normal", 8000, DATE + 5, "R L' u", 0, ""],
-    ["clock", "Normal", 9000, DATE + 6, "", 0, ""]
+    ["clock", "Normal", 9000, DATE + 6, "", 0, ""],
+    ["skewb", "Normal", 7000, DATE + 7, "R L' U", 0, ""]
   );
   const SOLVES = [
     { time: 20_240, penalty: null, scramble: "B2 L2 U'", date: DATE },
@@ -682,6 +708,14 @@ describe("solves from another timer", () => {
               date: DATE + 5,
             },
           ],
+          [SKEWB]: [
+            {
+              time: 7000,
+              penalty: null,
+              scramble: "R L' U",
+              date: DATE + 7,
+            },
+          ],
         },
         numOther: 2,
       });
@@ -701,8 +735,8 @@ describe("solves from another timer", () => {
       3: [...solves[3], solves[3][0]],
     });
     expect(result).toEqual({
-      added: { 3: 3, 4: 1, [PYRAMID]: 1 },
-      numAdded: 5,
+      added: { 3: 3, 4: 1, [PYRAMID]: 1, [SKEWB]: 1 },
+      numAdded: 6,
       numKnown: 0,
       numTooOld: 0,
     });
@@ -713,7 +747,7 @@ describe("solves from another timer", () => {
     expect(bringSolves(solves)).toMatchObject({
       added: {},
       numAdded: 0,
-      numKnown: 5,
+      numKnown: 6,
     });
     expect(getTimerSolves()).toHaveLength(4);
     expect(getTimerSolves()[0].penalty).toBe(DNF);
@@ -797,6 +831,8 @@ describe("saved solves", () => {
     expect(canMix(4, "R Uw2 F'")).toBe(true);
     expect(canMix(PYRAMID, "R U' l")).toBe(true);
     expect(canMix(PYRAMID, "R F")).toBe(false);
+    expect(canMix(SKEWB, "R U' B")).toBe(true);
+    expect(canMix(SKEWB, "R F")).toBe(false);
   });
 
   it("can start again from zero, without losing the older ones", () => {

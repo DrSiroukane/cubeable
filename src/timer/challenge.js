@@ -1,7 +1,6 @@
 // A friend solves the same mix, and both see who was faster. Everything about it is in
 // the link, so nobody needs an account.
 import { createSavedState } from "../lessons/savedState.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { keepMix } from "./currentMix.js";
 import { readTurns } from "./readTurns.js";
 import { TIMER_SIZES } from "./timerScramble.js";
@@ -48,7 +47,7 @@ export const makeLink = (cubeSize, solve, page = window.location.href) => {
 export const readLink = (search) => {
   const text = new URLSearchParams(search).get(PARAMETER);
   const [puzzle, time, turns = ""] = (text ?? "").split(".");
-  const cubeSize = puzzle === PYRAMID ? PYRAMID : Number(puzzle);
+  const cubeSize = TIMER_SIZES.find((size) => String(size) === puzzle);
   const challenge = {
     cubeSize,
     scramble: readTurns(turns.replaceAll("-", "'"), cubeSize).turns,

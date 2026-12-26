@@ -1,5 +1,6 @@
 // Reads the turns of a mix that somebody typed or copied from anywhere.
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 
 const SUFFIX = "('2|2'|2|')?";
 const SMALL = new RegExp(`^([UDLRFB])${SUFFIX}`);
@@ -7,6 +8,8 @@ const SMALL = new RegExp(`^([UDLRFB])${SUFFIX}`);
 const BIG = new RegExp(`^([UDLRFB]w?|[udlrfb])${SUFFIX}`);
 // A small letter is only a tip here.
 const PYRAMID_TURN = new RegExp(`^([ULRBulrb])${SUFFIX}`);
+const SKEWB_TURN = new RegExp(`^([ULRB])${SUFFIX}`);
+const CORNER_TURNS = { [PYRAMID]: PYRAMID_TURN, [SKEWB]: SKEWB_TURN };
 
 // Phones have other signs in the place of '.
 const APOSTROPHES = /[\u2018\u2019\u2032\u0060\u00b4]/g;
@@ -19,8 +22,8 @@ const formatLayer = (layer) =>
 // Gives { turns } as the app writes them, or { wrong }, the part that is no turn of this
 // cube. Spaces may be missing.
 export const readTurns = (text, cubeSize) => {
-  const isPyramid = cubeSize === PYRAMID;
-  const pattern = isPyramid ? PYRAMID_TURN : cubeSize > 3 ? BIG : SMALL;
+  const hasCornerTurns = cubeSize in CORNER_TURNS;
+  const pattern = CORNER_TURNS[cubeSize] ?? (cubeSize > 3 ? BIG : SMALL);
   let rest = text.replace(APOSTROPHES, "'").replace(BETWEEN, "");
   const turns = [];
   while (rest) {
@@ -31,7 +34,7 @@ export const readTurns = (text, cubeSize) => {
     const [all, layer, suffix = ""] = match;
     const isTwice = suffix.includes("2");
     turns.push(
-      isPyramid
+      hasCornerTurns
         ? // Twice a third of a turn is the same as once back.
           layer + (isTwice ? (suffix === "2" ? "'" : "") : suffix)
         : formatLayer(layer) + (isTwice ? "2" : suffix)

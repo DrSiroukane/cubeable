@@ -32,7 +32,7 @@ export const SKEWB_CORNER_NAMES = [
 export const SKEWB_CENTRES = ["U", "D", ...SIDE_CENTRES];
 export const ALL_SKEWB_STICKERS = [...SKEWB_CORNER_NAMES, ...SKEWB_CENTRES];
 
-const WHITE_SIDE = ["D", ...WHITE_SKEWB_CORNERS];
+export const WHITE_SIDE = ["D", ...WHITE_SKEWB_CORNERS];
 const LAYER_AND_CORNERS = ["D", ...SKEWB_CORNER_NAMES];
 
 export const isRight = (view) => (name) =>

@@ -9,18 +9,22 @@ import {
 } from "./skewbSearch.js";
 
 const SOLVED = 0;
-const TURNS_FROM_SOLVED = 6;
+export const TURNS_FROM_SOLVED = 6;
 const TURNS_FROM_SCRAMBLED = 5;
 
 let fromSolved = null;
 
-const getFromSolved = () => {
+// Every position that is so near, as spread gives it.
+export const getFromSolved = () => {
   fromSolved ??= spread(SOLVED, TURNS_FROM_SOLVED).came;
   return fromSolved;
 };
 
 // Each letter has a turn and the same one backwards.
 const turnBack = (turn) => turn ^ 1;
+
+export const goBackToSolved = (position) =>
+  listTurns(getFromSolved(), position).reverse().map(turnBack);
 
 export const solveSkewbShortest = (skewb) => {
   const known = getFromSolved();
@@ -30,8 +34,7 @@ export const solveSkewbShortest = (skewb) => {
     (position) => known.has(position)
   );
   if (end === null) throw new Error("Cannot solve this Skewb");
-  const rest = listTurns(known, end).reverse().map(turnBack);
-  return [...listTurns(came, end), ...rest]
+  return [...listTurns(came, end), ...goBackToSolved(end)]
     .map((turn) => SKEWB_TURNS[turn])
     .join(" ");
 };

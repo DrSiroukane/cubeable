@@ -82,7 +82,7 @@ The Pyraminx has its own files in `src/pyramid/`, so that the code of the cubes 
 
 ## How the Skewb works
 
-The Skewb has its own files in `src/skewb/`, and the name `SKEWB` where a cube has its size. It has lessons, and it is on the Solve tab, also [with the colours of a real one](own-cube.md#a-skewb). It is not in the trainer, in the timer or on a cheat sheet yet.
+The Skewb has its own files in `src/skewb/`, and the name `SKEWB` where a cube has its size. It has lessons, and it is on the Solve tab, also [with the colours of a real one](own-cube.md#a-skewb). It is also in the [timer](timer.md). It is not in the trainer or on a cheat sheet yet.
 
 - `skewbMoves.js` has the 8 corners and the 6 centres, with the names and colours of those of a cube, and the moves. The letters are those of competitions: `R`, `L`, `U` and `B` turn half of the Skewb around a corner, and the corner that points at you never moves. `x`, `y` and `z` turn the whole. A corner turn only has `'` behind it, but `z2` is there, as the method needs it. A 2×2 view can also have 14 pieces, so `markAsSkewb` puts a sign on the views of a Skewb.
 - `skewbShape.js` is what `three-app.js` asks when it shows one, like `pyramidShape.js`. `roundPiece.js` gives the pieces the same round edges and spaces as those of a cube.

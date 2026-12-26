@@ -37,6 +37,7 @@ import {
 } from "./challenge";
 import { getMix, keepMix } from "./currentMix";
 import { getInspectionPenalty } from "./inspection";
+import { getPuzzleWords } from "./puzzleWords";
 import { createSolveTimer } from "./solveTimer";
 import { markPracticeDay } from "../home/practiceDays";
 import { makeTimerScramble } from "./timerScramble";
@@ -246,7 +247,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
             />
           )}
           <Typography variant="body2" color="text.secondary">
-            {cubeSize === PYRAMID ? texts.pyramid.howToHold : texts.howToHold}
+            {getPuzzleWords(cubeSize)?.howToHold ?? texts.howToHold}
           </Typography>
           <Typography
             aria-label={texts.scramble}

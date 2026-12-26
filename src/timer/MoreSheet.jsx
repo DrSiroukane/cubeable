@@ -16,10 +16,10 @@ import {
   Typography,
 } from "@mui/material";
 import { timer } from "../lessons/words";
-import { PYRAMID } from "../pyramid/pyramidMoves";
 import BringForm from "./BringForm";
 import CubeNet from "./CubeNet";
 import TimerSheet from "./TimerSheet";
+import { getPuzzleWords } from "./puzzleWords";
 import { readTime, readTurns } from "./readTurns";
 import {
   chooseInspection,
@@ -40,9 +40,8 @@ const SubmitButton = (props) => (
 );
 
 const describeWrong = (part, cubeSize) =>
-  cubeSize === PYRAMID
-    ? timer.pyramid.wrongMove(part)
-    : timer.extras.mix.wrong(part, cubeSize > 3);
+  getPuzzleWords(cubeSize)?.wrongMove(part) ??
+  timer.extras.mix.wrong(part, cubeSize > 3);
 
 const MixForm = ({ cubeSize, onUse }) => {
   const words = timer.extras.mix;
@@ -56,9 +55,7 @@ const MixForm = ({ cubeSize, onUse }) => {
       }}
     >
       <Typography variant="body2">
-        {cubeSize === PYRAMID
-          ? timer.pyramid.useScramble
-          : words.help(cubeSize)}
+        {getPuzzleWords(cubeSize)?.useScramble ?? words.help(cubeSize)}
       </Typography>
       <TextField
         autoFocus

@@ -519,6 +519,8 @@ export const app = {
     replay3: { title: "Résoudre ce mélange" },
     replay4: { title: "Résoudre ce mélange" },
     replay5: { title: "Résoudre ce mélange" },
+    replaypyraminx: { title: "Résoudre ce mélange" },
+    replayskewb: { title: "Résoudre ce mélange" },
     cube3: {
       title: "Cube 3x3",
       details:
@@ -915,13 +917,13 @@ export const own = {
 };
 
 const namePuzzle = (size) =>
-  size === "pyraminx" ? "Pyraminx" : `${size}x${size}`;
+  ({ pyraminx: "Pyraminx", skewb: "Skewb" })[size] ?? `${size}x${size}`;
 
 export const timer = {
   title: "Chronomètre",
   titleOf: (size) => `Chronomètre ${namePuzzle(size)}`,
   intro:
-    "Mélange ton propre cube ou ta pyramide, et mesure le temps qu'il te faut pour la résolution. Ton record et tes moyennes sont gardés.",
+    "Mélange ton propre cube, ta pyramide ou ton Skewb, et mesure le temps qu'il te faut pour la résolution. Ton record et tes moyennes sont gardés.",
   start: "Lancer le chronomètre",
   summary: (count, best) =>
     `${plural(count, "résolution", "résolutions")} · Record : ${best}`,
@@ -1009,6 +1011,15 @@ export const timer = {
       centres: (moves) =>
         `Maintenant les centres du bas. Tourne leurs coins jusqu'à ce que leur jaune soit en bas : \`${moves}\`. Continue ensuite avec les arêtes.`,
     },
+    skewb: {
+      count: (count) =>
+        `La face blanche peut être finie en ${plural(count, "mouvement", "mouvements")}, avec les bonnes couleurs autour. Tu vois comment ?`,
+      done: "La face blanche est déjà finie ! Continue donc avec les coins jaunes.",
+      side: () =>
+        "Ces 5 pièces en font partie : le centre blanc et les quatre coins avec du blanc. Un de ces coins pointe vers toi et ne bouge jamais : la face blanche sera donc en haut.",
+      turns: (moves) =>
+        `Tiens ton Skewb comme pour le mélange, et fais \`${moves}\`. Continue ensuite avec les coins jaunes.`,
+    },
     cross: {
       count: (count) =>
         `La croix blanche peut se faire en ${plural(count, "mouvement", "mouvements")}. Tu vois comment ?`,
@@ -1034,6 +1045,18 @@ export const timer = {
       "Écris ou colle le mélange pour un Pyraminx. Tiens-le avec le jaune en bas et le vert devant.",
     wrongMove: (part) =>
       `« ${part} » n'est pas un mouvement de la pyramide. Utilise les lettres U, L, R et B, ou les petites pour les pointes, suivies de ' pour tourner dans l'autre sens.`,
+  },
+
+  skewb: {
+    howToHold:
+      "Tiens ton Skewb avec le blanc en haut et un coin pointé vers toi : le vert devant à gauche, le rouge à droite. Fais ces mouvements, puis compare avec l'image.",
+    picture: "Le Skewb mélangé, déplié avec le blanc en haut et le vert devant",
+    replay:
+      "Pour suivre avec ton propre Skewb, mélange-le d'abord de la même façon, avec le blanc en haut et le vert devant.",
+    useScramble:
+      "Écris ou colle le mélange pour un Skewb. Tiens-le avec le blanc en haut et le vert devant à gauche.",
+    wrongMove: (part) =>
+      `« ${part} » n'est pas un mouvement du Skewb. Utilise les lettres R, L, U et B, suivies de ' pour tourner dans l'autre sens.`,
   },
 
   inspection: {
@@ -1086,7 +1109,7 @@ export const timer = {
       tooOld: (count) =>
         `Laissées de côté : ${count} parmi les plus anciennes. Le chronomètre garde les 5000 dernières résolutions de chaque puzzle.`,
       other: (count) =>
-        `Laissées de côté : ${count} d'autres puzzles, ou d'une autre catégorie comme « à une main ». Ce chronomètre est fait pour les cubes du 2x2 au 5x5 et pour le Pyraminx.`,
+        `Laissées de côté : ${count} d'autres puzzles, ou d'une autre catégorie comme « à une main ». Ce chronomètre est fait pour les cubes du 2x2 au 5x5, le Pyraminx et le Skewb.`,
       see: "Voir tes temps",
     },
     challenge: {
@@ -1147,6 +1170,8 @@ export const timer = {
       "Maintenant, c'est le nombre de mouvements qui compte. Finir les trois dernières arêtes avec un seul algorithme au lieu de deux fait gagner le plus.",
     lookAhead:
       "Tu connais les mouvements. Cherche maintenant l'arête suivante pendant que tes mains tournent encore. Et avant de partir, prévois les pointes, les centres et la première arête.",
+    planWhiteSide:
+      "Tu connais les mouvements. Prévois maintenant toute la face blanche avant de partir. Et pendant que tu places son dernier coin, regarde où sont les coins jaunes.",
     bothLayers:
       "Maintenant, chaque étape devrait être un seul algorithme. Rendre tout le haut jaune d'un coup, puis finir les deux étages ensemble, fait gagner le plus.",
     bigStages:

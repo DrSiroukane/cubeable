@@ -4934,6 +4934,64 @@ describe("solve timer", () => {
     expect(getScramble()).toBe("R U' l");
   }, 60_000);
 
+  it("times a Skewb too, with a hint and the way to solve it", async () => {
+    openApp();
+    openTab("Practise");
+    fireEvent.click(screen.getByRole("button", { name: "Skewb" }));
+    fireEvent.click(screen.getByText("Start the timer"));
+    await screen.findByLabelText(/^The scrambled Skewb/, {}, waitLong);
+    expect(screen.getByText("Skewb timer")).toBeInTheDocument();
+    expect(screen.getByText(/^Hold your Skewb with white/)).toBeVisible();
+    expect(getScramble()).toMatch(/^([ULRB]'? ){10}[ULRB]'?$/);
+
+    openMore("Use another scramble");
+    const field = screen.getByLabelText("The scramble");
+    fireEvent.change(field, { target: { value: "R F" } });
+    expect(screen.getByText(/“F” is no move of the Skewb/)).toBeVisible();
+    fireEvent.change(field, { target: { value: "R U'" } });
+    fireEvent.click(screen.getByRole("button", { name: "Use this scramble" }));
+    await waitFor(() => expect(getScramble()).toBe("R U'"));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.click(screen.getByText("Hint"));
+    const getHints = () => screen.getByRole("dialog").textContent;
+    expect(getHints()).toMatch(/can be finished in 2 turns/);
+    fireEvent.click(screen.getByText("Next hint"));
+    expect(getHints()).toMatch(
+      /These 5 pieces.*so the white side will be on top/
+    );
+    fireEvent.click(screen.getByText("Next hint"));
+    expect(getHints()).toMatch(/Hold your Skewb like for the scramble.*L' U/);
+    expect(screen.queryByText("Next hint")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Show me the whole solution"));
+    await screen.findByText(/^To follow with your own Skewb/, {}, waitLong);
+    expect(screen.getByText("Solve this scramble")).toBeInTheDocument();
+    expect(countPieces()).toBe(14);
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    await screen.findByRole("timer");
+    expect(getScramble()).toBe("R U'");
+  }, 60_000);
+
+  it("knows how to get faster with a Skewb", async () => {
+    const solve = { time: 9000, penalty: null };
+    window.localStorage.setItem(
+      "rubiks-cube-timer",
+      JSON.stringify({
+        cubeSize: "skewb",
+        solves: { skewb: Array(5).fill(solve) },
+      })
+    );
+    openApp();
+    openTab("Practise");
+    expect(screen.getByText(/Now plan the whole white side/)).toBeVisible();
+    fireEvent.click(screen.getByText("Next: Meet the Skewb"));
+    await screen.findByLabelText("Back to the menu");
+    expect(
+      screen.getByLabelText("Lesson").selectedOptions[0]
+    ).toHaveTextContent("Meet the Skewb");
+  });
+
   it("knows how to get faster with a pyramid", () => {
     window.localStorage.setItem(
       "rubiks-cube-timer",

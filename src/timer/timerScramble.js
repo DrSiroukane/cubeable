@@ -10,6 +10,9 @@ import { makeRandomScramble } from "../logic/solver";
 import { solveMiniShortest } from "../lessons/miniShortest";
 import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves";
 import { makePyramidScramble } from "../pyramid/pyramidScramble";
+import { readSkewbStickers } from "../skewb/skewbFacelets";
+import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves";
+import { makeSkewbScramble } from "../skewb/skewbScramble";
 
 const NUM_TURNS = 25;
 
@@ -66,10 +69,11 @@ const MAKERS = {
   4: () => makeRandomTurns(BIG_LAYERS, 40),
   5: () => makeRandomTurns(HUGE_LAYERS, 60),
   [PYRAMID]: () => makePyramidScramble(),
+  [SKEWB]: () => makeSkewbScramble(),
 };
 
-// The sizes of the cubes, and the pyramid.
-export const TIMER_SIZES = [2, 3, 4, 5, PYRAMID];
+// The sizes of the cubes, the pyramid and the Skewb.
+export const TIMER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB];
 
 export const makeTimerScramble = async (cubeSize) => MAKERS[cubeSize]();
 
@@ -78,12 +82,20 @@ export const canMix = (cubeSize, scramble) => {
   if (!scramble) return false;
   try {
     if (cubeSize === PYRAMID) makePyramid(scramble);
+    else if (cubeSize === SKEWB) makeSkewb(scramble);
     else readFaces(cubeSize, scramble);
     return true;
   } catch {
     return false;
   }
 };
+
+// The Skewbs of the app begin with yellow on top, and a scramble with white on top.
+export const makeTimedSkewb = (scramble) => makeSkewb(`z2 ${scramble}`);
+
+// The colours of its stickers, in the order of skewbFacelets.js.
+export const readTimedSkewb = (scramble) =>
+  readSkewbStickers(makeTimedSkewb(scramble));
 
 const FACES = "URFDLB";
 

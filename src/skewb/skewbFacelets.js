@@ -216,6 +216,16 @@ export const readSkewbStickers = (skewb) => {
   return stickers;
 };
 
+// Where the stickers of these pieces are.
+export const findSkewbSpots = (skewb, names) => {
+  const view = viewStickers(skewb);
+  return names.flatMap((name) => {
+    const faces = Object.values(view[name]);
+    const { spots } = PLACES.get(getKey(faces));
+    return faces.map((face) => spots[face]);
+  });
+};
+
 // Where each sticker of a side comes from if the side is turned clockwise once.
 const TURNED_PLACES = [3, 0, 2, 4, 1];
 const TIMES = [0, 1, 2, 3];

@@ -26,6 +26,7 @@ import { useWakeLock } from "./useWakeLock";
 import { useHasMouse } from "./wide";
 import RealCubeCheck from "./own/RealCubeCheck";
 import { getOwnWords } from "./own/ownWords";
+import { getPuzzleWords } from "./timer/puzzleWords";
 import { useRealCube } from "./own/useRealCube";
 import { SKEWB } from "./skewb/skewbMoves";
 
@@ -121,7 +122,7 @@ const MovePlayer = ({
         )}
         {isReplay && hasSolution && playerState.position === 0 && (
           <Typography variant="body2" sx={{ textAlign: "center" }}>
-            {isPyramid ? timer.pyramid.replay : timer.times.replay}
+            {getPuzzleWords(cubeSize)?.replay ?? timer.times.replay}
           </Typography>
         )}
         {playerState.solutionParts.length > 0 && (
