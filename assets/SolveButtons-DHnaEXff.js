@@ -1,4 +1,4 @@
-import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn as l,Wr as u,Xn as ee,Yi as d,Zn as f,an as p,da as m,fa as h,fi as g,in as _,k as v,mn as y,ni as b,on as x,rn as S,sn as C,ti as w,tn as T,tr as E,zr as D}from"./index-C00vUCic.js";import{r as O,t as k}from"./triangles-1PCoucd9.js";var A=a(r(),1),j=m(),M=h.div`
+import{$r as e,I as t,Jr as n,Mn as r,Vr as i,Yr as a,Ys as o,Zs as s,ar as c,ba as l,cn as u,di as d,dn as f,f as p,fn as m,fs as h,ia as g,m as _,mn as ee,or as v,pn as y,q as b,qr as x,sr as S,tr as C,ui as w,un as T,ur as E,xa as D,xi as O,xn as k}from"./index-Bcf0EO7B.js";var A=s(o(),1),j=l(),M=D.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -21,12 +21,12 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     visibility: hidden;
   }
 
-  ${D} {
+  ${n} {
     padding: 1.25rem 1.5rem;
     gap: 1rem;
   }
 
-  ${c} {
+  ${x} {
     max-width: 90rem;
     padding: 1.5rem 2rem;
     gap: 1.5rem 2.5rem;
@@ -38,7 +38,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
       / minmax(0, 1fr) min(27rem, 40vw);
   }
 
-  ${v} {
+  ${t} {
     max-width: none;
     gap: 0.25rem 1rem;
     grid-template:
@@ -47,15 +47,15 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
       "buttons buttons buttons" auto
       / minmax(0, 7fr) minmax(0, 5fr) minmax(0, 10fr);
   }
-`,N=`"Roboto Mono", Menlo, Consolas, monospace`,P=h.div`
+`,N=`"Roboto Mono", Menlo, Consolas, monospace`,P=D.div`
   grid-area: scramble;
   text-align: center;
 
-  ${v} {
+  ${t} {
     min-height: 0;
     overflow-y: auto;
   }
-`,F=h.div`
+`,F=D.div`
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.5rem;
@@ -73,7 +73,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
   .MuiButton-root {
     margin-inline-start: -0.5rem;
   }
-`,I=h.div`
+`,I=D.div`
   grid-area: picture;
   position: relative;
   height: clamp(5.5rem, 17vh, 11rem);
@@ -85,7 +85,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     inset-inline-end: 0;
   }
 
-  ${c} {
+  ${x} {
     height: clamp(8rem, 26vh, 16rem);
   }
 
@@ -95,10 +95,10 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     height: 100%;
   }
 
-  ${v} {
+  ${t} {
     align-self: center;
   }
-`,L=h.div`
+`,L=D.div`
   grid-area: pad;
   min-width: 0;
   display: flex;
@@ -120,13 +120,13 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     font-variant-numeric: tabular-nums;
   }
 
-  ${c} {
+  ${x} {
     [role="timer"] {
       font-size: clamp(5rem, 13vw, 14rem);
     }
   }
 
-  ${t} {
+  ${b} {
     [data-keyboard] {
       display: none;
     }
@@ -147,7 +147,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
       visibility: visible;
     }
   }
-`,R=h.table`
+`,te=D.table`
   grid-area: results;
   position: relative;
   width: 100%;
@@ -198,10 +198,10 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     }
   }
 
-  ${v} {
+  ${t} {
     font-size: 0.85rem;
   }
-`,te=h.div`
+`,R=D.div`
   grid-area: buttons;
 
   /* The way out of the inspection. On the screen even where the page scrolls. */
@@ -213,7 +213,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     margin: auto;
     width: fit-content;
   }
-`,z={U:`#ffff00`,F:`#009a00`,L:`#e00000`,B:`#0050ff`},B=.15,V=1.5,H={F:[[0,0],[-V,k],[V,k]],R:[[B,0],[V+B,k],[3+B,0]],L:[[-.15,0],[-3-B,0],[-V-B,k]],D:[[0,2*k+B],[-V,k+B],[V,k+B]]},U=Object.fromEntries(Object.entries(H).map(([e,t])=>[e,O(t,.86)])),W=2*(3+B),G=`${-W/2} -0.05 ${W} ${2*k+B+.1}`,K=i.flatMap(f),q=({scramble:t,marked:n})=>{let r=A.useMemo(()=>E(e(t),l()),[t]);return j.jsx(`svg`,{viewBox:G,role:`img`,"aria-label":o.pyramid.picture,children:K.map(e=>j.jsx(`polygon`,{points:U[s(e)][ee(e)].points,fill:z[r[e]],stroke:`var(--sticker-line)`,strokeWidth:.05,strokeLinejoin:`round`,opacity:!n||n.includes(e)?1:.25},e))})},J={U:`#ffffff`,R:`#e00000`,F:`#009a00`,D:`#ffff00`,L:`#ff8c00`,B:`#0050ff`},Y=[[3,0],[6,3],[3,3],[3,6],[0,3],[9,3]],X=({cubeSize:e,scramble:t,marked:n})=>{let r=A.useMemo(()=>y(e,t),[e,t]),i=3/e;return j.jsx(`svg`,{viewBox:`-0.1 -0.1 12.4 9.3`,role:`img`,"aria-label":o.picture,children:r.flatMap((t,r)=>{let[a,o]=Y[r];return t.map((t,s)=>j.jsx(`rect`,{x:a*1.0266666666666666+s%e*i,y:o*1.0266666666666666+Math.floor(s/e)*i,width:.9*i,height:.9*i,rx:.1,stroke:`var(--sticker-line)`,strokeWidth:.06,fill:J[t],opacity:!n||n.includes(`${r} ${s}`)?1:.25},`${r} ${s}`))})})},Z=({cubeSize:e,...t})=>e===`pyraminx`?j.jsx(q,{...t}):j.jsx(X,{cubeSize:e,...t}),Q=h.div`
+`,z={U:`#ffff00`,F:`#009a00`,L:`#e00000`,B:`#0050ff`},B=.15,V=1.5,H={F:[[0,0],[-V,p],[V,p]],R:[[B,0],[V+B,p],[3+B,0]],L:[[-.15,0],[-3-B,0],[-V-B,p]],D:[[0,2*p+B],[-V,p+B],[V,p+B]]},U=Object.fromEntries(Object.entries(H).map(([e,t])=>[e,_(t,.86)])),W=2*(3+B),G=`${-W/2} -0.05 ${W} ${2*p+B+.1}`,K=C.flatMap(v),q=({scramble:e,marked:t})=>{let n=A.useMemo(()=>E(h(e),r()),[e]);return j.jsx(`svg`,{viewBox:G,role:`img`,"aria-label":i.pyramid.picture,children:K.map(e=>j.jsx(`polygon`,{points:U[S(e)][c(e)].points,fill:z[n[e]],stroke:`var(--sticker-line)`,strokeWidth:.05,strokeLinejoin:`round`,opacity:!t||t.includes(e)?1:.25},e))})},J={U:`#ffffff`,R:`#e00000`,F:`#009a00`,D:`#ffff00`,L:`#ff8c00`,B:`#0050ff`},Y=[[3,0],[6,3],[3,3],[3,6],[0,3],[9,3]],X=({cubeSize:e,scramble:t,marked:n})=>{let r=A.useMemo(()=>k(e,t),[e,t]),a=3/e;return j.jsx(`svg`,{viewBox:`-0.1 -0.1 12.4 9.3`,role:`img`,"aria-label":i.picture,children:r.flatMap((t,r)=>{let[i,o]=Y[r];return t.map((t,s)=>j.jsx(`rect`,{x:i*1.0266666666666666+s%e*a,y:o*1.0266666666666666+Math.floor(s/e)*a,width:.9*a,height:.9*a,rx:.1,stroke:`var(--sticker-line)`,strokeWidth:.06,fill:J[t],opacity:!n||n.includes(`${r} ${s}`)?1:.25},`${r} ${s}`))})})},Z=({cubeSize:e,...t})=>e===`pyraminx`?j.jsx(q,{...t}):j.jsx(X,{cubeSize:e,...t}),Q=D.div`
   grid-area: cube;
   min-height: 0;
   overflow-y: auto;
@@ -231,13 +231,13 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
       / minmax(0, 1fr);
   }
 
-  ${n} {
+  ${a} {
     > div {
       padding: 1.25rem 1.5rem 6rem;
     }
   }
 
-  ${c} {
+  ${x} {
     > div {
       max-width: 76rem;
       padding-inline: 2rem;
@@ -248,7 +248,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
         / min(24rem, 36vw) minmax(0, 1fr);
     }
   }
-`,ne=h.div`
+`,ne=D.div`
   grid-area: summary;
   display: flex;
   flex-direction: column;
@@ -259,11 +259,11 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     margin-inline-start: -0.5rem;
   }
 
-  ${c} {
+  ${x} {
     position: sticky;
     top: 1.25rem;
   }
-`,re=h.div`
+`,re=D.div`
   grid-area: list;
   display: grid;
   gap: 1.25rem;
@@ -291,7 +291,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
     gap: 0.5rem;
   }
-`,ie=h.button`
+`,ie=D.button`
   box-sizing: border-box;
   width: 100%;
   min-height: 2.75rem;
@@ -317,7 +317,7 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     outline: 3px solid var(--good);
     outline-offset: 2px;
   }
-`,ae=h.div`
+`,ae=D.div`
   padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
   display: grid;
   gap: 0.75rem;
@@ -358,11 +358,11 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     height: 100%;
   }
 
-  ${n} {
+  ${a} {
     padding: 1.25rem 1.5rem 2rem;
     gap: 1rem;
   }
-`,oe=h.section`
+`,oe=D.section`
   max-width: 32rem;
 
   svg {
@@ -431,4 +431,4 @@ import{$o as e,B as t,Br as n,Fs as r,Kn as i,Ls as a,Mr as o,Qn as s,Rr as c,Sn
     background: var(--chart-record);
     opacity: 1;
   }
-`,$=({label:e,isOpen:t,onClose:n,children:r})=>{let i=u();return j.jsx(b,{anchor:i?`right`:`bottom`,open:t,onClose:n,slotProps:{paper:{role:`dialog`,"aria-label":e,sx:i?{width:`26rem`}:{maxWidth:`40rem`,mx:`auto`,borderRadius:`1.5rem 1.5rem 0 0`}}},children:t&&j.jsx(ae,{children:r})})},se=[5,12],ce=({solves:e,hasOlder:t=!1,onOpen:n})=>{let r=A.useMemo(()=>[{title:o.time,last:e.length>0?_(e.at(-1)):S(null),best:S(x(e))},...se.map(t=>({title:o.averageOf(t),last:S(p(e,t)),best:S(C(e,t))}))],[e]);return j.jsxs(R,{children:[j.jsx(`thead`,{children:j.jsxs(`tr`,{children:[j.jsx(`th`,{scope:`col`,style:{textAlign:`start`},children:n&&(e.length>0||t)?j.jsxs(w,{component:`button`,type:`button`,onClick:n,children:[e.length>0?o.times.open(e.length):o.times.title,j.jsx(d,{fontSize:`small`,sx:{'[dir="rtl"] &':{transform:`scaleX(-1)`}}})]}):o.solves(e.length)}),j.jsx(`th`,{scope:`col`,children:o.last}),j.jsx(`th`,{scope:`col`,children:o.best})]})}),j.jsx(`tbody`,{children:r.map(({title:e,last:t,best:n})=>j.jsxs(`tr`,{children:[j.jsx(`th`,{scope:`row`,children:e}),j.jsx(`td`,{dir:`ltr`,children:t}),j.jsx(`td`,{dir:`ltr`,children:n})]},e))})]})},le=({solve:e,label:t,onDelete:n})=>{let r=(t,n)=>j.jsx(g,{variant:e.penalty===t?`contained`:`text`,"aria-pressed":e.penalty===t,onClick:()=>T(e,t),children:n});return j.jsxs(`div`,{role:`group`,"aria-label":t,children:[r(`+2`,o.plusTwo),r(`DNF`,o.notSolved),j.jsx(g,{color:`error`,onClick:n,children:o.delete})]})};export{re as a,Q as c,te as d,F as f,M as g,P as h,oe as i,Z as l,I as m,ce as n,ne as o,L as p,$ as r,ie as s,le as t,N as u};
+`,$=({label:t,isOpen:n,onClose:r,children:i})=>{let a=e();return j.jsx(d,{anchor:a?`right`:`bottom`,open:n,onClose:r,slotProps:{paper:{role:`dialog`,"aria-label":t,sx:a?{width:`26rem`}:{maxWidth:`40rem`,mx:`auto`,borderRadius:`1.5rem 1.5rem 0 0`}}},children:n&&j.jsx(ae,{children:i})})},se=[5,12],ce=({solves:e,hasOlder:t=!1,onOpen:n})=>{let r=A.useMemo(()=>[{title:i.time,last:e.length>0?f(e.at(-1)):T(null),best:T(y(e))},...se.map(t=>({title:i.averageOf(t),last:T(m(e,t)),best:T(ee(e,t))}))],[e]);return j.jsxs(te,{children:[j.jsx(`thead`,{children:j.jsxs(`tr`,{children:[j.jsx(`th`,{scope:`col`,style:{textAlign:`start`},children:n&&(e.length>0||t)?j.jsxs(w,{component:`button`,type:`button`,onClick:n,children:[e.length>0?i.times.open(e.length):i.times.title,j.jsx(g,{fontSize:`small`,sx:{'[dir="rtl"] &':{transform:`scaleX(-1)`}}})]}):i.solves(e.length)}),j.jsx(`th`,{scope:`col`,children:i.last}),j.jsx(`th`,{scope:`col`,children:i.best})]})}),j.jsx(`tbody`,{children:r.map(({title:e,last:t,best:n})=>j.jsxs(`tr`,{children:[j.jsx(`th`,{scope:`row`,children:e}),j.jsx(`td`,{dir:`ltr`,children:t}),j.jsx(`td`,{dir:`ltr`,children:n})]},e))})]})},le=({solve:e,label:t,onDelete:n})=>{let r=(t,n)=>j.jsx(O,{variant:e.penalty===t?`contained`:`text`,"aria-pressed":e.penalty===t,onClick:()=>u(e,t),children:n});return j.jsxs(`div`,{role:`group`,"aria-label":t,children:[r(`+2`,i.plusTwo),r(`DNF`,i.notSolved),j.jsx(O,{color:`error`,onClick:n,children:i.delete})]})};export{re as a,Q as c,R as d,F as f,M as g,P as h,oe as i,Z as l,I as m,ce as n,ne as o,L as p,$ as r,ie as s,le as t,N as u};
