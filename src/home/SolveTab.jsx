@@ -1,30 +1,23 @@
 import { Card, CardActionArea, Typography } from "@mui/material";
+import { NORMAL_PUZZLES } from "../lessons/lessons";
 import { app } from "../lessons/words";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { SKEWB } from "../skewb/skewbMoves";
-import { SQUARE1 } from "../square1/square1Moves";
 import { StyledPuzzleHeader, StyledTiles } from "./Home.styles";
 import PuzzleIcon from "./PuzzleIcon";
 
-const ICON_SIZES = {
-  own: 3,
-  cube3: 3,
-  cube2: 2,
-  [`cube${PYRAMID}`]: PYRAMID,
-  [`cube${SKEWB}`]: SKEWB,
-  [`cube${SQUARE1}`]: SQUARE1,
-  cube4: 4,
-  cube5: 5,
-  example: 3,
-};
+// The screens of this tab, and the picture of each.
+const TILES = [
+  { id: "own", puzzle: 3 },
+  ...NORMAL_PUZZLES.map((puzzle) => ({ id: `cube${puzzle}`, puzzle })),
+  { id: "example", puzzle: 3 },
+];
 
 const SolveTab = ({ onOpenScreen }) => (
   <StyledTiles>
-    {Object.entries(ICON_SIZES).map(([id, size]) => (
+    {TILES.map(({ id, puzzle }) => (
       <Card key={id}>
         <CardActionArea onClick={() => onOpenScreen(id)}>
           <StyledPuzzleHeader>
-            <PuzzleIcon puzzle={size} />
+            <PuzzleIcon puzzle={puzzle} />
             <div>
               <Typography variant="h6" component="h2">
                 {app.screens[id].title}

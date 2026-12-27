@@ -150,10 +150,12 @@ export const ui = {
   },
   // When an exercise was solved with the light on.
   // Opens "My own cube".
-  lostWithRealCube: "Lost with your real cube?",
-  lostWithRealPyramid: "Lost with your real pyramid?",
-  lostWithRealSkewb: "Lost with your real Skewb?",
-  lostWithRealSquare1: "Lost with your real Square-1?",
+  lostWithReal: {
+    cube: "Lost with your real cube?",
+    pyramid: "Lost with your real pyramid?",
+    skewb: "Lost with your real Skewb?",
+    square1: "Lost with your real Square-1?",
+  },
   withoutHint: "Well done! Now try another one without the light.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -251,34 +253,36 @@ export const ui = {
       `The next move is ${notation}. To go another way, swipe or drag with the mouse.`,
   },
   turn: (notation) => `Turn ${notation}`,
-  square1Layers: {
-    U: "Upper layer",
-    D: "Lower layer",
-    "/": "Right half, turned over",
-  },
   bothLayers:
     "The upper layer from above, the middle from the front, and the lower layer from below",
   // The corners around which half of a Skewb turns, and the whole of it.
-  skewbLayers: {
-    U: "Corner on top at the back",
-    L: "Corner below on the left",
-    R: "Corner below on the right",
-    B: "Corner below at the back",
-    x: "Whole Skewb, backwards",
-    y: "Whole Skewb, on the table",
-    z: "Whole Skewb, like a wheel",
-  },
   // The corners of a pyramid, and their tips.
-  pyramidLayers: {
-    U: "Top corner",
-    L: "Left corner",
-    R: "Right corner",
-    B: "Corner at the back",
-    u: "Top tip",
-    l: "Left tip",
-    r: "Right tip",
-    b: "Tip at the back",
-    y: "Whole pyramid, like U",
+  otherLayers: {
+    pyramid: {
+      U: "Top corner",
+      L: "Left corner",
+      R: "Right corner",
+      B: "Corner at the back",
+      u: "Top tip",
+      l: "Left tip",
+      r: "Right tip",
+      b: "Tip at the back",
+      y: "Whole pyramid, like U",
+    },
+    skewb: {
+      U: "Corner on top at the back",
+      L: "Corner below on the left",
+      R: "Corner below on the right",
+      B: "Corner below at the back",
+      x: "Whole Skewb, backwards",
+      y: "Whole Skewb, on the table",
+      z: "Whole Skewb, like a wheel",
+    },
+    square1: {
+      U: "Upper layer",
+      D: "Lower layer",
+      "/": "Right half, turned over",
+    },
   },
   layers: {
     U: "Top face",
@@ -316,7 +320,7 @@ export const ui = {
   whichCube: "Which cube",
   cubeSize: (size) => `${size}x${size}`,
   // Below the pictures to choose from, where there is little room.
-  shortNames: { pyraminx: "Pyra", skewb: "Skewb", square1: "Sq-1" },
+  shortNames: { pyramid: "Pyra", skewb: "Skewb", square1: "Sq-1" },
   methods: {
     beginner: "Beginner",
     fast: "Faster",

@@ -1,6 +1,7 @@
 // The lessons for a Skewb: the first way, and a faster one. The words are in enSkewb.js, under the same ids. What a step can
 // have is explained in lessons.js.
-import { invertAlgorithm } from "./skewbMoves.js";
+import { getOther } from "../puzzles/puzzles.js";
+import { SKEWB, invertAlgorithm } from "./skewbMoves.js";
 import {
   ALL_SKEWB_STICKERS,
   CENTRE_END,
@@ -23,8 +24,7 @@ import {
   WHITE_SIDE,
 } from "./skewbStages.js";
 
-export const SKEWB_LEVEL = 28;
-export const SKEWB_FAST_LEVEL = 30;
+export const [SKEWB_LEVEL, SKEWB_FAST_LEVEL] = getOther(SKEWB).levels;
 
 // How the solved Skewb is held at the end, for algorithms that are not done with white
 // below: with yellow in front, on the right or on the left. Half a turn like a wheel brings

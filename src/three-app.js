@@ -15,18 +15,11 @@ import { solveMiniShortest } from "./lessons/miniShortest";
 import { solveMini, solveMiniFast } from "./lessons/miniSolver";
 import { getShownLetter } from "./pyramid/pyramidColours";
 import * as pyramidMoves from "./pyramid/pyramidMoves";
-import { createPyramidShape } from "./pyramid/pyramidShape";
-import { solvePyramid, solvePyramidFast } from "./pyramid/pyramidSolver";
-import * as skewbMoves from "./skewb/skewbMoves";
-import { createSkewbShape } from "./skewb/skewbShape";
-import { solveSkewbShortest } from "./skewb/skewbShortest";
-import { solveSkewb, solveSkewbFast } from "./skewb/skewbSolver";
-import { solvePyramidShortest } from "./pyramid/pyramidShortest";
+import { getOther } from "./puzzles/puzzles";
+import { SHAPE_MAKERS } from "./puzzles/shapes";
+import { OTHER_SOLVERS } from "./puzzles/solvers";
 import { getColourOfSide } from "./square1/square1Colours";
 import * as square1Moves from "./square1/square1Moves";
-import { createSquare1Shape } from "./square1/square1Shape";
-import { findShortWay } from "./square1/square1Search";
-import { solveSquare1, solveSquare1Fast } from "./square1/square1Solver";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
 import { createMovePlayer } from "./logic/movePlayer";
@@ -226,15 +219,13 @@ const MIN_IN_SIGHT = 0.1;
 // Starts slowly.
 const easeIn = (time) => (time < 1 ? time ** 2 / 2 : time - 0.5);
 
-// For each size of cube.
+// For each puzzle.
 const SOLVERS = {
   2: { beginner: solveMini, fast: solveMiniFast },
   3: { beginner: solveLikeBeginner, fast: solveFast, full: solveFully },
   4: { beginner: solveBig, fast: solveYau },
   5: { beginner: solveHuge, fast: solveHugeYau },
-  [pyramidMoves.PYRAMID]: { beginner: solvePyramid, fast: solvePyramidFast },
-  [skewbMoves.SKEWB]: { beginner: solveSkewb, fast: solveSkewbFast },
-  [square1Moves.SQUARE1]: { beginner: solveSquare1, fast: solveSquare1Fast },
+  ...OTHER_SOLVERS,
 };
 
 const threeApp = ({
@@ -248,17 +239,11 @@ const threeApp = ({
   axesEnabled = false,
   showMoveLabels = true,
 } = {}) => {
-  // What is not the same for a pyramid, a Skewb or a Square-1.
+  // What is not the same for a puzzle that is no cube. For a cube there is nothing here.
+  const other = getOther(cubeSize);
+  const shape = SHAPE_MAKERS[cubeSize]?.() ?? null;
   const isPyramid = cubeSize === pyramidMoves.PYRAMID;
-  const isSkewb = cubeSize === skewbMoves.SKEWB;
   const isSquare1 = cubeSize === square1Moves.SQUARE1;
-  const shape = isPyramid
-    ? createPyramidShape()
-    : isSkewb
-      ? createSkewbShape()
-      : isSquare1
-        ? createSquare1Shape()
-        : null;
 
   // Not shiny, as a light that shines on a sticker makes it look white.
   const pieceMaterial =
@@ -339,21 +324,13 @@ const threeApp = ({
   const getLogicSize = () => (isMini ? 3 : globals.cubeSize);
 
   const getSolvedPieces = () =>
-    isPyramid
-      ? pyramidMoves.getSolvedPyramid()
-      : isSkewb
-        ? skewbMoves.getSolvedSkewb()
-        : isSquare1
-          ? square1Moves.getSolvedSquare1()
-          : L.getSolvedCube(getLogicSize());
+    other ? other.getSolved() : L.getSolvedCube(getLogicSize());
 
   // For the distance of the camera.
   const getWidth = () => shape?.size ?? globals.cubeSize;
 
   const pickMoves = () => {
-    if (isPyramid) return pyramidMoves;
-    if (isSkewb) return skewbMoves;
-    if (isSquare1) return square1Moves;
+    if (other) return other.moves;
     return playerEnabled && globals.cubeSize > 3
       ? getBigMoves(globals.cubeSize)
       : moves3x3;
@@ -1294,22 +1271,15 @@ const threeApp = ({
   const findPlayerSolution = async () => {
     globals.solutionParts = [];
     if (globals.solveMethod === "computer") {
+      if (other) {
+        const { computer } = OTHER_SOLVERS[globals.cubeSize];
+        return cubeMoves.parseAlgorithm(computer(globals.cube));
+      }
       if (globals.cubeSize > 3) {
         const colours = cubeMoves.readColours(globals.cube);
         const solveShortest =
           globals.cubeSize === 4 ? solveBigShortest : solveHugeInBackground;
         return cubeMoves.parseAlgorithm(await solveShortest(colours));
-      }
-      if (globals.cubeSize === pyramidMoves.PYRAMID) {
-        return cubeMoves.parseAlgorithm(solvePyramidShortest(globals.cube));
-      }
-      if (globals.cubeSize === skewbMoves.SKEWB) {
-        return cubeMoves.parseAlgorithm(solveSkewbShortest(globals.cube));
-      }
-      if (globals.cubeSize === square1Moves.SQUARE1) {
-        return cubeMoves.parseAlgorithm(
-          findShortWay(square1Moves.readState(globals.cube))
-        );
       }
       return isMini
         ? cubeMoves.parseAlgorithm(solveMiniShortest(globals.cube))

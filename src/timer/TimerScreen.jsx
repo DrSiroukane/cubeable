@@ -38,7 +38,6 @@ import {
 } from "./challenge";
 import { getMix, keepMix } from "./currentMix";
 import { getInspectionPenalty } from "./inspection";
-import { getPuzzleWords } from "./puzzleWords";
 import { createSolveTimer } from "./solveTimer";
 import { markPracticeDay } from "../home/practiceDays";
 import { makeTimerScramble } from "./timerScramble";
@@ -57,6 +56,7 @@ import {
   getSolveTime,
   isNewBest,
 } from "./timerStats";
+import { getWordsOf } from "../puzzles/puzzles";
 
 const RunningTime = ({ timer }) => {
   const [time, setTime] = useState(0);
@@ -248,7 +248,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
             />
           )}
           <Typography variant="body2" color="text.secondary">
-            {getPuzzleWords(cubeSize)?.howToHold ?? texts.howToHold}
+            {getWordsOf(texts, cubeSize)?.howToHold ?? texts.howToHold}
           </Typography>
           <Typography
             aria-label={texts.scramble}

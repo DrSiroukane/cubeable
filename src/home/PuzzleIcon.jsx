@@ -92,11 +92,16 @@ const Square1Icon = () => (
   </StyledPuzzleIcon>
 );
 
+const OTHERS = {
+  [PYRAMID]: PyramidIcon,
+  [SKEWB]: SkewbIcon,
+  [SQUARE1]: Square1Icon,
+};
+
 // One face of a cube with this many stickers on each side. Blindfolded, they are dark.
 const PuzzleIcon = ({ puzzle }) => {
-  if (puzzle === PYRAMID) return <PyramidIcon />;
-  if (puzzle === SKEWB) return <SkewbIcon />;
-  if (puzzle === SQUARE1) return <Square1Icon />;
+  const Other = OTHERS[puzzle];
+  if (Other) return <Other />;
   const size = getSizeOfPuzzle(puzzle);
   const colours = BLIND_PUZZLES.includes(puzzle) ? BLIND_COLOURS : COLOURS;
   return (

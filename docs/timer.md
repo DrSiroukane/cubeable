@@ -138,7 +138,6 @@ The limits are in `src/timer/advice.js`.
 | `src/timer/PyramidNet.jsx`       | The same for the pyramid                                    |
 | `src/timer/SkewbNet.jsx`         | The same for the Skewb                                      |
 | `src/timer/Square1Net.jsx`       | The same for the Square-1                                   |
-| `src/timer/puzzleWords.js`       | What the timer says differently about them                  |
 | `src/pyramid/pyramidScramble.js` | The moves to scramble a pyramid                             |
 | `src/skewb/skewbScramble.js`     | The moves to scramble a Skewb                               |
 | `src/skewb/skewbSide.js`         | The shortest way to its white side, for the hint            |

@@ -86,6 +86,7 @@ const isInFolder = (path) => path.split("/").length > 2;
 const FILES_WITH_3D = [
   "src/blind/stickerLetters.js",
   "src/frontLabel.js",
+  "src/puzzles/shapes.js",
   "src/pyramid/pyramidShape.js",
   "src/signs/stickerSigns.js",
   "src/skewb/roundPiece.js",

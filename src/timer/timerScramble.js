@@ -8,12 +8,13 @@ import {
 import { formatSingmaster, generateFaceTurnScramble } from "../logic/notation";
 import { makeRandomScramble } from "../logic/solver";
 import { solveMiniShortest } from "../lessons/miniShortest";
-import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves";
+import { ALL_PUZZLES, getOther } from "../puzzles/puzzles";
+import { PYRAMID } from "../pyramid/pyramidMoves";
 import { makePyramidScramble } from "../pyramid/pyramidScramble";
 import { readSkewbStickers } from "../skewb/skewbFacelets";
 import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves";
 import { makeSkewbScramble } from "../skewb/skewbScramble";
-import { SQUARE1, makeCube as makeSquare1 } from "../square1/square1Moves";
+import { SQUARE1 } from "../square1/square1Moves";
 import { makeSquare1Scramble } from "../square1/square1Scramble";
 
 const NUM_TURNS = 25;
@@ -79,8 +80,7 @@ const MAKERS = {
   },
 };
 
-// The sizes of the cubes, and the other puzzles.
-export const TIMER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB, SQUARE1];
+export const TIMER_SIZES = ALL_PUZZLES;
 
 export const makeTimerScramble = async (cubeSize) => MAKERS[cubeSize]();
 
@@ -88,9 +88,8 @@ export const makeTimerScramble = async (cubeSize) => MAKERS[cubeSize]();
 export const canMix = (cubeSize, scramble) => {
   if (!scramble) return false;
   try {
-    if (cubeSize === PYRAMID) makePyramid(scramble);
-    else if (cubeSize === SKEWB) makeSkewb(scramble);
-    else if (cubeSize === SQUARE1) makeSquare1(scramble);
+    const other = getOther(cubeSize);
+    if (other) other.moves.makeCube(scramble);
     else readFaces(cubeSize, scramble);
     return true;
   } catch {

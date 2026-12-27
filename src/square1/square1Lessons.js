@@ -1,7 +1,13 @@
 // The lessons for a Square-1: the first way, and a faster one. The words are in enSquare1.js, under the same ids. What a step
 // can have is explained in lessons.js. hidesLayers: without the flat picture of both layers,
 // as long as nobody has explained it. pieces: what lights up, if it is not what changes.
-import { LEFT_MIDDLE, RIGHT_MIDDLE, invertAlgorithm } from "./square1Moves.js";
+import { getOther } from "../puzzles/puzzles.js";
+import {
+  LEFT_MIDDLE,
+  RIGHT_MIDDLE,
+  SQUARE1,
+  invertAlgorithm,
+} from "./square1Moves.js";
 import {
   ALL_SQUARE1_STICKERS,
   CHANGE_ONE_EDGE,
@@ -29,8 +35,7 @@ import {
   SWAP_UPPER_CORNERS,
 } from "./square1Stages.js";
 
-export const SQUARE1_LEVEL = 29;
-export const SQUARE1_FAST_LEVEL = 31;
+export const [SQUARE1_LEVEL, SQUARE1_FAST_LEVEL] = getOther(SQUARE1).levels;
 
 const ALL_STAGES = [...SQUARE1_STAGES, ...FAST_SQUARE1_STAGES];
 

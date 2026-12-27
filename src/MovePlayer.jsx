@@ -17,7 +17,6 @@ import { useThreeAppActions } from "./context";
 import { prepareHugeInBackground } from "./lessons/hugeInBackground";
 import { own, timer, ui } from "./lessons/words";
 import { usePieceFocus } from "./pieceFocus";
-import { PYRAMID } from "./pyramid/pyramidMoves";
 import { getPlayerStatus } from "./playerStatus";
 import { METHODS, chooseSolveMethod } from "./solveMethods";
 import { useSolvingKeys } from "./turnKeys";
@@ -26,12 +25,10 @@ import { useFrontLabel } from "./useFrontLabel";
 import { useWakeLock } from "./useWakeLock";
 import { useHasMouse } from "./wide";
 import RealCubeCheck from "./own/RealCubeCheck";
-import { getOwnWords } from "./own/ownWords";
-import { getPuzzleWords } from "./timer/puzzleWords";
 import { useRealCube } from "./own/useRealCube";
-import { SKEWB } from "./skewb/skewbMoves";
 import Square1Figure from "./square1/Square1Figure";
 import { SQUARE1 } from "./square1/square1Moves";
+import { getOther, getWordsOf, isOther } from "./puzzles/puzzles";
 
 const MethodPicker = ({ cubeSize, value, disabled, onChange }) => (
   <TextField
@@ -67,9 +64,7 @@ const MovePlayer = ({
   const { settings, playerState } = usePlayer();
   const isSolving = settings.scrambleEnabled;
   const { cubeSize } = settings;
-  const isPyramid = cubeSize === PYRAMID;
-  // It turns around its corners, so nobody would know what is in front.
-  const hasCornerTurns = isPyramid || cubeSize === SKEWB;
+  const hasCornerTurns = Boolean(getOther(cubeSize)?.turnsCorners);
   const isSquare1 = cubeSize === SQUARE1;
   const { hasSolution, hasLeftSolution, notations, currentIndex } = playerState;
   const keys = useSolvingKeys(hasSolution || hasLeftSolution);
@@ -89,8 +84,8 @@ const MovePlayer = ({
   useFrontLabel(
     isOwnCube ||
       isReplay ||
-      hasCornerTurns ||
-      isSquare1 ||
+      // Nobody would know what is in front.
+      isOther(cubeSize) ||
       settings.solveMethod === "beginner"
   );
 
@@ -126,12 +121,12 @@ const MovePlayer = ({
         )}
         {isOwnCube && playerState.isSolved && (
           <Typography sx={{ textAlign: "center" }}>
-            {getOwnWords(cubeSize)?.finished ?? own.finished}
+            {getWordsOf(own, cubeSize)?.finished ?? own.finished}
           </Typography>
         )}
         {isReplay && hasSolution && playerState.position === 0 && (
           <Typography variant="body2" sx={{ textAlign: "center" }}>
-            {getPuzzleWords(cubeSize)?.replay ?? timer.times.replay}
+            {getWordsOf(timer, cubeSize)?.replay ?? timer.times.replay}
           </Typography>
         )}
         {playerState.solutionParts.length > 0 && (
@@ -180,7 +175,7 @@ const MovePlayer = ({
           <StyledRow as="span" style={{ width: "auto", rowGap: "0.75rem" }}>
             {isOwnCube && (
               <Button onClick={onChangeColours}>
-                {getOwnWords(cubeSize)?.changeColours ?? own.changeColours}
+                {getWordsOf(own, cubeSize)?.changeColours ?? own.changeColours}
               </Button>
             )}
             {!isOwnCube && !isReplay && (

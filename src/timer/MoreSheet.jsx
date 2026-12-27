@@ -19,7 +19,6 @@ import { timer } from "../lessons/words";
 import BringForm from "./BringForm";
 import CubeNet from "./CubeNet";
 import TimerSheet from "./TimerSheet";
-import { getPuzzleWords } from "./puzzleWords";
 import { readTime, readTurns } from "./readTurns";
 import {
   chooseInspection,
@@ -27,6 +26,7 @@ import {
   subscribeToTimer,
 } from "./timerSolves";
 import { formatResult } from "./timerStats";
+import { getWordsOf } from "../puzzles/puzzles";
 
 const SubmitButton = (props) => (
   <Button
@@ -40,7 +40,7 @@ const SubmitButton = (props) => (
 );
 
 const describeWrong = (part, cubeSize) => {
-  const words = getPuzzleWords(cubeSize);
+  const words = getWordsOf(timer, cubeSize);
   if (!words) return timer.extras.mix.wrong(part, cubeSize > 3);
   // A slash is a move of the Square-1, but not everywhere.
   return part.startsWith("/") && words.wrongSlash
@@ -60,7 +60,7 @@ const MixForm = ({ cubeSize, onUse }) => {
       }}
     >
       <Typography variant="body2">
-        {getPuzzleWords(cubeSize)?.useScramble ?? words.help(cubeSize)}
+        {getWordsOf(timer, cubeSize)?.useScramble ?? words.help(cubeSize)}
       </Typography>
       <TextField
         autoFocus

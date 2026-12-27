@@ -44,6 +44,7 @@ import {
   BLIND_LEVELS,
   PUZZLE_LEVELS,
   getCubeSize,
+  getPuzzle,
   getPuzzleSteps,
   getStageLayers,
   isExercise,
@@ -86,6 +87,7 @@ import { useQuestion } from "./useQuestion";
 import { useFrontLabel } from "./useFrontLabel";
 import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
 import { FAST_PYRAMID_STAGES, PYRAMID_STAGES } from "./pyramid/pyramidStages";
+import { OTHER_PUZZLES, getWordsOf } from "./puzzles/puzzles";
 import { getPlainTitle } from "./sheet/titles";
 import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./skewb/skewbLessons";
 import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "./skewb/skewbStages";
@@ -115,7 +117,10 @@ const STAGES_BY_LEVEL = {
   [SQUARE1_FAST_LEVEL]: FAST_SQUARE1_STAGES,
 };
 
-const LEVELS_WITH_HINTS = [1, PYRAMID_LEVEL, SKEWB_LEVEL, SQUARE1_LEVEL];
+const LEVELS_WITH_HINTS = [
+  1,
+  ...OTHER_PUZZLES.map((puzzle) => PUZZLE_LEVELS[puzzle][0]),
+];
 
 // Where a beginner solves a real cube along with the lessons: at the beginning of each
 // stage, and in the exercises.
@@ -123,12 +128,8 @@ const hasWayBack = ({ id, lesson }) =>
   LEVELS_WITH_HINTS.includes(lesson.level) &&
   ["goal", "practice", "mixed", "full"].includes(id);
 
-const getLostWords = ({ level }) =>
-  ({
-    [PYRAMID_LEVEL]: ui.lostWithRealPyramid,
-    [SKEWB_LEVEL]: ui.lostWithRealSkewb,
-    [SQUARE1_LEVEL]: ui.lostWithRealSquare1,
-  })[level] ?? ui.lostWithRealCube;
+const getLostWords = (lesson) =>
+  getWordsOf(ui.lostWithReal, getPuzzle(lesson)) ?? ui.lostWithReal.cube;
 
 // What the panel is about. Beginners start an exercise with the light on, to get used
 // to what they have to look at. When they have solved it once, they try without it.

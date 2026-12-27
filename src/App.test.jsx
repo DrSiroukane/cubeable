@@ -2367,7 +2367,7 @@ describe("lessons", () => {
       const press = (letter, isBack) =>
         fireEvent.click(
           screen.getByTitle(
-            `${ui.skewbLayers[letter]}, ${isBack ? "counter-clockwise" : "clockwise"}`
+            `${ui.otherLayers.skewb[letter]}, ${isBack ? "counter-clockwise" : "clockwise"}`
           )
         );
       for (const [letter, end] of solution.split(" ")) {
@@ -2433,8 +2433,8 @@ describe("lessons", () => {
           const way = lower < 0 ? "counter-clockwise" : "clockwise";
           press(
             notation === "/"
-              ? ui.square1Layers["/"]
-              : `${ui.square1Layers.D}, ${way}`
+              ? ui.otherLayers.square1["/"]
+              : `${ui.otherLayers.square1.D}, ${way}`
           );
           cube = parseSquare1Move(
             resolveTurn(notation === "/" ? "/" : key, cube)

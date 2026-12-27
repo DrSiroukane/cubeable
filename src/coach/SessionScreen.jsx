@@ -7,20 +7,14 @@ import { Button, Card, CardContent, Typography } from "@mui/material";
 import LessonText from "../LessonText";
 import TopBar from "../TopBar";
 import { coach, lessons as lessonTexts, sheet } from "../lessons/words";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { SKEWB } from "../skewb/skewbMoves";
-import { SQUARE1 } from "../square1/square1Moves";
+import { getWordsOf } from "../puzzles/puzzles";
 import { useIsWide } from "../wide";
 import { StyledSession } from "./Coach.styles";
 import { saveSession } from "./coaching";
 import { SESSIONS } from "./sessions";
 
 const getCheckTitle = (puzzle) =>
-  ({
-    [PYRAMID]: coach.checkPyramid,
-    [SKEWB]: coach.checkSkewb,
-    [SQUARE1]: coach.checkSquare1,
-  })[puzzle] ?? coach.check;
+  getWordsOf(coach.checkEach, puzzle) ?? coach.checkEach.cube;
 
 const Round = ({ puzzle, round, words, number, total, onPresent }) => (
   <Card component="section">

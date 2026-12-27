@@ -32,10 +32,12 @@ export const coach = {
   needsBigScreen:
     "لتعرضه على الجميع، افتح هذه الصفحة على حاسوب أو جهاز لوحي. وعلى هاتفك يمكنك إبقاء هذه الخطة في يدك.",
   tryIt: "الجميع يجرّب",
-  check: "انظر إلى كل مكعب",
-  checkPyramid: "انظر إلى كل هرم",
-  checkSkewb: "انظر إلى كل Skewb",
-  checkSquare1: "انظر إلى كل Square-1",
+  checkEach: {
+    cube: "انظر إلى كل مكعب",
+    pyramid: "انظر إلى كل هرم",
+    skewb: "انظر إلى كل Skewb",
+    square1: "انظر إلى كل Square-1",
+  },
   help: "إذا توقّف أحد",
   // Above the sessions about a faster way.
   faster: "أسرع، لمن يستطيع الحلّ من قبل",

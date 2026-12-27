@@ -17,9 +17,7 @@ import {
 import { SHEET_PUZZLES } from "./sheet/sheets";
 import { chooseOwnSize, getOwnCube } from "./own/ownCube";
 import UnsavedNotice from "./UnsavedNotice";
-import { PYRAMID } from "./pyramid/pyramidMoves";
-import { SKEWB } from "./skewb/skewbMoves";
-import { SQUARE1 } from "./square1/square1Moves";
+import { ALL_PUZZLES, getOther } from "./puzzles/puzzles";
 import { useQueryParams } from "./useQueryParams";
 import { getWatchingSpeed } from "./watching";
 
@@ -59,43 +57,29 @@ const SCREENS = [
   { id: "timer" },
   { id: "times" },
   // How to solve the mix of one of the times.
-  { id: "replay2", cubeSize: 2, hasPlayer: true, isReplay: true },
-  { id: "replay3", cubeSize: 3, hasPlayer: true, isReplay: true },
-  { id: "replay4", cubeSize: 4, hasPlayer: true, isReplay: true },
-  { id: "replay5", cubeSize: 5, hasPlayer: true, isReplay: true },
-  {
-    id: `replay${PYRAMID}`,
-    cubeSize: PYRAMID,
+  ...ALL_PUZZLES.map((puzzle) => ({
+    id: `replay${puzzle}`,
+    cubeSize: puzzle,
     hasPlayer: true,
     isReplay: true,
-  },
-  { id: `replay${SKEWB}`, cubeSize: SKEWB, hasPlayer: true, isReplay: true },
-  {
-    id: `replay${SQUARE1}`,
-    cubeSize: SQUARE1,
-    hasPlayer: true,
-    isReplay: true,
-  },
+  })),
   ...SHEET_PUZZLES.map((puzzle) => ({
     id: `sheet${puzzle}`,
     puzzle,
     isSheet: true,
   })),
-  { id: "cube2", cubeSize: 2, hasPlayer: true },
-  { id: "cube3", cubeSize: 3, hasPlayer: true },
-  { id: "cube4", cubeSize: 4, hasPlayer: true },
-  { id: "cube5", cubeSize: 5, hasPlayer: true },
-  { id: `cube${PYRAMID}`, cubeSize: PYRAMID, hasPlayer: true },
-  { id: `cube${SKEWB}`, cubeSize: SKEWB, hasPlayer: true },
-  { id: `cube${SQUARE1}`, cubeSize: SQUARE1, hasPlayer: true },
+  ...ALL_PUZZLES.map((puzzle) => ({
+    id: `cube${puzzle}`,
+    cubeSize: puzzle,
+    hasPlayer: true,
+  })),
   { id: "own" },
-  { id: "own2", cubeSize: 2, hasPlayer: true, isOwn: true },
-  { id: "own3", cubeSize: 3, hasPlayer: true, isOwn: true },
-  { id: "own4", cubeSize: 4, hasPlayer: true, isOwn: true },
-  { id: "own5", cubeSize: 5, hasPlayer: true, isOwn: true },
-  { id: `own${PYRAMID}`, cubeSize: PYRAMID, hasPlayer: true, isOwn: true },
-  { id: `own${SKEWB}`, cubeSize: SKEWB, hasPlayer: true, isOwn: true },
-  { id: `own${SQUARE1}`, cubeSize: SQUARE1, hasPlayer: true, isOwn: true },
+  ...ALL_PUZZLES.map((puzzle) => ({
+    id: `own${puzzle}`,
+    cubeSize: puzzle,
+    hasPlayer: true,
+    isOwn: true,
+  })),
   { id: "example", isExample: true },
 ];
 
@@ -146,13 +130,10 @@ const Screens = () => {
     openScreen("own");
   };
 
-  // A mix is made with white on top, and the cubes of the app begin with yellow on top. A
-  // pyramid and a Square-1 are held the same way in both.
+  // A mix is made with white on top, and the cubes of the app begin with yellow on top.
   const openReplay = (cubeSize, scramble) =>
     openScreen(`replay${cubeSize}`, {
-      setup: [PYRAMID, SQUARE1].includes(cubeSize)
-        ? scramble
-        : `z2 ${scramble}`,
+      setup: getOther(cubeSize)?.isMixedAsHeld ? scramble : `z2 ${scramble}`,
     });
 
   if (screen?.id === "timer") {

@@ -47,10 +47,9 @@ import { TOP_CORNERS } from "../lessons/topCorners.js";
 import { WHOLE_TOP } from "../lessons/wholeTop.js";
 import { WINTER_TOP } from "../lessons/winterTop.js";
 import { solveYau } from "../lessons/yauSolver.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { ALL_PUZZLES, OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
 import { solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import { LAST_THREE } from "../pyramid/pyramidStages.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
 import { solveSquare1Fast } from "../square1/square1Solver.js";
 import {
   BOTH_CORNERS,
@@ -109,7 +108,7 @@ const SETS = {
   sq1BothEdges: BOTH_EDGES,
 };
 
-export const TRAINER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB, SQUARE1];
+export const TRAINER_SIZES = ALL_PUZZLES;
 
 // How the names of the stages start, if they are not for a 3x3.
 const SIZES = {
@@ -117,9 +116,9 @@ const SIZES = {
   big: 4,
   yau: 4,
   huge: 5,
-  pyra: PYRAMID,
-  skewb: SKEWB,
-  sq1: SQUARE1,
+  ...Object.fromEntries(
+    OTHER_PUZZLES.map((puzzle) => [getOther(puzzle).shortId, puzzle])
+  ),
 };
 
 const getSize = (stageId) =>

@@ -10,6 +10,7 @@ import { getClockOfStep } from "./lessons/clock";
 import {
   BLIND_LEVELS,
   getCubeSize,
+  PUZZLE_LEVELS,
   getMovesOfSize,
   needsMiddle,
   turnsInnerLayers,
@@ -19,23 +20,12 @@ import {
   findLookPositionsOfPractice,
 } from "./lessons/lookRound";
 import { makeStickerFilter } from "./lessons/stages";
-import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
-import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./skewb/skewbLessons";
-import { SQUARE1_FAST_LEVEL, SQUARE1_LEVEL } from "./square1/square1Lessons";
+import { OTHER_PUZZLES } from "./puzzles/puzzles";
 
 // Where beginners still have to get used to how the cube is held.
 export const FRONT_LEVELS = [
-  ...[
-    0,
-    1,
-    5,
-    PYRAMID_LEVEL,
-    PYRAMID_FAST_LEVEL,
-    SKEWB_LEVEL,
-    SKEWB_FAST_LEVEL,
-    SQUARE1_LEVEL,
-    SQUARE1_FAST_LEVEL,
-  ],
+  ...[0, 1, 5],
+  ...OTHER_PUZZLES.flatMap((puzzle) => PUZZLE_LEVELS[puzzle]),
   ...BLIND_LEVELS,
 ];
 

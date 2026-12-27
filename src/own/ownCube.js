@@ -15,21 +15,22 @@ import {
   makeEmptyPyramid,
   readPyramidStickers,
 } from "../pyramid/pyramidFacelets.js";
-import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
+import { OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
+import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import {
   SKEWB_COLOURS,
   findSkewbSetup,
   makeEmptySkewb,
   readSkewbStickers,
 } from "../skewb/skewbFacelets.js";
-import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 import {
   SQUARE1_ENTRIES,
   findSquare1Setup,
   makeEmptySquare1,
   readSquare1Entries,
 } from "../square1/square1Entry.js";
-import { SQUARE1, makeCube as makeSquare1 } from "../square1/square1Moves.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import {
   COLOURS,
   FACES,
@@ -42,14 +43,13 @@ import {
   readStickersHeldNormally,
 } from "./facelets.js";
 
-export const OWN_SIZES = [3, 2, 4, 5, PYRAMID, SKEWB, SQUARE1];
+export const OWN_SIZES = [3, 2, 4, 5, ...OTHER_PUZZLES];
 
 // What is not the same for a puzzle that is no cube.
 const OTHERS = {
   [PYRAMID]: {
     colours: PYRAMID_COLOURS,
     makeEmpty: makeEmptyPyramid,
-    makePuzzle: makePyramid,
     findSetup: findPyramidSetup,
     readStickers: (pyramid) =>
       readPyramidStickers(pyramid, isOwnPyramidSwapped()),
@@ -57,7 +57,6 @@ const OTHERS = {
   [SKEWB]: {
     colours: SKEWB_COLOURS,
     makeEmpty: makeEmptySkewb,
-    makePuzzle: makeSkewb,
     findSetup: findSkewbSetup,
     readStickers: readSkewbStickers,
   },
@@ -65,7 +64,6 @@ const OTHERS = {
   [SQUARE1]: {
     colours: SQUARE1_ENTRIES,
     makeEmpty: makeEmptySquare1,
-    makePuzzle: makeSquare1,
     findSetup: findSquare1Setup,
     readStickers: readSquare1Entries,
   },
@@ -95,7 +93,7 @@ const parseStickers = (saved, cubeSize) =>
 const parseSetup = (saved, cubeSize) => {
   const setup = saved?.[cubeSize];
   try {
-    if (OTHERS[cubeSize]) OTHERS[cubeSize].makePuzzle(setup);
+    if (OTHERS[cubeSize]) getOther(cubeSize).moves.makeCube(setup);
     else if (cubeSize > 3) getBigMoves(cubeSize).parseAlgorithm(setup);
     else makeCube(setup);
     return setup;

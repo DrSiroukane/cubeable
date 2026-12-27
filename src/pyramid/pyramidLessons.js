@@ -1,6 +1,7 @@
 // The lessons for a pyramid: the first way, and a faster one. The words are in enPyramid.js, under the same
 // ids. What a step can have is explained in lessons.js.
-import { invertAlgorithm } from "./pyramidMoves.js";
+import { getOther } from "../puzzles/puzzles.js";
+import { PYRAMID, invertAlgorithm } from "./pyramidMoves.js";
 import { PUT_FROM_LEFT, PUT_FROM_RIGHT } from "./pyramidInserts.js";
 import {
   ALL_PYRAMID_STICKERS,
@@ -13,8 +14,7 @@ import {
   PYRAMID_TIPS,
 } from "./pyramidStages.js";
 
-export const PYRAMID_LEVEL = 26;
-export const PYRAMID_FAST_LEVEL = 27;
+export const [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL] = getOther(PYRAMID).levels;
 
 const TWICE = `${CYCLE} ${CYCLE}`;
 

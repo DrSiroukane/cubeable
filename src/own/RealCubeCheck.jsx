@@ -12,17 +12,17 @@ import {
 import { getGroupIndex } from "../lessons/moveGroups";
 import { findFinishedStage } from "../lessons/pauses";
 import { own } from "../lessons/words";
-import { getOwnWords } from "./ownWords";
 import { ColourButtons, SideEditor } from "./SideEditor";
 import { looksBroken } from "./checks";
 import { getSpots, hasFixedCentres, readStickers } from "./facelets";
+import { getWordsOf } from "../puzzles/puzzles";
 
 const CENTRES = { 2: [], 3: [4], 4: [5, 6, 9, 10], 5: [12] };
 
 // The centres say how to hold it, as soon as a 4x4 has them. A 2x2 has none, and those of
 // a 5x5 never move.
 const describeHold = (cube, cubeSize) => {
-  const words = getOwnWords(cubeSize);
+  const words = getWordsOf(own, cubeSize);
   if (words) return words.check.holdMini;
   const stickers = readStickers(cube, cubeSize);
   const [front, top] = [..."FU"].map((face) => {
@@ -58,7 +58,7 @@ const RealCubeCheck = ({
   const { mode, talk, isAtStart, isAtEnd, side, spots } = realCube;
   const { changeColours, check: checkOfPuzzle } = {
     ...own,
-    ...getOwnWords(cubeSize),
+    ...getWordsOf(own, cubeSize),
   };
   const check = { ...own.check, ...checkOfPuzzle };
   const hold = describeHold(playerState.cube, cubeSize);

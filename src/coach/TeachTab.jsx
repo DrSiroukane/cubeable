@@ -25,9 +25,7 @@ import StepRow from "../home/StepRow";
 import { getPuzzleName } from "../home/puzzleName";
 import { PUZZLES } from "../lessons/lessons";
 import { coach, sheet } from "../lessons/words";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { SKEWB } from "../skewb/skewbMoves";
-import { SQUARE1 } from "../square1/square1Moves";
+import { OTHER_PUZZLES } from "../puzzles/puzzles";
 import { WIDE, useIsWide } from "../wide";
 import { StyledTips } from "./Coach.styles";
 import { getCoaching, subscribeToCoaching } from "./coaching";
@@ -81,6 +79,9 @@ const SessionsCard = ({ puzzle, lastSession, onOpenScreen }) => {
   );
 };
 
+// The first one is below the cubes, and the rest is in the other column.
+const [firstOther, ...otherPuzzles] = OTHER_PUZZLES;
+
 // The first page of a coach: what to do with a class, and nothing about own progress.
 const TeachTab = ({ onOpenScreen }) => {
   const { session } = useSyncExternalStore(subscribeToCoaching, getCoaching);
@@ -89,6 +90,7 @@ const TeachTab = ({ onOpenScreen }) => {
 
   const showSessions = (puzzle) => (
     <SessionsCard
+      key={puzzle}
       puzzle={puzzle}
       lastSession={session}
       onOpenScreen={onOpenScreen}
@@ -102,7 +104,7 @@ const TeachTab = ({ onOpenScreen }) => {
         <StyledCardColumn>
           {showSessions(3)}
           {showSessions(2)}
-          {showSessions(PYRAMID)}
+          {showSessions(firstOther)}
           <Card sx={AT_THE_END}>
             <CardContent sx={{ pb: 0 }}>
               <Typography variant="h6" component="h2">
@@ -154,8 +156,7 @@ const TeachTab = ({ onOpenScreen }) => {
               </AccordionDetails>
             </Accordion>
           </StyledTips>
-          {showSessions(SKEWB)}
-          {showSessions(SQUARE1)}
+          {otherPuzzles.map(showSessions)}
         </StyledCardColumn>
       </StyledCards>
     </>

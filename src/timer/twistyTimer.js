@@ -1,7 +1,6 @@
 // Reads the backup of Twisty Timer, another timer for the phone. It has a line for each
 // solve: puzzle, category, time, date, scramble, penalty and comment.
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
+import { OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
 import { readTurns } from "./readTurns.js";
 import { PLUS_TWO, DNF } from "./timerStats.js";
@@ -10,7 +9,9 @@ const LINE =
   /^\s*"([^"]*)";"(.*?)";"(\d+)";"(\d+)";"([^"]*)";"(\d+)"(?:;|\s*$)/;
 const SIZES = {
   ...{ 222: 2, 333: 3, 444: 4, 555: 5 },
-  ...{ pyra: PYRAMID, skewb: SKEWB, sq1: SQUARE1 },
+  ...Object.fromEntries(
+    OTHER_PUZZLES.map((puzzle) => [getOther(puzzle).shortId, puzzle])
+  ),
 };
 // Others are such as with one hand, which would spoil the averages.
 const CATEGORY = "Normal";

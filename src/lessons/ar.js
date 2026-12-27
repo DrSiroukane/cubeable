@@ -151,10 +151,12 @@ export const ui = {
     off: "أُوقف التلميح.",
   },
   // Opens "My own cube".
-  lostWithRealCube: "هل ضعت مع مكعبك الحقيقي؟",
-  lostWithRealPyramid: "هل ضعت مع هرمك الحقيقي؟",
-  lostWithRealSkewb: "هل ضعت مع Skewb الحقيقي؟",
-  lostWithRealSquare1: "هل ضعت مع Square-1 الحقيقي؟",
+  lostWithReal: {
+    cube: "هل ضعت مع مكعبك الحقيقي؟",
+    pyramid: "هل ضعت مع هرمك الحقيقي؟",
+    skewb: "هل ضعت مع Skewb الحقيقي؟",
+    square1: "هل ضعت مع Square-1 الحقيقي؟",
+  },
   withoutHint: "أحسنت! جرّب الآن مكعبًا آخر دون الضوء.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -248,33 +250,35 @@ export const ui = {
       `الحركة التالية هي ${keepLeftToRight(notation)}. ولتسلك طريقًا آخر، اسحب بإصبعك أو بالفأرة.`,
   },
   turn: (notation) => `أدر ${keepLeftToRight(notation)}`,
-  square1Layers: {
-    U: "الطبقة العليا",
-    D: "الطبقة السفلى",
-    "/": "النصف الأيمن، مقلوبًا",
-  },
   bothLayers: "الطبقة العليا من فوق، والوسطى من الأمام، والسفلى من تحت",
   // The corners around which half of a Skewb turns, and the whole of it.
-  skewbLayers: {
-    U: "الزاوية العلوية الخلفية",
-    L: "الزاوية السفلية اليسرى",
-    R: "الزاوية السفلية اليمنى",
-    B: "الزاوية السفلية الخلفية",
-    x: "Skewb كله، نحو الخلف",
-    y: "Skewb كله، على الطاولة",
-    z: "Skewb كله، مثل عجلة",
-  },
   // The corners of a pyramid, and their tips.
-  pyramidLayers: {
-    U: "الزاوية العلوية",
-    L: "الزاوية اليسرى",
-    R: "الزاوية اليمنى",
-    B: "الزاوية الخلفية",
-    u: "الرأس العلوي",
-    l: "الرأس الأيسر",
-    r: "الرأس الأيمن",
-    b: "الرأس الخلفي",
-    y: "الهرم كله، مثل U",
+  otherLayers: {
+    pyramid: {
+      U: "الزاوية العلوية",
+      L: "الزاوية اليسرى",
+      R: "الزاوية اليمنى",
+      B: "الزاوية الخلفية",
+      u: "الرأس العلوي",
+      l: "الرأس الأيسر",
+      r: "الرأس الأيمن",
+      b: "الرأس الخلفي",
+      y: "الهرم كله، مثل U",
+    },
+    skewb: {
+      U: "الزاوية العلوية الخلفية",
+      L: "الزاوية السفلية اليسرى",
+      R: "الزاوية السفلية اليمنى",
+      B: "الزاوية السفلية الخلفية",
+      x: "Skewb كله، نحو الخلف",
+      y: "Skewb كله، على الطاولة",
+      z: "Skewb كله، مثل عجلة",
+    },
+    square1: {
+      U: "الطبقة العليا",
+      D: "الطبقة السفلى",
+      "/": "النصف الأيمن، مقلوبًا",
+    },
   },
   layers: {
     U: "الوجه العلوي",
@@ -312,7 +316,7 @@ export const ui = {
   whichCube: "أي مكعب",
   cubeSize: (size) => `${size}x${size}`,
   // Below the pictures to choose from, where there is little room.
-  shortNames: { pyraminx: "هرم", skewb: "Skewb", square1: "Sq-1" },
+  shortNames: { pyramid: "هرم", skewb: "Skewb", square1: "Sq-1" },
   methods: {
     beginner: "مبتدئ",
     fast: "أسرع",

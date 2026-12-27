@@ -32,10 +32,12 @@ export const coach = {
   needsBigScreen:
     "Pour le montrer à tout le monde, ouvre cette page sur un ordinateur ou une tablette. Sur ton téléphone, tu peux garder ce plan en main.",
   tryIt: "Tout le monde essaie",
-  check: "Regarde chaque cube",
-  checkPyramid: "Regarde chaque pyramide",
-  checkSkewb: "Regarde chaque Skewb",
-  checkSquare1: "Regarde chaque Square-1",
+  checkEach: {
+    cube: "Regarde chaque cube",
+    pyramid: "Regarde chaque pyramide",
+    skewb: "Regarde chaque Skewb",
+    square1: "Regarde chaque Square-1",
+  },
   help: "Si quelqu'un est bloqué",
   // Above the sessions about a faster way.
   faster: "Plus vite, pour ceux qui savent déjà le résoudre",

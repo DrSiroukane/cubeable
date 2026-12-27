@@ -3,8 +3,7 @@ import CubeMessage from "./CubeMessage";
 import { StyledMove, StyledTurnButtons } from "./MovePlayer.styles";
 import { useThreeAppActions } from "./context";
 import { ui } from "./lessons/words";
-import { PYRAMID } from "./pyramid/pyramidMoves";
-import { SKEWB } from "./skewb/skewbMoves";
+import { getOther, getWordsOf } from "./puzzles/puzzles";
 import { SQUARE1, getKeyOfMove } from "./square1/square1Moves";
 import { widenTurn } from "./turnModes";
 import { writeMoves } from "./wideLetters";
@@ -14,8 +13,6 @@ const FAST_LAYERS = "UDLRFByMrf";
 const BIG_LAYERS = "UDLRFBrxyz";
 // All that the computer uses on a big cube.
 const COMPUTER_LAYERS = { 4: "UDLRFBruf", 5: "UDLRFBudlrfb" };
-const PYRAMID_LAYERS = "ULRBulrby";
-const SKEWB_LAYERS = "ULRBxyz";
 // How the keys of a Square-1 are written, like in its moves: the upper and the lower layer,
 // with a plus for clockwise.
 const SQUARE1_KEYS = {
@@ -31,20 +28,17 @@ const MAX_IN_ROW = 10;
 const MAX_IN_THREE_ROWS = 12;
 
 const getLayers = (cubeSize, hasFastLayers, isComputer) => {
-  if (cubeSize === PYRAMID) return PYRAMID_LAYERS;
-  if (cubeSize === SKEWB) return SKEWB_LAYERS;
+  const other = getOther(cubeSize);
+  if (other?.keys) return other.keys;
   if (cubeSize > 3) return isComputer ? COMPUTER_LAYERS[cubeSize] : BIG_LAYERS;
   return cubeSize === 3 && hasFastLayers ? FAST_LAYERS : BASIC_LAYERS;
 };
 
-const getNames = (cubeSize) => {
-  if (cubeSize === PYRAMID) return ui.pyramidLayers;
-  if (cubeSize === SQUARE1) return ui.square1Layers;
-  return cubeSize === SKEWB ? ui.skewbLayers : ui.layers;
-};
+const getNames = (cubeSize) =>
+  getWordsOf(ui.otherLayers, cubeSize) ?? ui.layers;
 
 const describeTurn = (notation, cubeSize) => {
-  if (notation === "/") return ui.square1Layers[notation];
+  if (notation === "/") return getNames(SQUARE1)[notation];
   const describe = notation.endsWith("'") ? ui.counterClockwise : ui.clockwise;
   return describe(getNames(cubeSize)[notation.replace("'", "")]);
 };

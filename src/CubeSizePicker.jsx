@@ -2,8 +2,7 @@ import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import PuzzleIcon from "./home/PuzzleIcon";
 import { getPuzzleName } from "./home/puzzleName";
 import { ui } from "./lessons/words";
-
-const isCube = (size) => typeof size === "number";
+import { getWordsOf, isOther } from "./puzzles/puzzles";
 
 // A picture and a short name, as a small 4x4 looks much like a 5x5.
 const CubeSizePicker = ({ sizes, value, onChange }) => (
@@ -23,7 +22,7 @@ const CubeSizePicker = ({ sizes, value, onChange }) => (
         value={size}
         title={getPuzzleName(size)}
         // The name of a cube is all there.
-        aria-label={isCube(size) ? undefined : getPuzzleName(size)}
+        aria-label={isOther(size) ? getPuzzleName(size) : undefined}
         sx={{
           minHeight: 48,
           minWidth: 0,
@@ -38,10 +37,10 @@ const CubeSizePicker = ({ sizes, value, onChange }) => (
         }}
       >
         <PuzzleIcon puzzle={size} />
-        {isCube(size) ? (
-          ui.cubeSize(size)
+        {isOther(size) ? (
+          <span aria-hidden="true">{getWordsOf(ui.shortNames, size)}</span>
         ) : (
-          <span aria-hidden="true">{ui.shortNames[size]}</span>
+          ui.cubeSize(size)
         )}
       </ToggleButton>
     ))}

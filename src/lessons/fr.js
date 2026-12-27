@@ -151,10 +151,12 @@ export const ui = {
     off: "L'indice est désactivé.",
   },
   // Opens "My own cube".
-  lostWithRealCube: "Perdu avec ton vrai cube ?",
-  lostWithRealPyramid: "Perdu avec ta vraie pyramide ?",
-  lostWithRealSkewb: "Perdu avec ton vrai Skewb ?",
-  lostWithRealSquare1: "Perdu avec ton vrai Square-1 ?",
+  lostWithReal: {
+    cube: "Perdu avec ton vrai cube ?",
+    pyramid: "Perdu avec ta vraie pyramide ?",
+    skewb: "Perdu avec ton vrai Skewb ?",
+    square1: "Perdu avec ton vrai Square-1 ?",
+  },
   withoutHint: "Bravo ! Essaie maintenant un autre cube sans la lumière.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -249,34 +251,36 @@ export const ui = {
       `Le prochain mouvement est ${notation}. Pour faire autrement, glisse avec le doigt ou la souris.`,
   },
   turn: (notation) => `Tourner ${notation}`,
-  square1Layers: {
-    U: "Étage du haut",
-    D: "Étage du bas",
-    "/": "Moitié droite, retournée",
-  },
   bothLayers:
     "L'étage du haut vu d'en haut, celui du milieu vu de face, et celui du bas vu d'en dessous",
   // The corners around which half of a Skewb turns, and the whole of it.
-  skewbLayers: {
-    U: "Coin en haut derrière",
-    L: "Coin en bas à gauche",
-    R: "Coin en bas à droite",
-    B: "Coin en bas derrière",
-    x: "Skewb entier, vers l'arrière",
-    y: "Skewb entier, posé sur la table",
-    z: "Skewb entier, comme une roue",
-  },
   // The corners of a pyramid, and their tips.
-  pyramidLayers: {
-    U: "Coin du haut",
-    L: "Coin gauche",
-    R: "Coin droit",
-    B: "Coin de derrière",
-    u: "Pointe du haut",
-    l: "Pointe gauche",
-    r: "Pointe droite",
-    b: "Pointe de derrière",
-    y: "Pyramide entière, comme U",
+  otherLayers: {
+    pyramid: {
+      U: "Coin du haut",
+      L: "Coin gauche",
+      R: "Coin droit",
+      B: "Coin de derrière",
+      u: "Pointe du haut",
+      l: "Pointe gauche",
+      r: "Pointe droite",
+      b: "Pointe de derrière",
+      y: "Pyramide entière, comme U",
+    },
+    skewb: {
+      U: "Coin en haut derrière",
+      L: "Coin en bas à gauche",
+      R: "Coin en bas à droite",
+      B: "Coin en bas derrière",
+      x: "Skewb entier, vers l'arrière",
+      y: "Skewb entier, posé sur la table",
+      z: "Skewb entier, comme une roue",
+    },
+    square1: {
+      U: "Étage du haut",
+      D: "Étage du bas",
+      "/": "Moitié droite, retournée",
+    },
   },
   layers: {
     U: "Face du haut",
@@ -315,7 +319,7 @@ export const ui = {
   whichCube: "Quel cube",
   cubeSize: (size) => `${size}x${size}`,
   // Below the pictures to choose from, where there is little room.
-  shortNames: { pyraminx: "Pyra", skewb: "Skewb", square1: "Sq-1" },
+  shortNames: { pyramid: "Pyra", skewb: "Skewb", square1: "Sq-1" },
   methods: {
     beginner: "Débutant",
     fast: "Rapide",

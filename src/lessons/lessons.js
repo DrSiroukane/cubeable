@@ -75,26 +75,24 @@ import { turnStickers } from "./stickerMoves.js";
 import { CORNER_PACKS, TOP_CORNERS } from "./topCorners.js";
 import { TOP_PACKS, WHOLE_TOP } from "./wholeTop.js";
 import { WINTER_PACKS, WINTER_TOP } from "./winterTop.js";
+import { OTHER_PUZZLES, forEachOther, getOther } from "../puzzles/puzzles.js";
 import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LESSONS,
   PYRAMID_LEVEL,
 } from "../pyramid/pyramidLessons.js";
-import * as pyramidMoves from "../pyramid/pyramidMoves.js";
 import { solvePyramid, solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import {
   SKEWB_FAST_LEVEL,
   SKEWB_LESSONS,
   SKEWB_LEVEL,
 } from "../skewb/skewbLessons.js";
-import * as skewbMoves from "../skewb/skewbMoves.js";
 import { solveSkewb, solveSkewbFast } from "../skewb/skewbSolver.js";
 import {
   SQUARE1_FAST_LEVEL,
   SQUARE1_LESSONS,
   SQUARE1_LEVEL,
 } from "../square1/square1Lessons.js";
-import * as square1Moves from "../square1/square1Moves.js";
 import { solveSquare1, solveSquare1Fast } from "../square1/square1Solver.js";
 import {
   ALL_STICKERS,
@@ -281,9 +279,7 @@ export const PUZZLE_LEVELS = {
   3: [0, 1, 2, 3, 4, 10, 12],
   4: [7, 9],
   5: [8, 11],
-  [pyramidMoves.PYRAMID]: [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
-  [skewbMoves.SKEWB]: [SKEWB_LEVEL, SKEWB_FAST_LEVEL],
-  [square1Moves.SQUARE1]: [SQUARE1_LEVEL, SQUARE1_FAST_LEVEL],
+  ...forEachOther(({ levels }) => levels),
   blind2: [13, 14],
   blind3: [15, 16, 17, 18, 19, 20],
   blind4: [21, 22, 23],
@@ -304,10 +300,7 @@ export const BLIND_LEVELS = BLIND_PUZZLES.flatMap(
 );
 
 // In the order in which the lessons follow each other. Most are the size of a cube.
-export const NORMAL_PUZZLES = [
-  ...[3, 2, pyramidMoves.PYRAMID, skewbMoves.SKEWB, square1Moves.SQUARE1],
-  ...[4, 5],
-];
+export const NORMAL_PUZZLES = [...[3, 2], ...OTHER_PUZZLES, ...[4, 5]];
 
 export const PUZZLES = [...NORMAL_PUZZLES, ...BLIND_PUZZLES];
 
@@ -2435,9 +2428,8 @@ const SOLVERS = {
 };
 
 export const getMovesOfSize = (size) => {
-  if (size === pyramidMoves.PYRAMID) return pyramidMoves;
-  if (size === skewbMoves.SKEWB) return skewbMoves;
-  if (size === square1Moves.SQUARE1) return square1Moves;
+  const other = getOther(size);
+  if (other) return other.moves;
   return size > 3 ? getBigCube(size) : moves3x3;
 };
 

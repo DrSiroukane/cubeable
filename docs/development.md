@@ -24,6 +24,7 @@ You need the Node.js version in `.nvmrc`.
 | `src/pyramid/`                          | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons |
 | `src/skewb/`                            | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons     |
 | `src/square1/`                          | The [Square-1](lessons.md#how-the-square-1-works), in the same way        |
+| `src/puzzles/`                          | What the app knows about each puzzle, see [below](#adding-a-puzzle)       |
 | `src/trainer/`                          | The [algorithm trainer](trainer.md)                                       |
 | `src/own/`                              | [My own cube](own-cube.md): its colours, and if they can be right         |
 | `src/signs/`                            | The sign of each colour, on the cube and in the drawings                  |
@@ -58,6 +59,17 @@ The code of the original project is mostly in `src/three-app.js` and `src/logic/
 - No files import each other in a circle.
 
 If a rule is in the way, first look for another place for the new code. Only change the rule if it is really wrong.
+
+## Adding a puzzle
+
+A cube is only a number, the stickers along one edge. Every other puzzle has an entry in `src/puzzles/puzzles.js`: its moves, its levels, the names of its texts, its ways to solve it, and what is special about it. The lists of the app, such as the pickers, the timer and the trainer, come from there.
+
+1. Make a folder for it, like `src/skewb/`: the moves first, then the solvers, the stages and the lessons.
+2. Add its entry to `src/puzzles/puzzles.js`, its solvers to `solvers.js` and its shape in 3D to `shapes.js`.
+3. Run `npx vitest run src/puzzles`. For each part that the app needs, the test says if the new puzzle has it: texts, a solver for each method, scrambles, a net, sheets, cases to train, sessions for a class and so on. Add them one by one, until nothing is missing.
+4. Write its texts in all three languages. `src/lessons/words.test.js` compares them.
+
+Do not ask "is it a Skewb?" outside its own folder if a line in the table can say what is different. A few files are still made for each puzzle, as every puzzle needs its own drawing or its own idea there: the figures, the sheets and the hints for the start.
 
 ## Phones, tablets and computers
 
