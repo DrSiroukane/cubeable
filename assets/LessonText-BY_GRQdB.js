@@ -1,27 +1,31 @@
-import{M as e,Si as t,Xa as n,Za as r,fi as i,gl as a,gt as o,ml as s,tn as c,xi as l}from"./index-DgNvHnCk.js";var u=a(s(),1),d=r.span`
+import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn as l,pi as u}from"./index-C30HAU7O.js";var d=o(c(),1),f=n.span`
   &[data-colour] {
-    ${e}
+    ${t}
     color: var(--part);
   }
-`,f=r.b`
+`,p=n.b`
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
   width: 1.55em;
   height: 1.55em;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
   background: #16202c;
   color: #ffffff;
   font-size: 0.9em;
   line-height: 1;
-`,p=r.span`
+`,m=n.span`
   white-space: nowrap;
-`,m=r.div`
+`,h=n.div`
   line-height: 1.5;
 
   p {
     margin: 0 0 0.5rem;
+  }
+
+  p:last-of-type {
+    margin-bottom: 0;
   }
 
   strong {
@@ -29,6 +33,7 @@ import{M as e,Si as t,Xa as n,Za as r,fi as i,gl as a,gt as o,ml as s,tn as c,xi
     font-weight: 700;
     text-decoration: underline;
     text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
   }
 
@@ -76,18 +81,19 @@ import{M as e,Si as t,Xa as n,Za as r,fi as i,gl as a,gt as o,ml as s,tn as c,xi
 
   /* On a light background, they look like the stickers. */
   [data-theme="light"] & [data-colour]:where(:not(code *)) {
-    padding: 0 0.25em;
-    border-radius: 0.25em;
+    padding: 0.02em 0.3em;
+    border-radius: 0.3em;
     color: #ffffff;
+    font-weight: 500;
   }
   [data-theme="light"] & [data-colour="white"] {
     background: #ffffff;
     box-shadow: 0 0 0 1px var(--line);
-    color: #16202c;
+    color: #0f172a;
   }
   [data-theme="light"] & [data-colour="yellow"] {
     background: #ffe500;
-    color: #16202c;
+    color: #0f172a;
   }
   [data-theme="light"] & [data-colour="green"] {
     background: #0a7d27;
@@ -97,17 +103,21 @@ import{M as e,Si as t,Xa as n,Za as r,fi as i,gl as a,gt as o,ml as s,tn as c,xi
   }
   [data-theme="light"] & [data-colour="orange"] {
     background: #ff9a1f;
-    color: #16202c;
+    color: #0f172a;
   }
   [data-theme="light"] & [data-colour="red"] {
     background: #d01f1f;
   }
 
   code {
-    background: var(--soft);
-    border-radius: 0.25rem;
+    background: var(--surface-subtle);
+    /* Not a border, which would make the lines higher. */
+    box-shadow: inset 0 0 0 1px var(--border);
+    border-radius: 0.375rem;
     padding: 0.1rem 0.3rem;
+    font-family: inherit;
     font-size: 1.05em;
+    font-weight: 500;
     /* Only breaks if it is longer than a whole line. */
     display: inline-block;
     max-width: 100%;
@@ -118,26 +128,45 @@ import{M as e,Si as t,Xa as n,Za as r,fi as i,gl as a,gt as o,ml as s,tn as c,xi
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-`,h=r.div`
-  border-left: 3px solid var(--accent);
-  padding: 0.25rem 0.75rem;
+`,g=n.div`
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  padding: 0.5rem 0.875rem;
   min-height: 3rem;
   align-self: stretch;
+  box-sizing: border-box;
+
+  /* The words above it need the room. */
+  ${i} {
+    padding: 0.25rem 0.75rem;
+  }
 
   &[data-status="right"] {
-    border-color: var(--good);
+    border-inline-start-color: var(--good);
+    background: var(--good-soft);
   }
   &[data-status="wrong"] {
-    border-color: var(--bad);
+    border-inline-start-color: var(--bad);
+    background: var(--bad-soft);
   }
-`,g=r.ol`
+`,_=n.ol`
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0.25rem 0 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   display: grid;
-  gap: 0.25rem;
+  gap: 0.3rem;
+  font-size: 0.925rem;
+
+  li[data-done="true"] {
+    color: var(--good);
+    font-weight: 500;
+  }
 
   li[data-done="false"] {
-    opacity: 0.6;
+    opacity: 0.65;
   }
-`,_=n(),v=({children:e})=>{let t=c(e);return t.every(({notations:e})=>e.length===1)?o(e):e.includes(`(`)?t.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):t.map(({start:e,notations:n,times:r,colour:i},a)=>{let s=o(n.join(` `)),c=n.length>1&&t.length>1;return _.jsxs(u.Fragment,{children:[a>0&&` `,_.jsx(d,{"data-colour":i,children:c?`(${s})`:s}),r>1&&`×${r}`]},e)})},y=e=>e.includes(`(`)&&e.length>24||void 0,b=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,x=e=>e?.text.match(b)?.[0]??``,S=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>n?_.jsx(`code`,{dir:`ltr`,"data-is-long":y(t),children:_.jsx(v,{children:t})},o):r?_.jsxs(p,{children:[_.jsx(f,{children:t}),x(e[o+1])]},o):i?_.jsx(`b`,{"data-colour":i,children:t},o):a?_.jsx(`strong`,{children:t},o):e[o-1]?.isLetter?t.slice(x({text:t}).length):t),C=({children:e})=>_.jsx(S,{parts:t(e,i)}),w=({texts:e})=>l(e,i).map((e,t)=>_.jsx(`p`,{children:_.jsx(S,{parts:e})},t));export{g as a,h as i,C as n,m as r,w as t};
+`,v=a(),y=({children:e})=>{let t=l(e);return t.every(({notations:e})=>e.length===1)?s(e):e.includes(`(`)?t.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):t.map(({start:e,notations:n,times:r,colour:i},a)=>{let o=s(n.join(` `)),c=n.length>1&&t.length>1;return v.jsxs(d.Fragment,{children:[a>0&&` `,v.jsx(f,{"data-colour":i,children:c?`(${o})`:o}),r>1&&`×${r}`]},e)})},b=e=>e.includes(`(`)&&e.length>24||void 0,x=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,S=e=>e?.text.match(x)?.[0]??``,C=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>n?v.jsx(`code`,{dir:`ltr`,"data-is-long":b(t),children:v.jsx(y,{children:t})},o):r?v.jsxs(m,{children:[v.jsx(p,{children:t}),S(e[o+1])]},o):i?v.jsx(`b`,{"data-colour":i,children:t},o):a?v.jsx(`strong`,{children:t},o):e[o-1]?.isLetter?t.slice(S({text:t}).length):t),w=({children:t})=>v.jsx(C,{parts:e(t,u)}),T=({texts:e})=>r(e,u).map((e,t)=>v.jsx(`p`,{children:v.jsx(C,{parts:e})},t));export{_ as a,g as i,w as n,h as r,T as t};
