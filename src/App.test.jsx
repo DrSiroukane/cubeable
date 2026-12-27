@@ -4340,13 +4340,21 @@ describe("main menu", () => {
       click("Yes, go on");
       fireEvent.click(screen.getByLabelText("Play"));
       await screen.findByText("Does yours look like this?", {}, slow);
-      // One side would not be enough to find out what happened.
       click("It looks different");
       click("Still different");
+      expect(document.body).toHaveTextContent("Let us find out what happened");
+      // No single wrong move makes a whole side yellow.
+      const yellow = within(
+        screen.getByRole("group", { name: "Colours" })
+      ).getByLabelText("Yellow");
+      for (let i = 0; i < 16; i++) fireEvent.click(yellow);
+      click("Find it");
+      expect(document.body).toHaveTextContent("Then we start from your cube");
       expect(document.body).toHaveTextContent(
-        "Show all the sides to the camera"
+        "show all the sides to the camera again"
       );
-      expect(screen.getByText("Change colours")).toBeInTheDocument();
+      expect(screen.getByText("Try again")).toBeInTheDocument();
+      expect(screen.getByText("Enter the colours")).toBeInTheDocument();
       // What was right the last time is still there.
       expect(getSaved().stickers[4]).toEqual(readMixed());
     }, 30_000);
