@@ -1,4 +1,4 @@
-import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn as l,dn as u,f as d,fn as f,gc as p,gr as m,ha as h,ii as g,ja as ee,m as _,mn as v,oi as y,pn as b,pr as x,q as S,ui as C,un as w,vc as T,vr as E,xi as D,xn as O,xr as k}from"./index-DGh8Krdm.js";var A=T(p(),1),j=ee(),M=t.div`
+import{Bs as e,Cn as t,Fa as n,Fi as r,Fn as i,I as a,Pa as o,Sc as s,Sn as ee,Ti as te,br as c,ci as l,cn as u,cr as d,dn as f,f as p,fn as m,gr as h,ir as ne,li as g,lr as _,m as v,mn as y,pi as b,pn as x,q as S,si as C,sr as w,ti as T,un as E,va as D,wc as O,wi as k,wr as A,xr as j,yr as M}from"./index-q2a7ZrGp.js";import{t as N}from"./drawSkewbSide-CKyjSS_A.js";var P=O(s(),1),F=o(),I=n.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -21,12 +21,12 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     visibility: hidden;
   }
 
-  ${c} {
+  ${l} {
     padding: 1.25rem 1.5rem;
     gap: 1rem;
   }
 
-  ${g} {
+  ${C} {
     max-width: 90rem;
     padding: 1.5rem 2rem;
     gap: 1.5rem 2.5rem;
@@ -38,7 +38,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
       / minmax(0, 1fr) min(27rem, 40vw);
   }
 
-  ${e} {
+  ${a} {
     max-width: none;
     gap: 0.25rem 1rem;
     grid-template:
@@ -47,15 +47,15 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
       "buttons buttons buttons" auto
       / minmax(0, 7fr) minmax(0, 5fr) minmax(0, 10fr);
   }
-`,N=`"Roboto Mono", Menlo, Consolas, monospace`,P=t.div`
+`,L=`"Roboto Mono", Menlo, Consolas, monospace`,R=n.div`
   grid-area: scramble;
   text-align: center;
 
-  ${e} {
+  ${a} {
     min-height: 0;
     overflow-y: auto;
   }
-`,F=t.div`
+`,z=n.div`
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.5rem;
@@ -73,7 +73,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
   .MuiButton-root {
     margin-inline-start: -0.5rem;
   }
-`,I=t.div`
+`,B=n.div`
   grid-area: picture;
   position: relative;
   height: clamp(5.5rem, 17vh, 11rem);
@@ -85,7 +85,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     inset-inline-end: 0;
   }
 
-  ${g} {
+  ${C} {
     height: clamp(8rem, 26vh, 16rem);
   }
 
@@ -95,10 +95,10 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     height: 100%;
   }
 
-  ${e} {
+  ${a} {
     align-self: center;
   }
-`,te=t.div`
+`,V=n.div`
   grid-area: pad;
   min-width: 0;
   display: flex;
@@ -120,7 +120,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     font-variant-numeric: tabular-nums;
   }
 
-  ${g} {
+  ${C} {
     [role="timer"] {
       font-size: clamp(5rem, 13vw, 14rem);
     }
@@ -147,7 +147,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
       visibility: visible;
     }
   }
-`,L=t.table`
+`,H=n.table`
   grid-area: results;
   position: relative;
   width: 100%;
@@ -198,10 +198,10 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     }
   }
 
-  ${e} {
+  ${a} {
     font-size: 0.85rem;
   }
-`,R=t.div`
+`,U=n.div`
   grid-area: buttons;
 
   /* The way out of the inspection. On the screen even where the page scrolls. */
@@ -213,7 +213,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     margin: auto;
     width: fit-content;
   }
-`,z={U:`#ffff00`,F:`#009a00`,L:`#e00000`,B:`#0050ff`},B=.15,V=1.5,H={F:[[0,0],[-V,d],[V,d]],R:[[B,0],[V+B,d],[3+B,0]],L:[[-.15,0],[-3-B,0],[-V-B,d]],D:[[0,2*d+B],[-V,d+B],[V,d+B]]},U=Object.fromEntries(Object.entries(H).map(([e,t])=>[e,_(t,.86)])),W=2*(3+B),G=`${-W/2} -0.05 ${W} ${2*d+B+.1}`,K=x.flatMap(s),q=({scramble:e,marked:t})=>{let n=A.useMemo(()=>k(i(e),r()),[e]);return j.jsx(`svg`,{viewBox:G,role:`img`,"aria-label":a.pyramid.picture,children:K.map(e=>j.jsx(`polygon`,{points:U[E(e)][m(e)].points,fill:z[n[e]],stroke:`var(--sticker-line)`,strokeWidth:.05,strokeLinejoin:`round`,opacity:!t||t.includes(e)?1:.25},e))})},J={U:`#ffffff`,R:`#e00000`,F:`#009a00`,D:`#ffff00`,L:`#ff8c00`,B:`#0050ff`},Y=[[3,0],[6,3],[3,3],[3,6],[0,3],[9,3]],X=({cubeSize:e,scramble:t,marked:n})=>{let r=A.useMemo(()=>O(e,t),[e,t]),i=3/e;return j.jsx(`svg`,{viewBox:`-0.1 -0.1 12.4 9.3`,role:`img`,"aria-label":a.picture,children:r.flatMap((t,r)=>{let[a,o]=Y[r];return t.map((t,s)=>j.jsx(`rect`,{x:a*1.0266666666666666+s%e*i,y:o*1.0266666666666666+Math.floor(s/e)*i,width:.9*i,height:.9*i,rx:.1,stroke:`var(--sticker-line)`,strokeWidth:.06,fill:J[t],opacity:!n||n.includes(`${r} ${s}`)?1:.25},`${r} ${s}`))})})},Z=({cubeSize:e,...t})=>e===`pyraminx`?j.jsx(q,{...t}):j.jsx(X,{cubeSize:e,...t}),Q=t.div`
+`,W={U:`#ffff00`,F:`#009a00`,L:`#e00000`,B:`#0050ff`},G=.15,K=1.5,q={F:[[0,0],[-K,p],[K,p]],R:[[G,0],[K+G,p],[3+G,0]],L:[[-.15,0],[-3-G,0],[-K-G,p]],D:[[0,2*p+G],[-K,p+G],[K,p+G]]},J=Object.fromEntries(Object.entries(q).map(([e,t])=>[e,v(t,.86)])),Y=2*(3+G),X=`${-Y/2} -0.05 ${Y} ${2*p+G+.1}`,Z=h.flatMap(c),re=({scramble:t,marked:n})=>{let r=P.useMemo(()=>A(e(t),i()),[t]);return F.jsx(`svg`,{viewBox:X,role:`img`,"aria-label":T.pyramid.picture,children:Z.map(e=>F.jsx(`polygon`,{points:J[j(e)][M(e)].points,fill:W[r[e]],stroke:`var(--sticker-line)`,strokeWidth:.05,strokeLinejoin:`round`,opacity:!n||n.includes(e)?1:.25},e))})},ie={U:`#ffff00`,D:`#ffffff`,F:`#009a00`,B:`#0050ff`,R:`#ff8c00`,L:`#e00000`},ae={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]},Q=3.15,oe=`-0.1 -0.1 ${4*Q+.05} ${3*Q+.05}`,{stickers:se}=N(.14),ce=ne.flatMap(_),le=({scramble:e,marked:n})=>{let r=P.useMemo(()=>t(e),[e]);return F.jsx(`svg`,{viewBox:oe,role:`img`,"aria-label":T.skewb.picture,children:ce.map(e=>{let[t,i]=ae[d(e)];return F.jsx(`polygon`,{transform:`translate(${t*Q} ${i*Q})`,points:se[w(e)].points,fill:ie[r[e]],stroke:`var(--sticker-line)`,strokeWidth:.06,strokeLinejoin:`round`,opacity:!n||n.includes(e)?1:.25},e)})})},ue={U:`#ffffff`,R:`#e00000`,F:`#009a00`,D:`#ffff00`,L:`#ff8c00`,B:`#0050ff`},de=[[3,0],[6,3],[3,3],[3,6],[0,3],[9,3]],et=({cubeSize:e,scramble:t,marked:n})=>{let r=P.useMemo(()=>ee(e,t),[e,t]),i=3/e;return F.jsx(`svg`,{viewBox:`-0.1 -0.1 12.4 9.3`,role:`img`,"aria-label":T.picture,children:r.flatMap((t,r)=>{let[a,o]=de[r];return t.map((t,s)=>F.jsx(`rect`,{x:a*1.0266666666666666+s%e*i,y:o*1.0266666666666666+Math.floor(s/e)*i,width:.9*i,height:.9*i,rx:.1,stroke:`var(--sticker-line)`,strokeWidth:.06,fill:ue[t],opacity:!n||n.includes(`${r} ${s}`)?1:.25},`${r} ${s}`))})})},tt=({cubeSize:e,...t})=>e===`pyraminx`?F.jsx(re,{...t}):e===`skewb`?F.jsx(le,{...t}):F.jsx(et,{cubeSize:e,...t}),$=n.div`
   grid-area: cube;
   min-height: 0;
   overflow-y: auto;
@@ -231,13 +231,13 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
       / minmax(0, 1fr);
   }
 
-  ${y} {
+  ${g} {
     > div {
       padding: 1.25rem 1.5rem 6rem;
     }
   }
 
-  ${g} {
+  ${C} {
     > div {
       max-width: 76rem;
       padding-inline: 2rem;
@@ -248,7 +248,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
         / min(24rem, 36vw) minmax(0, 1fr);
     }
   }
-`,ne=t.div`
+`,nt=n.div`
   grid-area: summary;
   display: flex;
   flex-direction: column;
@@ -259,11 +259,11 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     margin-inline-start: -0.5rem;
   }
 
-  ${g} {
+  ${C} {
     position: sticky;
     top: 1.25rem;
   }
-`,re=t.div`
+`,rt=n.div`
   grid-area: list;
   display: grid;
   gap: 1.25rem;
@@ -291,7 +291,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
     gap: 0.5rem;
   }
-`,ie=t.button`
+`,it=n.button`
   box-sizing: border-box;
   width: 100%;
   min-height: 2.75rem;
@@ -317,7 +317,7 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     outline: 3px solid var(--good);
     outline-offset: 2px;
   }
-`,ae=t.div`
+`,at=n.div`
   padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
   display: grid;
   gap: 0.75rem;
@@ -358,11 +358,11 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     height: 100%;
   }
 
-  ${y} {
+  ${g} {
     padding: 1.25rem 1.5rem 2rem;
     gap: 1rem;
   }
-`,oe=t.section`
+`,ot=n.section`
   max-width: 32rem;
 
   svg {
@@ -431,4 +431,4 @@ import{I as e,Ma as t,Mi as n,Mn as r,Ps as i,Qr as a,Si as o,_r as s,ai as c,cn
     background: var(--chart-record);
     opacity: 1;
   }
-`,$=({label:e,isOpen:t,onClose:n,children:r})=>{let i=C();return j.jsx(o,{anchor:i?`right`:`bottom`,open:t,onClose:n,slotProps:{paper:{role:`dialog`,"aria-label":e,sx:i?{width:`26rem`}:{maxWidth:`40rem`,mx:`auto`,borderRadius:`1.5rem 1.5rem 0 0`}}},children:t&&j.jsx(ae,{children:r})})},se=[5,12],ce=({solves:e,hasOlder:t=!1,onOpen:n})=>{let r=A.useMemo(()=>[{title:a.time,last:e.length>0?u(e.at(-1)):w(null),best:w(b(e))},...se.map(t=>({title:a.averageOf(t),last:w(f(e,t)),best:w(v(e,t))}))],[e]);return j.jsxs(L,{children:[j.jsx(`thead`,{children:j.jsxs(`tr`,{children:[j.jsx(`th`,{scope:`col`,style:{textAlign:`start`},children:n&&(e.length>0||t)?j.jsxs(D,{component:`button`,type:`button`,onClick:n,children:[e.length>0?a.times.open(e.length):a.times.title,j.jsx(h,{fontSize:`small`,sx:{'[dir="rtl"] &':{transform:`scaleX(-1)`}}})]}):a.solves(e.length)}),j.jsx(`th`,{scope:`col`,children:a.last}),j.jsx(`th`,{scope:`col`,children:a.best})]})}),j.jsx(`tbody`,{children:r.map(({title:e,last:t,best:n})=>j.jsxs(`tr`,{children:[j.jsx(`th`,{scope:`row`,children:e}),j.jsx(`td`,{dir:`ltr`,children:t}),j.jsx(`td`,{dir:`ltr`,children:n})]},e))})]})},le=({solve:e,label:t,onDelete:r})=>{let i=(t,r)=>j.jsx(n,{variant:e.penalty===t?`contained`:`text`,"aria-pressed":e.penalty===t,onClick:()=>l(e,t),children:r});return j.jsxs(`div`,{role:`group`,"aria-label":t,children:[i(`+2`,a.plusTwo),i(`DNF`,a.notSolved),j.jsx(n,{color:`error`,onClick:r,children:a.delete})]})};export{re as a,Q as c,R as d,F as f,M as g,P as h,oe as i,Z as l,I as m,ce as n,ne as o,te as p,$ as r,ie as s,le as t,N as u};
+`,st=({label:e,isOpen:t,onClose:n,children:r})=>{let i=b();return F.jsx(te,{anchor:i?`right`:`bottom`,open:t,onClose:n,slotProps:{paper:{role:`dialog`,"aria-label":e,sx:i?{width:`26rem`}:{maxWidth:`40rem`,mx:`auto`,borderRadius:`1.5rem 1.5rem 0 0`}}},children:t&&F.jsx(at,{children:r})})},ct=[5,12],lt=({solves:e,hasOlder:t=!1,onOpen:n})=>{let r=P.useMemo(()=>[{title:T.time,last:e.length>0?f(e.at(-1)):E(null),best:E(x(e))},...ct.map(t=>({title:T.averageOf(t),last:E(m(e,t)),best:E(y(e,t))}))],[e]);return F.jsxs(H,{children:[F.jsx(`thead`,{children:F.jsxs(`tr`,{children:[F.jsx(`th`,{scope:`col`,style:{textAlign:`start`},children:n&&(e.length>0||t)?F.jsxs(k,{component:`button`,type:`button`,onClick:n,children:[e.length>0?T.times.open(e.length):T.times.title,F.jsx(D,{fontSize:`small`,sx:{'[dir="rtl"] &':{transform:`scaleX(-1)`}}})]}):T.solves(e.length)}),F.jsx(`th`,{scope:`col`,children:T.last}),F.jsx(`th`,{scope:`col`,children:T.best})]})}),F.jsx(`tbody`,{children:r.map(({title:e,last:t,best:n})=>F.jsxs(`tr`,{children:[F.jsx(`th`,{scope:`row`,children:e}),F.jsx(`td`,{dir:`ltr`,children:t}),F.jsx(`td`,{dir:`ltr`,children:n})]},e))})]})},ut=({solve:e,label:t,onDelete:n})=>{let i=(t,n)=>F.jsx(r,{variant:e.penalty===t?`contained`:`text`,"aria-pressed":e.penalty===t,onClick:()=>u(e,t),children:n});return F.jsxs(`div`,{role:`group`,"aria-label":t,children:[i(`+2`,T.plusTwo),i(`DNF`,T.notSolved),F.jsx(r,{color:`error`,onClick:n,children:T.delete})]})};export{rt as a,$ as c,U as d,z as f,I as g,R as h,ot as i,tt as l,B as m,lt as n,nt as o,V as p,st as r,it as s,ut as t,L as u};
