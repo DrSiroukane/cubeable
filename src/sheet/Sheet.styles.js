@@ -23,8 +23,8 @@ export const StyledSheetScreen = styled.div`
     background: none;
     padding: 0;
 
-    > header,
-    > header + div {
+    /* Only the pages, whatever else is on the screen. */
+    > :not(main) {
       display: none;
     }
   }

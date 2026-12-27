@@ -5545,6 +5545,25 @@ describe("cheat sheet", () => {
     expect(await screen.findByLabelText("Main menu")).toBeInTheDocument();
   });
 
+  it("prints only the pages", () => {
+    openApp();
+    openSheets();
+    const hiding = [...document.styleSheets]
+      .flatMap(({ cssRules }) => [...cssRules])
+      .filter(({ media }) => media?.mediaText === "print")
+      .flatMap(({ cssRules }) => [...cssRules])
+      .filter(({ style }) => style?.display === "none");
+    const isHidden = (element) =>
+      hiding.some(({ selectorText }) => element.matches(selectorText));
+    const pages = document.querySelector("main");
+    const others = [...pages.parentElement.children].filter(
+      (element) => element !== pages
+    );
+    expect(others.length).toBeGreaterThan(1);
+    expect(others.filter((element) => !isHidden(element))).toEqual([]);
+    expect(isHidden(pages)).toBe(false);
+  });
+
   it("has one for each list of algorithms", () => {
     openApp();
     openSheets();
