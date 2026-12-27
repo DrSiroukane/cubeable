@@ -36,7 +36,7 @@ Sides that were held in another way or that came in another order are put right 
 
 ## A Square-1
 
-The last choice at the top is the Square-1. It has no six sides with fixed places, so `OwnSquare1.jsx` does not ask for colours but for the 16 pieces, one after the other: first the upper layer from above, beginning at the cut in front, and then the lower one from below. Each piece can only be chosen once, and a corner only where it does not lie over the cut. Then the app asks if the middle layer is straight. The words say how to hold it, with the small green part of the middle layer in front on the left.
+The last choice at the top is the Square-1. It has no six sides with fixed places, so `OwnSquare1.jsx` does not ask for colours but for the 16 pieces, one after the other: first the upper layer from above, beginning at the cut in front, and then the lower one from below. Each piece can only be chosen once, and a corner only where it does not lie over the cut. Then the app asks if the middle layer is straight. The words say how to hold it, with the small red part of the middle layer in front on the left.
 
 Turns can lead to every order of the pieces, so nothing can be wrong in itself, only different from the real one. To correct a piece, tap it in the picture and then the one that belongs there. The two change places.
 

@@ -134,7 +134,7 @@ export const square1Lessons = {
         title: "Comment le tenir",
         text: [
           "Tiens-le avec le jaune en haut. Regarde ensuite l'étage du milieu de face : il y a une petite partie et une grande. La petite va à gauche.",
-          "Ici, le vert est devant, l'orange à droite et le rouge à gauche.",
+          "Ici, le rouge est devant, le vert à droite et le bleu à gauche.",
           "Bonne nouvelle : à partir de maintenant, tu ne tournes plus jamais le puzzle entier dans ta main. Seuls les étages tournent.",
           "Sur le tien, les couleurs sont ailleurs ? Ça ne change rien : mets le blanc en bas, et compare les couleurs des pièces entre elles.",
         ],
@@ -564,7 +564,7 @@ export const square1Lessons = {
       look: {
         title: "Cherche une paire",
         text: [
-          "2 coins côte à côte forment une paire s'ils ont la même couleur sur le côté qu'ils partagent. Ici, ce sont les 2 de derrière : tous les deux y sont bleus.",
+          "2 coins côte à côte forment une paire s'ils ont la même couleur sur le côté qu'ils partagent. Ici, ce sont les 2 de derrière : tous les deux y sont orange.",
           "Regarde les 4 côtés de l'étage. Il y a 4 paires ? Alors c'est fini. Sinon, il y en a 1, ou aucune.",
           "Tourne l'étage, jusqu'à ce que la paire soit derrière.",
         ],
@@ -756,7 +756,7 @@ export const ownSquare1 = {
   steps: {
     hold: {
       title: "D'abord, tiens-le bien",
-      text: "Tourne les deux étages jusqu'à ce que `/` marche. Regarde l'étage du milieu de face : la partie à gauche de la coupe doit être petite et verte. Elle est bleue ? Fais faire un demi-tour à tout le puzzle, comme sur une table. Elle est grande ? Retourne le puzzle à l'envers.",
+      text: "Tourne les deux étages jusqu'à ce que `/` marche. Regarde l'étage du milieu de face : la partie à gauche de la coupe doit être petite et rouge. Elle est orange ? Fais faire un demi-tour à tout le puzzle, comme sur une table. Elle est grande ? Retourne le puzzle à l'envers. Une autre couleur ? L'application ne connaît pas encore un tel Square-1.",
     },
     upper: {
       title: "L'étage du haut",
@@ -784,8 +784,8 @@ export const ownSquare1 = {
     },
   },
   middle: {
-    straight: "Droit, tout vert",
-    turned: "Pas droit, avec du bleu",
+    straight: "Droit, tout rouge",
+    turned: "Pas droit, avec de l'orange",
   },
   likeThis: "Comme ça",
   orLikeThis: "ou comme ça",
@@ -803,7 +803,7 @@ export const ownSquare1 = {
     "Ce Square-1 est résolu. Pour en résoudre un autre, entre ses pièces.",
   check: {
     holdMiniAtStart:
-      "Tiens ton Square-1 comme au début : la petite partie verte de l'étage du milieu devant à gauche.",
+      "Tiens ton Square-1 comme au début : la petite partie rouge de l'étage du milieu devant à gauche.",
     holdMini: "Tiens ton Square-1 de la même façon que celui-ci.",
     look: "Compare les deux étages avec l'image à plat, et l'étage du milieu aussi.",
     lostTitle: "Alors on repart de ton Square-1",

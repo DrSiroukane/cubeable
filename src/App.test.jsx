@@ -39,6 +39,7 @@ import {
   readSkewbStickers,
 } from "./skewb/skewbFacelets";
 import { makeCube as makeSkewb } from "./skewb/skewbMoves";
+import { getColourOfSide } from "./square1/square1Colours";
 import { readSquare1Entries } from "./square1/square1Entry";
 import {
   getNameOfCode,
@@ -3756,7 +3757,9 @@ describe("main menu", () => {
       ...{ B: "Blue", R: "Orange", L: "Red" },
     };
     const describe = (code) =>
-      [...getNameOfCode(code)].map((letter) => colours[letter]).join(", ");
+      [...getNameOfCode(code)]
+        .map((letter) => colours[getColourOfSide(letter)])
+        .join(", ");
     const getButton = (code) =>
       within(
         screen.getByRole("group", { name: "Pieces that are left" })
@@ -3785,7 +3788,7 @@ describe("main menu", () => {
       }
     });
     expect(screen.getByText("Last, the middle layer")).toBeInTheDocument();
-    click("Straight, all green");
+    click("Straight, all red");
     expect(screen.getByText("Is this your Square-1?")).toBeInTheDocument();
     const picture = screen.getByRole("group", { name: /^Both layers/ });
     const choose = (code) =>

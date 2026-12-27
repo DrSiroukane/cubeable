@@ -1,5 +1,6 @@
 import { FIGURE_COLOURS, FIGURE_HIDDEN } from "../figureColours";
 import { Sign } from "../signs/Sign";
+import { getColourOfSide } from "./square1Colours";
 import { drawCut, drawLayer, drawMiddle } from "./drawSquare1";
 import { makeCube, readState } from "./square1Moves";
 
@@ -9,7 +10,8 @@ const LIT = "#ff40ff";
 // The tip of a corner that stands out is this far away from the middle.
 const SIZE = 1.95;
 
-const getColour = (letter) => FIGURE_COLOURS[letter] ?? FIGURE_HIDDEN;
+const getPaint = (letter) =>
+  FIGURE_COLOURS[getColourOfSide(letter)] ?? FIGURE_HIDDEN;
 
 const Layer = ({ pieces, layer, shown, lit, hasCut }) => {
   const drawings = drawLayer(pieces, layer, shown);
@@ -32,10 +34,10 @@ const Layer = ({ pieces, layer, shown, lit, hasCut }) => {
               <polygon
                 data-sticker={letter ?? "hidden"}
                 points={points}
-                fill={getColour(letter)}
+                fill={getPaint(letter)}
               />
               <Sign
-                letter={letter}
+                letter={getColourOfSide(letter)}
                 x={middle[0]}
                 y={middle[1]}
                 size={index === 0 ? 0.55 : 0.3}
@@ -83,7 +85,7 @@ const Middle = ({ isFlipped, y }) =>
       width={2.3 * (to - from) - 0.06}
       height={0.34}
       rx={0.05}
-      fill={getColour(letter)}
+      fill={getPaint(letter)}
       stroke={DARK}
       strokeWidth={0.06}
     />

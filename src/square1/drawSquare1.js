@@ -139,7 +139,7 @@ export const getPlaceOfUnit = (unit, layer, length) =>
   toPoint(unit, layer, length);
 
 // The middle layer from the front: the left half never moves, and the right one is narrow and
-// blue while it is turned over. From 0 to 1.
+// has the colour of the back while it is turned over. From 0 to 1.
 const CUT_IN_FRONT = (1 - Math.tan(Math.PI / UNITS)) / 2;
 
 export const drawMiddle = (isFlipped) => [

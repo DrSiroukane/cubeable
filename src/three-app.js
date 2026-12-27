@@ -22,6 +22,7 @@ import { createSkewbShape } from "./skewb/skewbShape";
 import { solveSkewbShortest } from "./skewb/skewbShortest";
 import { solveSkewb } from "./skewb/skewbSolver";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest";
+import { getColourOfSide } from "./square1/square1Colours";
 import * as square1Moves from "./square1/square1Moves";
 import { createSquare1Shape } from "./square1/square1Shape";
 import { findShortWay } from "./square1/square1Search";
@@ -476,6 +477,14 @@ const threeApp = ({
         Object.keys(PYRAMID_COLOR_TABLE).map((letter) => [
           letter,
           PYRAMID_COLOR_TABLE[getShownLetter(letter)],
+        ])
+      );
+    }
+    if (isSquare1) {
+      return Object.fromEntries(
+        Object.keys(PLAYER_COLOR_TABLE).map((letter) => [
+          letter,
+          PLAYER_COLOR_TABLE[getColourOfSide(letter)],
         ])
       );
     }

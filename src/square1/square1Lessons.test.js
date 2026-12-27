@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { square1Lessons } from "../lessons/enSquare1.js";
 import { STEPS, makeCase } from "../lessons/lessons.js";
+import { getColourOfSide } from "./square1Colours.js";
 import { drawLayer, drawMiddle } from "./drawSquare1.js";
 import { SQUARE1_LESSONS } from "./square1Lessons.js";
 import {
@@ -18,7 +19,12 @@ import {
   turnState,
 } from "./square1Moves.js";
 import { solveSquare1 } from "./square1Solver.js";
-import { getShape, isCubeShape, isStar } from "./square1Stages.js";
+import {
+  SQUARE1_STAGES,
+  getShape,
+  isCubeShape,
+  isStar,
+} from "./square1Stages.js";
 
 const getStep = (key) => STEPS.find((step) => step.key === key);
 
@@ -186,6 +192,15 @@ describe("the lessons for a Square-1", () => {
     expect(again.bottom).toBe(SOLVED_STATE.bottom);
   });
 
+  it("start every exercise where / goes", () => {
+    for (const { id, makeMix } of SQUARE1_STAGES) {
+      for (let count = 0; count < 150; count++) {
+        const state = readState(makeCube(makeMix()));
+        expect([id, canSlash(state)]).toEqual([id, true]);
+      }
+    }
+  });
+
   it("need the last algorithms about half of the time", () => {
     let numLast = 0;
     let numMiddle = 0;
@@ -202,6 +217,13 @@ describe("the lessons for a Square-1", () => {
       expect(number).toBeGreaterThan(NUM * 0.25);
       expect(number).toBeLessThan(NUM * 0.75);
     }
+  });
+});
+
+describe("the colours", () => {
+  it("are those of a cube that is held with red in front", () => {
+    // With yellow on top, green is on the right of red, and blue on the left.
+    expect([..."UDFRBL"].map(getColourOfSide).join("")).toBe("UDLFRB");
   });
 });
 
@@ -230,7 +252,7 @@ describe("the flat picture", () => {
     expect(x).toBeLessThan(1);
     expect(getSide(SOLVED_STATE, "U", "URF", "R")[0]).toBeGreaterThan(1);
     expect(getSide(SOLVED_STATE, "D", "DLB", "L")[0]).toBeLessThan(-1);
-    // Turned over, the corner from the back is in front, with blue there.
+    // Turned over, the corner from the back is in front.
     const turned = turnState(SOLVED_STATE, "(1,0) /");
     const inFront = find(drawLayer(makePieces(turned), "D"), "URB");
     expect(inFront.middle[1]).toBeLessThan(0);

@@ -10,6 +10,7 @@ import { own } from "../lessons/words";
 import { StyledHowTo, StyledOwnButtons } from "../own/OwnCubeScreen.styles";
 import { Sign } from "../signs/Sign";
 import { StyledChoice, StyledLayers } from "./OwnSquare1.styles";
+import { getColourOfSide } from "./square1Colours";
 import { drawCut, drawMiddle, drawPiece } from "./drawSquare1";
 import {
   NUM_PIECES,
@@ -33,9 +34,12 @@ const Piece = ({ drawing: { body, stickers } }) => (
     <polygon points={body} fill={DARK} stroke={DARK} strokeWidth={0.08} />
     {stickers.map(({ letter, points, middle }, index) => (
       <g key={letter}>
-        <polygon points={points} fill={FIGURE_COLOURS[letter]} />
+        <polygon
+          points={points}
+          fill={FIGURE_COLOURS[getColourOfSide(letter)]}
+        />
         <Sign
-          letter={letter}
+          letter={getColourOfSide(letter)}
           x={middle[0]}
           y={middle[1]}
           size={index === 0 ? 0.55 : 0.3}
@@ -46,7 +50,9 @@ const Piece = ({ drawing: { body, stickers } }) => (
 );
 
 const describePiece = (code) =>
-  [...getNameOfCode(code)].map((letter) => own.colours[letter]).join(own.comma);
+  [...getNameOfCode(code)]
+    .map((letter) => own.colours[getColourOfSide(letter)])
+    .join(own.comma);
 
 const Layer = ({ layer, placed, next, chosen, onChoose }) => {
   const first = placed.findIndex((piece) => piece.layer === layer);
@@ -141,7 +147,7 @@ const Middle = ({ isTurned }) => (
         width={to - from - 0.02}
         height={0.3}
         rx={0.03}
-        fill={FIGURE_COLOURS[letter]}
+        fill={FIGURE_COLOURS[getColourOfSide(letter)]}
         stroke={DARK}
         strokeWidth={0.02}
       />

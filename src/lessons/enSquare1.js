@@ -135,7 +135,7 @@ export const square1Lessons = {
         title: "How to hold it",
         text: [
           "Hold it with yellow on top. Then look at the front of the middle layer: there is a small part and a big one. The small part belongs on the left.",
-          "Here green is in front, orange on the right and red on the left.",
+          "Here red is in front, green on the right and blue on the left.",
           "Good news: from now on you never turn the whole puzzle in your hand. Only the layers turn.",
           "Yours has the colours in other places? That changes nothing: take white below, and compare the colours of the pieces with each other.",
         ],
@@ -565,7 +565,7 @@ export const square1Lessons = {
       look: {
         title: "Look for a pair",
         text: [
-          "2 corners next to each other are a pair if they have the same colour on the side that they share. Here it is the 2 at the back: both are blue there.",
+          "2 corners next to each other are a pair if they have the same colour on the side that they share. Here it is the 2 at the back: both are orange there.",
           "Look at all 4 sides of the layer. There are 4 pairs? Then it is done. Or there is 1, or none.",
           "Turn the layer, until the pair is at the back.",
         ],
@@ -756,7 +756,7 @@ export const ownSquare1 = {
   steps: {
     hold: {
       title: "First hold it right",
-      text: "Turn both layers until `/` works. Now look at the middle layer in front: the part on the left of the cut must be small and green. Is it blue? Turn the whole puzzle halfway round, like on a table. Is it big? Turn the puzzle upside down.",
+      text: "Turn both layers until `/` works. Now look at the middle layer in front: the part on the left of the cut must be small and red. Is it orange? Turn the whole puzzle halfway round, like on a table. Is it big? Turn the puzzle upside down. Another colour? The app does not know such a Square-1 yet.",
     },
     upper: {
       title: "The upper layer",
@@ -784,8 +784,8 @@ export const ownSquare1 = {
     },
   },
   middle: {
-    straight: "Straight, all green",
-    turned: "Not straight, with blue",
+    straight: "Straight, all red",
+    turned: "Not straight, with orange",
   },
   likeThis: "Like this",
   orLikeThis: "or like this",
@@ -803,7 +803,7 @@ export const ownSquare1 = {
     "This Square-1 is solved. To solve another one, type in its pieces.",
   check: {
     holdMiniAtStart:
-      "Hold your Square-1 as at the start: the small green part of the middle layer in front on the left.",
+      "Hold your Square-1 as at the start: the small red part of the middle layer in front on the left.",
     holdMini: "Hold your Square-1 the same way as this one.",
     look: "Compare both layers with the flat picture, and the middle layer too.",
     lostTitle: "Then we start from your Square-1",

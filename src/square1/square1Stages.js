@@ -175,8 +175,11 @@ export const invert = (algorithm) =>
 
 const mixShape = () => {
   const { units, moves } = pickRandom(Object.values(SHAPE_CASES));
-  // Not already turned the right way.
-  const turns = findFreeTurns(units.replaceAll("CC", "AA").replace("AA", "BB"));
+  // It has to start where / goes.
+  const turns = findFreeTurns(
+    units.replaceAll("CC", "AA").replace("AA", "BB"),
+    false
+  );
   return [
     ...mixWith(4, ALL_IN_CUBE_SHAPE),
     ...mixCorners(),
