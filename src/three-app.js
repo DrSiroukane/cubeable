@@ -30,6 +30,7 @@ import { solveSquare1 } from "./square1/square1Solver";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
 import { createMovePlayer } from "./logic/movePlayer";
+import { isSameCube } from "./logic/sameCube";
 import { getBigMoves } from "./logic/bigMoves";
 import * as moves3x3 from "./logic/moves3x3";
 import * as N from "./logic/notation";
@@ -126,6 +127,9 @@ const USER_SPEED = 400;
 // Many turns that wait for each other, such as a whole algorithm from one key, go
 // faster than this up to so many times.
 const MAX_HURRY = 4;
+
+// More turns than this are taken back at once.
+const MAX_TAKEN_BACK = 6;
 
 // While playing, each move waits a little so that its arrow can be seen first.
 // This is a part of the time of a quarter turn.
@@ -284,6 +288,8 @@ const threeApp = ({
     playerMoves: [],
     playerStartCube: undefined,
     playerHasSolution: false,
+    // The solution that the user has turned away from, to go on with it later.
+    leftSolution: null,
     solutionParts: [],
     // Where play stops, until the user goes on.
     stops: [],
@@ -884,6 +890,7 @@ const threeApp = ({
       resetUiPieces(globals.cube);
     },
     onChange: () => {
+      if (rejoinSolution()) return;
       updateArrows();
       const { direction, isPlaying } = player.getState();
       if (direction === 0 && !isPlaying) {
@@ -892,6 +899,51 @@ const threeApp = ({
       eventEmitter.emit(PLAYER_CHANGED_EVENT_NAME, getPlayerState());
     },
   });
+
+  // Back on the way after other turns, the solution goes on from there. Until then, an
+  // arrow shows how to take back the last turn.
+  const rejoinSolution = () => {
+    const { leftSolution } = globals;
+    const { direction, position } = player.getState();
+    if (!leftSolution || direction !== 0) return false;
+    const { moves, cubes } = leftSolution;
+    const isHere = (index) => isSameCube(cubes[index], globals.cube);
+    const found = isHere(leftSolution.position)
+      ? leftSolution.position
+      : cubes.findIndex((_, index) => isHere(index));
+    if (found < 0) {
+      const last = globals.playerMoves[position - 1];
+      globals.hintedMove =
+        globals.areArrowsEnabled && last
+          ? cubeMoves.getOppositeMove(last)
+          : null;
+      return false;
+    }
+    globals.leftSolution = null;
+    globals.hintedMove = null;
+    globals.playerMoves = moves;
+    globals.playerHasSolution = true;
+    player.load(moves.length, found);
+    return true;
+  };
+
+  const leaveSolution = (position) => {
+    const { playerMoves, playerStartCube, playerHasSolution } = globals;
+    if (playerHasSolution && position < playerMoves.length) {
+      const cubes = [playerStartCube];
+      playerMoves.forEach((move) => cubes.push(move.makeMove(cubes.at(-1))));
+      globals.leftSolution = { moves: playerMoves, cubes, position };
+    }
+    globals.playerHasSolution = false;
+  };
+
+  // Takes back the turns that are not part of the solution.
+  const returnToSolution = () => {
+    const { position } = globals.leftSolution;
+    const numAway = player.getRestingPosition() - position;
+    if (numAway > MAX_TAKEN_BACK) player.seek(position);
+    else for (let i = 0; i < numAway; i++) player.stepBack();
+  };
 
   const areArrowsShown = () =>
     globals.areArrowsEnabled && globals.playerHasSolution;
@@ -972,6 +1024,7 @@ const threeApp = ({
       cube: globals.cube,
       shownCase: globals.shownCase,
       hasSolution: globals.playerHasSolution,
+      hasLeftSolution: Boolean(globals.leftSolution),
       solutionParts: globals.playerHasSolution ? globals.solutionParts : [],
       isSolved:
         state.direction === 0 &&
@@ -984,6 +1037,9 @@ const threeApp = ({
   const loadPlayer = (moves, hasSolution = false) => {
     // Stop any animation first, as it uses the current moves.
     player.cancel();
+    // Its arrow leads back to nowhere now.
+    if (globals.leftSolution) globals.hintedMove = null;
+    globals.leftSolution = null;
     globals.playerMoves = moves;
     globals.playerHasSolution = hasSolution;
     globals.playerStartCube = globals.cube;
@@ -1164,7 +1220,7 @@ const threeApp = ({
       return;
     }
     const quarterTurns = nextMove && cubeMoves.splitHalfTurn(nextMove, move);
-    if (!quarterTurns) globals.playerHasSolution = false;
+    if (!quarterTurns) leaveSolution(position);
     globals.playerMoves = [
       ...globals.playerMoves.slice(0, position),
       ...(quarterTurns
@@ -1758,7 +1814,7 @@ const threeApp = ({
     globals.solveMethod = value;
     emitSettingsChanged();
     // Show the rest of the solution the other way.
-    if (globals.playerHasSolution) solve();
+    if (globals.playerHasSolution || globals.leftSolution) solve();
   };
 
   const setTurnMode = (value) => {
@@ -1858,6 +1914,7 @@ const threeApp = ({
     getSetup,
     replaceSolution,
     setPauses,
+    returnToSolution: watch(returnToSolution),
     setTurnMode,
     play: watch(play),
     pause,

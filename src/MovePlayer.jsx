@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Button, TextField, Typography } from "@mui/material";
 import KeysHelp from "./KeysHelp";
+import { StyledLessonText, StyledNote } from "./LessonPanel.styles";
 import MoveList from "./MoveList";
 import PlayerControls from "./PlayerControls";
 import {
@@ -70,8 +71,8 @@ const MovePlayer = ({
   // It turns around its corners, so nobody would know what is in front.
   const hasCornerTurns = isPyramid || cubeSize === SKEWB;
   const isSquare1 = cubeSize === SQUARE1;
-  const { hasSolution, notations, currentIndex } = playerState;
-  const keys = useSolvingKeys(hasSolution);
+  const { hasSolution, hasLeftSolution, notations, currentIndex } = playerState;
+  const keys = useSolvingKeys(hasSolution || hasLeftSolution);
   const realCube = useRealCube({ isOn: isOwnCube, cubeSize, playerState });
   const litIds = usePieceFocus({
     cubeSize,
@@ -135,7 +136,19 @@ const MovePlayer = ({
         {playerState.solutionParts.length > 0 && (
           <SolutionGuide playerState={playerState} />
         )}
-        {!hasSolution && (
+        {hasLeftSolution && (
+          <StyledNote data-note role="status">
+            <StyledLessonText>{ui.leftSolution.text}</StyledLessonText>
+            <Button
+              variant="outlined"
+              sx={{ mt: 1 }}
+              onClick={threeAppActions.returnToSolution}
+            >
+              {ui.leftSolution.back}
+            </Button>
+          </StyledNote>
+        )}
+        {!hasSolution && !hasLeftSolution && (
           <KeysHelp
             hasTurns
             hasCornerTurns={hasCornerTurns}

@@ -73,11 +73,11 @@ export const createMovePlayer = ({
     }
   };
 
-  const load = (newTotal) => {
+  const load = (newTotal, newPosition = 0) => {
     cancel();
     total = newTotal;
-    position = 0;
-    target = 0;
+    position = newPosition;
+    target = newPosition;
     notify();
   };
 

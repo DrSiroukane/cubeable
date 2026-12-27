@@ -232,6 +232,11 @@ export const ui = {
     solved: "تمّ الحلّ!",
     yourMoves: (total) => `حركاتك: ${total}`,
   },
+  // After a turn that is not the next one.
+  leftSolution: {
+    text: "لم تكن هذه هي الحركة التالية في الحل. تراجع عنها فتستمر المساعدة من حيث كنت. أو اضغط «حُلّ» لتحصل على طريق جديد من هنا.",
+    back: "العودة إلى الحل",
+  },
   turnTheCube: "أزرار الحركات",
   // They open and close like the keyboard of a phone.
   turnKeys: {

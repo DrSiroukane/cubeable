@@ -235,6 +235,11 @@ export const ui = {
     solved: "Solved!",
     yourMoves: (total) => `Your moves: ${total}`,
   },
+  // After a turn that is not the next one.
+  leftSolution: {
+    text: "This was not the next turn of the solution. Take it back, and the help goes on where you were. Or press Solve for a new way from here.",
+    back: "Back to the solution",
+  },
   turnTheCube: "Keys for the moves",
   // They open and close like the keyboard of a phone.
   turnKeys: {

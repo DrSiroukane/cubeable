@@ -564,78 +564,145 @@ describe("move player", () => {
     expect(screen.getByLabelText("Next move")).toBeDisabled();
   }, 20_000);
 
-  const openBeginnerSolution = async () => {
-    await openScreen("2x2 cube", "?animationSpeed=10&scrambleMoves=10");
-    fireEvent.click(screen.getByText("Scramble"));
-    await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
-  };
-
-  it("stops after each stage until the user goes on", async () => {
-    await openBeginnerSolution();
-    const stages = within(
-      screen.getByRole("group", { name: "Stages" })
-    ).getAllByRole("button");
-    expect(screen.queryByText(/^Finished: /)).not.toBeInTheDocument();
-    // The last one ends with the solved cube.
-    for (const stage of stages.slice(0, -1)) {
-      click("Play");
-      const finished = await screen.findByText(
-        /^Finished: /,
-        {},
-        { timeout: 10_000 }
-      );
-      expect(finished).toHaveTextContent(`Finished: ${stage.title}`);
-      await wait(200);
-      expect(finished).toBeInTheDocument();
-      expect(screen.getByLabelText("Play")).toBeEnabled();
-    }
-    click("Play");
-    await screen.findByText(/^Solved in/, {}, { timeout: 10_000 });
-  }, 40_000);
-
-  it("only stops after a stage if the user wants that", async () => {
-    await openBeginnerSolution();
-    const choosePauses = async () => {
-      fireEvent.click(
-        screen.getByLabelText("While the app turns the cube, show")
-      );
-      fireEvent.click(
-        screen.getByRole("menuitemcheckbox", {
-          name: "Stop after each part that is solved",
-        })
-      );
-      await waitFor(() =>
-        expect(screen.queryByRole("menu")).not.toBeInTheDocument()
-      );
+  describe("and its pauses", () => {
+    const openBeginnerSolution = async () => {
+      await openScreen("2x2 cube", "?animationSpeed=10&scrambleMoves=10");
+      fireEvent.click(screen.getByText("Scramble"));
+      await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
     };
-    await choosePauses();
-    click("Play");
-    await screen.findByText(/^Solved in/, {}, { timeout: 20_000 });
-    click("Restart");
-    await choosePauses();
-    click("Play");
-    expect(
-      await screen.findByText(/^Finished: /, {}, { timeout: 10_000 })
-    ).toBeInTheDocument();
-  }, 40_000);
 
-  it("makes the next move at once if the user does not want to rest", async () => {
-    await openScreen("3x3 cube", "?animationSpeed=300&scrambleMoves=10");
-    selectMethod("computer");
-    fireEvent.click(screen.getByText("Scramble"));
-    await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
-    const numMoves = getMoves().length;
-    fireEvent.click(getMoves()[4]);
-    click("Play");
-    await waitFor(() => expect(getCurrentMove()).toBe(5), { timeout: 3000 });
-    const resting = getPieces();
-    await wait(300);
-    expect(getPieces()).toEqual(resting);
-    click("Next move");
-    await wait(1200);
-    // Only one move, and then it waits for the user.
-    expect(getCurrentMove()).toBe(numMoves > 6 ? 6 : -1);
-  }, 20_000);
+    it("stops after each stage until the user goes on", async () => {
+      await openBeginnerSolution();
+      const stages = within(
+        screen.getByRole("group", { name: "Stages" })
+      ).getAllByRole("button");
+      expect(screen.queryByText(/^Finished: /)).not.toBeInTheDocument();
+      // The last one ends with the solved cube.
+      for (const stage of stages.slice(0, -1)) {
+        click("Play");
+        const finished = await screen.findByText(
+          /^Finished: /,
+          {},
+          { timeout: 10_000 }
+        );
+        expect(finished).toHaveTextContent(`Finished: ${stage.title}`);
+        await wait(200);
+        expect(finished).toBeInTheDocument();
+        expect(screen.getByLabelText("Play")).toBeEnabled();
+      }
+      click("Play");
+      await screen.findByText(/^Solved in/, {}, { timeout: 10_000 });
+    }, 40_000);
+
+    it("only stops after a stage if the user wants that", async () => {
+      await openBeginnerSolution();
+      const choosePauses = async () => {
+        fireEvent.click(
+          screen.getByLabelText("While the app turns the cube, show")
+        );
+        fireEvent.click(
+          screen.getByRole("menuitemcheckbox", {
+            name: "Stop after each part that is solved",
+          })
+        );
+        await waitFor(() =>
+          expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+        );
+      };
+      await choosePauses();
+      click("Play");
+      await screen.findByText(/^Solved in/, {}, { timeout: 20_000 });
+      click("Restart");
+      await choosePauses();
+      click("Play");
+      expect(
+        await screen.findByText(/^Finished: /, {}, { timeout: 10_000 })
+      ).toBeInTheDocument();
+    }, 40_000);
+
+    // A turn of a layer that the solution does not turn next.
+    const turnAnother = (next) => {
+      const key = next.startsWith("R") ? "l" : "r";
+      fireEvent.keyDown(document, { key });
+    };
+
+    it("goes on with the solution when a wrong turn is taken back", async () => {
+      await openBeginnerSolution();
+      click("Next move");
+      await screen.findByText(/^Next move 2 of/);
+      const status = screen.getByText(/^Next move 2 of/).textContent;
+      const total = status.match(/of (\d+)/)[1];
+      const pieces = getPieces();
+      const expectHelp = async () => {
+        await screen.findByText(status);
+        expect(
+          screen.getByRole("group", { name: "Stages" })
+        ).toBeInTheDocument();
+        expect(screen.queryByText("Back to the solution")).toBeNull();
+        expect(getPieces()).toEqual(pieces);
+      };
+      const next = status.split(": ")[1];
+      const [turn, back] = next.startsWith("R") ? ["l", "L"] : ["r", "R"];
+
+      // With the opposite turn.
+      turnAnother(next);
+      await screen.findByText("Back to the solution");
+      expect(screen.queryByRole("group", { name: "Stages" })).toBeNull();
+      await wait(200);
+      fireEvent.keyDown(document, { key: turn, shiftKey: true });
+      await expectHelp();
+
+      // With the button for the previous move.
+      turnAnother(next);
+      await screen.findByText("Back to the solution");
+      await wait(200);
+      click("Previous move");
+      await expectHelp();
+
+      // After several turns, all at once.
+      turnAnother(next);
+      fireEvent.keyDown(document, { key: "u" });
+      fireEvent.keyDown(document, { key: "f" });
+      await wait(400);
+      expect(getNames().slice(-3)).toEqual([back, "U", "F"]);
+      fireEvent.click(screen.getByText("Back to the solution"));
+      await expectHelp();
+      click("Next move");
+      await screen.findByText(new RegExp(`^Next move 3 of ${total}`));
+    }, 30_000);
+
+    it("can solve from where a wrong turn led to", async () => {
+      await openBeginnerSolution();
+      const [, next] = screen
+        .getByText(/^Next move 1 of/)
+        .textContent.split(": ");
+      turnAnother(next);
+      await screen.findByText("Back to the solution");
+      await wait(200);
+      fireEvent.click(screen.getByText("Solve"));
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
+      expect(screen.queryByText("Back to the solution")).toBeNull();
+      expect(screen.getByText("Solve")).toBeDisabled();
+    }, 30_000);
+
+    it("makes the next move at once if the user does not want to rest", async () => {
+      await openScreen("3x3 cube", "?animationSpeed=300&scrambleMoves=10");
+      selectMethod("computer");
+      fireEvent.click(screen.getByText("Scramble"));
+      await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
+      const numMoves = getMoves().length;
+      fireEvent.click(getMoves()[4]);
+      click("Play");
+      await waitFor(() => expect(getCurrentMove()).toBe(5), { timeout: 3000 });
+      const resting = getPieces();
+      await wait(300);
+      expect(getPieces()).toEqual(resting);
+      click("Next move");
+      await wait(1200);
+      // Only one move, and then it waits for the user.
+      expect(getCurrentMove()).toBe(numMoves > 6 ? 6 : -1);
+    }, 20_000);
+  });
 
   it("can restart in the middle of a move", async () => {
     await scrambleCube();

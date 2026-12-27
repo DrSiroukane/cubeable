@@ -233,6 +233,11 @@ export const ui = {
     solved: "Résolu !",
     yourMoves: (total) => `Tes mouvements : ${total}`,
   },
+  // After a turn that is not the next one.
+  leftSolution: {
+    text: "Ce n'était pas le mouvement suivant de la solution. Annule-le, et l'aide reprend là où tu étais. Ou appuie sur Résoudre pour un nouveau chemin à partir d'ici.",
+    back: "Retour à la solution",
+  },
   turnTheCube: "Touches des mouvements",
   // They open and close like the keyboard of a phone.
   turnKeys: {
