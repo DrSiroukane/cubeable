@@ -1,9 +1,9 @@
-import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi as l,wl as u}from"./index-DyeaZ1FJ.js";var d=t(u(),1),f=r.span`
+import{$a as e,El as t,M as n,Ol as r,Ti as i,W as a,_t as o,eo as s,hi as c,nn as l,wi as u}from"./index-BbmOoOaT.js";var d=r(t(),1),f=s.span`
   &[data-colour] {
     ${n}
     color: var(--part);
   }
-`,p=r.b`
+`,p=s.b`
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -15,9 +15,9 @@ import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi 
   color: #ffffff;
   font-size: 0.9em;
   line-height: 1;
-`,m=r.span`
+`,m=s.span`
   white-space: nowrap;
-`,h=r.div`
+`,h=s.div`
   line-height: 1.5;
 
   p {
@@ -128,7 +128,7 @@ import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi 
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-`,g=r.div`
+`,g=s.div`
   border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
@@ -150,7 +150,7 @@ import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi 
     border-inline-start-color: var(--bad);
     background: var(--bad-soft);
   }
-`,_=r.ol`
+`,_=s.ol`
   list-style: none;
   margin: 0.25rem 0 0;
   padding: 0.625rem 0.75rem;
@@ -169,4 +169,4 @@ import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi 
   li[data-done="false"] {
     opacity: 0.65;
   }
-`,v=o(),y=({children:e})=>{let t=c(e);return t.every(({notations:e})=>e.length===1)?s(e):e.includes(`(`)?t.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):t.map(({start:e,notations:n,times:r,colour:i},a)=>{let o=s(n.join(` `)),c=n.length>1&&t.length>1;return v.jsxs(d.Fragment,{children:[a>0&&` `,v.jsx(f,{"data-colour":i,children:c?`(${o})`:o}),r>1&&`×${r}`]},e)})},b=e=>e.includes(`(`)&&e.length>24||void 0,x=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,S=e=>e?.text.match(x)?.[0]??``,C=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>n?v.jsx(`code`,{dir:`ltr`,"data-is-long":b(t),children:v.jsx(y,{children:t})},o):r?v.jsxs(m,{children:[v.jsx(p,{children:t}),S(e[o+1])]},o):i?v.jsx(`b`,{"data-colour":i,children:t},o):a?v.jsx(`strong`,{children:t},o):e[o-1]?.isLetter?t.slice(S({text:t}).length):t),w=({children:t})=>v.jsx(C,{parts:e(t,l)}),T=({texts:e})=>i(e,l).map((e,t)=>v.jsx(`p`,{children:v.jsx(C,{parts:e})},t));export{_ as a,g as i,w as n,h as r,T as t};
+`,v=e(),y=({children:e})=>{let t=l(e);return t.every(({notations:e})=>e.length===1)?o(e):e.includes(`(`)?t.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):t.map(({start:e,notations:n,times:r,colour:i},a)=>{let s=o(n.join(` `)),c=n.length>1&&t.length>1;return v.jsxs(d.Fragment,{children:[a>0&&` `,v.jsx(f,{"data-colour":i,children:c?`(${s})`:s}),r>1&&`×${r}`]},e)})},b=e=>e.includes(`(`)&&e.length>24||void 0,x=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,S=e=>e?.text.match(x)?.[0]??``,C=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>n?v.jsx(`code`,{dir:`ltr`,"data-is-long":b(t),children:v.jsx(y,{children:t})},o):r?v.jsxs(m,{children:[v.jsx(p,{children:t}),S(e[o+1])]},o):i?v.jsx(`b`,{"data-colour":i,children:t},o):a?v.jsx(`strong`,{children:t},o):e[o-1]?.isLetter?t.slice(S({text:t}).length):t),w=({children:e})=>v.jsx(C,{parts:i(e,c)}),T=({texts:e})=>u(e,c).map((e,t)=>v.jsx(`p`,{children:v.jsx(C,{parts:e})},t));export{_ as a,g as i,w as n,h as r,T as t};
