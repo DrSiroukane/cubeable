@@ -498,6 +498,11 @@ export const app = {
     text: "From zero, one small step at a time, on a cube that you can turn. Have a real cube? Take it in your hand. Free, without ads and without an account.",
     mixed: "My cube is scrambled",
     known: "I can already solve one",
+    // For a link to another puzzle than the 3x3.
+    blind: "Solve a cube blindfolded",
+    textOfOther:
+      "One small step at a time, on a puzzle that you can turn. Have a real one? Take it in your hand. Free, without ads and without an account.",
+    mixedOther: "Mine is scrambled",
   },
   startHere: "Start here",
   // An installed app has no button of the browser for this.

@@ -35,7 +35,8 @@ const { get, save, subscribe } = createSavedState(
 );
 
 // There is also a page for each language, such as /fr/.
-const getLanguageOfPage = () => window.location.pathname.split("/").at(-2);
+const getLanguageOfPage = () =>
+  window.location.pathname.split("/").find(isKnown);
 
 export const getLanguage = () =>
   get().language ??

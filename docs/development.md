@@ -105,6 +105,8 @@ Somebody who only wants to have a look does not wait for the whole app:
 
 `scripts/pagesPlugin.js` makes a page for each language: `/` speaks the language of the browser, `/fr/` French and `/ar/` Arabic. They are all the same app, and what the user chose always wins. Each page has its own title and description, from `src/localization/pageWords.js`, and its own picture for links that somebody shares, `public/share-en.png` and so on. To add a language, add it there as well, with a picture of 1200x630.
 
+Each puzzle has an address of its own too, and so do the solver and the timer: `/pyraminx/`, `/fr/square-1/`, `/ar/timer/`. Somebody who looks for one puzzle finds a page about it, and a coach can send a link to it. `src/lessons/topics.js` has the list, `src/localization/topicWords.js` the titles and descriptions, which only the build needs, and `public/share-skewb.png` and so on the pictures. The Learn tab begins with the puzzle of the address, until a lesson is opened. A tool opens at once, with the main page behind it.
+
 ## Without internet
 
 Until the code of the app is there, `index.html` shows a small cube that glows, as the first visit can take some seconds on a slow connection.

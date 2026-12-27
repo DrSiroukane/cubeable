@@ -62,7 +62,7 @@ import {
   getPuzzle,
   solveFrom,
 } from "./lessons/lessons";
-import { getProgress, markStepDone } from "./lessons/progress";
+import { getProgress, markStepDone, saveLastStep } from "./lessons/progress";
 import { loadWords } from "./localization/words";
 import { preloadScreens } from "./screens";
 import { acceptChallengeOfLink, makeLink } from "./features/timer/challenge";
@@ -1221,6 +1221,35 @@ describe("lessons", () => {
     fireEvent.click(screen.getByLabelText("Back to the menu"));
     expect(await screen.findByText("Continue")).toBeInTheDocument();
     expect(screen.queryByText(title)).not.toBeInTheDocument();
+  });
+
+  it("begins with the puzzle of a link", async () => {
+    openApp("skewb/");
+    expect(
+      screen.getByText("Skewb: Your first solve", { selector: "h2" })
+    ).toBeInTheDocument();
+    expect(screen.queryByText("I can already solve one")).toBeNull();
+    fireEvent.click(screen.getByText("Mine is scrambled"));
+    expect(await screen.findByText("My own Skewb")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    fireEvent.click(await screen.findByText("Start"));
+    await wait(100);
+    const { lastStep } = getProgress();
+    expect(getPuzzle(STEPS.find(({ key }) => key === lastStep).lesson)).toBe(
+      "skewb"
+    );
+    // From then on, the main page is about the last lesson.
+    expect(window.location.pathname).toBe("/");
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    expect(await screen.findByText("Continue")).toBeInTheDocument();
+  });
+
+  it("goes on with the puzzle of a link, not with the last lesson", () => {
+    saveLastStep("meet/turns");
+    openApp("2x2/");
+    fireEvent.click(screen.getByText("Start"));
+    const { lastStep } = getProgress();
+    expect(getPuzzle(STEPS.find(({ key }) => key === lastStep).lesson)).toBe(2);
   });
 
   it("goes through every step and back", async () => {

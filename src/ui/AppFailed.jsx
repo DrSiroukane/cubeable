@@ -2,6 +2,7 @@
 // in the first file, in every language.
 import { Component } from "react";
 import { PAGE_WORDS } from "../localization/pageWords";
+import { leaveTopic } from "../lessons/topics";
 import { LANGUAGES, getLanguage } from "../localization/words";
 import FailedCard from "./FailedCard";
 
@@ -29,7 +30,7 @@ export const WordsFailed = () => {
 
 // The browser would open the same screen again, and with it maybe the same problem.
 const startAgain = () => {
-  window.history.replaceState(null, "");
+  leaveTopic(null);
   window.location.reload();
 };
 

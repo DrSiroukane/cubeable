@@ -501,6 +501,11 @@ export const app = {
     text: "À partir de zéro, une petite étape à la fois, sur un cube que tu peux tourner. Tu as un vrai cube ? Prends-le en main. Gratuit, sans publicité et sans compte.",
     mixed: "Mon cube est mélangé",
     known: "Je sais déjà le résoudre",
+    // For a link to another puzzle than the 3x3.
+    blind: "Résous un cube à l'aveugle",
+    textOfOther:
+      "Une petite étape à la fois, sur un casse-tête que tu peux tourner. Tu en as un vrai ? Prends-le en main. Gratuit, sans publicité et sans compte.",
+    mixedOther: "Le mien est mélangé",
   },
   startHere: "Commence ici",
   // An installed app has no button of the browser for this.

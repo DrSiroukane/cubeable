@@ -5,6 +5,7 @@ import { getCubeOptions } from "./cube/cubeOptions";
 import HomeScreen from "./features/home/HomeScreen";
 import { PUZZLES, getPuzzle, getSizeOfPuzzle } from "./lessons/lessons";
 import { saveLastStep } from "./lessons/progress";
+import { leaveTopic } from "./lessons/topics";
 import { useNavigation } from "./navigation";
 import {
   CubeScreen,
@@ -121,6 +122,8 @@ const Screens = () => {
   // The lessons always open where the learner stopped.
   const openStep = (step) => {
     saveLastStep(step.key);
+    // From now on, the main page shows this lesson.
+    leaveTopic();
     openScreen(`learn${getPuzzle(step.lesson)}`);
   };
 

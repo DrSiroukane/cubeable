@@ -12,11 +12,13 @@ import LanguageProvider from "./localization/LanguageProvider";
 import { listenForInstall } from "./features/home/install";
 import { protectFirstProgress } from "./features/backup/protect";
 import { keepForOffline } from "./offline/offline";
+import { openToolOfLink } from "./lessons/topics";
 import { preloadScreens } from "./screens";
 import { acceptChallengeOfLink } from "./features/timer/challenge";
 
 listenForInstall();
 acceptChallengeOfLink();
+openToolOfLink();
 
 const root = createRoot(document.getElementById("react-container"));
 root.render(

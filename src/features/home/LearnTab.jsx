@@ -39,7 +39,9 @@ import {
 } from "../../lessons/lessons";
 import { getLessonName, getLevelName } from "../../lessons/realNames";
 import { getProgress, subscribeToProgress } from "../../lessons/progress";
+import { getTopic } from "../../lessons/topics";
 import UsedBefore from "../backup/UsedBefore";
+import { chooseOwnSize } from "../own/ownCube";
 import FeedbackButton from "../feedback/FeedbackButton";
 import { SHEET_PUZZLES } from "../sheet/sheets";
 import ReviewCard from "../trainer/ReviewCard";
@@ -66,52 +68,71 @@ import ShowAllButton from "./ShowAllButton";
 
 const FIRST_FASTER_STEP = STEPS.find(({ lesson }) => lesson.level === 2);
 
-// For somebody who has never been here: what this is, and where to go.
-const FirstCard = ({ onOpenStep, onOpenOwnCube, onTeach }) => (
-  <Card data-hero="true">
-    <StyledContinue>
-      <PuzzleIcon puzzle={3} />
-      <CardContent>
-        <Typography variant="overline">{app.name}</Typography>
-        <Typography variant="h5" component="h2" sx={{ fontWeight: 700 }}>
-          {app.firstVisit.title}
-        </Typography>
-        <Typography color="text.secondary" sx={{ mt: 1, mb: 2 }}>
-          {app.firstVisit.text}
-        </Typography>
-        <Button
-          fullWidth
-          size="large"
-          variant="contained"
-          sx={{ minHeight: 48 }}
-          onClick={() => onOpenStep(STEPS[0])}
-        >
-          {app.start}
-        </Button>
-        <StyledFirstChoices>
-          <Button onClick={onOpenOwnCube}>{app.firstVisit.mixed}</Button>
-          <Button onClick={() => onOpenStep(FIRST_FASTER_STEP)}>
-            {app.firstVisit.known}
-          </Button>
-          <Button onClick={onTeach}>{coach.iTeach}</Button>
-        </StyledFirstChoices>
-      </CardContent>
-    </StyledContinue>
-  </Card>
-);
+const isBlind = (puzzle) => BLIND_PUZZLES.includes(puzzle);
 
-const ContinueCard = ({ lastStep, onOpenStep }) => {
-  const step = STEPS.find(({ key }) => key === lastStep);
-  const { lesson, id, number } = step ?? STEPS[0];
+const getFirstWords = (puzzle) => {
+  const { title, text, mixed, blind, textOfOther, mixedOther } = app.firstVisit;
+  if (puzzle === 3) return { title, text, mixed };
+  return {
+    title: isBlind(puzzle) ? blind : ui.levels[PUZZLE_LEVELS[puzzle][0]],
+    text: textOfOther,
+    mixed: mixedOther,
+  };
+};
+
+// For somebody who has never been here: what this is, and where to go.
+// puzzle: the one that a link was about, or the 3x3.
+const FirstCard = ({ puzzle, onOpenStep, onOpenOwnCube, onTeach }) => {
+  const { title, text, mixed } = getFirstWords(puzzle);
+  const firstStep = STEPS.find(({ lesson }) => getPuzzle(lesson) === puzzle);
+  return (
+    <Card data-hero="true">
+      <StyledContinue>
+        <PuzzleIcon puzzle={puzzle} />
+        <CardContent>
+          <Typography variant="overline">{app.name}</Typography>
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700 }}>
+            {title}
+          </Typography>
+          <Typography color="text.secondary" sx={{ mt: 1, mb: 2 }}>
+            {text}
+          </Typography>
+          <Button
+            fullWidth
+            size="large"
+            variant="contained"
+            sx={{ minHeight: 48 }}
+            onClick={() => onOpenStep(firstStep)}
+          >
+            {app.start}
+          </Button>
+          <StyledFirstChoices>
+            {!isBlind(puzzle) && (
+              <Button onClick={onOpenOwnCube}>{mixed}</Button>
+            )}
+            {puzzle === 3 && (
+              <Button onClick={() => onOpenStep(FIRST_FASTER_STEP)}>
+                {app.firstVisit.known}
+              </Button>
+            )}
+            <Button onClick={onTeach}>{coach.iTeach}</Button>
+          </StyledFirstChoices>
+        </CardContent>
+      </StyledContinue>
+    </Card>
+  );
+};
+
+// title: why it is this step.
+const ContinueCard = ({ step, title, hasStarted, onOpenStep }) => {
+  const { lesson, id, number } = step;
   const text = lessonTexts[lesson.id];
   return (
     <Card data-hero="true">
       <StyledContinue>
         <PuzzleIcon puzzle={getPuzzle(lesson)} />
         <CardContent>
-          <Typography variant="overline">
-            {step ? app.whereYouStopped : app.startHere}
-          </Typography>
+          <Typography variant="overline">{title}</Typography>
           <Typography variant="h6" component="h2">
             {text.steps[id].title}
           </Typography>
@@ -123,11 +144,11 @@ const ContinueCard = ({ lastStep, onOpenStep }) => {
             size="large"
             variant="contained"
             sx={{ minHeight: 48 }}
-            onClick={() => onOpenStep(step ?? STEPS[0])}
+            onClick={() => onOpenStep(step)}
           >
-            {step ? app.continue : app.start}
+            {hasStarted ? app.continue : app.start}
           </Button>
-          {step && (
+          {hasStarted && (
             <FeedbackButton fullWidth step={step.key} sx={{ minHeight: 44 }}>
               {app.feedback.inStep}
             </FeedbackButton>
@@ -278,10 +299,7 @@ const PuzzleCard = ({
       <StyledPuzzleHeader data-header="true">
         <PuzzleIcon puzzle={puzzle} />
         <div>
-          <Typography
-            variant="h6"
-            component={BLIND_PUZZLES.includes(puzzle) ? "h3" : "h2"}
-          >
+          <Typography variant="h6" component={isBlind(puzzle) ? "h3" : "h2"}>
             {getPuzzleName(puzzle)}
           </Typography>
           {levelsBefore && !areLevelsDone(levelsBefore, doneSteps) && (
@@ -378,7 +396,9 @@ const LearnTab = ({ onOpenScreen, onOpenStep, onSelectTab }) => {
   const isEmpty = !useSyncExternalStore(subscribeToAll, hasProgress);
   const isFirstVisit = isEmpty && !lastStep;
 
-  const [openPuzzles, setOpenPuzzles] = useState([]);
+  // Of the page that somebody came to, such as /pyraminx/.
+  const [linked] = useState(() => getTopic()?.puzzle);
+  const [openPuzzles, setOpenPuzzles] = useState(linked ? [linked] : []);
   const isWide = useIsWide();
   // On a wide screen, only one card of a section is open, and it comes first.
   const toggle = (puzzle, section) =>
@@ -392,13 +412,33 @@ const LearnTab = ({ onOpenScreen, onOpenStep, onSelectTab }) => {
             puzzle,
           ]
     );
-  const sortCards = (section) =>
-    isWide
-      ? [
-          ...section.filter((puzzle) => openPuzzles.includes(puzzle)),
-          ...section.filter((puzzle) => !openPuzzles.includes(puzzle)),
-        ]
-      : section;
+  const sortCards = (section) => {
+    const isFirst = (puzzle) =>
+      isWide ? openPuzzles.includes(puzzle) : puzzle === linked;
+    return [
+      ...section.filter(isFirst),
+      ...section.filter((puzzle) => !isFirst(puzzle)),
+    ];
+  };
+
+  // A link about a puzzle comes before the last lesson.
+  const getStepToGoOn = () => {
+    const step = STEPS.find(({ key }) => key === lastStep);
+    if (!linked || (step && getPuzzle(step.lesson) === linked)) {
+      return {
+        step: step ?? STEPS[0],
+        title: step ? app.whereYouStopped : app.startHere,
+        hasStarted: Boolean(step),
+      };
+    }
+    const lessons = LESSONS.filter((lesson) => getPuzzle(lesson) === linked);
+    const lesson = findNextLesson(lessons[0], doneSteps) ?? lessons[0];
+    return {
+      step: getNextStep(lesson, doneSteps),
+      title: getPuzzleName(linked),
+      hasStarted: countDoneSteps(lessons, doneSteps) > 0,
+    };
+  };
 
   const showCard = (puzzle, _, section) => (
     <PuzzleCard
@@ -414,27 +454,35 @@ const LearnTab = ({ onOpenScreen, onOpenStep, onSelectTab }) => {
     />
   );
 
+  const normalCards = (
+    <StyledPuzzles>{sortCards(NORMAL_PUZZLES).map(showCard)}</StyledPuzzles>
+  );
+
   return (
     <>
       <StyledCards data-kind="start">
         {isFirstVisit ? (
           <FirstCard
+            puzzle={linked ?? 3}
             onOpenStep={onOpenStep}
-            onOpenOwnCube={() => onOpenScreen("own")}
+            onOpenOwnCube={() => {
+              if (linked) chooseOwnSize(linked);
+              onOpenScreen("own");
+            }}
             onTeach={() => {
               startCoaching();
               onSelectTab("teach");
             }}
           />
         ) : (
-          <ContinueCard lastStep={lastStep} onOpenStep={onOpenStep} />
+          <ContinueCard {...getStepToGoOn()} onOpenStep={onOpenStep} />
         )}
         <StyledCardColumn>
           <UsedBefore />
           <ReviewCard onStart={() => onOpenScreen("review")} />
         </StyledCardColumn>
       </StyledCards>
-      <StyledPuzzles>{sortCards(NORMAL_PUZZLES).map(showCard)}</StyledPuzzles>
+      {!isBlind(linked) && normalCards}
       <StyledPartHeader>
         <Typography variant="h6" component="h2">
           {app.blindfolded}
@@ -444,6 +492,7 @@ const LearnTab = ({ onOpenScreen, onOpenStep, onSelectTab }) => {
         </Typography>
       </StyledPartHeader>
       <StyledPuzzles>{sortCards(BLIND_PUZZLES).map(showCard)}</StyledPuzzles>
+      {isBlind(linked) && normalCards}
     </>
   );
 };

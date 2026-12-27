@@ -139,7 +139,7 @@ const USED_FEATURES = {
   blind: [],
   coach: ["lessons"],
   feedback: [],
-  home: ["backup", "coach", "feedback", "sheet", "timer", "trainer"],
+  home: ["backup", "coach", "feedback", "own", "sheet", "timer", "trainer"],
   lessons: ["blind", "trainer"],
   own: [],
   sheet: ["blind", "coach", "trainer"],

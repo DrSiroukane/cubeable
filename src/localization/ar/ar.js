@@ -490,6 +490,11 @@ export const app = {
     text: "من الصفر، خطوة صغيرة في كل مرة، على مكعب يمكنك تدويره. هل لديك مكعب حقيقي؟ أمسكه بيدك. مجاني، بلا إعلانات وبلا حساب.",
     mixed: "مكعبي مخلوط",
     known: "أعرف كيف أحلّه",
+    // For a link to another puzzle than the 3x3.
+    blind: "حُلّ مكعبًا دون نظر",
+    textOfOther:
+      "خطوة صغيرة في كل مرة، على لغز يمكنك تدويره. هل لديك لغز حقيقي؟ أمسكه بيدك. مجاني، بلا إعلانات وبلا حساب.",
+    mixedOther: "لغزي مخلوط",
   },
   startHere: "ابدأ من هنا",
   // An installed app has no button of the browser for this.
