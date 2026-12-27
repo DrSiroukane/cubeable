@@ -311,6 +311,8 @@ export const ui = {
   backToMainMenu: "العودة إلى القائمة الرئيسية",
   whichCube: "أي مكعب",
   cubeSize: (size) => `${size}x${size}`,
+  // Below the pictures to choose from, where there is little room.
+  shortNames: { pyraminx: "هرم", skewb: "Skewb", square1: "Sq-1" },
   methods: {
     beginner: "مبتدئ",
     fast: "أسرع",

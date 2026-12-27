@@ -25,11 +25,12 @@ const SpeedButton = ({ animationSpeed, onChange }) => {
       aria-label={ui.speed(label)}
       title={ui.speed(label)}
       sx={{
-        minWidth: "4.75rem",
+        // Always the same, so that nothing beside it moves.
+        width: "4.5rem",
         borderRadius: "999px",
         backgroundColor: "var(--surface-subtle)",
         border: "1px solid var(--border)",
-        px: 1.25,
+        px: 0.5,
         "&:hover": {
           backgroundColor: "var(--accent-soft)",
           borderColor: "var(--accent-border)",

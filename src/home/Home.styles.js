@@ -631,8 +631,8 @@ export const StyledLicense = styled.details`
 
 export const StyledRealName = styled.span`
   display: inline-block;
-  margin: 0.2rem 0;
-  padding: 0.05rem 0.55rem;
+  margin: 0.125rem 0;
+  padding: 0 0.5rem;
   border: 1px solid var(--accent-border);
   border-radius: 999px;
   background: var(--accent-soft);

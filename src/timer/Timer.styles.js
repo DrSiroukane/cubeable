@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { LOW, TOUCH } from "../Screen.styles";
+import { LOW, NARROW, TOUCH } from "../Screen.styles";
 import { BESIDE, UPRIGHT } from "../wide";
 
 // Everything about the timer below the top bar. Only the time is left while it
@@ -25,6 +25,13 @@ export const StyledTimer = styled.div`
 
   &[data-busy="true"] {
     visibility: hidden;
+  }
+
+  /* Everything has to fit on a phone, down to the button for the next scramble. */
+  ${NARROW} {
+    grid-template-rows: auto auto minmax(8rem, 1fr) auto auto;
+    padding-top: 0.25rem;
+    gap: 0.5rem;
   }
 
   ${UPRIGHT} {
@@ -68,9 +75,17 @@ export const StyledScramble = styled.div`
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
 
+  /* The moves need the whole width there. */
+  ${NARROW} {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
   ${LOW} {
     min-height: 0;
-    padding: 0.375rem 0.625rem;
+    padding: 0.25rem 0.5rem;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -293,9 +308,18 @@ export const StyledResults = styled.table`
     }
   }
 
+  ${NARROW} {
+    padding: 0.125rem 0.5rem;
+
+    th,
+    td {
+      padding-block: 0.1rem;
+    }
+  }
+
   ${LOW} {
     font-size: 0.85rem;
-    padding: 0.25rem 0.5rem;
+    padding: 0.125rem 0.5rem;
   }
 `;
 

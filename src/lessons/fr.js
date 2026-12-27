@@ -314,6 +314,8 @@ export const ui = {
   backToMainMenu: "Retour au menu principal",
   whichCube: "Quel cube",
   cubeSize: (size) => `${size}x${size}`,
+  // Below the pictures to choose from, where there is little room.
+  shortNames: { pyraminx: "Pyra", skewb: "Skewb", square1: "Sq-1" },
   methods: {
     beginner: "Débutant",
     fast: "Rapide",

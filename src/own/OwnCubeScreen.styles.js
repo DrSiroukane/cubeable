@@ -25,8 +25,12 @@ export const StyledOwnCube = styled.div`
     "buttons buttons buttons" auto
     / minmax(0, 1fr) auto minmax(0, 1fr);
 
+  @media (max-height: 800px) {
+    padding-top: 0.25rem;
+    gap: 0.5rem;
+  }
   @media (max-height: 700px) {
-    gap: 0.375rem;
+    gap: 0.25rem;
   }
 
   ${UPRIGHT} {
@@ -83,10 +87,13 @@ export const StyledCameraButton = styled.div`
 
 export const StyledNet = styled.div`
   grid-area: net;
-  height: clamp(4rem, 14vh, 9rem);
+  height: clamp(4rem, 12.5vh, 9rem);
 
-  @media (max-height: 700px) {
+  @media (max-height: 800px) {
     height: 11vh;
+  }
+  @media (max-height: 700px) {
+    height: 9vh;
   }
 
   ${BESIDE} {
@@ -123,7 +130,7 @@ export const StyledHowTo = styled.div`
   grid-area: words;
   text-align: center;
   display: flow-root;
-  padding: 0.625rem 0.875rem;
+  padding: 0.5rem;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -133,9 +140,14 @@ export const StyledHowTo = styled.div`
   &::before {
     content: "";
     float: inline-start;
-    height: 4.25rem;
+    height: 3.5rem;
+  }
+  @media (max-height: 800px) {
+    padding: 0.25rem;
   }
   @media (max-height: 700px) {
+    padding: 0 0.25rem;
+
     &::before {
       height: 0;
     }
@@ -197,8 +209,8 @@ export const StyledSideRow = styled.div`
 export const StyledSide = styled.div`
   justify-self: center;
   display: grid;
-  gap: 0.3rem;
-  padding: 0.5rem;
+  gap: 0.25rem;
+  padding: 0.375rem;
   border-radius: var(--radius-lg);
   background: #1a1f28;
   border: 1px solid var(--border-strong);
@@ -276,7 +288,7 @@ export const StyledColours = styled.div`
 
   button {
     ${STICKER}
-    min-height: 3.125rem;
+    min-height: 3rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
@@ -303,7 +315,7 @@ export const StyledOwnButtons = styled.div`
   position: sticky;
   bottom: -0.75rem;
   z-index: 1;
-  padding: 0.5rem 0 0.75rem;
+  padding: 0.25rem 0 0.75rem;
   background: var(--screen);
   border-top: 1px solid var(--border);
 `;

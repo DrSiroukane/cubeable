@@ -3492,7 +3492,7 @@ describe("algorithm trainer", () => {
     mockRandom();
     openApp("?animationSpeed=100");
     openTab("Practise");
-    fireEvent.click(screen.getAllByRole("button", { name: "2x2 cube" })[0]);
+    fireEvent.click(screen.getAllByText("2x2", { selector: "button" })[0]);
     fireEvent.click(screen.getByText("Choose the cases"));
     expect(screen.getByText("7 of 12 cases chosen")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Choose none: 2. Yellow face"));
@@ -3507,7 +3507,7 @@ describe("algorithm trainer", () => {
     expect(getResults()["miniTop/sune"].level).toBe(1);
 
     await goBack();
-    fireEvent.click(screen.getAllByRole("button", { name: "4x4 cube" })[0]);
+    fireEvent.click(screen.getAllByText("4x4", { selector: "button" })[0]);
     fireEvent.click(screen.getByText("Choose the cases"));
     expect(screen.getByText("2 of 5 cases chosen")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Choose none: 3. Pair the edges"));
@@ -3520,7 +3520,7 @@ describe("algorithm trainer", () => {
     expect(getResults()["yauRest/swap"].level).toBe(1);
 
     await goBack();
-    fireEvent.click(screen.getAllByRole("button", { name: "3x3 cube" })[0]);
+    fireEvent.click(screen.getAllByText("3x3", { selector: "button" })[0]);
     fireEvent.click(screen.getByText("Choose the cases"));
     expect(screen.getByText("3 of 141 cases chosen")).toBeInTheDocument();
   });
@@ -4303,7 +4303,7 @@ describe("main menu", () => {
       mix = "z r U2 F' l D b2 R' u F2 L' f D2 R u' B2 l2 U F r' D";
       upsideDown = "BD";
       await openScreen("My own cube", "?animationSpeed=10");
-      fireEvent.click(screen.getByLabelText("4x4 cube"));
+      click("4x4");
       click("Camera");
       await waitFor(() =>
         expect(screen.getByText("Take this side")).toBeEnabled()
@@ -4342,7 +4342,7 @@ describe("main menu", () => {
       upsideDown = "R";
       mix = "r U2 F' l D b2 R' u F2 L' f D2 R u' B2 l2 U F r' D";
       await openScreen("My own cube");
-      fireEvent.click(screen.getByLabelText("5x5 cube"));
+      click("5x5");
       click("Camera");
       await waitFor(() =>
         expect(screen.getByText("Take this side")).toBeEnabled()
@@ -4373,7 +4373,7 @@ describe("main menu", () => {
       cubeSize = 4;
       mix = "z r U2 F' l D b2 R' u F2 L' f D2 R u' B2 l2 U F r' D";
       await openScreen("My own cube");
-      fireEvent.click(screen.getByLabelText("4x4 cube"));
+      click("4x4");
       click("Camera");
       await waitFor(() =>
         expect(screen.getByText("Take this side")).toBeEnabled()
@@ -4945,7 +4945,7 @@ describe("solve timer", () => {
     openApp();
     openTab("Practise");
     // The first one is in the card of the trainer.
-    fireEvent.click(screen.getAllByRole("button", { name: `${size} cube` })[1]);
+    fireEvent.click(screen.getAllByText(size, { selector: "button" }).at(-1));
     fireEvent.click(screen.getByText("Start the timer"));
     await screen.findByLabelText(
       /^The scrambled cube/,
@@ -5295,7 +5295,7 @@ describe("solve timer", () => {
     await wait(700);
     await goBack();
     expect(screen.getByText(/^1 solve · Best: /)).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("button", { name: "5x5 cube" })[1]);
+    fireEvent.click(screen.getAllByText("5x5", { selector: "button" })[1]);
     expect(screen.queryByText(/^1 solve · Best: /)).not.toBeInTheDocument();
   });
 

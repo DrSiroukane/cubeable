@@ -5,7 +5,7 @@ import { BESIDE, WIDE } from "./wide";
 export const StyledMoveList = styled.ol`
   list-style: none;
   margin: 0;
-  padding: 0.25rem;
+  padding: 0;
   flex: none;
   max-height: 5.75rem;
   overflow-y: auto;
@@ -35,11 +35,11 @@ export const StyledMoveList = styled.ol`
     }
     button {
       min-width: 2.1rem;
-      padding-inline: 0.15rem;
+      padding-inline: 0.1rem;
     }
     button[data-name] {
       min-height: 2.25rem;
-      padding-inline: 0.5rem;
+      padding-inline: 0.35rem;
       border-radius: var(--radius-sm);
       white-space: nowrap;
     }
@@ -94,7 +94,7 @@ export const StyledMove = styled.button`
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   min-width: 2.25rem;
-  padding: 0.25rem 0.35rem;
+  padding: 0.25rem;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -130,9 +130,10 @@ export const StyledMove = styled.button`
     border-color: var(--current-line);
   }
 
+  /* Inside, as the row cuts off what is around it. */
   &:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
   &:disabled {
@@ -205,7 +206,7 @@ export const StyledTimes = styled.span`
   display: inline-block;
   min-width: 2.75rem;
   margin-inline-start: 0.5rem;
-  padding: 0.05rem 0.45rem;
+  padding: 0 0.35rem;
   border-radius: 999px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
@@ -326,7 +327,7 @@ export const StyledTurnButtons = styled.div`
   gap: 0.375rem 0.25rem;
   box-sizing: border-box;
   max-width: 100%;
-  padding: 0.4rem 0.4rem 0.55rem;
+  padding: 0.3125rem 0.3125rem 0.4375rem;
   border-radius: var(--radius-md);
   background: var(--tray);
   border: 1px solid var(--border);
@@ -437,7 +438,7 @@ export const StyledStageButtons = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  margin-bottom: 0.375rem;
+  margin-bottom: 0.25rem;
 
   div {
     display: flex;
@@ -447,8 +448,8 @@ export const StyledStageButtons = styled.div`
   }
 
   button {
-    min-width: 1.85rem;
-    padding: 0.125rem 0.25rem;
+    min-width: 1.75rem;
+    padding: 0;
   }
 
   /* Smaller if there are too many for one row. */

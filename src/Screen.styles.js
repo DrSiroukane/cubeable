@@ -3,7 +3,7 @@ import { BESIDE, UPRIGHT, WIDE } from "./wide";
 
 // Where fingers are likely, or where there is little room.
 export const TOUCH = "@media (max-width: 800px), (pointer: coarse)";
-const NARROW = "@media (max-width: 800px)";
+export const NARROW = "@media (max-width: 800px)";
 export const LOW = "@media (max-height: 500px) and (orientation: landscape)";
 // A small phone, or one where the bar of the browser takes room.
 const SHORT = "@media (max-height: 600px) and (orientation: portrait)";
@@ -351,10 +351,17 @@ export const StyledPanel = styled.section`
     border-inline-start: 1px solid var(--border);
   }
 
-  ${SHORT} {
+  /* On a phone, the words need the room. */
+  ${NARROW} {
     padding-top: 0.375rem;
-    padding-bottom: 0.25rem;
+    padding-bottom: 0.5rem;
     gap: 0.375rem;
+  }
+
+  ${SHORT} {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    gap: 0.25rem;
   }
 
   ${LOW} {
@@ -488,6 +495,10 @@ export const StyledButtonRows = styled.div`
     > :not(button) {
       min-width: 0;
       text-align: center;
+    }
+
+    ${NARROW} {
+      padding-top: 0.125rem;
     }
   }
 

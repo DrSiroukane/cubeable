@@ -3,6 +3,9 @@ import PuzzleIcon from "./home/PuzzleIcon";
 import { getPuzzleName } from "./home/puzzleName";
 import { ui } from "./lessons/words";
 
+const isCube = (size) => typeof size === "number";
+
+// A picture and a short name, as a small 4x4 looks much like a 5x5.
 const CubeSizePicker = ({ sizes, value, onChange }) => (
   <ToggleButtonGroup
     exclusive
@@ -14,36 +17,30 @@ const CubeSizePicker = ({ sizes, value, onChange }) => (
     sx={{ mb: 1.5 }}
     onChange={(_event, size) => size && onChange(size)}
   >
-    {sizes.map((size) => {
-      const label = getPuzzleName(size);
-      return (
-        <ToggleButton
-          key={size}
-          value={size}
-          title={label}
-          aria-label={label}
-          sx={{
-            minHeight: 46,
-            px: 0.25,
-            "& svg": {
-              width: "clamp(1.3rem, 5vw, 1.7rem)",
-              height: "clamp(1.3rem, 5vw, 1.7rem)",
-              opacity: 0.72,
-              transition:
-                "opacity var(--transition-fast), transform var(--transition-fast)",
-            },
-            "&:hover svg, &.Mui-selected svg": {
-              opacity: 1,
-            },
-            "&.Mui-selected svg": {
-              transform: "scale(1.06)",
-            },
-          }}
-        >
-          <PuzzleIcon puzzle={size} />
-        </ToggleButton>
-      );
-    })}
+    {sizes.map((size) => (
+      <ToggleButton
+        key={size}
+        value={size}
+        title={getPuzzleName(size)}
+        // The name of a cube is all there.
+        aria-label={isCube(size) ? undefined : getPuzzleName(size)}
+        sx={{
+          minHeight: 48,
+          minWidth: 0,
+          px: 0,
+          py: 0.25,
+          flexDirection: "column",
+          gap: 0.25,
+          fontSize: "0.6875rem",
+          lineHeight: 1.2,
+          whiteSpace: "nowrap",
+          "& svg": { width: "1.625rem", height: "1.625rem" },
+        }}
+      >
+        <PuzzleIcon puzzle={size} />
+        {isCube(size) ? ui.cubeSize(size) : ui.shortNames[size]}
+      </ToggleButton>
+    ))}
   </ToggleButtonGroup>
 );
 

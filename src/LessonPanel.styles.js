@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { PART_COLOURS } from "./MovePlayer.styles";
+import { NARROW } from "./Screen.styles";
 
 // The same colours as in the row of moves.
 export const StyledPartOfText = styled.span`
@@ -29,7 +30,7 @@ export const StyledLetterAndSign = styled.span`
 `;
 
 export const StyledLessonText = styled.div`
-  line-height: 1.55;
+  line-height: 1.5;
 
   p {
     margin: 0 0 0.5rem;
@@ -122,12 +123,13 @@ export const StyledLessonText = styled.div`
 
   code {
     background: var(--surface-subtle);
-    border: 1px solid var(--border);
+    /* Not a border, which would make the lines higher. */
+    box-shadow: inset 0 0 0 1px var(--border);
     border-radius: 0.375rem;
-    padding: 0.1rem 0.4rem;
-    font-family: "Roboto Mono", Menlo, Consolas, monospace;
-    font-size: 0.96em;
-    font-weight: 600;
+    padding: 0.1rem 0.3rem;
+    font-family: inherit;
+    font-size: 1.05em;
+    font-weight: 500;
     /* Only breaks if it is longer than a whole line. */
     display: inline-block;
     max-width: 100%;
@@ -149,6 +151,11 @@ export const StyledNote = styled.div`
   min-height: 3rem;
   align-self: stretch;
   box-sizing: border-box;
+
+  /* The words above it need the room. */
+  ${NARROW} {
+    padding: 0.25rem 0.75rem;
+  }
 
   &[data-status="right"] {
     border-inline-start-color: var(--good);
