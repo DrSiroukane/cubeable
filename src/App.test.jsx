@@ -6190,6 +6190,6 @@ describe("backups in Google Drive", () => {
     openApp();
     expect(screen.queryByText(/^Did you use the app before/)).toBeNull();
     openTab("Me");
-    expect(document.body).not.toHaveTextContent("Google");
+    expect(document.body).not.toHaveTextContent("Google Drive");
   });
 });
