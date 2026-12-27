@@ -5,7 +5,8 @@
 import packageJson from "../../package.json";
 import { getLanguage } from "../lessons/words";
 
-const FORM = "";
+const FORM =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfDqY-c_JonuuXH6P94pQwnVLgTILCA2pKBH0Ge-WPJpozFsA/viewform?usp=pp_url&entry.1709630956=PLACE";
 const PLACE = "PLACE";
 
 const getForm = () => import.meta.env.VITE_FEEDBACK_FORM || FORM;

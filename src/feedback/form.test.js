@@ -20,6 +20,15 @@ describe("the form for what is unclear", () => {
     });
   });
 
+  it("is the real one if there is no other", () => {
+    vi.stubEnv("VITE_FEEDBACK_FORM", "");
+    const link = new URL(getFeedbackLink("cross/daisy"));
+    expect(link.href).toMatch(
+      /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform\?/
+    );
+    expect(link.searchParams.get("entry.1709630956")).toMatch(/^cross\/daisy/);
+  });
+
   it("also works before the first lesson", () => {
     vi.stubEnv("VITE_FEEDBACK_FORM", FORM);
     const link = new URL(getFeedbackLink(null));

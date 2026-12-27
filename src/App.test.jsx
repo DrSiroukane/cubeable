@@ -4880,6 +4880,29 @@ describe("main menu", () => {
   });
 });
 
+describe("something unclear", () => {
+  const getPlace = (name) =>
+    new URL(screen.getByRole("link", { name }).href).searchParams.get(
+      "entry.1709630956"
+    );
+
+  it("is only asked about a step that was open", () => {
+    openApp();
+    expect(screen.queryByText("Something unclear in this step?")).toBeNull();
+  });
+
+  it("goes to the form with the last step", () => {
+    window.localStorage.setItem(
+      "rubiks-cube-lessons",
+      JSON.stringify({ lastStep: "cross/goal", doneSteps: [] })
+    );
+    openApp();
+    expect(getPlace("Something unclear in this step?")).toMatch(/^cross\/goal/);
+    openTab("Me");
+    expect(getPlace("Tell us")).toMatch(/^cross\/goal/);
+  });
+});
+
 describe("main menu: progress", () => {
   it("shows each puzzle, which opens to show its levels", async () => {
     openApp();
