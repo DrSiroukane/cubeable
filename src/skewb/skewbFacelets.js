@@ -1,6 +1,6 @@
 // The colours of a real Skewb, as somebody typed them in. There are 30 stickers, side
 // after side. The colours have the same letters as on a cube: yellow is U, green F.
-import { sortLetters, viewStickers } from "../lessons/stages.js";
+import { sortLetters, viewStickers } from "../solvers/stages.js";
 import { SKEWB_HOLDS, invertAlgorithm, makeCube } from "./skewbMoves.js";
 import { readSkewbPosition } from "./skewbSearch.js";
 import { solveSkewbView } from "./skewbSolver.js";

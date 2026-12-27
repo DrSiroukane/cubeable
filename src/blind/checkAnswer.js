@@ -1,4 +1,4 @@
-import { LETTER_SETS, getFirstKind } from "../lessons/blindLetters";
+import { LETTER_SETS, getFirstKind } from "../solvers/blindLetters";
 
 // Letters without a cube can be for any piece. Those of the edges are most of them.
 export const getTaskKind = ({ letterKind }) => getFirstKind(letterKind);

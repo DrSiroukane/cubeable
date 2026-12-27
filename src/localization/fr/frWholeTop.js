@@ -1,5 +1,5 @@
 // The French words of Level 4. They belong to fr.js.
-import { WHOLE_TOP } from "./wholeTop.js";
+import { WHOLE_TOP } from "../../solvers/wholeTop.js";
 
 export const topCases = {
   tLeft: {

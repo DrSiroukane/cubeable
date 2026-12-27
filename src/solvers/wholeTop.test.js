@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3.js";
 import { YELLOW_FACE } from "./algorithms.js";
-import { topCases, topLessons } from "./enWholeTop.js";
-import { LESSONS, TOP_PACK_NAMES } from "./lessons.js";
+import { topCases, topLessons } from "../localization/en/enWholeTop.js";
+import { LESSONS, TOP_PACK_NAMES } from "../lessons/lessons.js";
 import {
   getStage,
   isReachedInView,

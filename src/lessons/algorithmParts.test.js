@@ -6,7 +6,7 @@ import {
   splitMadeMoves,
   splitWatchedMoves,
 } from "./algorithmParts";
-import { REPEATED, YELLOW_CROSS } from "./algorithms";
+import { REPEATED, YELLOW_CROSS } from "../solvers/algorithms";
 import { STEPS, getPuzzleSteps } from "./lessons";
 
 const write = (items) =>

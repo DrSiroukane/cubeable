@@ -7,7 +7,7 @@ import {
   placeCentres,
   sortLetters,
   viewStickers,
-} from "./stages.js";
+} from "../solvers/stages.js";
 
 const YELLOW = "yellow";
 const ARROWS = "arrows";

@@ -5,9 +5,9 @@ import {
   StyledPartOfText,
 } from "./LessonPanel.styles";
 import { splitAlgorithm } from "./lessons/algorithmParts";
-import { markParagraphs, markWords } from "./lessons/markWords";
-import { marks } from "./lessons/words";
-import { writeMoves } from "./wideLetters";
+import { markParagraphs, markWords } from "./localization/markWords";
+import { marks } from "./localization/words";
+import { writeMoves } from "./localization/wideLetters";
 
 // Longer algorithms get brackets, to be easier to remember.
 const Moves = ({ children }) => {

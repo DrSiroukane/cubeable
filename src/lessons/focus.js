@@ -1,7 +1,7 @@
 // Finds the pieces that a part of a solution is about, so that they can stand out
 // on the cube. It compares the cube before and after the part, so it works for
 // every method and every size.
-import { LETTER_SETS, describePart } from "./blindLetters.js";
+import { LETTER_SETS, describePart } from "../solvers/blindLetters.js";
 import { isPyramidView } from "../pyramid/pyramidMoves.js";
 import { isSkewb, isSkewbView, markAsSkewb } from "../skewb/skewbMoves.js";
 import {
@@ -10,7 +10,7 @@ import {
   readState,
   wrapState,
 } from "../square1/square1Moves.js";
-import { turnStickers } from "./stickerMoves.js";
+import { turnStickers } from "../solvers/stickerMoves.js";
 import {
   YELLOW_CORNERS,
   getPieceName,
@@ -18,7 +18,7 @@ import {
   getStickerFaces,
   parseSticker,
   sortLetters,
-} from "./stages.js";
+} from "../solvers/stages.js";
 
 const TOP_TURNS = ["U", "U'", "U2"];
 

@@ -23,15 +23,20 @@ import { PracticeTurnMode } from "../TurnMode";
 import LetterMap from "../blind/LetterMap";
 import { useThreeAppActions } from "../context";
 import { markPracticeDay } from "../home/practiceDays";
-import { hasEdges } from "../lessons/blindLetters";
-import { lessons as lessonTexts, review, trainer, ui } from "../lessons/words";
+import { hasEdges } from "../solvers/blindLetters";
+import {
+  lessons as lessonTexts,
+  review,
+  trainer,
+  ui,
+} from "../localization/words";
 import {
   getLayersOfStage,
   isGoalReached,
   needsMiddle,
 } from "../lessons/lessons";
-import { countQuarterTurns } from "../lessons/solverTools";
-import { getStage, makeStickerFilter } from "../lessons/stages";
+import { countQuarterTurns } from "../solvers/solverTools";
+import { getStage, makeStickerFilter } from "../solvers/stages";
 import { usePieceFocus } from "../pieceFocus";
 import Square1Figure from "../square1/Square1Figure";
 import { SQUARE1, joinMoves } from "../square1/square1Moves";

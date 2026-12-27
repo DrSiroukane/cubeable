@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { viewStickers } from "../lessons/stages";
+import { viewStickers } from "../solvers/stages";
 import { drawSkewb } from "../skewb/drawSkewb";
 import {
   getPlaceOnSkewbSide,

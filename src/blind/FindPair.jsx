@@ -3,9 +3,9 @@ import { Button } from "@mui/material";
 import { StyledLessonText, StyledNote } from "../LessonPanel.styles";
 import LessonText from "../LessonText";
 import { StyledRow } from "../Screen.styles";
-import { getPair, getPairGroups, hasPair } from "../lessons/blindPairs";
-import { explanations, ui } from "../lessons/words";
-import { writeMoves } from "../wideLetters";
+import { getPair, getPairGroups, hasPair } from "../solvers/blindPairs";
+import { explanations, ui } from "../localization/words";
+import { writeMoves } from "../localization/wideLetters";
 import { StyledPairMoves, StyledWrittenRow } from "./Blind.styles";
 import { LetterKeys, RemoveButton, Written } from "./Letters";
 

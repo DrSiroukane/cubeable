@@ -1,6 +1,6 @@
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 import { Button } from "@mui/material";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 
 // A long list only shows where the user is, until they want to see all of it.
 const ShowAllButton = ({ label, isOpen, onToggle }) => (

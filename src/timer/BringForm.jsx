@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Alert, Button, Typography } from "@mui/material";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import { bringSolves } from "./timerSolves";
 import { readTwistyTimer } from "./twistyTimer";
 

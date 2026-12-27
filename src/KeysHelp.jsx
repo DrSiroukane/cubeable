@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { Typography } from "@mui/material";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import { useHasKeys } from "./wide";
 
 const StyledKeys = styled.div`

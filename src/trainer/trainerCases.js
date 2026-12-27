@@ -19,22 +19,22 @@ import {
   WIDE_YELLOW_CROSS,
   YELLOW_CROSS,
   YELLOW_FACE,
-} from "../lessons/algorithms.js";
-import { solveBig } from "../lessons/bigSolver.js";
-import { getAllPairs, getPairMoves } from "../lessons/blindPairs.js";
+} from "../solvers/algorithms.js";
+import { solveBig } from "../solvers/bigSolver.js";
+import { getAllPairs, getPairMoves } from "../solvers/blindPairs.js";
 import {
   solveBlindEdgePairs,
   solveBlindPairs,
-} from "../lessons/blindSolver.js";
+} from "../solvers/blindSolver.js";
 import {
   solveFast,
   solveFully,
   solveSmoothly,
   solveTopCorners,
   solveWinterTop,
-} from "../lessons/fastSolver.js";
-import { solveHuge } from "../lessons/hugeSolver.js";
-import { solveHugeYau } from "../lessons/hugeYauSolver.js";
+} from "../solvers/fastSolver.js";
+import { solveHuge } from "../solvers/hugeSolver.js";
+import { solveHugeYau } from "../solvers/hugeYauSolver.js";
 import {
   CORNER_PACK_NAMES,
   PACKS,
@@ -42,11 +42,11 @@ import {
   WINTER_PACK_NAMES,
   getMovesOfSize,
 } from "../lessons/lessons.js";
-import { solveMiniFast } from "../lessons/miniSolver.js";
-import { TOP_CORNERS } from "../lessons/topCorners.js";
-import { WHOLE_TOP } from "../lessons/wholeTop.js";
-import { WINTER_TOP } from "../lessons/winterTop.js";
-import { solveYau } from "../lessons/yauSolver.js";
+import { solveMiniFast } from "../solvers/miniSolver.js";
+import { TOP_CORNERS } from "../solvers/topCorners.js";
+import { WHOLE_TOP } from "../solvers/wholeTop.js";
+import { WINTER_TOP } from "../solvers/winterTop.js";
+import { solveYau } from "../solvers/yauSolver.js";
 import { ALL_PUZZLES, OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
 import { solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import { LAST_THREE } from "../pyramid/pyramidStages.js";
@@ -64,7 +64,7 @@ import {
   TOP_TURNS,
   TOP_TURNS_AND_HOLDS,
   join,
-} from "../lessons/solverTools.js";
+} from "../solvers/solverTools.js";
 import { BASIC_CASES, makeBasicCube } from "./basicCases.js";
 
 // Each set has the id of the stage that it finishes.

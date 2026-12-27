@@ -13,7 +13,7 @@ import { findFigure } from "../lessons/caseFigure";
 import { getSizeOfPuzzle, STEPS } from "../lessons/lessons";
 import { getProgress } from "../lessons/progress";
 import { getLevelName } from "../lessons/realNames";
-import { app, lessons as lessonTexts, sheet, ui } from "../lessons/words";
+import { app, lessons as lessonTexts, sheet, ui } from "../localization/words";
 import { makeCube } from "../logic/moves3x3";
 import PyramidPicture from "../pyramid/PyramidPicture";
 import { CORNERS, PYRAMID } from "../pyramid/pyramidMoves";

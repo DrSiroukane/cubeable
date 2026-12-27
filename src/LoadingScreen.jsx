@@ -1,5 +1,5 @@
 import { Button, CircularProgress, Stack, Typography } from "@mui/material";
-import { app } from "./lessons/words";
+import { app } from "./localization/words";
 
 // While a screen is on its way. The browser may remember that a file did not come, so
 // only loading the page again helps then.

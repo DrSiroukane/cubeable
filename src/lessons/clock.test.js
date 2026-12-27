@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeCube } from "../logic/moves3x3.js";
 import { HOURS, getHour, getSideOfHour, hasClock } from "./clock.js";
 import { viewPlaces } from "./questions.js";
-import { sortLetters } from "./stages.js";
+import { sortLetters } from "../solvers/stages.js";
 
 const FACES = [..."RLUDFB"];
 

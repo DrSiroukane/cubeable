@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { getDriveState, subscribeToDrive } from "../drive/driveBackup";
 import { hasUnsaved, subscribeToUnsaved } from "../lessons/savedState";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { downloadBackup, readBackup } from "./backup";
 import { protectProgress } from "./protect";
 

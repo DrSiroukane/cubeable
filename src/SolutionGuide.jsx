@@ -4,10 +4,10 @@ import LessonText from "./LessonText";
 import FinishedStage from "./FinishedStage";
 import { StyledMove, StyledStageButtons } from "./MovePlayer.styles";
 import { useThreeAppActions } from "./context";
-import { explanations, lessons, ui } from "./lessons/words";
-import { getGroupIndex, getGroupRange } from "./lessons/moveGroups";
-import { findFinishedStage } from "./lessons/pauses";
-import { getStagesOf } from "./lessons/stages";
+import { explanations, lessons, ui } from "./localization/words";
+import { getGroupIndex, getGroupRange } from "./solvers/moveGroups";
+import { findFinishedStage } from "./solvers/pauses";
+import { getStagesOf } from "./solvers/stages";
 
 // Explains the current part of a solution, and lets the user jump to a stage.
 const SolutionGuide = ({ playerState }) => {

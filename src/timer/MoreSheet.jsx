@@ -15,7 +15,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import BringForm from "./BringForm";
 import CubeNet from "./CubeNet";
 import TimerSheet from "./TimerSheet";

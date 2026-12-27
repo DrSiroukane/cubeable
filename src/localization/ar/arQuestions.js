@@ -1,5 +1,5 @@
 // The Arabic words of the questions, which belong to ar.js.
-import { getHour } from "./clock.js";
+import { getHour } from "../../lessons/clock.js";
 
 export const quiz = {
   title: "هل يمكنك إيجادها؟",

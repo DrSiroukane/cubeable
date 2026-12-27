@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as en from "./en.js";
-import { addFrenchSigns } from "./frenchSigns.js";
-import { TOP_CORNERS } from "./topCorners.js";
-import { WHOLE_TOP } from "./wholeTop.js";
-import { WINTER_TOP } from "./winterTop.js";
+import * as en from "./en/en.js";
+import { addFrenchSigns } from "./fr/frenchSigns.js";
+import { TOP_CORNERS } from "../solvers/topCorners.js";
+import { WHOLE_TOP } from "../solvers/wholeTop.js";
+import { WINTER_TOP } from "../solvers/winterTop.js";
 import { LANGUAGES, chooseLanguage, getLanguage } from "./words.js";
 
 const OTHERS = Object.keys(LANGUAGES).filter((language) => language !== "en");

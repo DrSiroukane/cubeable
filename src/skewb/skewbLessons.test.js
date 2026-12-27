@@ -1,7 +1,7 @@
 // Whether what the lessons say is true for the Skewb beside them.
 import { describe, expect, it } from "vitest";
 import { STEPS, makeCase } from "../lessons/lessons.js";
-import { viewStickers } from "../lessons/stages.js";
+import { viewStickers } from "../solvers/stages.js";
 import { SKEWB_LESSONS } from "./skewbLessons.js";
 import {
   formatMove,
@@ -237,7 +237,7 @@ describe("the lessons for a Skewb", () => {
   });
 
   it("have a note for each group of moves", async () => {
-    const { skewbLessons } = await import("../lessons/enSkewb.js");
+    const { skewbLessons } = await import("../localization/en/enSkewb.js");
     for (const { id, steps } of SKEWB_LESSONS) {
       for (const step of steps) {
         const words = skewbLessons[id].steps[step.id];

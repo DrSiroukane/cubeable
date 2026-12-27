@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { big } from "./bigCube.js";
-import { solveBlindCentres } from "./blindBigSolver.js";
+import { big } from "../solvers/bigCube.js";
+import { solveBlindCentres } from "../solvers/blindBigSolver.js";
 import {
   ALL_LETTERS,
   LETTER_SETS,
   describePart,
   findLettersOfPiece,
   writeOnCentres,
-} from "./blindLetters.js";
+} from "../solvers/blindLetters.js";
 import {
   BLIND_WAYS,
   getLetterMoves,
   getMovesOfLetters,
   isOdd,
-} from "./blindSolver.js";
+} from "../solvers/blindSolver.js";
 import { STEPS, getPuzzle, isExtra, makeCase, solveFrom } from "./lessons.js";
-import { isStageReached } from "./stages.js";
+import { isStageReached } from "../solvers/stages.js";
 
 const { centres } = LETTER_SETS;
 const { turns, ownMoves, partners } = BLIND_WAYS.centres;

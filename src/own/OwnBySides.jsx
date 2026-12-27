@@ -5,7 +5,7 @@ import { Button, Typography } from "@mui/material";
 import { StyledLessonText } from "../LessonPanel.styles";
 import LessonText from "../LessonText";
 import { StyledRow } from "../Screen.styles";
-import { own } from "../lessons/words";
+import { own } from "../localization/words";
 import { Sign } from "../signs/Sign";
 import { StyledBigRow, StyledBigSide, StyledSides } from "./OwnBySides.styles";
 import { StyledHowTo, StyledOwnButtons } from "./OwnCubeScreen.styles";

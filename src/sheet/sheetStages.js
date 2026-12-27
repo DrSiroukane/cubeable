@@ -8,10 +8,10 @@ import {
   REPEATED,
   YELLOW_CROSS,
   YELLOW_EDGE,
-} from "../lessons/algorithms.js";
+} from "../solvers/algorithms.js";
 import { hasFigure } from "../lessons/caseFigure.js";
 import { STEPS, makeCase } from "../lessons/lessons.js";
-import { getStage } from "../lessons/stages.js";
+import { getStage } from "../solvers/stages.js";
 import { invertAlgorithm } from "../logic/moves3x3.js";
 import { OPEN_SIDES } from "./openSides.js";
 

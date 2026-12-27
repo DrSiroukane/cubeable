@@ -39,7 +39,7 @@ import { PracticeTurnMode } from "./TurnMode";
 import { useThreeAppActions } from "./context";
 import { markPracticeDay } from "./home/practiceDays";
 import { findNames } from "./lessons/algorithmParts";
-import { lessons as lessonTexts, ui } from "./lessons/words";
+import { lessons as lessonTexts, ui } from "./localization/words";
 import {
   BLIND_LEVELS,
   PUZZLE_LEVELS,
@@ -54,9 +54,9 @@ import {
   turnsInnerLayers,
   solveFrom,
 } from "./lessons/lessons";
-import { hasEdges, isWhole } from "./lessons/blindLetters";
-import { makePairCase } from "./lessons/blindSolver";
-import { getGroupIndex } from "./lessons/moveGroups";
+import { hasEdges, isWhole } from "./solvers/blindLetters";
+import { makePairCase } from "./solvers/blindSolver";
+import { getGroupIndex } from "./solvers/moveGroups";
 import { makeQuestionCase } from "./lessons/questionCase";
 import {
   getProgress,
@@ -76,7 +76,7 @@ import {
   HUGE_YAU_STAGES,
   YAU_STAGES,
   countStages,
-} from "./lessons/stages";
+} from "./solvers/stages";
 import { canFocus, useHint, usePieceFocus } from "./pieceFocus";
 import { usePracticeKeys } from "./turnKeys";
 import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "./useCaseOnCube";
@@ -97,7 +97,7 @@ import { FAST_SQUARE1_STAGES, SQUARE1_STAGES } from "./square1/square1Stages";
 import { findBasicId } from "./trainer/basicCases";
 import { saveReviewed } from "./trainer/reviews";
 import { useWatched } from "./useWatched";
-import { writeMoves } from "./wideLetters";
+import { writeMoves } from "./localization/wideLetters";
 
 const STAGES_BY_LEVEL = {
   2: FAST_STAGES,

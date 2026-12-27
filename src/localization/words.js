@@ -1,21 +1,21 @@
 // The words of the app, in the language of the user. Only this language is loaded.
 // Everything outside of the lessons folder must get its words from here.
-import { addFrenchSigns } from "./frenchSigns.js";
+import { addFrenchSigns } from "./fr/frenchSigns.js";
 import { MARKS } from "./markWords.js";
-import { createSavedState } from "./savedState.js";
+import { createSavedState } from "../lessons/savedState.js";
 
 // To add a language, translate en.js and the files that belong to it, and add it
 // here and to markWords.js. The tests of both check that nothing is missing.
 export const LANGUAGES = {
-  en: { name: "English", load: () => import("./en.js") },
+  en: { name: "English", load: () => import("./en/en.js") },
   fr: {
     name: "Français",
-    load: async () => addFrenchSigns({ ...(await import("./fr.js")) }),
+    load: async () => addFrenchSigns({ ...(await import("./fr/fr.js")) }),
   },
   ar: {
     name: "العربية",
     isRightToLeft: true,
-    load: () => import("./ar.js"),
+    load: () => import("./ar/ar.js"),
   },
 };
 

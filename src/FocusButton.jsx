@@ -12,7 +12,7 @@ import {
   MenuItem,
 } from "@mui/material";
 import CubeMessage from "./CubeMessage";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import {
   LIGHTS,
   chooseLight,
@@ -20,7 +20,7 @@ import {
   getWatching,
   subscribeToWatching,
 } from "./watching";
-import { writeMoves } from "./wideLetters";
+import { writeMoves } from "./localization/wideLetters";
 
 // Shows what matters now.
 const LightButton = ({ isOn, disabled, label, message, onClick }) => {

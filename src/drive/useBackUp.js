@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { backUp, enterDrive } from "./driveBackup";
 
 // Makes a backup after a tap, and says how it went.

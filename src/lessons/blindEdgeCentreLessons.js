@@ -1,13 +1,13 @@
 // The centre pieces of a 5x5 that are next to an edge, blindfolded. The others are solved
 // like those of a 4x4, and these have nearly the same moves.
-import { huge } from "./bigCube.js";
-import { solveBlindEdgeCentres } from "./blindBigSolver.js";
+import { huge } from "../solvers/bigCube.js";
+import { solveBlindEdgeCentres } from "../solvers/blindBigSolver.js";
 import {
   BLIND_WAYS,
   getLetterGroups,
   getMovesOfLetters,
-} from "./blindSolver.js";
-import { CENTRES } from "./stages.js";
+} from "../solvers/blindSolver.js";
+import { CENTRES } from "../solvers/stages.js";
 
 const KIND = "edgeCentres";
 const { stage: GOAL, last: LAST_TURN } = BLIND_WAYS[KIND];

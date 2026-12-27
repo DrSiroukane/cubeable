@@ -3,7 +3,7 @@
 // paint and name them: yellow is U, green F, red L and blue B.
 import { invertAlgorithm, makeCube, OPPOSITE_CORNERS } from "./pyramidMoves.js";
 import { solvePyramidView } from "./pyramidSolver.js";
-import { sortLetters, viewStickers } from "../lessons/stages.js";
+import { sortLetters, viewStickers } from "../solvers/stages.js";
 
 // Around the pyramid first, always turning it to the left, and then the bottom.
 export const PYRAMID_SIDES = [..."FRLD"];

@@ -1,6 +1,6 @@
 // The words of the extra level. They belong to en.js, which would be too long with
 // them.
-import { TOP_CORNERS } from "./topCorners.js";
+import { TOP_CORNERS } from "../../solvers/topCorners.js";
 
 const TWO_SIDES =
   "No corner is yellow on top. Hold the two sides with two yellow stickers on the left and on the right.";

@@ -35,7 +35,7 @@ In a lesson you can swipe when it is your turn. While you watch the moves, dragg
 
 ### `r` or `Rw`
 
-A turn of two layers has two names. The app writes `r`, and in the settings you can choose `Rw` instead, which is harder to mix up with `R`. That changes the moves, the keys and the texts of the lessons. The scrambles of the timer always have `Rw`, like in competitions. The app itself works with `r`, and `writeMoves` in `src/wideLetters.js` changes only what you read.
+A turn of two layers has two names. The app writes `r`, and in the settings you can choose `Rw` instead, which is harder to mix up with `R`. That changes the moves, the keys and the texts of the lessons. The scrambles of the timer always have `Rw`, like in competitions. The app itself works with `r`, and `writeMoves` in `src/localization/wideLetters.js` changes only what you read.
 
 ## Keys that turn the cube
 
@@ -76,7 +76,7 @@ A solution does not run to its end in one go, as nobody could follow that:
 
 Somebody who only wants to watch can switch the pauses off in the menu of the light bulb, with **Stop after each part that is solved**. With a real cube, the app stops where it asks if both cubes still look the same, and that cannot be switched off.
 
-`src/lessons/pauses.js` finds where they are, and `src/usePauses.js` tells the player.
+`src/solvers/pauses.js` finds where they are, and `src/usePauses.js` tells the player.
 
 ## Pieces that light up, and arrows
 
@@ -114,7 +114,7 @@ For beginners, a small label says which side is the front. It is in Level 0, in 
 
 The button in the corner beside the cube shows the other side at any time, and you can still drag beside the cube.
 
-`src/lessons/viewSide.js` picks the side. The solvers help too: the first cross and the pairs of `src/lessons/beginnerSolver.js` and `src/lessons/fastSolver.js` never end where nobody can see them, and `src/lessons/shortCross.js` picks the shortest way that is the easiest to see.
+`src/lessons/viewSide.js` picks the side. The solvers help too: the first cross and the pairs of `src/solvers/beginnerSolver.js` and `src/solvers/fastSolver.js` never end where nobody can see them, and `src/solvers/shortCross.js` picks the shortest way that is the easiest to see.
 
 `src/lessons/focus.js` finds the pieces by comparing the cube before and after each part. `src/pieceFocus.js` connects it to the screens. `src/turnArrows.js` draws the arrows, and `src/lessons/nextMove.js` finds the next move of a hint.
 

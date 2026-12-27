@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { invertAlgorithm, isMiniSolved, makeCube } from "../logic/moves3x3.js";
 import { MINI_ENDS, MINI_TOP } from "./algorithms.js";
-import { explanations } from "./en.js";
+import { explanations } from "../localization/en/en.js";
 import {
   LESSONS,
   STEPS,
@@ -10,7 +10,7 @@ import {
   getPuzzleSteps,
   makeCase,
   solveFrom,
-} from "./lessons.js";
+} from "../lessons/lessons.js";
 import { solveMiniShortest } from "./miniShortest.js";
 import { solveMini, solveMiniFast } from "./miniSolver.js";
 import {

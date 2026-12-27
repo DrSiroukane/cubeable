@@ -4,9 +4,9 @@ import { StyledLessonText, StyledNote } from "../LessonPanel.styles";
 import LessonText from "../LessonText";
 import { StyledRow } from "../Screen.styles";
 import { useThreeAppActions } from "../context";
-import { LETTER_SETS, getKindsOfWhole } from "../lessons/blindLetters";
-import { isOdd } from "../lessons/blindSolver";
-import { ui } from "../lessons/words";
+import { LETTER_SETS, getKindsOfWhole } from "../solvers/blindLetters";
+import { isOdd } from "../solvers/blindSolver";
+import { ui } from "../localization/words";
 import {
   StyledKindOfLetters,
   StyledSmallRows,

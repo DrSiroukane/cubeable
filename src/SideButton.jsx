@@ -2,7 +2,7 @@ import { ThreeSixty as OtherSideIcon } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
 import { StyledCorner } from "./Screen.styles";
 import { useThreeAppActions } from "./context";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 
 // Shows the left side instead of the right one, or the other way round.
 const SideButton = () => {

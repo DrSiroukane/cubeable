@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { Card, CardContent, Typography } from "@mui/material";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { isInOwnWindow } from "./install";
 import { isOfflineReady, subscribeToOffline } from "../offline/offline";
 

@@ -1,5 +1,5 @@
 // The words of Level 4. They belong to en.js, which would be too long with them.
-import { WHOLE_TOP } from "./wholeTop.js";
+import { WHOLE_TOP } from "../../solvers/wholeTop.js";
 
 // hold: how the case looks when the cube is held for its algorithm.
 export const topCases = {

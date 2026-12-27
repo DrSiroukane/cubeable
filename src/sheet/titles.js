@@ -1,4 +1,4 @@
-import { lessons } from "../lessons/words";
+import { lessons } from "../localization/words";
 
 // The title of a lesson without its number, for a sheet that has not all of them.
 export const getPlainTitle = (lessonId) =>

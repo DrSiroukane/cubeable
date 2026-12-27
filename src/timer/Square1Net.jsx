@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import Square1Picture from "../square1/Square1Picture";
 import { makeCube } from "../square1/square1Moves";
 

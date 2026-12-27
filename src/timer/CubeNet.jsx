@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
 import { SQUARE1 } from "../square1/square1Moves";

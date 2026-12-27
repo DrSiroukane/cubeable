@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { invertAlgorithm, isMiniSolved, makeCube } from "../logic/moves3x3.js";
-import { CORNER_SWAP, ODD_REPAIR, SWAP_RIGHT_CORNERS } from "./algorithms.js";
-import { ALL_LETTERS, LETTER_SETS, findLetter } from "./blindLetters.js";
+import {
+  CORNER_SWAP,
+  ODD_REPAIR,
+  SWAP_RIGHT_CORNERS,
+} from "../solvers/algorithms.js";
+import {
+  ALL_LETTERS,
+  LETTER_SETS,
+  findLetter,
+} from "../solvers/blindLetters.js";
 import { STEPS, makeCase } from "./lessons.js";
 import {
   BLIND_WAYS,
@@ -11,8 +19,8 @@ import {
   solveBlind,
   solveBlindEdges,
   solveBlindWhole,
-} from "./blindSolver.js";
-import { getStage, isStageReached } from "./stages.js";
+} from "../solvers/blindSolver.js";
+import { getStage, isStageReached } from "../solvers/stages.js";
 
 const {
   LETTERS,

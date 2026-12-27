@@ -1,6 +1,6 @@
 // When to ask somebody who follows with a real cube if it still looks like the one on
 // the screen. Often enough to go back only a little, but not after every few turns.
-import { getGroupRange } from "../lessons/moveGroups.js";
+import { getGroupRange } from "../solvers/moveGroups.js";
 
 const MIN_TURNS = 8;
 // Without parts, as the solution of the computer has no reasons.

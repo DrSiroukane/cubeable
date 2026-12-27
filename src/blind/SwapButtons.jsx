@@ -6,8 +6,8 @@ import {
   BIG_HALF_REPAIR,
   M2_REPAIR,
   ODD_REPAIR,
-} from "../lessons/algorithms";
-import { BLIND_WAYS } from "../lessons/blindSolver";
+} from "../solvers/algorithms";
+import { BLIND_WAYS } from "../solvers/blindSolver";
 import { StyledSmallRows } from "./Blind.styles";
 import { getBlindWords } from "./blindWords";
 

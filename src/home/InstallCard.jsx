@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { Button, Card, CardContent, Typography } from "@mui/material";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { askToInstall, getWayToInstall, subscribeToInstall } from "./install";
 
 // hasProgress: an installed app on an iPhone does not have what was done in the browser.

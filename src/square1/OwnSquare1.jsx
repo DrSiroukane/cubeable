@@ -6,7 +6,7 @@ import { StyledLessonText } from "../LessonPanel.styles";
 import LessonText from "../LessonText";
 import { StyledRow } from "../Screen.styles";
 import { FIGURE_COLOURS } from "../figureColours";
-import { own } from "../lessons/words";
+import { own } from "../localization/words";
 import { StyledHowTo, StyledOwnButtons } from "../own/OwnCubeScreen.styles";
 import { Sign } from "../signs/Sign";
 import { StyledChoice, StyledLayers } from "./OwnSquare1.styles";

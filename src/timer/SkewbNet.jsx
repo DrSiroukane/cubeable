@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import { SKEWB_SIDE_SIZE, drawSkewbSide } from "../skewb/drawSkewbSide";
 import {
   SKEWB_SIDES,

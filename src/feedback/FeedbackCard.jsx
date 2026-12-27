@@ -1,5 +1,5 @@
 import { Card, CardContent, Typography } from "@mui/material";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import FeedbackButton from "./FeedbackButton";
 import { isFeedbackOn } from "./form";
 

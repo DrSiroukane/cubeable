@@ -1,10 +1,10 @@
 // What must be true for all the lessons of the 4x4 and the 5x5.
 import { describe, expect, it } from "vitest";
-import { getBigCube } from "./bigCube.js";
-import { solveBig } from "./bigSolver.js";
-import { explanations } from "./en.js";
-import { solveHuge } from "./hugeSolver.js";
-import { solveHugeYau } from "./hugeYauSolver.js";
+import { getBigCube } from "../solvers/bigCube.js";
+import { solveBig } from "../solvers/bigSolver.js";
+import { explanations } from "../localization/en/en.js";
+import { solveHuge } from "../solvers/hugeSolver.js";
+import { solveHugeYau } from "../solvers/hugeYauSolver.js";
 import {
   getPuzzleSteps,
   getStageLayers,
@@ -19,8 +19,8 @@ import {
   YAU_STAGES,
   countStages,
   getStagesOf,
-} from "./stages.js";
-import { solveYau } from "./yauSolver.js";
+} from "../solvers/stages.js";
+import { solveYau } from "../solvers/yauSolver.js";
 
 const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 

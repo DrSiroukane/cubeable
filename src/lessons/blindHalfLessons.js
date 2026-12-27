@@ -3,10 +3,10 @@ import {
   BLIND_WAYS,
   getLetterGroups,
   getMovesOfLetters,
-} from "./blindSolver.js";
-import { big } from "./bigCube.js";
-import { solveBlindHalves } from "./blindBigSolver.js";
-import { CENTRES_AND_EDGES } from "./stages.js";
+} from "../solvers/blindSolver.js";
+import { big } from "../solvers/bigCube.js";
+import { solveBlindHalves } from "../solvers/blindBigSolver.js";
+import { CENTRES_AND_EDGES } from "../solvers/stages.js";
 
 const KIND = "halves";
 const GOAL = BLIND_WAYS[KIND].stage;

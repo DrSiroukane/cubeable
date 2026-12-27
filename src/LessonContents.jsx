@@ -7,7 +7,7 @@ import { Typography } from "@mui/material";
 import KeysHelp from "./KeysHelp";
 import { StyledContents } from "./LessonContents.styles";
 import { LESSONS, isLessonDone } from "./lessons/lessons";
-import { lessons as lessonTexts, ui } from "./lessons/words";
+import { lessons as lessonTexts, ui } from "./localization/words";
 import { useIsDesktop } from "./wide";
 
 // A click leaves the keyboard to the cube.

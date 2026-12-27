@@ -2,8 +2,8 @@ import { useSyncExternalStore } from "react";
 import { Button, Card, CardContent, Typography } from "@mui/material";
 import { StyledMove } from "../MovePlayer.styles";
 import { StyledLetterKeys } from "../blind/Blind.styles";
-import { ALL_LETTERS, LETTER_SETS, hasEdges } from "../lessons/blindLetters";
-import { trainer } from "../lessons/words";
+import { ALL_LETTERS, LETTER_SETS, hasEdges } from "../solvers/blindLetters";
+import { trainer } from "../localization/words";
 import { PAIR_CASES, isPairLearned } from "./trainerCases";
 import {
   chooseFirstLetters,

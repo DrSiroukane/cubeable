@@ -4,7 +4,7 @@ import {
   getStage,
   isReachedInView,
   viewStickers,
-} from "../lessons/stages.js";
+} from "../solvers/stages.js";
 import {
   SKEWB_HOLDS,
   countTurnsAround,

@@ -1,7 +1,7 @@
 // Makes a cube for a question, and picks what the question is about.
 import { getCubeSize, getMovesOfSize, makeCase } from "./lessons.js";
 import { QUESTIONS, findAnswers, viewPlaces } from "./questions.js";
-import { ALL_STICKERS } from "./stages.js";
+import { ALL_STICKERS } from "../solvers/stages.js";
 
 const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 

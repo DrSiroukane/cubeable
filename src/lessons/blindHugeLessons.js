@@ -1,17 +1,17 @@
 // A whole 5x5 blindfolded. Everything but the edge centres is known from a 4x4 and from M2.
-import { BIG_CORNER_REPAIR, M2_REPAIR } from "./algorithms.js";
+import { BIG_CORNER_REPAIR, M2_REPAIR } from "../solvers/algorithms.js";
 import {
   solveBlindCentres,
   solveBlindHalves,
   solveBlindHugeWhole,
   solveBlindMiddleEdges,
-} from "./blindBigSolver.js";
+} from "../solvers/blindBigSolver.js";
 import {
   BLIND_WAYS,
   getLetterGroups,
   getMovesOfLetters,
-} from "./blindSolver.js";
-import { CENTRES_AND_CORNERS, CENTRES_AND_EDGES } from "./stages.js";
+} from "../solvers/blindSolver.js";
+import { CENTRES_AND_CORNERS, CENTRES_AND_EDGES } from "../solvers/stages.js";
 
 const GOAL = "blindHugeWhole";
 

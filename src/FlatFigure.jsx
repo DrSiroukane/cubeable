@@ -1,5 +1,5 @@
 import { FIGURE_COLOURS, FIGURE_HIDDEN } from "./figureColours";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import { Sign } from "./signs/Sign";
 
 // So that the arrows on it are easy to see.

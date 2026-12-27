@@ -2,7 +2,7 @@
 // as each of them only needs its own turn.
 //
 // Without them there are 933,120 positions, and none needs more than 11 turns.
-import { viewStickers } from "../lessons/stages.js";
+import { viewStickers } from "../solvers/stages.js";
 import {
   CORNERS,
   FACES_BY_CORNER,

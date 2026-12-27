@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Alert, Button, Snackbar, Stack } from "@mui/material";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { ABOVE_TABS } from "../wide";
 import {
   answerOffer,

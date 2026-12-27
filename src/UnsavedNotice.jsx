@@ -6,7 +6,7 @@ import {
   saveAgain,
   subscribeToUnsaved,
 } from "./lessons/savedState";
-import { app } from "./lessons/words";
+import { app } from "./localization/words";
 
 // Tells once, on any screen, that the browser could not save something. Nothing is lost
 // until the page is closed, and a file keeps it for longer.

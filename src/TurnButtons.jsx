@@ -2,11 +2,11 @@ import { useState } from "react";
 import CubeMessage from "./CubeMessage";
 import { StyledMove, StyledTurnButtons } from "./MovePlayer.styles";
 import { useThreeAppActions } from "./context";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import { getOther, getWordsOf } from "./puzzles/puzzles";
 import { SQUARE1, getKeyOfMove } from "./square1/square1Moves";
 import { widenTurn } from "./turnModes";
-import { writeMoves } from "./wideLetters";
+import { writeMoves } from "./localization/wideLetters";
 
 const BASIC_LAYERS = "UDLRFBxyz";
 const FAST_LAYERS = "UDLRFByMrf";

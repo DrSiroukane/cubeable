@@ -10,7 +10,7 @@ import CoachSwitch from "../coach/CoachSwitch";
 import { getCoaching, subscribeToCoaching } from "../coach/coaching";
 import license from "../../LICENSE.md?raw";
 import Version from "../Version";
-import { app, ui } from "../lessons/words";
+import { app, ui } from "../localization/words";
 import {
   BLIND_PUZZLES,
   LESSONS,

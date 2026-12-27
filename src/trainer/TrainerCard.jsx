@@ -17,7 +17,7 @@ import {
   Typography,
 } from "@mui/material";
 import CubeSizePicker from "../CubeSizePicker";
-import { lessons as lessonTexts, trainer } from "../lessons/words";
+import { lessons as lessonTexts, trainer } from "../localization/words";
 import { WIDE } from "../wide";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import CaseIcon from "./CaseIcon";

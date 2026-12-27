@@ -1,6 +1,6 @@
 // The English words of the questions, which belong to en.js. The wrong answers get
 // how many stickers the tapped piece has, to say what it is.
-import { getHour } from "./clock.js";
+import { getHour } from "../../lessons/clock.js";
 
 export const quiz = {
   title: "Can you find it?",

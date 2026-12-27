@@ -1,6 +1,6 @@
 // Solves a pyramid in the fewest turns: first the tips, and then never more than 11.
-import { join } from "../lessons/solverTools.js";
-import { viewStickers } from "../lessons/stages.js";
+import { join } from "../solvers/solverTools.js";
+import { viewStickers } from "../solvers/stages.js";
 import { getSolvedPyramid, turnPyramid } from "./pyramidMoves.js";
 import { findSolution, getTurns, readPosition } from "./pyramidSearch.js";
 import { LOWER_CENTRES, findTipsToTurn } from "./pyramidStages.js";

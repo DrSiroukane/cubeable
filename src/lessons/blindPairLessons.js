@@ -1,11 +1,11 @@
 // The lessons about solving two letters of corners at once: 3-style.
-import { M2_REPAIR } from "./algorithms.js";
-import { getPairMoves } from "./blindPairs.js";
+import { M2_REPAIR } from "../solvers/algorithms.js";
+import { getPairMoves } from "../solvers/blindPairs.js";
 import {
   getLetterMoves,
   solveBlindPairs,
   solveBlindWholePairs,
-} from "./blindSolver.js";
+} from "../solvers/blindSolver.js";
 import {
   bothWays,
   findPairsNear,
@@ -14,7 +14,7 @@ import {
   makePairWatch,
   swapLetters,
 } from "./pairSteps.js";
-import { CENTRES_AND_CORNERS } from "./stages.js";
+import { CENTRES_AND_CORNERS } from "../solvers/stages.js";
 
 // One turn of these sides takes the start to the place of each of these letters.
 export const NEAR_LETTERS = { U: "BCD", L: "ISU", B: "HNW" };

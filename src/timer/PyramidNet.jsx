@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import { isOwnPyramidSwapped } from "../own/ownCube";
 import {
   PYRAMID_SIDES,

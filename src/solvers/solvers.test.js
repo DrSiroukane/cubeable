@@ -6,9 +6,9 @@ import {
 } from "../logic/moves3x3.js";
 import { LAST_PIECES } from "./algorithms.js";
 import { solveLikeBeginner } from "./beginnerSolver.js";
-import { explanations } from "./en.js";
+import { explanations } from "../localization/en/en.js";
 import { solveFast, solveFully, solveSmoothly } from "./fastSolver.js";
-import { findPartFocus } from "./focus.js";
+import { findPartFocus } from "../lessons/focus.js";
 import { findClearCross } from "./shortCross.js";
 import {
   LESSONS,
@@ -20,7 +20,7 @@ import {
   makeCase,
   needsMiddle,
   solveFrom,
-} from "./lessons.js";
+} from "../lessons/lessons.js";
 import { HOLDS, join } from "./solverTools.js";
 import {
   FAST_STAGES,
@@ -40,7 +40,7 @@ import {
   viewStickers,
 } from "./stages.js";
 import { turnStickers } from "./stickerMoves.js";
-import { findBestSide } from "./viewSide.js";
+import { findBestSide } from "../lessons/viewSide.js";
 
 const NUM_CUBES = 20;
 

@@ -9,7 +9,7 @@ import {
   ToggleButtonGroup,
   Typography,
 } from "@mui/material";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { isDriveOn } from "./clientId";
 import {
   CHOICES,

@@ -1,5 +1,5 @@
 import { Typography } from "@mui/material";
-import { lessons, ui } from "./lessons/words";
+import { lessons, ui } from "./localization/words";
 
 // Says what has just been solved. hasNext: the text of the next stage follows.
 const FinishedStage = ({ stage, hasNext = false }) => (

@@ -2,7 +2,7 @@
 // are all the same app: / speaks the language of the browser, and /fr/ French.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { NAME, PAGE_WORDS } from "../src/lessons/pageWords.js";
+import { NAME, PAGE_WORDS } from "../src/localization/pageWords.js";
 
 const SITE = "https://drsiroukane.github.io";
 const LANGUAGES = Object.keys(PAGE_WORDS);
@@ -52,7 +52,7 @@ const makeHead = (base, language) => {
 
 // Runs in the browser, before the app is there: says what this is in the right language,
 // and already asks for the words, which would otherwise wait for the app. It chooses the
-// language like getLanguage in src/lessons/words.js.
+// language like getLanguage in src/localization/words.js.
 const start = (pages) => {
   let saved;
   try {

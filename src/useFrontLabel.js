@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useThreeAppActions } from "./context";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 
 // Says which side of the cube is the front.
 export const useFrontLabel = (isShown) => {

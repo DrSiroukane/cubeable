@@ -1,8 +1,8 @@
 import { Typography } from "@mui/material";
 import { StyledMemory, StyledPart, StyledTimes } from "./MovePlayer.styles";
 import { getMemoryTask, recall } from "./lessons/memory";
-import { ui } from "./lessons/words";
-import { writeMoves } from "./wideLetters";
+import { ui } from "./localization/words";
+import { writeMoves } from "./localization/wideLetters";
 
 // The places of the moves of an algorithm, which fill in as the learner makes them.
 // solution: all its moves. isInTitle: the title of the step already has its name.

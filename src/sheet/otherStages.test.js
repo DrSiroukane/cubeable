@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { big, huge } from "../lessons/bigCube";
+import { big, huge } from "../solvers/bigCube";
 import { findFigure } from "../lessons/caseFigure";
 import { getMovesOfSize } from "../lessons/lessons";
 import {
@@ -7,7 +7,7 @@ import {
   isStageReached,
   sortLetters,
   viewStickers,
-} from "../lessons/stages";
+} from "../solvers/stages";
 import { FAST_STAGES } from "./fastStages";
 import { BIG_STAGES, HUGE_STAGES, MINI_STAGES } from "./otherStages";
 import { HUGE_YAU_STAGES, YAU_STAGES } from "./yauStages";

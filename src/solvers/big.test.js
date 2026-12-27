@@ -7,8 +7,8 @@ import {
 } from "./algorithms.js";
 import { big } from "./bigCube.js";
 import { solveBig } from "./bigSolver.js";
-import { explanations } from "./en.js";
-import { STEPS, makeCase } from "./lessons.js";
+import { explanations } from "../localization/en/en.js";
+import { STEPS, makeCase } from "../lessons/lessons.js";
 import {
   BIG_STAGES,
   STAGES,

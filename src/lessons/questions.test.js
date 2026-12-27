@@ -3,7 +3,7 @@ import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
 import { makeCube } from "../logic/moves3x3.js";
-import { questions as words } from "./en.js";
+import { questions as words } from "../localization/en/en.js";
 import {
   BLIND_PUZZLES,
   STEPS,

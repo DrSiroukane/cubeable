@@ -10,7 +10,7 @@ export const CUBE_SIZES = [2, 3, 4, 5];
 
 // - moves: the puzzle itself, with makeCube, parseAlgorithm, invertAlgorithm...
 // - getSolved: its pieces when it is solved.
-// - words: how the texts about it are called in each group of lessons/en.js.
+// - words: how the texts about it are called in each group of en.js.
 // - shortId: how the names of its stages begin. Other timers call it like that too.
 // - levels: those of its lessons, also in en.js. The first one is for beginners.
 // - methods: the ways to solve it, with the first one for beginners.

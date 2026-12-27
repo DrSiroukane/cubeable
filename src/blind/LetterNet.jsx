@@ -1,4 +1,4 @@
-import { LETTER_SETS, isWhole } from "../lessons/blindLetters";
+import { LETTER_SETS, isWhole } from "../solvers/blindLetters";
 import { StyledMap } from "./Blind.styles";
 
 // Where each side is when the cube is folded open, and its colours.

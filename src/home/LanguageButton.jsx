@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Translate as LanguageIcon } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem } from "@mui/material";
-import { LANGUAGES, chooseLanguage, getLanguage, ui } from "../lessons/words";
+import {
+  LANGUAGES,
+  chooseLanguage,
+  getLanguage,
+  ui,
+} from "../localization/words";
 
 // Each language is in its own words, so that everybody can find it.
 const LanguageButton = () => {

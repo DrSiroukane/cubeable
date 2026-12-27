@@ -1,7 +1,7 @@
 // What the learner answered to the question of a step, and what lights up for it.
 import { useEffect, useState } from "react";
 import { useThreeAppActions } from "./context";
-import { LETTER_SETS, findLetter } from "./lessons/blindLetters";
+import { LETTER_SETS, findLetter } from "./solvers/blindLetters";
 import { makeClock } from "./lessons/clock";
 import { findAnswers, isAnswer, viewPlaces } from "./lessons/questions";
 

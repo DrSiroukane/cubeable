@@ -1,6 +1,6 @@
 import { Card, CardActionArea, Typography } from "@mui/material";
 import { NORMAL_PUZZLES } from "../lessons/lessons";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { StyledPuzzleHeader, StyledTiles } from "./Home.styles";
 import PuzzleIcon from "./PuzzleIcon";
 

@@ -20,21 +20,21 @@ Level 2 also uses **`M`**, the middle layer between left and right, and small le
 
 ## Solutions like a person
 
-`src/lessons/beginnerSolver.js` and `src/lessons/fastSolver.js` solve a 3×3 cube stage by stage, exactly as the [lessons](lessons.md) teach it. Each part of a solution comes with the reason for it. They take about 170 and 75 moves. With all the algorithms of Level 3 and Level 4, it is about 60. The full solves of the extra levels also use what those teach, when the yellow cross is already there. The step player does not do that.
+`src/solvers/beginnerSolver.js` and `src/solvers/fastSolver.js` solve a 3×3 cube stage by stage, exactly as the [lessons](lessons.md) teach it. Each part of a solution comes with the reason for it. They take about 170 and 75 moves. With all the algorithms of Level 3 and Level 4, it is about 60. The full solves of the extra levels also use what those teach, when the yellow cross is already there. The step player does not do that.
 
-The daisy of Level 1 is easy to understand, but long. From Level 2 on, `src/lessons/shortCross.js` makes the white cross in the fewest moves instead: about 6, and never more than 8. It looks at all 190,080 ways to place the four white edges once, which takes less than a second.
+The daisy of Level 1 is easy to understand, but long. From Level 2 on, `src/solvers/shortCross.js` makes the white cross in the fewest moves instead: about 6, and never more than 8. It looks at all 190,080 ways to place the four white edges once, which takes less than a second.
 
 The solutions of the lessons after _Your faster solve_ also put pairs in at the back and on the left, so that the whole cube is turned less often.
 
-`src/lessons/miniSolver.js` does the same for a 2×2, in about 85 moves like a beginner and 25 the faster way.
+`src/solvers/miniSolver.js` does the same for a 2×2, in about 85 moves like a beginner and 25 the faster way.
 
-`src/lessons/bigSolver.js` makes a 4×4 into a 3×3, and leaves the rest to the beginner solver. It takes about 340 moves: 45 for the centres, 110 for the edges and the rest like on a 3×3. In half of all solves an edge is flipped at the yellow cross, and in half of them two edges are swapped at the end. The solver notices it at the same moment as a person does.
+`src/solvers/bigSolver.js` makes a 4×4 into a 3×3, and leaves the rest to the beginner solver. It takes about 340 moves: 45 for the centres, 110 for the edges and the rest like on a 3×3. In half of all solves an edge is flipped at the yellow cross, and in half of them two edges are swapped at the end. The solver notices it at the same moment as a person does.
 
-`src/lessons/yauSolver.js` solves a 4×4 the faster way, in about 200 moves. It joins the white edges with a small search that only looks at where their halves are, and keeps the ones that are done. When it pairs the other edges, it tries every short way to bring them together, and takes the one that costs the fewest turns for each pair. At the end it uses the solver of Level 2, but without wide turns, as those would be three layers on a 4×4.
+`src/solvers/yauSolver.js` solves a 4×4 the faster way, in about 200 moves. It joins the white edges with a small search that only looks at where their halves are, and keeps the ones that are done. When it pairs the other edges, it tries every short way to bring them together, and takes the one that costs the fewest turns for each pair. At the end it uses the solver of Level 2, but without wide turns, as those would be three layers on a 4×4.
 
-`src/lessons/hugeSolver.js` does the same for a 5×5, in about 430 moves. There it is the outer parts of the last edge that are the wrong way round in half of all solves.
+`src/solvers/hugeSolver.js` does the same for a 5×5, in about 430 moves. There it is the outer parts of the last edge that are the wrong way round in half of all solves.
 
-`src/lessons/hugeYauSolver.js` solves a 5×5 the faster way, in about 340 moves. It works like the one for the 4×4, and shares `yauTools.js` with it. Before the last two edges it counts whether the outer parts are swapped an odd number of times, because then only the long algorithm helps.
+`src/solvers/hugeYauSolver.js` solves a 5×5 the faster way, in about 340 moves. It works like the one for the 4×4, and shares `yauTools.js` with it. Before the last two edges it counts whether the outer parts are swapped an odd number of times, because then only the long algorithm helps.
 
 ## The computer solver
 
@@ -47,7 +47,7 @@ It is in `src/logic/twoPhase.js`. The app used [rubik-solver](https://www.npmjs.
 
 The first solution has at most 22 moves. Then the search goes on for a moment, as fewer moves are easier to follow on a real cube. It ends up with about 20. It counts its steps and not the time, so the same cube always gets the same solution.
 
-For a 2×2, `src/lessons/miniShortest.js` finds the shortest solution, which never needs more than 11 moves. It searches from the scrambled cube and from the solved cube at the same time, until they meet. That takes a few milliseconds.
+For a 2×2, `src/solvers/miniShortest.js` finds the shortest solution, which never needs more than 11 moves. It searches from the scrambled cube and from the solved cube at the same time, until they meet. That takes a few milliseconds.
 
 For a pyramid, `src/pyramid/pyramidShortest.js` turns the tips first, and then finds the shortest way for the rest, which never needs more than 11 moves. It tries 0 moves, then 1, then 2 and so on. A table of how many moves the edges alone need ends most of the ways early, so it takes less than a tenth of a second.
 
@@ -55,7 +55,7 @@ For a Skewb, `src/skewb/skewbShortest.js` never needs more than 11 turns either.
 
 For a Square-1, `src/square1/square1Search.js` goes in two parts, like Kociemba's algorithm: first to the shape of a cube, and then the colours with moves that keep that shape. It counts the slashes. For the first part, it knows from every shape how many of them it takes, and it only accepts a cube shape without the parity. It tries up to 60 ways for each number of slashes, and leaves out those that lead to the same place. For the second part, two tables say how many slashes the corners alone and the edges alone still need. The first short end wins, so it is not always the very shortest way, but it only takes about 23 moves, in less than a second.
 
-For a 4×4, `src/lessons/bigShortest.js` finds about 60 turns in about half a second on a computer. First it makes the 4×4 into a 3×3 in about 38 turns, and Kociemba's algorithm does the rest:
+For a 4×4, `src/solvers/bigShortest.js` finds about 60 turns in about half a second on a computer. First it makes the 4×4 into a 3×3 in about 38 turns, and Kociemba's algorithm does the rest:
 
 1. The centres of two opposite colours come to the left and the right.
 2. The other centres come to the right pair of opposite sides. From here on, no edge can end up flipped.
@@ -63,7 +63,7 @@ For a 4×4, `src/lessons/bigShortest.js` finds about 60 turns in about half a se
 
 The tables for this (`bigTables.js`) are made when somebody asks for such a solution for the first time. The solutions only turn faces and the two layers on the right, on top and in front, so that nobody has to hold the cube in another way.
 
-For a 5×5, `src/lessons/hugeShortest.js` finds about 85 turns in the same three parts, but an edge has a middle there, and a centre has two kinds of pieces. Tables for each kind alone say little, as nearly every move changes both. So the first five moves only go on with the best 2,000 positions, and from those the solver tries everything. In the third part, the tables look at both kinds of an axis together, and it goes on with the best 3,000 positions. It knows every position that is at most five moves away from the end. The solutions also turn the two layers on the left, below and at the back, as holding the cube in another way does not save them on a 5×5.
+For a 5×5, `src/solvers/hugeShortest.js` finds about 85 turns in the same three parts, but an edge has a middle there, and a centre has two kinds of pieces. Tables for each kind alone say little, as nearly every move changes both. So the first five moves only go on with the best 2,000 positions, and from those the solver tries everything. In the third part, the tables look at both kinds of an axis together, and it goes on with the best 3,000 positions. It knows every position that is at most five moves away from the end. The solutions also turn the two layers on the left, below and at the back, as holding the cube in another way does not save them on a 5×5.
 
 That takes one or two seconds on a computer, and several on a phone. The first time takes much longer, because of the tables. So it runs in a worker (`hugeWorker.js`), and the app can still move. It gets ready as soon as somebody chooses this method or enters a real 5×5.
 

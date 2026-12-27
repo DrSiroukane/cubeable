@@ -1,7 +1,7 @@
 // How to begin with a mix, for somebody who wants to find it out step by step.
-import { findMiniLayer } from "../lessons/miniShortest.js";
-import { planShortCross } from "../lessons/shortCross.js";
-import { viewStickers } from "../lessons/stages.js";
+import { findMiniLayer } from "../solvers/miniShortest.js";
+import { planShortCross } from "../solvers/shortCross.js";
+import { viewStickers } from "../solvers/stages.js";
 import { makeCube } from "../logic/moves3x3.js";
 import { findPyramidSpots } from "../pyramid/pyramidFacelets.js";
 import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";

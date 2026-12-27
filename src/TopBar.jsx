@@ -2,7 +2,7 @@ import { ArrowBack as ArrowBackIcon } from "@mui/icons-material";
 import { IconButton, Typography } from "@mui/material";
 import FullscreenButton from "./FullscreenButton";
 import { StyledTopBar } from "./Screen.styles";
-import { app } from "./lessons/words";
+import { app } from "./localization/words";
 
 const TopBar = ({ title, onBack, actions, children }) => (
   <StyledTopBar>

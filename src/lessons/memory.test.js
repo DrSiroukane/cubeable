@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CORNER_TWIST, YELLOW_CROSS, YELLOW_EDGE } from "./algorithms";
+import { CORNER_TWIST, YELLOW_CROSS, YELLOW_EDGE } from "../solvers/algorithms";
 import { STEPS } from "./lessons";
 import { getMemoryTask, recall } from "./memory";
 

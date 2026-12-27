@@ -1,7 +1,7 @@
 import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import PuzzleIcon from "./home/PuzzleIcon";
 import { getPuzzleName } from "./home/puzzleName";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import { getWordsOf, isOther } from "./puzzles/puzzles";
 
 // A picture and a short name, as a small 4x4 looks much like a 5x5.

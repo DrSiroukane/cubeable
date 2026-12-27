@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { Check as DoneIcon } from "@mui/icons-material";
 import { Typography } from "@mui/material";
-import { app, getLanguage, ui } from "../lessons/words";
+import { app, getLanguage, ui } from "../localization/words";
 import { StyledDays } from "./Home.styles";
 import {
   getLastDays,

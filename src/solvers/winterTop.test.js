@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3.js";
 import { CORNER_CYCLE, PAIR_INSERTS, YELLOW_FACE } from "./algorithms.js";
-import { winterCases, winterLessons } from "./enWinter.js";
+import { winterCases, winterLessons } from "../localization/en/enWinter.js";
 import { makeWinterSolver, solveWithLastPair } from "./fastSolver.js";
-import { LESSONS, WINTER_PACK_NAMES } from "./lessons.js";
+import { LESSONS, WINTER_PACK_NAMES } from "../lessons/lessons.js";
 import {
   WINTER_STAGES,
   countStages,

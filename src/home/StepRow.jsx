@@ -3,7 +3,7 @@ import {
   ChevronRight as OpenIcon,
 } from "@mui/icons-material";
 import { ListItem, ListItemButton, ListItemText } from "@mui/material";
-import { ui } from "../lessons/words";
+import { ui } from "../localization/words";
 
 const StepRow = ({ title, details, isDone, onClick }) => (
   <ListItem disablePadding>

@@ -12,9 +12,9 @@ import {
   YELLOW_CROSS,
   YELLOW_EDGE,
   YELLOW_FACE,
-} from "./algorithms.js";
+} from "../solvers/algorithms.js";
 import { STEPS } from "./lessons.js";
-import { undo } from "./solverTools.js";
+import { undo } from "../solvers/solverTools.js";
 
 const LEFT_HAND = "L' U' L U";
 

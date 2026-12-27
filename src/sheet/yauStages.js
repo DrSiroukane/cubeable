@@ -14,8 +14,8 @@ import {
   SINGLE_YELLOW_CROSS,
   SWAP_EDGES,
   TURN_EDGE_OVER,
-} from "../lessons/algorithms.js";
-import { CENTRES, getStage } from "../lessons/stages.js";
+} from "../solvers/algorithms.js";
+import { CENTRES, getStage } from "../solvers/stages.js";
 import { invertAlgorithm } from "../logic/moves3x3.js";
 import { fromEdgeStep } from "./otherStages.js";
 import { fromStep, makeGoal, makeStages } from "./sheetStages.js";

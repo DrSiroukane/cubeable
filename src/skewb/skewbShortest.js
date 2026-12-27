@@ -1,6 +1,6 @@
 // Solves a Skewb in the fewest turns, which are never more than 11. It searches from the
 // solved Skewb and from the scrambled one, until they meet.
-import { viewStickers } from "../lessons/stages.js";
+import { viewStickers } from "../solvers/stages.js";
 import {
   SKEWB_TURNS,
   listTurns,

@@ -3,7 +3,7 @@ import { EmojiEvents as AloneIcon } from "@mui/icons-material";
 import { TextField, Typography } from "@mui/material";
 import { StyledMove, StyledSteps } from "./MovePlayer.styles";
 import { LESSONS, isLessonDone } from "./lessons/lessons";
-import { lessons as lessonTexts, ui } from "./lessons/words";
+import { lessons as lessonTexts, ui } from "./localization/words";
 
 export const LessonPicker = ({ levels, lessonId, doneSteps, onSelect }) => (
   <TextField

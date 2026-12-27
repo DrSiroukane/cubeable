@@ -9,9 +9,9 @@ import {
   StyledRow,
   StyledWords,
 } from "../Screen.styles";
-import { getGroupIndex } from "../lessons/moveGroups";
-import { findFinishedStage } from "../lessons/pauses";
-import { own } from "../lessons/words";
+import { getGroupIndex } from "../solvers/moveGroups";
+import { findFinishedStage } from "../solvers/pauses";
+import { own } from "../localization/words";
 import { ColourButtons, SideEditor } from "./SideEditor";
 import { looksBroken } from "./checks";
 import { getSpots, hasFixedCentres, readStickers } from "./facelets";

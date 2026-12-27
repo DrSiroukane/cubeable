@@ -20,7 +20,9 @@ You need the Node.js version in `.nvmrc`.
 | `src/three-app.js`                      | The 3D cube: drawing, animation and turning                               |
 | `src/logic/`                            | The cube as data: pieces, moves, notation, solver and player              |
 | `src/swipe.js`                          | Turns a swipe over the cube into a move                                   |
-| `src/lessons/`                          | [Lessons](lessons.md), their words and the solvers with reasons           |
+| `src/lessons/`                          | What the [lessons](lessons.md) teach, and the progress of the learner     |
+| `src/solvers/`                          | The ways to solve the cubes, with their reasons and algorithms            |
+| `src/localization/`                     | All words, in a folder for each language                                  |
 | `src/pyramid/`                          | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons |
 | `src/skewb/`                            | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons     |
 | `src/square1/`                          | The [Square-1](lessons.md#how-the-square-1-works), in the same way        |
@@ -67,7 +69,7 @@ A cube is only a number, the stickers along one edge. Every other puzzle has an 
 1. Make a folder for it, like `src/skewb/`: the moves first, then the solvers, the stages and the lessons.
 2. Add its entry to `src/puzzles/puzzles.js`, its solvers to `solvers.js` and its shape in 3D to `shapes.js`.
 3. Run `npx vitest run src/puzzles`. For each part that the app needs, the test says if the new puzzle has it: texts, a solver for each method, scrambles, a net, sheets, cases to train, sessions for a class and so on. Add them one by one, until nothing is missing.
-4. Write its texts in all three languages. `src/lessons/words.test.js` compares them.
+4. Write its texts in all three languages. `src/localization/words.test.js` compares them.
 
 Do not ask "is it a Skewb?" outside its own folder if a line in the table can say what is different. A few files are still made for each puzzle, as every puzzle needs its own drawing or its own idea there: the figures, the sheets and the hints for the start.
 
@@ -98,7 +100,7 @@ Somebody who only wants to have a look does not wait for the whole app:
 
 ## Search engines and shared links
 
-`scripts/pagesPlugin.js` makes a page for each language: `/` speaks the language of the browser, `/fr/` French and `/ar/` Arabic. They are all the same app, and what the user chose always wins. Each page has its own title and description, from `src/lessons/pageWords.js`, and its own picture for links that somebody shares, `public/share-en.png` and so on. To add a language, add it there as well, with a picture of 1200x630.
+`scripts/pagesPlugin.js` makes a page for each language: `/` speaks the language of the browser, `/fr/` French and `/ar/` Arabic. They are all the same app, and what the user chose always wins. Each page has its own title and description, from `src/localization/pageWords.js`, and its own picture for links that somebody shares, `public/share-en.png` and so on. To add a language, add it there as well, with a picture of 1200x630.
 
 ## Without internet
 

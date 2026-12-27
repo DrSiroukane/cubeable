@@ -1,7 +1,7 @@
 // Solves a pyramid like the lessons, one part after the other. The words for the notes are
 // under the same ids in enPyramid.js.
-import { countStagesInView, viewStickers } from "../lessons/stages.js";
-import { join } from "../lessons/solverTools.js";
+import { countStagesInView, viewStickers } from "../solvers/stages.js";
+import { join } from "../solvers/solverTools.js";
 import { PUT_FROM_LEFT, PUT_FROM_RIGHT } from "./pyramidInserts.js";
 import { nameAfterColours, turnPyramid } from "./pyramidMoves.js";
 import {

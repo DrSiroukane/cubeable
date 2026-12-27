@@ -5,15 +5,15 @@ import {
   BIG_HALF_REPAIR,
   M2_REPAIR,
   ODD_REPAIR,
-} from "../lessons/algorithms.js";
+} from "../solvers/algorithms.js";
 import { USED_LETTERS } from "../lessons/blindCases.js";
 import {
   LETTER_SETS,
   getKindsOfWhole,
   isWhole,
-} from "../lessons/blindLetters.js";
-import { getAllPairs, getPair, getPairGroups } from "../lessons/blindPairs.js";
-import { BLIND_WAYS } from "../lessons/blindSolver.js";
+} from "../solvers/blindLetters.js";
+import { getAllPairs, getPair, getPairGroups } from "../solvers/blindPairs.js";
+import { BLIND_WAYS } from "../solvers/blindSolver.js";
 import { invertAlgorithm } from "../logic/moves3x3.js";
 
 // levels: whose learners get this sheet first.

@@ -1,7 +1,7 @@
 // A whole 4x4 blindfolded: the centres, the half edges and the corners, one after the other.
-import { BIG_CORNER_REPAIR, BIG_HALF_REPAIR } from "./algorithms.js";
-import { solveBlindBigWhole } from "./blindBigSolver.js";
-import { getLetterGroups } from "./blindSolver.js";
+import { BIG_CORNER_REPAIR, BIG_HALF_REPAIR } from "../solvers/algorithms.js";
+import { solveBlindBigWhole } from "../solvers/blindBigSolver.js";
+import { getLetterGroups } from "../solvers/blindSolver.js";
 
 const GOAL = "blindBigWhole";
 

@@ -7,8 +7,8 @@ import {
 } from "@mui/icons-material";
 import { Button, IconButton } from "@mui/material";
 import { useThreeAppActions } from "./context";
-import { findFinishedStage } from "./lessons/pauses";
-import { ui } from "./lessons/words";
+import { findFinishedStage } from "./solvers/pauses";
+import { ui } from "./localization/words";
 import { SPEEDS, saveWatchingSpeed } from "./watching";
 
 const getSpeedIndex = (animationSpeed) =>

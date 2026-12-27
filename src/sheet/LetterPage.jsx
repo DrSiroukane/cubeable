@@ -2,8 +2,8 @@ import { Fragment } from "react";
 import LessonText from "../LessonText";
 import LetterNet from "../blind/LetterNet";
 import { getBlindWords } from "../blind/blindWords";
-import { lessons, sheet } from "../lessons/words";
-import { writeMoves } from "../wideLetters";
+import { lessons, sheet } from "../localization/words";
+import { writeMoves } from "../localization/wideLetters";
 import {
   StyledLetters,
   StyledLetterTable,

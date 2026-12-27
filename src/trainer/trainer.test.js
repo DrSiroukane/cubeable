@@ -1,6 +1,9 @@
 import { LESSONS } from "../lessons/lessons.js";
 import { beforeEach, describe, expect, it } from "vitest";
-import { explanations, trainer as trainerTexts } from "../lessons/en.js";
+import {
+  explanations,
+  trainer as trainerTexts,
+} from "../localization/en/en.js";
 import {
   STEPS,
   getCubeSize,
@@ -8,7 +11,7 @@ import {
   getMovesOfSize,
   isGoalReached,
 } from "../lessons/lessons.js";
-import { countStages, getStagesOf } from "../lessons/stages.js";
+import { countStages, getStagesOf } from "../solvers/stages.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { SQUARE1 } from "../square1/square1Moves.js";

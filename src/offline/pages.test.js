@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { makePage } from "../../scripts/pagesPlugin";
 import { isNeeded } from "../../scripts/offlinePlugin";
-import { PAGE_WORDS } from "../lessons/pageWords";
-import { LANGUAGES } from "../lessons/words";
+import { PAGE_WORDS } from "../localization/pageWords";
+import { LANGUAGES } from "../localization/words";
 
 const template = readFileSync("index.html", "utf8");
 const assets = [

@@ -1,5 +1,5 @@
-import { ui } from "./lessons/words";
-import { writeMoves } from "./wideLetters";
+import { ui } from "./localization/words";
+import { writeMoves } from "./localization/wideLetters";
 
 export const getPlayerStatus = (
   {

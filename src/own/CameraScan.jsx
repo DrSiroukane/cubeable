@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { StyledLessonText } from "../LessonPanel.styles";
 import LessonText from "../LessonText";
-import { own } from "../lessons/words";
+import { own } from "../localization/words";
 import {
   FRAME,
   StyledCamera,

@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { useThreeAppActions } from "./context";
-import { findPauses } from "./lessons/pauses";
+import { findPauses } from "./solvers/pauses";
 import { getWatching, subscribeToWatching } from "./watching";
 
 const NONE = { stops: [], rests: [] };

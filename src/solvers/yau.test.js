@@ -10,7 +10,7 @@ import {
 } from "./algorithms.js";
 import { big } from "./bigCube.js";
 import { solveBig } from "./bigSolver.js";
-import { STEPS, makeCase } from "./lessons.js";
+import { STEPS, makeCase } from "../lessons/lessons.js";
 import {
   YAU_STAGES,
   countStages,

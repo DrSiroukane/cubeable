@@ -1,5 +1,5 @@
 // The Arabic words of the lessons about a pyramid, which belong to ar.js.
-import { getShownLetter } from "../pyramid/pyramidColours.js";
+import { getShownLetter } from "../../pyramid/pyramidColours.js";
 import { quiz as quizOfCube } from "./arQuestions.js";
 
 const colours = { D: "الصفراء", F: "الخضراء", L: "الحمراء", R: "الزرقاء" };

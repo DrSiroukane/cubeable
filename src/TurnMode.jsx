@@ -7,7 +7,7 @@ import { IconButton, Typography } from "@mui/material";
 import CubeMessage from "./CubeMessage";
 import { StyledCorner } from "./Screen.styles";
 import { useThreeAppActions } from "./context";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import {
   getNextTurnMode,
   getTurnMode,

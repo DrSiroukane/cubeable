@@ -1,13 +1,13 @@
 // The lessons about solving two letters of edges at once: 3-style for the edges.
 import { makeCube } from "../logic/moves3x3.js";
-import { M2_REPAIR } from "./algorithms.js";
-import { LETTER_SETS } from "./blindLetters.js";
-import { getPair, getPairMoves } from "./blindPairs.js";
+import { M2_REPAIR } from "../solvers/algorithms.js";
+import { LETTER_SETS } from "../solvers/blindLetters.js";
+import { getPair, getPairMoves } from "../solvers/blindPairs.js";
 import {
   getLetterMoves,
   solveBlindAllPairs,
   solveBlindEdgePairs,
-} from "./blindSolver.js";
+} from "../solvers/blindSolver.js";
 import {
   bothWays,
   findPairsNear,
@@ -15,7 +15,7 @@ import {
   makePairPractice,
   makePairWatch,
 } from "./pairSteps.js";
-import { CENTRES_AND_EDGES } from "./stages.js";
+import { CENTRES_AND_EDGES } from "../solvers/stages.js";
 
 const KIND = "m2";
 

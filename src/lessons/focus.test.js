@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { solveLikeBeginner } from "./beginnerSolver";
-import { solveBig } from "./bigSolver";
-import { solveFast } from "./fastSolver";
+import { solveLikeBeginner } from "../solvers/beginnerSolver";
+import { solveBig } from "../solvers/bigSolver";
+import { solveFast } from "../solvers/fastSolver";
 import {
   areInPlace,
   findGroupFocus,
@@ -9,18 +9,18 @@ import {
   findShown,
   getDrawnPieces,
 } from "./focus";
-import { solveHuge } from "./hugeSolver";
-import { solveHugeYau } from "./hugeYauSolver";
+import { solveHuge } from "../solvers/hugeSolver";
+import { solveHugeYau } from "../solvers/hugeYauSolver";
 import { STEPS, getCubeSize, getMovesOfSize, makeCase } from "./lessons";
-import { solveMini } from "./miniSolver";
+import { solveMini } from "../solvers/miniSolver";
 import {
   CENTRES,
   WHITE_EDGES,
   getPieceName,
   getStage,
   sortLetters,
-} from "./stages";
-import { solveYau } from "./yauSolver";
+} from "../solvers/stages";
+import { solveYau } from "../solvers/yauSolver";
 
 const makeMoves = (size, cube, algorithm) =>
   getMovesOfSize(size)

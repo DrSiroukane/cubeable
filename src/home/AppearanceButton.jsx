@@ -20,7 +20,7 @@ import {
   getAppearance,
   subscribeToAppearance,
 } from "../appearance";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { getPaint } from "../own/paint";
 import { SignOfButton } from "../signs/Sign";
 import { SIGNS } from "../signs/shapes";
@@ -35,7 +35,7 @@ import {
   chooseWideLetters,
   getWideLetters,
   subscribeToWideLetters,
-} from "../wideLetters";
+} from "../localization/wideLetters";
 import { useIsWide } from "../wide";
 import { StyledSettings, StyledSignSample } from "./Home.styles";
 

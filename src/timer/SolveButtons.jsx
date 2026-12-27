@@ -1,5 +1,5 @@
 import { Button } from "@mui/material";
-import { timer as texts } from "../lessons/words";
+import { timer as texts } from "../localization/words";
 import { togglePenalty } from "./timerSolves";
 import { DNF, PLUS_TWO } from "./timerStats";
 

@@ -1,4 +1,4 @@
-import { own } from "../lessons/words";
+import { own } from "../localization/words";
 import { Sign } from "../signs/Sign";
 import { StyledCorners } from "./CornerPictures.styles";
 import { getCorners } from "./cornerSides";

@@ -1,6 +1,6 @@
 // The top from above with all its colours, where the yellow stickers alone do not tell
 // the cases apart. It has the same form as what findFigure gives.
-import { getStage, parseSticker, viewStickers } from "../lessons/stages.js";
+import { getStage, parseSticker, viewStickers } from "../solvers/stages.js";
 
 const find = (faces, first, last) => {
   if (faces.includes(first)) return 0;

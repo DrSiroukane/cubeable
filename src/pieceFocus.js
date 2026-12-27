@@ -19,8 +19,8 @@ import {
   getMovesOfSize,
   solveFrom,
 } from "./lessons/lessons";
-import { getGroupIndex, getGroupRange } from "./lessons/moveGroups";
-import { getStage, getStagesOf } from "./lessons/stages";
+import { getGroupIndex, getGroupRange } from "./solvers/moveGroups";
+import { getStage, getStagesOf } from "./solvers/stages";
 import { findBestSide, findTurnedSide } from "./lessons/viewSide";
 import { GO_BACK, SLIP } from "./own/checks";
 import { isSkewb } from "./skewb/skewbMoves";

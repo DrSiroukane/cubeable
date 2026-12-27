@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import TeachTab from "../coach/TeachTab";
 import DriveNotice from "../drive/DriveNotice";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { StyledBrand, StyledHeading, StyledHome } from "./Home.styles";
 import AppearanceButton from "./AppearanceButton";
 import LanguageButton from "./LanguageButton";

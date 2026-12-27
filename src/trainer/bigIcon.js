@@ -1,7 +1,7 @@
 // The picture of a case of a 4x4 or a 5x5: the top, the front and the right side,
 // as the cube is held when the algorithm starts.
-import { getBigCube } from "../lessons/bigCube.js";
-import { getStage, parseSticker, sortLetters } from "../lessons/stages.js";
+import { getBigCube } from "../solvers/bigCube.js";
+import { getStage, parseSticker, sortLetters } from "../solvers/stages.js";
 import { getSetups } from "./trainerCases.js";
 
 const HIDDEN = "-";

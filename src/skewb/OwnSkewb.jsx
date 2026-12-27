@@ -1,5 +1,5 @@
 // Here the user types in the colours of a real Skewb, side after side.
-import { own } from "../lessons/words";
+import { own } from "../localization/words";
 import OwnBySides from "../own/OwnBySides";
 import { SKEWB_SIDE_SIZE, drawSkewbSide } from "./drawSkewbSide";
 import {

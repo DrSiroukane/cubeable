@@ -11,7 +11,7 @@ import {
 } from "./algorithms.js";
 import { huge } from "./bigCube.js";
 import { solveHuge } from "./hugeSolver.js";
-import { STEPS, makeCase } from "./lessons.js";
+import { STEPS, makeCase } from "../lessons/lessons.js";
 import {
   HUGE_STAGES,
   countStages,

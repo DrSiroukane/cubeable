@@ -1,5 +1,5 @@
 import LessonText from "../LessonText";
-import { sheet } from "../lessons/words";
+import { sheet } from "../localization/words";
 import Square1Picture from "../square1/Square1Picture";
 import { SOLVED_STATE, getNameOfCode } from "../square1/square1Moves";
 import { ALL_SQUARE1_STICKERS } from "../square1/square1Stages";

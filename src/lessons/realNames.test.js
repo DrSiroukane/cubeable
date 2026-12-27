@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LESSONS, LEVELS, PACKS } from "./lessons.js";
 import { getLessonName, getLevelName } from "./realNames.js";
-import { lessons, loadWords } from "./words.js";
+import { lessons, loadWords } from "../localization/words.js";
 
 describe("the names that cubers use", () => {
   it("has one for each level but the first", () => {

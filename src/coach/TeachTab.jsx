@@ -24,7 +24,7 @@ import PuzzleIcon from "../home/PuzzleIcon";
 import StepRow from "../home/StepRow";
 import { getPuzzleName } from "../home/puzzleName";
 import { PUZZLES } from "../lessons/lessons";
-import { coach, sheet } from "../lessons/words";
+import { coach, sheet } from "../localization/words";
 import { OTHER_PUZZLES } from "../puzzles/puzzles";
 import { WIDE, useIsWide } from "../wide";
 import { StyledTips } from "./Coach.styles";

@@ -34,8 +34,8 @@ import {
   YELLOW_FACE,
   M2_REPAIR,
   ODD_REPAIR,
-} from "./algorithms.js";
-import { solveLikeBeginner } from "./beginnerSolver.js";
+} from "../solvers/algorithms.js";
+import { solveLikeBeginner } from "../solvers/beginnerSolver.js";
 import { USED_LETTERS, makeBlindCase } from "./blindCases.js";
 import {
   getLetterGroups,
@@ -46,7 +46,7 @@ import {
   solveBlindM2,
   solveBlindWhole,
   solveBlindWholeM2,
-} from "./blindSolver.js";
+} from "../solvers/blindSolver.js";
 import { BLIND_EDGE_CENTRE_LESSONS } from "./blindEdgeCentreLessons.js";
 import { BLIND_EDGE_PAIR_LESSONS } from "./blindEdgePairLessons.js";
 import { BLIND_BIG_LESSONS } from "./blindBigLessons.js";
@@ -54,11 +54,11 @@ import { BLIND_CENTRE_LESSONS } from "./blindCentreLessons.js";
 import { BLIND_HALF_LESSONS } from "./blindHalfLessons.js";
 import { BLIND_HUGE_LESSONS } from "./blindHugeLessons.js";
 import { BLIND_PAIR_LESSONS } from "./blindPairLessons.js";
-import { big, getBigCube, huge } from "./bigCube.js";
-import { solveBig } from "./bigSolver.js";
-import { solveYau } from "./yauSolver.js";
-import { solveHuge } from "./hugeSolver.js";
-import { solveHugeYau } from "./hugeYauSolver.js";
+import { big, getBigCube, huge } from "../solvers/bigCube.js";
+import { solveBig } from "../solvers/bigSolver.js";
+import { solveYau } from "../solvers/yauSolver.js";
+import { solveHuge } from "../solvers/hugeSolver.js";
+import { solveHugeYau } from "../solvers/hugeYauSolver.js";
 import {
   makeCornersSolver,
   makeFullSolver,
@@ -69,12 +69,12 @@ import {
   solveSmoothly,
   solveWithCorners,
   solveWithLastPair,
-} from "./fastSolver.js";
-import { solveMini, solveMiniFast } from "./miniSolver.js";
-import { turnStickers } from "./stickerMoves.js";
-import { CORNER_PACKS, TOP_CORNERS } from "./topCorners.js";
-import { TOP_PACKS, WHOLE_TOP } from "./wholeTop.js";
-import { WINTER_PACKS, WINTER_TOP } from "./winterTop.js";
+} from "../solvers/fastSolver.js";
+import { solveMini, solveMiniFast } from "../solvers/miniSolver.js";
+import { turnStickers } from "../solvers/stickerMoves.js";
+import { CORNER_PACKS, TOP_CORNERS } from "../solvers/topCorners.js";
+import { TOP_PACKS, WHOLE_TOP } from "../solvers/wholeTop.js";
+import { WINTER_PACKS, WINTER_TOP } from "../solvers/winterTop.js";
 import { OTHER_PUZZLES, forEachOther, getOther } from "../puzzles/puzzles.js";
 import {
   PYRAMID_FAST_LEVEL,
@@ -111,7 +111,7 @@ import {
   isReachedInView,
   isStageReached,
   viewStickers,
-} from "./stages.js";
+} from "../solvers/stages.js";
 
 // The words are in en.js, under the same ids.
 //

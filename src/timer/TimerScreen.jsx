@@ -9,7 +9,7 @@ import { Button, Snackbar, Typography } from "@mui/material";
 import { StyledRow, StyledScreen } from "../Screen.styles";
 import TopBar from "../TopBar";
 import { getProgress } from "../lessons/progress";
-import { timer as texts } from "../lessons/words";
+import { timer as texts } from "../localization/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SQUARE1 } from "../square1/square1Moves";
 import { useWakeLock } from "../useWakeLock";

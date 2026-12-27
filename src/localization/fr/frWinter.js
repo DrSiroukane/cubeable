@@ -1,5 +1,5 @@
 // The French words of the second extra level. They belong to fr.js.
-import { WINTER_TOP } from "./winterTop.js";
+import { WINTER_TOP } from "../../solvers/winterTop.js";
 
 const PLACES = {
   front: "devant",

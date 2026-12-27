@@ -1,7 +1,7 @@
 // Both layers beside the 3D view, as nobody can see them at once there. It follows every move.
 // On a phone, there is only room for them one above the other.
 import { StyledFigure } from "../Screen.styles";
-import { ui } from "../lessons/words";
+import { ui } from "../localization/words";
 import { useIsWide } from "../wide";
 import Square1Picture from "./Square1Picture";
 import { isSquare1 } from "./square1Moves";

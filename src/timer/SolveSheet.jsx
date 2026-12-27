@@ -1,6 +1,6 @@
 import { Close as CloseIcon } from "@mui/icons-material";
 import { Button, IconButton, Typography } from "@mui/material";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import CubeNet from "./CubeNet";
 import SolveButtons from "./SolveButtons";

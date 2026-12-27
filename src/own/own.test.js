@@ -4,11 +4,11 @@ import {
   isSolvedHoweverHeld,
   makeCube,
 } from "../logic/moves3x3.js";
-import { solveLikeBeginner } from "../lessons/beginnerSolver.js";
-import { solveFast } from "../lessons/fastSolver.js";
-import { solveMini } from "../lessons/miniSolver.js";
-import { solveBig } from "../lessons/bigSolver.js";
-import { solveHugeYau } from "../lessons/hugeYauSolver.js";
+import { solveLikeBeginner } from "../solvers/beginnerSolver.js";
+import { solveFast } from "../solvers/fastSolver.js";
+import { solveMini } from "../solvers/miniSolver.js";
+import { solveBig } from "../solvers/bigSolver.js";
+import { solveHugeYau } from "../solvers/hugeYauSolver.js";
 import { getBigMoves } from "../logic/bigMoves.js";
 import { findChecks } from "./checks.js";
 import {

@@ -22,8 +22,12 @@ import { CORNERS, OPPOSITE_CORNERS } from "../pyramid/pyramidMoves.js";
 import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages.js";
 import { ALL_SKEWB_STICKERS } from "../skewb/skewbStages.js";
 import { ALL_SQUARE1_STICKERS } from "../square1/square1Stages.js";
-import { DAISY } from "./algorithms.js";
-import { LETTER_SETS, describePart, findLetter } from "./blindLetters.js";
+import { DAISY } from "../solvers/algorithms.js";
+import {
+  LETTER_SETS,
+  describePart,
+  findLetter,
+} from "../solvers/blindLetters.js";
 import { getHour, getSideOfHour } from "./clock.js";
 import {
   CENTRES,
@@ -35,7 +39,7 @@ import {
   getStage,
   getStickerFaces,
   sortLetters,
-} from "./stages.js";
+} from "../solvers/stages.js";
 
 const isCentre = ({ name }) => name.length === 1;
 const isEdge = ({ name }) => name.length === 2;

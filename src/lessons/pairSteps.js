@@ -5,8 +5,8 @@ import {
   getPair,
   getPairGroups,
   getPairMoves,
-} from "./blindPairs.js";
-import { LETTER_SETS } from "./blindLetters.js";
+} from "../solvers/blindPairs.js";
+import { LETTER_SETS } from "../solvers/blindLetters.js";
 
 export const swapLetters = ([one, other]) => other + one;
 

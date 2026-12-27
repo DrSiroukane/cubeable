@@ -4,7 +4,7 @@ import {
   getPieceName,
   getStickerFaces,
   viewStickers,
-} from "../lessons/stages.js";
+} from "../solvers/stages.js";
 import {
   invertAlgorithm,
   isMove,

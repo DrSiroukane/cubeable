@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { viewStickers } from "../lessons/stages";
+import { viewStickers } from "../solvers/stages";
 import { getSideOfSpot } from "../pyramid/pyramidFacelets";
 import { makeCube, nameAfterColours } from "../pyramid/pyramidMoves";
 import { drawPyramid } from "../pyramid/drawPyramid";

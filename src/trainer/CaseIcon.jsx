@@ -1,6 +1,6 @@
 import { invertAlgorithm } from "../logic/moves3x3";
-import { ALL_STICKERS, getStage, parseSticker } from "../lessons/stages";
-import { turnStickers } from "../lessons/stickerMoves";
+import { ALL_STICKERS, getStage, parseSticker } from "../solvers/stages";
+import { turnStickers } from "../solvers/stickerMoves";
 import PyramidPicture from "../pyramid/PyramidPicture";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";

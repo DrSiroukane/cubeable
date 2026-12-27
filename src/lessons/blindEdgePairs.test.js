@@ -7,24 +7,24 @@ import {
   OUTER_PAIRS,
   TURNED_EDGE_PAIRS,
 } from "./blindEdgePairLessons.js";
-import { ALL_LETTERS, LETTER_SETS } from "./blindLetters.js";
+import { ALL_LETTERS, LETTER_SETS } from "../solvers/blindLetters.js";
 import {
   getAllPairs,
   getPair,
   getPairGroups,
   getPairMoves,
   hasPair,
-} from "./blindPairs.js";
+} from "../solvers/blindPairs.js";
 import {
   getLetterMoves,
   getMovesOfLetters,
   makePairCase,
   solveBlindAllPairs,
   solveBlindEdgePairs,
-} from "./blindSolver.js";
-import { explanations, lessons } from "./en.js";
+} from "../solvers/blindSolver.js";
+import { explanations, lessons } from "../localization/en/en.js";
 import { STEPS, isExtra, makeCase, solveFrom } from "./lessons.js";
-import { isStageReached } from "./stages.js";
+import { isStageReached } from "../solvers/stages.js";
 
 const { corners, m2 } = LETTER_SETS;
 const PAIRS = getAllPairs("m2");

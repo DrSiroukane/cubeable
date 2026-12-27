@@ -1,6 +1,6 @@
 // Solves a Square-1 like the lessons, one part after the other. The words for the notes are
 // under the same ids in enSquare1.js.
-import { countStagesInView } from "../lessons/stages.js";
+import { countStagesInView } from "../solvers/stages.js";
 import {
   SOLVED_STATE,
   UNITS,

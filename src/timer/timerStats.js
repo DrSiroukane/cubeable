@@ -1,5 +1,5 @@
 // The numbers that cubers compare. A solve is { time, penalty }, in ms.
-import { timer } from "../lessons/words.js";
+import { timer } from "../localization/words.js";
 import { formatTime } from "../trainer/stopwatch";
 
 export const PLUS_TWO = "+2";

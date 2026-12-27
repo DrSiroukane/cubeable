@@ -5,7 +5,7 @@ import {
   ALL_LETTERS,
   LETTER_SETS,
   writeOnCentres,
-} from "./lessons/blindLetters";
+} from "./solvers/blindLetters";
 import { getClockOfStep } from "./lessons/clock";
 import {
   BLIND_LEVELS,
@@ -19,7 +19,7 @@ import {
   findLookPositions,
   findLookPositionsOfPractice,
 } from "./lessons/lookRound";
-import { makeStickerFilter } from "./lessons/stages";
+import { makeStickerFilter } from "./solvers/stages";
 import { OTHER_PUZZLES } from "./puzzles/puzzles";
 
 // Where beginners still have to get used to how the cube is held.

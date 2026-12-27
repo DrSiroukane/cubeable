@@ -6,13 +6,13 @@ import {
   SWAP_RIGHT_CORNERS,
   YELLOW_FACE,
 } from "./algorithms.js";
-import { cornerCases, cornerLessons } from "./enCorners.js";
+import { cornerCases, cornerLessons } from "../localization/en/enCorners.js";
 import {
   makeCornersSolver,
   solveFully,
   solveWithCorners,
 } from "./fastSolver.js";
-import { CORNER_PACK_NAMES, LESSONS } from "./lessons.js";
+import { CORNER_PACK_NAMES, LESSONS } from "../lessons/lessons.js";
 import {
   countStages,
   getStage,

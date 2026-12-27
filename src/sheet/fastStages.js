@@ -1,5 +1,5 @@
 // The first two layers of Level 2, for the page before those of the last layer.
-import { PAIR_INSERTS, STUCK_PAIRS } from "../lessons/algorithms.js";
+import { PAIR_INSERTS, STUCK_PAIRS } from "../solvers/algorithms.js";
 import { fromStep, makeGoal, makeStages } from "./sheetStages.js";
 
 export const FAST_STAGES = makeStages(

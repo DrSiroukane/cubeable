@@ -2,7 +2,7 @@ import { Button, Typography } from "@mui/material";
 import { StyledLessonText, StyledNote } from "./LessonPanel.styles";
 import LessonText from "./LessonText";
 import { StyledRow } from "./Screen.styles";
-import { questions, ui } from "./lessons/words";
+import { questions, ui } from "./localization/words";
 import { QUESTIONS } from "./lessons/questions";
 
 const say = (words, about) =>

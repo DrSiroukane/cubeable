@@ -21,8 +21,8 @@ import {
 } from "vitest";
 import App from "./App";
 import { installFakeDrive } from "./drive/fakeDrive";
-import { solveLikeBeginner } from "./lessons/beginnerSolver";
-import { BLIND_WAYS, getMovesOfLetters } from "./lessons/blindSolver";
+import { solveLikeBeginner } from "./solvers/beginnerSolver";
+import { BLIND_WAYS, getMovesOfLetters } from "./solvers/blindSolver";
 import { getBigMoves } from "./logic/bigMoves";
 import { invertAlgorithm, makeCube } from "./logic/moves3x3";
 import { findChecks } from "./own/checks";
@@ -50,7 +50,7 @@ import {
   resolveTurn,
 } from "./square1/square1Moves";
 import AppearanceProvider from "./AppearanceProvider";
-import LanguageProvider from "./LanguageProvider";
+import LanguageProvider from "./localization/LanguageProvider";
 import {
   LESSONS,
   PUZZLE_LEVELS,
@@ -59,7 +59,7 @@ import {
   solveFrom,
 } from "./lessons/lessons";
 import { getProgress, markStepDone } from "./lessons/progress";
-import { loadWords } from "./lessons/words";
+import { loadWords } from "./localization/words";
 import { preloadScreens } from "./screens";
 import { acceptChallengeOfLink, makeLink } from "./timer/challenge";
 
@@ -2373,7 +2373,7 @@ describe("lessons", () => {
       expect(countPieces()).toBe(14);
       const step = STEPS.find(({ key }) => key === "skewbLayer/practice");
       const { solution } = solveFrom(step, fake.cases[0], []);
-      const { ui } = await import("./lessons/words");
+      const { ui } = await import("./localization/words");
       const press = (letter, isBack) =>
         fireEvent.click(
           screen.getByTitle(
@@ -2431,7 +2431,7 @@ describe("lessons", () => {
       const drawn = findLayers().innerHTML;
       const step = STEPS.find(({ key }) => key === "sq1Star/practice");
       const { solution } = solveFrom(step, fake.cases[0], []);
-      const { ui } = await import("./lessons/words");
+      const { ui } = await import("./localization/words");
       const press = (title) => fireEvent.click(screen.getByTitle(title));
       let cube = makeSquare1(fake.cases[0].setup);
       for (const notation of solution.split(" ")) {

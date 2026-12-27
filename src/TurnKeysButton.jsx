@@ -3,7 +3,7 @@ import {
   KeyboardHide as KeyboardHideIcon,
 } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 
 // Opens and closes the keys that turn the cube.
 const TurnKeysButton = ({ keys: { isOpen, toggle }, disabled = false }) => {

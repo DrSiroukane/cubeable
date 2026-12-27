@@ -1,5 +1,5 @@
 // The French words of the questions, which belong to fr.js.
-import { getHour } from "./clock.js";
+import { getHour } from "../../lessons/clock.js";
 
 export const quiz = {
   title: "Tu le trouves ?",

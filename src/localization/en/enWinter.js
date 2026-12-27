@@ -1,5 +1,5 @@
 // The words of the second extra level. They belong to en.js.
-import { WINTER_TOP } from "./winterTop.js";
+import { WINTER_TOP } from "../../solvers/winterTop.js";
 
 // "rightRightUp" has a part for each corner: in front on the right, at the back on
 // the right, and at the back on the left.

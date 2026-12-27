@@ -4,7 +4,7 @@ import {
   Star as NextIcon,
 } from "@mui/icons-material";
 import { Typography } from "@mui/material";
-import { ui } from "../lessons/words";
+import { ui } from "../localization/words";
 import RealName from "./RealName";
 import {
   StyledLessonButton,

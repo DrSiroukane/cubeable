@@ -1,5 +1,5 @@
 // The solves day by day, the last one first.
-import { getLanguage } from "../lessons/words.js";
+import { getLanguage } from "../localization/words.js";
 import { getBest } from "./timerStats.js";
 
 const DAY = 24 * 60 * 60 * 1000;

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useThreeAppActions } from "./context";
 import { prefersLessMotion } from "./lessMotion";
-import { getGroupIndex, getGroupRange } from "./lessons/moveGroups";
+import { getGroupIndex, getGroupRange } from "./solvers/moveGroups";
 import { setQuiet } from "./turnSound";
 
 // In milliseconds.

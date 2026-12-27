@@ -16,7 +16,7 @@ import {
   getPuzzle,
   isExtra,
 } from "../lessons/lessons";
-import { app, lessons as lessonTexts, ui } from "../lessons/words";
+import { app, lessons as lessonTexts, ui } from "../localization/words";
 import { WIDE, useIsDesktop } from "../wide";
 import { StyledPartHeader } from "./Home.styles";
 import LevelList from "./LevelList";

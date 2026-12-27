@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3.js";
-import { CORNER_SWAP } from "./algorithms.js";
+import { CORNER_SWAP } from "../solvers/algorithms.js";
 import { splitAlgorithm } from "./algorithmParts.js";
-import { ALL_LETTERS, LETTER_SETS } from "./blindLetters.js";
+import { ALL_LETTERS, LETTER_SETS } from "../solvers/blindLetters.js";
 import { NEAR_LETTERS, TOP_PAIRS, TURNED_PAIRS } from "./blindPairLessons.js";
 import {
   getAllPairs,
@@ -10,16 +10,16 @@ import {
   getPairGroups,
   getPairMoves,
   hasPair,
-} from "./blindPairs.js";
+} from "../solvers/blindPairs.js";
 import {
   makePairCase,
   solveBlindPairs,
   solveBlindWholePairs,
-} from "./blindSolver.js";
-import { explanations, lessons } from "./en.js";
+} from "../solvers/blindSolver.js";
+import { explanations, lessons } from "../localization/en/en.js";
 import { STEPS, isExtra, makeCase, solveFrom } from "./lessons.js";
 import { findPairsNear } from "./pairSteps.js";
-import { isStageReached } from "./stages.js";
+import { isStageReached } from "../solvers/stages.js";
 
 const { corners, edges } = LETTER_SETS;
 const PAIRS = getAllPairs();

@@ -1,5 +1,5 @@
 // The French words of the first extra level. They belong to fr.js.
-import { TOP_CORNERS } from "./topCorners.js";
+import { TOP_CORNERS } from "../../solvers/topCorners.js";
 
 const TWO_SIDES =
   "Aucun coin n'est jaune en haut. Tiens à gauche et à droite les deux côtés avec deux autocollants jaunes.";

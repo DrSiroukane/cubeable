@@ -9,10 +9,10 @@ import {
   SWAP_RIGHT_CORNERS,
   YELLOW_CROSS,
   YELLOW_FACE,
-} from "./algorithms.js";
+} from "../solvers/algorithms.js";
 import { findFigure, hasFigure } from "./caseFigure.js";
-import { solveLikeBeginner } from "./beginnerSolver.js";
-import { WHOLE_TOP } from "./wholeTop.js";
+import { solveLikeBeginner } from "../solvers/beginnerSolver.js";
+import { WHOLE_TOP } from "../solvers/wholeTop.js";
 
 const TURNS = ["", "U", "U2", "U'"];
 

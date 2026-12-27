@@ -5,7 +5,7 @@ import {
 } from "@mui/icons-material";
 import { StyledFullscreenIcon } from "./FullscreenButton.styles";
 import { toggleFullscreen } from "./fullscreen";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 
 const FullscreenButton = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { ChevronRight as ChevronRightIcon } from "@mui/icons-material";
 import { Link } from "@mui/material";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import { StyledResults } from "./Timer.styles";
 import {
   formatResult,

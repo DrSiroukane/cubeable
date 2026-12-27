@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { Card, Typography } from "@mui/material";
-import { app, ui } from "../lessons/words";
+import { app, ui } from "../localization/words";
 import { EXERCISES, STEPS, getPuzzle } from "../lessons/lessons";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import TimerCard from "../timer/TimerCard";

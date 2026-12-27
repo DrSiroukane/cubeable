@@ -1,7 +1,7 @@
 import { IconButton } from "@mui/material";
 import { StyledMove } from "../MovePlayer.styles";
-import { ALL_LETTERS, LETTER_SETS } from "../lessons/blindLetters";
-import { ui } from "../lessons/words";
+import { ALL_LETTERS, LETTER_SETS } from "../solvers/blindLetters";
+import { ui } from "../localization/words";
 import { StyledLetterKeys, StyledWritten } from "./Blind.styles";
 
 const inPairs = (items) =>

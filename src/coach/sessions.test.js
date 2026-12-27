@@ -5,7 +5,7 @@ import {
   isGoalReached,
   makeCase,
 } from "../lessons/lessons";
-import { LANGUAGES } from "../lessons/words";
+import { LANGUAGES } from "../localization/words";
 import { makeCube } from "../pyramid/pyramidMoves";
 import { makeCube as makeSkewb } from "../skewb/skewbMoves";
 import { makeCube as makeSquare1 } from "../square1/square1Moves";

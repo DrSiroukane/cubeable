@@ -1,4 +1,4 @@
-import { own } from "../lessons/words";
+import { own } from "../localization/words";
 import { StyledHold } from "./HoldFrame.styles";
 import { getNeighbours } from "./facelets";
 import { getPaint } from "./paint";

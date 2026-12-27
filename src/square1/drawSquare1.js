@@ -3,7 +3,7 @@
 // So a turn clockwise goes clockwise in both of them.
 //
 // The shapes are lists of points, with the middle of the layer at 0. The square is 2 wide.
-import { parseSticker } from "../lessons/stages.js";
+import { parseSticker } from "../solvers/stages.js";
 import { UNITS, getAngle } from "./square1Moves.js";
 
 // How far the colours of the sides stand out.

@@ -13,9 +13,9 @@ import {
   splitMadeMoves,
   splitWatchedMoves,
 } from "./lessons/algorithmParts";
-import { getGroupIndex, getGroupRange } from "./lessons/moveGroups";
-import { ui } from "./lessons/words";
-import { writeMoves } from "./wideLetters";
+import { getGroupIndex, getGroupRange } from "./solvers/moveGroups";
+import { ui } from "./localization/words";
+import { writeMoves } from "./localization/wideLetters";
 
 // Only the current part, as a beginner solution has too many moves to show.
 const getShown = (playerState, groups) => {

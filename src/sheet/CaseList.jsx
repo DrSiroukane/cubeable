@@ -4,7 +4,7 @@ import LessonText from "../LessonText";
 import RealName from "../home/RealName";
 import { findFigure, hasFigure } from "../lessons/caseFigure";
 import { getLessonName } from "../lessons/realNames";
-import { trainer } from "../lessons/words";
+import { trainer } from "../localization/words";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3";
 import { SQUARE1 } from "../square1/square1Moves";
 import CaseIcon from "../trainer/CaseIcon";

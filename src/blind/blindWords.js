@@ -1,5 +1,5 @@
-import { hasEdges, isWhole } from "../lessons/blindLetters";
-import { ui } from "../lessons/words";
+import { hasEdges, isWhole } from "../solvers/blindLetters";
+import { ui } from "../localization/words";
 
 // The words for these are those of another kind, with a few of their own.
 const WITH_OWN_WORDS = ["big", "huge", "edgeCentres"];

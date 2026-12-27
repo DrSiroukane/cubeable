@@ -6,15 +6,15 @@ import {
   getLanguage,
   loadWords,
   subscribeToLanguage,
-} from "./lessons/words";
-import { PAGE_WORDS } from "./lessons/pageWords";
+} from "./words";
+import { PAGE_WORDS } from "./pageWords";
 
 const addDirection = (theme) => ({ ...theme, direction: "rtl" });
 
 const load = async (language) => {
   const { isRightToLeft } = LANGUAGES[language];
   const [styles] = await Promise.all([
-    isRightToLeft ? import("./rightToLeft") : null,
+    isRightToLeft ? import("../rightToLeft") : null,
     loadWords(language),
   ]);
   document.title = PAGE_WORDS[language].title;

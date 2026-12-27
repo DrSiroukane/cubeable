@@ -1,5 +1,5 @@
 import { BLIND_PUZZLES, getSizeOfPuzzle } from "../lessons/lessons";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { getWordsOf, isOther } from "../puzzles/puzzles";
 
 // puzzle: a size of cube, or another kind of lessons.

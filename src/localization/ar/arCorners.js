@@ -1,5 +1,5 @@
 // The Arabic words of the first extra level. They belong to ar.js.
-import { TOP_CORNERS } from "./topCorners.js";
+import { TOP_CORNERS } from "../../solvers/topCorners.js";
 
 const TWO_SIDES =
   "لا زاوية صفراء في الأعلى. أمسك الجانبين اللذين على كل منهما ملصقان أصفران على اليسار وعلى اليمين.";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { viewStickers } from "../lessons/stages.js";
+import { viewStickers } from "../solvers/stages.js";
 import {
   SKEWB_HOLDS,
   isSolvedHoweverHeld,

@@ -7,7 +7,7 @@ import {
 } from "../logic/moves3x3";
 import { formatSingmaster, generateFaceTurnScramble } from "../logic/notation";
 import { makeRandomScramble } from "../logic/solver";
-import { solveMiniShortest } from "../lessons/miniShortest";
+import { solveMiniShortest } from "../solvers/miniShortest";
 import { ALL_PUZZLES, getOther } from "../puzzles/puzzles";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { makePyramidScramble } from "../pyramid/pyramidScramble";

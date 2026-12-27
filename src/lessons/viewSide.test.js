@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SQUARE1_FAST_LEVEL, SQUARE1_LEVEL } from "../square1/square1Lessons";
 import { STEPS, makeCase } from "./lessons";
-import { getPieceName } from "./stages";
+import { getPieceName } from "../solvers/stages";
 import { findBestSide, findTurnedSide } from "./viewSide";
 import * as moves3x3 from "../logic/moves3x3";
 

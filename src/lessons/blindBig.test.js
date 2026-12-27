@@ -3,13 +3,16 @@ import {
   BIG_CORNER_REPAIR,
   BIG_HALF_REPAIR,
   CORNER_SWAP,
-} from "./algorithms.js";
-import { big } from "./bigCube.js";
-import { getMovesOfWholeBig, solveBlindBigWhole } from "./blindBigSolver.js";
-import { LETTER_SETS } from "./blindLetters.js";
-import { getLetterMoves, isOdd } from "./blindSolver.js";
+} from "../solvers/algorithms.js";
+import { big } from "../solvers/bigCube.js";
+import {
+  getMovesOfWholeBig,
+  solveBlindBigWhole,
+} from "../solvers/blindBigSolver.js";
+import { LETTER_SETS } from "../solvers/blindLetters.js";
+import { getLetterMoves, isOdd } from "../solvers/blindSolver.js";
 import { STEPS, getPuzzle, isExtra, makeCase, solveFrom } from "./lessons.js";
-import { isStageReached } from "./stages.js";
+import { isStageReached } from "../solvers/stages.js";
 
 const { PLACES, invertAlgorithm, makeCube, readColours, turnColours } = big;
 const SOLVED = readColours(makeCube(""));

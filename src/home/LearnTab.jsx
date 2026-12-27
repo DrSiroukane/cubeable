@@ -22,7 +22,7 @@ import {
   lessons as lessonTexts,
   sheet,
   ui,
-} from "../lessons/words";
+} from "../localization/words";
 import {
   BLIND_PUZZLES,
   LESSONS,

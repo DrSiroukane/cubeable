@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { Button, Card, CardContent, Stack, Typography } from "@mui/material";
 import CubeSizePicker from "../CubeSizePicker";
-import { lessons as lessonTexts, timer } from "../lessons/words";
+import { lessons as lessonTexts, timer } from "../localization/words";
 import { WIDE } from "../wide";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import { TRAINER_SIZES } from "../trainer/trainerCases";

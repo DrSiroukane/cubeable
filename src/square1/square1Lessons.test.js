@@ -1,6 +1,6 @@
 // Whether what the lessons say is true for the Square-1 beside them.
 import { describe, expect, it } from "vitest";
-import { square1Lessons } from "../lessons/enSquare1.js";
+import { square1Lessons } from "../localization/en/enSquare1.js";
 import { STEPS, makeCase } from "../lessons/lessons.js";
 import { getColourOfSide } from "./square1Colours.js";
 import { drawLayer, drawMiddle } from "./drawSquare1.js";

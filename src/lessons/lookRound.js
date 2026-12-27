@@ -1,8 +1,8 @@
 // Where to look at the cube from all sides before the moves go on. On the last layer,
 // what to do often depends on the back, which cannot be seen from the front.
-import { getGroupRange } from "./moveGroups.js";
+import { getGroupRange } from "../solvers/moveGroups.js";
 import { SOLVED } from "./lessons.js";
-import { getStage } from "./stages.js";
+import { getStage } from "../solvers/stages.js";
 
 const doSidesMatter = (stageId) =>
   Boolean(stageId) && stageId !== SOLVED && getStage(stageId).sidesMatter;

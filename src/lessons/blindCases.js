@@ -1,16 +1,20 @@
 // Cubes for the exercises with letters.
 import { invertAlgorithm, makeCube } from "../logic/moves3x3.js";
-import { M2_REPAIR, ODD_REPAIR } from "./algorithms.js";
-import { big, huge } from "./bigCube.js";
-import { getMovesOfWholeBig } from "./blindBigSolver.js";
+import { M2_REPAIR, ODD_REPAIR } from "../solvers/algorithms.js";
+import { big, huge } from "../solvers/bigCube.js";
+import { getMovesOfWholeBig } from "../solvers/blindBigSolver.js";
 import {
   ALL_LETTERS,
   LETTER_SETS,
   getFirstKind,
   isWhole,
-} from "./blindLetters.js";
-import { BLIND_WAYS, getMovesOfLetters, isOdd } from "./blindSolver.js";
-import { getStage } from "./stages.js";
+} from "../solvers/blindLetters.js";
+import {
+  BLIND_WAYS,
+  getMovesOfLetters,
+  isOdd,
+} from "../solvers/blindSolver.js";
+import { getStage } from "../solvers/stages.js";
 
 const findUsedLetters = (kind, unused = "") =>
   ALL_LETTERS.filter(

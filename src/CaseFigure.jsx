@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import FlatFigure from "./FlatFigure";
 import { StyledFigure } from "./Screen.styles";
 import { findFigure, hasFigure } from "./lessons/caseFigure";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 import PyramidPicture from "./pyramid/PyramidPicture";
 import { findPyramidFigure, hasPyramidFigure } from "./pyramid/pyramidFigure";
 

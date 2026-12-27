@@ -10,7 +10,7 @@ import {
 } from "vitest";
 import { isMiniSolved, makeCube } from "../logic/moves3x3.js";
 import { getBigMoves } from "../logic/bigMoves.js";
-import { viewStickers } from "../lessons/stages.js";
+import { viewStickers } from "../solvers/stages.js";
 import { findPyramidSpots } from "../pyramid/pyramidFacelets.js";
 import {
   PYRAMID,
@@ -26,7 +26,7 @@ import {
   readState,
 } from "../square1/square1Moves.js";
 import { isStar } from "../square1/square1Stages.js";
-import { timer as texts } from "../lessons/en.js";
+import { timer as texts } from "../localization/en/en.js";
 import { STEPS, getCubeSize } from "../lessons/lessons.js";
 import { getAdvice } from "./advice.js";
 import {

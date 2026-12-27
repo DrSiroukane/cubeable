@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { makeBlindCase } from "../lessons/blindCases";
-import { ALL_LETTERS, LETTER_SETS } from "../lessons/blindLetters";
+import { ALL_LETTERS, LETTER_SETS } from "../solvers/blindLetters";
 import { getMovesOfSize, getSizeOfPuzzle } from "../lessons/lessons";
-import { sheet } from "../lessons/words";
+import { sheet } from "../localization/words";
 import { LETTER_SHEETS, findRareLetters } from "./letterSheets";
 
 const getSections = ({ pages }) => pages.flatMap(({ sections }) => sections);

@@ -5,7 +5,7 @@ import {
   locateStickers,
   sortLetters,
   viewStickers,
-} from "../lessons/stages";
+} from "../solvers/stages";
 import { makeCube } from "../logic/moves3x3";
 import { drawCube } from "./drawCube";
 import { SHEET_PAGES, SHEET_STAGES, findKept } from "./sheetStages";

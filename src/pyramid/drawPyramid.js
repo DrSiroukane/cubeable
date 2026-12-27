@@ -1,5 +1,5 @@
 // A drawn pyramid, made of flat shapes like the cubes of drawCube.js.
-import { viewStickers } from "../lessons/stages.js";
+import { viewStickers } from "../solvers/stages.js";
 import {
   CORNERS_OF_SIDES,
   PYRAMID_SIDES,

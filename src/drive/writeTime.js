@@ -1,4 +1,4 @@
-import { getLanguage } from "../lessons/words.js";
+import { getLanguage } from "../localization/words.js";
 
 // Such as 25 December 2026 at 14:30, with the same digits as everywhere in the app.
 export const writeTime = (time) =>

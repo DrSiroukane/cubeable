@@ -5,8 +5,8 @@ import {
   countStagesInView,
   sortLetters,
   viewStickers,
-} from "../lessons/stages.js";
-import { join } from "../lessons/solverTools.js";
+} from "../solvers/stages.js";
+import { join } from "../solvers/solverTools.js";
 import {
   SKEWB_HOLDS,
   getSolvedSkewb,

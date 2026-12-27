@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import { StyledScreen } from "../Screen.styles";
 import TopBar from "../TopBar";
-import { timer } from "../lessons/words";
+import { timer } from "../localization/words";
 import ProgressChart from "./ProgressChart";
 import ResultsTable from "./ResultsTable";
 import SolveSheet from "./SolveSheet";

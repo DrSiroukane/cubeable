@@ -11,7 +11,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { app, getLanguage } from "../lessons/words";
+import { app, getLanguage } from "../localization/words";
 import {
   backUp,
   bringBack,

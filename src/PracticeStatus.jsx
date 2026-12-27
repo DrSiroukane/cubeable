@@ -4,7 +4,7 @@ import {
 } from "@mui/icons-material";
 import { Typography } from "@mui/material";
 import { LOW } from "./Screen.styles";
-import { ui } from "./lessons/words";
+import { ui } from "./localization/words";
 
 // Next to the buttons at the bottom, so that it is always in sight.
 const PracticeStatus = ({

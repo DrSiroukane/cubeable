@@ -15,7 +15,7 @@ import { PracticeTurnMode } from "../TurnMode";
 import { useThreeAppActions } from "../context";
 import { toggleFullscreen } from "../fullscreen";
 import { findNames } from "../lessons/algorithmParts";
-import { getGroupIndex } from "../lessons/moveGroups";
+import { getGroupIndex } from "../solvers/moveGroups";
 import {
   PUZZLE_LEVELS,
   getCubeSize,
@@ -26,7 +26,7 @@ import {
   solveFrom,
 } from "../lessons/lessons";
 import { makeQuestionCase } from "../lessons/questionCase";
-import { coach, lessons as lessonTexts, ui } from "../lessons/words";
+import { coach, lessons as lessonTexts, ui } from "../localization/words";
 import { canFocus, useHint, usePieceFocus } from "../pieceFocus";
 import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "../useCaseOnCube";
 import { useFrontLabel } from "../useFrontLabel";

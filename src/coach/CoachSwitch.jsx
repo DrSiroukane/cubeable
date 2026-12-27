@@ -1,5 +1,5 @@
 import { Button, Card, CardContent, Typography } from "@mui/material";
-import { coach } from "../lessons/words";
+import { coach } from "../localization/words";
 import { startCoaching, stopCoaching } from "./coaching";
 
 // From the pages of a learner to those of a coach, and back. onSwitch gets the page that

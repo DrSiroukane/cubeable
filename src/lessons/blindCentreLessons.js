@@ -4,10 +4,10 @@ import {
   BLIND_WAYS,
   getLetterGroups,
   getMovesOfLetters,
-} from "./blindSolver.js";
-import { big } from "./bigCube.js";
-import { solveBlindCentres } from "./blindBigSolver.js";
-import { CENTRES_AND_CORNERS } from "./stages.js";
+} from "../solvers/blindSolver.js";
+import { big } from "../solvers/bigCube.js";
+import { solveBlindCentres } from "../solvers/blindBigSolver.js";
+import { CENTRES_AND_CORNERS } from "../solvers/stages.js";
 
 const KIND = "centres";
 const { stage: GOAL, last: LAST_TURN } = BLIND_WAYS[KIND];

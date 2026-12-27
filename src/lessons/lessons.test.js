@@ -11,8 +11,8 @@ import {
   STUCK_PAIRS,
   SWAP_DIAGONAL_CORNERS,
   SWAP_RIGHT_CORNERS,
-} from "./algorithms.js";
-import { lessons as lessonTexts } from "./en.js";
+} from "../solvers/algorithms.js";
+import { lessons as lessonTexts } from "../localization/en/en.js";
 import {
   LESSONS,
   SOLVED,
@@ -28,7 +28,7 @@ import {
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
-import { getGroupIndex, getGroupRange } from "./moveGroups.js";
+import { getGroupIndex, getGroupRange } from "../solvers/moveGroups.js";
 import {
   STAGES,
   WHITE_EDGES,
@@ -38,7 +38,7 @@ import {
   getStagesOf,
   locateStickers,
   viewStickers,
-} from "./stages.js";
+} from "../solvers/stages.js";
 
 const isBig = ({ lesson }) => getCubeSize(lesson) > 3;
 

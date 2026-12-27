@@ -11,7 +11,7 @@ import TopBar from "./TopBar";
 import { getAppearance, subscribeToAppearance } from "./appearance";
 import CoachPanel from "./coach/CoachPanel";
 import { ThreeAppActionsProvider } from "./context";
-import { app, ui } from "./lessons/words";
+import { app, ui } from "./localization/words";
 import { getSolveMethod } from "./solveMethods";
 import { isOwnPyramidSwapped } from "./own/ownCube";
 import { setSwappedColours } from "./pyramid/pyramidColours";
@@ -20,7 +20,7 @@ import threeApp from "./three-app";
 import TrainerPanel from "./trainer/TrainerPanel";
 import { useTrainerView } from "./trainer/useTrainerView";
 import { FreeTurnMode } from "./TurnMode";
-import { setHasTips } from "./wideLetters";
+import { setHasTips } from "./localization/wideLetters";
 
 const getLayout = (playerEnabled, hasSidePanel, isCoach) => {
   if (isCoach) return "coach";

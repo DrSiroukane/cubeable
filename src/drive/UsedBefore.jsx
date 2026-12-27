@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@mui/material";
 import { hasProgress, subscribeToAll } from "../home/backup";
-import { app } from "../lessons/words";
+import { app } from "../localization/words";
 import { isDriveOn } from "./clientId";
 import DriveDialog from "./DriveDialog";
 

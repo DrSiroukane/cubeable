@@ -15,7 +15,7 @@ import {
   sheet,
   timer,
   ui,
-} from "../lessons/words";
+} from "../localization/words";
 import OwnCubeScreen from "../own/OwnCubeScreen";
 import {
   OWN_SIZES,

@@ -1,8 +1,8 @@
 // The colours of the user's own cube, which the browser remembers. So a mistake can be
 // corrected later, and the solution is still there after a phone call.
 import { createSavedState } from "../lessons/savedState.js";
-import { solveHugeYau } from "../lessons/hugeYauSolver.js";
-import { solveYau } from "../lessons/yauSolver.js";
+import { solveHugeYau } from "../solvers/hugeYauSolver.js";
+import { solveYau } from "../solvers/yauSolver.js";
 import { toColours } from "../logic/bigFaces.js";
 import { getBigMoves } from "../logic/bigMoves.js";
 import { exportFacelets } from "../logic/notation.js";

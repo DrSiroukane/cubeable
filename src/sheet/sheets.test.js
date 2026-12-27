@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findFigure, hasFigure } from "../lessons/caseFigure";
-import { lessons, sheet } from "../lessons/words";
+import { lessons, sheet } from "../localization/words";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";

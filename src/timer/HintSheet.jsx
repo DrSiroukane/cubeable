@@ -3,7 +3,7 @@ import { Close as CloseIcon } from "@mui/icons-material";
 import { Button, IconButton, Typography } from "@mui/material";
 import { StyledLessonText } from "../LessonPanel.styles";
 import LessonText from "../LessonText";
-import { explanations, timer } from "../lessons/words";
+import { explanations, timer } from "../localization/words";
 import CubeNet from "./CubeNet";
 import TimerSheet from "./TimerSheet";
 import { findEdgesInPicture, planStart } from "./startHint";

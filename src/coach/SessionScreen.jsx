@@ -6,7 +6,7 @@ import {
 import { Button, Card, CardContent, Typography } from "@mui/material";
 import LessonText from "../LessonText";
 import TopBar from "../TopBar";
-import { coach, lessons as lessonTexts, sheet } from "../lessons/words";
+import { coach, lessons as lessonTexts, sheet } from "../localization/words";
 import { getWordsOf } from "../puzzles/puzzles";
 import { useIsWide } from "../wide";
 import { StyledSession } from "./Coach.styles";

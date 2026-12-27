@@ -2,7 +2,7 @@
 // and also the right side or the left one.
 import { isSkewb } from "../skewb/skewbMoves.js";
 import { isSquare1 } from "../square1/square1Moves.js";
-import { getStickerFaces } from "./stages.js";
+import { getStickerFaces } from "../solvers/stages.js";
 
 const SIDES = [
   { side: "right", farSide: "farRight", face: "R", hiddenTurn: /l/i },

@@ -1,6 +1,6 @@
 // The flat picture of a pyramid from above, beside the 3D one, which only shows two sides
 // at once.
-import { countStages } from "../lessons/stages.js";
+import { countStages } from "../solvers/stages.js";
 import {
   ALL_PYRAMID_STICKERS,
   FAST_PYRAMID_STAGES,

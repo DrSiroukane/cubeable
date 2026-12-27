@@ -7,7 +7,7 @@ import "@fontsource/roboto/700.css";
 import "./appearance.css";
 import App from "./App";
 import AppearanceProvider from "./AppearanceProvider";
-import LanguageProvider from "./LanguageProvider";
+import LanguageProvider from "./localization/LanguageProvider";
 import { listenForInstall } from "./home/install";
 import { protectFirstProgress } from "./home/protect";
 import { keepForOffline } from "./offline/offline";

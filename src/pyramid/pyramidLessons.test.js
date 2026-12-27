@@ -5,7 +5,7 @@ import {
   countStages,
   locateStickers,
   viewStickers,
-} from "../lessons/stages.js";
+} from "../solvers/stages.js";
 import {
   getPlaceOnSide,
   getPyramidSpots,

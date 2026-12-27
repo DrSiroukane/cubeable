@@ -1,5 +1,5 @@
 import { Button } from "@mui/material";
-import { coach } from "../lessons/words";
+import { coach } from "../localization/words";
 import { StyledCountdown } from "./Coach.styles";
 import { formatLeft } from "./useCountdown";
 

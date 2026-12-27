@@ -3,7 +3,7 @@
 // it was, which the app fills in. Without a link, the app does not offer it. See
 // docs/feedback.md.
 import packageJson from "../../package.json";
-import { getLanguage } from "../lessons/words";
+import { getLanguage } from "../localization/words";
 
 const FORM =
   "https://docs.google.com/forms/d/e/1FAIpQLSfDqY-c_JonuuXH6P94pQwnVLgTILCA2pKBH0Ge-WPJpozFsA/viewform?usp=pp_url&entry.1709630956=PLACE";
