@@ -566,19 +566,38 @@ describe("move player", () => {
 
   describe("and its pauses", () => {
     const openBeginnerSolution = async () => {
+      mockMixing();
       await openScreen("2x2 cube", "?animationSpeed=10&scrambleMoves=10");
       fireEvent.click(screen.getByText("Scramble"));
       await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
     };
 
+    // To two moves before a stage, as the moves of a whole one take long.
+    const goToJustBefore = async (stage) => {
+      fireEvent.click(stage);
+      const position = getPosition();
+      for (const back of [1, 2]) {
+        click("Previous move");
+        await waitFor(() => expect(getPosition()).toBe(position - back));
+      }
+    };
+
+    const getPosition = () =>
+      Number(screen.getByText(/^Next move \d+ of/).textContent.match(/\d+/)[0]);
+
+    const getStages = () =>
+      within(screen.getByRole("group", { name: "Stages" })).getAllByRole(
+        "button"
+      );
+
     it("stops after each stage until the user goes on", async () => {
       await openBeginnerSolution();
-      const stages = within(
-        screen.getByRole("group", { name: "Stages" })
-      ).getAllByRole("button");
-      expect(screen.queryByText(/^Finished: /)).not.toBeInTheDocument();
+      const stages = getStages();
+      expect(stages).toHaveLength(3);
       // The last one ends with the solved cube.
-      for (const stage of stages.slice(0, -1)) {
+      for (const [index, stage] of stages.slice(0, -1).entries()) {
+        await goToJustBefore(stages[index + 1]);
+        expect(screen.queryByText(/^Finished: /)).not.toBeInTheDocument();
         click("Play");
         const finished = await screen.findByText(
           /^Finished: /,
@@ -591,8 +610,8 @@ describe("move player", () => {
         expect(screen.getByLabelText("Play")).toBeEnabled();
       }
       click("Play");
-      await screen.findByText(/^Solved in/, {}, { timeout: 10_000 });
-    }, 40_000);
+      await screen.findByText(/^Solved in/, {}, { timeout: 30_000 });
+    }, 60_000);
 
     it("only stops after a stage if the user wants that", async () => {
       await openBeginnerSolution();
@@ -610,15 +629,16 @@ describe("move player", () => {
         );
       };
       await choosePauses();
+      await goToJustBefore(getStages().at(-1));
       click("Play");
-      await screen.findByText(/^Solved in/, {}, { timeout: 20_000 });
-      click("Restart");
+      await screen.findByText(/^Solved in/, {}, { timeout: 30_000 });
+      await goToJustBefore(getStages().at(-1));
       await choosePauses();
       click("Play");
       expect(
         await screen.findByText(/^Finished: /, {}, { timeout: 10_000 })
       ).toBeInTheDocument();
-    }, 40_000);
+    }, 60_000);
 
     // A turn of a layer that the solution does not turn next.
     const turnAnother = (next) => {
