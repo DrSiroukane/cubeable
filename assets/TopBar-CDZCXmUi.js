@@ -1,4 +1,4 @@
-import{Ga as e,Ka as t,Ma as n,Yi as r,Zi as i,cl as a,mi as o,ni as s,ol as c,q as l}from"./index-DB0maZoE.js";var u=e(),d=n(u.jsx(`path`,{d:`M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z`}),`ArrowBack`),f=n(u.jsx(`path`,{d:`M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z`}),`Fullscreen`),p=n(u.jsx(`path`,{d:`M5 16h3v3h2v-5H5zm3-8H5v2h5V5H8zm6 11h2v-3h3v-2h-5zm2-11V5h-2v5h5V8z`}),`FullscreenExit`),m=a(c(),1),h=t.button`
+import{Ga as e,Ka as t,Ma as n,Yi as r,Zi as i,cl as a,mi as o,ni as s,ol as c,q as l}from"./index-Chjt7YRU.js";var u=e(),d=n(u.jsx(`path`,{d:`M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z`}),`ArrowBack`),f=n(u.jsx(`path`,{d:`M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z`}),`Fullscreen`),p=n(u.jsx(`path`,{d:`M5 16h3v3h2v-5H5zm3-8H5v2h5V5H8zm6 11h2v-3h3v-2h-5zm2-11V5h-2v5h5V8z`}),`FullscreenExit`),m=a(c(),1),h=t.button`
   color: var(--text);
   opacity: 0.5;
   cursor: pointer;
