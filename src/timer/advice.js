@@ -7,6 +7,8 @@ import {
 } from "../pyramid/pyramidLessons.js";
 import { SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import { SQUARE1_LEVEL } from "../square1/square1Lessons.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import { getAverage } from "./timerStats.js";
 
 export const SOLVES_NEEDED = 5;
@@ -47,6 +49,10 @@ const ADVICE = {
   [SKEWB]: [
     { id: "knowTheMoves", from: 30_000, levels: [SKEWB_LEVEL] },
     { id: "planWhiteSide", from: 0, levels: [SKEWB_LEVEL] },
+  ],
+  [SQUARE1]: [
+    { id: "knowTheMoves", from: 90_000, levels: [SQUARE1_LEVEL] },
+    { id: "planShape", from: 0, levels: [SQUARE1_LEVEL] },
   ],
 };
 

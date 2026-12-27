@@ -70,6 +70,12 @@ const SCREENS = [
     isReplay: true,
   },
   { id: `replay${SKEWB}`, cubeSize: SKEWB, hasPlayer: true, isReplay: true },
+  {
+    id: `replay${SQUARE1}`,
+    cubeSize: SQUARE1,
+    hasPlayer: true,
+    isReplay: true,
+  },
   ...SHEET_PUZZLES.map((puzzle) => ({
     id: `sheet${puzzle}`,
     puzzle,
@@ -141,10 +147,12 @@ const Screens = () => {
   };
 
   // A mix is made with white on top, and the cubes of the app begin with yellow on top. A
-  // pyramid is held the same way in both.
+  // pyramid and a Square-1 are held the same way in both.
   const openReplay = (cubeSize, scramble) =>
     openScreen(`replay${cubeSize}`, {
-      setup: cubeSize === PYRAMID ? scramble : `z2 ${scramble}`,
+      setup: [PYRAMID, SQUARE1].includes(cubeSize)
+        ? scramble
+        : `z2 ${scramble}`,
     });
 
   if (screen?.id === "timer") {

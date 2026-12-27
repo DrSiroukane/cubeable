@@ -66,6 +66,13 @@ export const StyledScramble = styled.div`
   ${LOW} {
     min-height: 0;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+
+    /* The turns come first, as the text may not fit in. */
+    > [role="group"] {
+      order: -1;
+    }
   }
 `;
 
@@ -115,6 +122,22 @@ export const StyledPicture = styled.div`
 
   ${LOW} {
     align-self: center;
+
+    /* Both layers of a Square-1 leave no corner free here. */
+    &[data-wide="true"] {
+      display: flex;
+      flex-direction: column;
+      height: 8.5rem;
+
+      > svg {
+        flex: 1;
+        min-height: 0;
+      }
+
+      > button {
+        position: static;
+      }
+    }
   }
 `;
 

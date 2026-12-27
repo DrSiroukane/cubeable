@@ -930,13 +930,14 @@ export const own = {
 };
 
 const namePuzzle = (size) =>
-  ({ pyraminx: "Pyraminx", skewb: "Skewb" })[size] ?? `${size}x${size}`;
+  ({ pyraminx: "Pyraminx", skewb: "Skewb", square1: "Square-1" })[size] ??
+  `${size}x${size}`;
 
 export const timer = {
   title: "Solve timer",
   titleOf: (size) => `${namePuzzle(size)} timer`,
   intro:
-    "Scramble your own cube, pyramid or Skewb, solve it, and see how fast you are. It keeps your best time and averages.",
+    "Scramble your own cube, pyramid, Skewb or Square-1, solve it, and see how fast you are. It keeps your best time and averages.",
   start: "Start the timer",
   summary: (count, best) =>
     `${count} ${count === 1 ? "solve" : "solves"} · Best: ${best}`,
@@ -1037,6 +1038,15 @@ export const timer = {
       turns: (moves) =>
         `Hold your Skewb like for the scramble, and do \`${moves}\`. Then go on with the yellow corners.`,
     },
+    square1: {
+      count: (count) =>
+        `You can get to the star by doing \`/\` ${count} ${count === 1 ? "time" : "times"}. That is the layer with 6 corners and nothing else. Do you see how?`,
+      done: "The shape is easy already: it is a star, or even a cube. So go on from there.",
+      corners: () =>
+        "These 6 corners can become the star. The other 2 stay below with the edges.",
+      turns: (moves) =>
+        `Hold your Square-1 like for the scramble, and do \`${moves}\`. The star is on top then. Go on with the shape of a cube.`,
+    },
     cross: {
       count: (count) =>
         `The white cross can be made in ${count} ${count === 1 ? "move" : "moves"}. Do you see how?`,
@@ -1077,6 +1087,22 @@ export const timer = {
       "Type or paste the scramble for a Skewb. Hold it with white on top and green in front on the left.",
     wrongMove: (part) =>
       `“${part}” is no move of the Skewb. Use the letters R, L, U and B, with ' behind them to turn back.`,
+  },
+
+  // The same for the Square-1.
+  square1: {
+    howToHold:
+      "Hold your Square-1 with yellow on top and red in front, with the small red part of the middle layer on the left. Then do these moves, and compare it with the picture.",
+    picture:
+      "The scrambled Square-1: on the left the upper layer from above, on the right the lower one from below",
+    replay:
+      "To follow with your own Square-1, scramble it the same way first, with yellow on top and red in front.",
+    useScramble:
+      "Type or paste the scramble for a Square-1. You can leave out the brackets, such as 1,0/-3,3/. Hold it with yellow on top and red in front.",
+    wrongMove: (part) =>
+      `“${part}” is no move of the Square-1. Write two numbers such as (1,0), or a / for the right half.`,
+    wrongSlash:
+      "One / does not go here, as a corner is in its way. Look at the numbers before it again.",
   },
 
   // Before the solve, as at a competition.
@@ -1131,7 +1157,7 @@ export const timer = {
       tooOld: (count) =>
         `Left out: ${count} of the oldest ones. The timer keeps the last 5000 solves of each puzzle.`,
       other: (count) =>
-        `Left out: ${count} of other puzzles, or of another category such as one-handed. This timer is for the 2x2 to the 5x5, the Pyraminx and the Skewb.`,
+        `Left out: ${count} of other puzzles, or of another category such as one-handed. This timer is for the 2x2 to the 5x5, the Pyraminx, the Skewb and the Square-1.`,
       see: "See your times",
     },
     challenge: {
@@ -1195,6 +1221,8 @@ export const timer = {
       "You know the moves. Now look for the next edge while your hands still turn. And before you start, plan the tips, the centres and the first edge.",
     planWhiteSide:
       "You know the moves. Now plan the whole white side before you start. And while you put in its last corner, look where the yellow ones are.",
+    planShape:
+      "You know the moves. Now plan the whole way to the star before you start. And while your hands do an algorithm, look for the next pieces.",
     bothLayers:
       "Now each stage should be one algorithm. Turning the whole top yellow at once, and then finishing both layers together, saves the most.",
     bigStages:

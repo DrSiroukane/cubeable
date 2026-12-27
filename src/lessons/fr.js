@@ -943,13 +943,14 @@ export const own = {
 };
 
 const namePuzzle = (size) =>
-  ({ pyraminx: "Pyraminx", skewb: "Skewb" })[size] ?? `${size}x${size}`;
+  ({ pyraminx: "Pyraminx", skewb: "Skewb", square1: "Square-1" })[size] ??
+  `${size}x${size}`;
 
 export const timer = {
   title: "Chronomètre",
   titleOf: (size) => `Chronomètre ${namePuzzle(size)}`,
   intro:
-    "Mélange ton propre cube, ta pyramide ou ton Skewb, et mesure le temps qu'il te faut pour la résolution. Ton record et tes moyennes sont gardés.",
+    "Mélange ton propre cube, ta pyramide, ton Skewb ou ton Square-1, et mesure le temps qu'il te faut pour la résolution. Ton record et tes moyennes sont gardés.",
   start: "Lancer le chronomètre",
   summary: (count, best) =>
     `${plural(count, "résolution", "résolutions")} · Record : ${best}`,
@@ -1046,6 +1047,15 @@ export const timer = {
       turns: (moves) =>
         `Tiens ton Skewb comme pour le mélange, et fais \`${moves}\`. Continue ensuite avec les coins jaunes.`,
     },
+    square1: {
+      count: (count) =>
+        `Tu peux arriver à l'étoile en faisant \`/\` ${count} fois. C'est l'étage avec 6 coins et rien d'autre. Tu vois comment ?`,
+      done: "La forme est déjà facile : c'est une étoile, ou même un cube. Continue donc à partir de là.",
+      corners: () =>
+        "Ces 6 coins peuvent devenir l'étoile. Les 2 autres restent en bas avec les arêtes.",
+      turns: (moves) =>
+        `Tiens ton Square-1 comme pour le mélange, et fais \`${moves}\`. L'étoile est alors en haut. Continue ensuite avec la forme du cube.`,
+    },
     cross: {
       count: (count) =>
         `La croix blanche peut se faire en ${plural(count, "mouvement", "mouvements")}. Tu vois comment ?`,
@@ -1083,6 +1093,21 @@ export const timer = {
       "Écris ou colle le mélange pour un Skewb. Tiens-le avec le blanc en haut et le vert devant à gauche.",
     wrongMove: (part) =>
       `« ${part} » n'est pas un mouvement du Skewb. Utilise les lettres R, L, U et B, suivies de ' pour tourner dans l'autre sens.`,
+  },
+
+  square1: {
+    howToHold:
+      "Tiens ton Square-1 avec le jaune en haut et le rouge devant, la petite partie rouge de l'étage du milieu à gauche. Fais ces mouvements, puis compare avec l'image.",
+    picture:
+      "Le Square-1 mélangé : à gauche l'étage du haut vu d'en haut, à droite celui du bas vu d'en bas",
+    replay:
+      "Pour suivre avec ton propre Square-1, mélange-le d'abord de la même façon, avec le jaune en haut et le rouge devant.",
+    useScramble:
+      "Écris ou colle le mélange pour un Square-1. Tu peux laisser les parenthèses de côté, comme 1,0/-3,3/. Tiens-le avec le jaune en haut et le rouge devant.",
+    wrongMove: (part) =>
+      `« ${part} » n'est pas un mouvement du Square-1. Écris deux nombres comme (1,0), ou un / pour la moitié droite.`,
+    wrongSlash:
+      "Un / est impossible ici, car un coin est sur son chemin. Regarde encore les nombres juste avant.",
   },
 
   inspection: {
@@ -1135,7 +1160,7 @@ export const timer = {
       tooOld: (count) =>
         `Laissées de côté : ${count} parmi les plus anciennes. Le chronomètre garde les 5000 dernières résolutions de chaque puzzle.`,
       other: (count) =>
-        `Laissées de côté : ${count} d'autres puzzles, ou d'une autre catégorie comme « à une main ». Ce chronomètre est fait pour les cubes du 2x2 au 5x5, le Pyraminx et le Skewb.`,
+        `Laissées de côté : ${count} d'autres puzzles, ou d'une autre catégorie comme « à une main ». Ce chronomètre est fait pour les cubes du 2x2 au 5x5, le Pyraminx, le Skewb et le Square-1.`,
       see: "Voir tes temps",
     },
     challenge: {
@@ -1198,6 +1223,8 @@ export const timer = {
       "Tu connais les mouvements. Cherche maintenant l'arête suivante pendant que tes mains tournent encore. Et avant de partir, prévois les pointes, les centres et la première arête.",
     planWhiteSide:
       "Tu connais les mouvements. Prévois maintenant toute la face blanche avant de partir. Et pendant que tu places son dernier coin, regarde où sont les coins jaunes.",
+    planShape:
+      "Tu connais les mouvements. Prévois maintenant tout le chemin jusqu'à l'étoile avant de partir. Et pendant que tes mains font un algorithme, cherche les prochaines pièces.",
     bothLayers:
       "Maintenant, chaque étape devrait être un seul algorithme. Rendre tout le haut jaune d'un coup, puis finir les deux étages ensemble, fait gagner le plus.",
     bigStages:

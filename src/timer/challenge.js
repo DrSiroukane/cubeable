@@ -1,6 +1,7 @@
 // A friend solves the same mix, and both see who was faster. Everything about it is in
 // the link, so nobody needs an account.
 import { createSavedState } from "../lessons/savedState.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import { keepMix } from "./currentMix.js";
 import { readTurns } from "./readTurns.js";
 import { TIMER_SIZES } from "./timerScramble.js";
@@ -35,10 +36,24 @@ export const canChallenge = (cubeSize, solve) =>
   getSolveTime(solve) > 0 &&
   Boolean(readTurns(solve.scramble, cubeSize).turns);
 
-// Without signs that some apps change in a link: 3.2345.R2U-F2
+// Without signs that some apps change in a link: 3.2345.R2U-F2, or square1.2345.1x0s-3x3
+// for (1,0) / (-3,3).
+const writeTurns = (cubeSize, scramble) =>
+  cubeSize === SQUARE1
+    ? scramble
+        .replace(/[\s()]/g, "")
+        .replaceAll(",", "x")
+        .replaceAll("/", "s")
+    : scramble.replace(/\s+/g, "").replaceAll("'", "-");
+
+const readTurnsOfLink = (cubeSize, turns) =>
+  cubeSize === SQUARE1
+    ? turns.replaceAll("x", ",").replaceAll("s", "/")
+    : turns.replaceAll("-", "'");
+
 export const makeLink = (cubeSize, solve, page = window.location.href) => {
   const link = new URL(import.meta.env.BASE_URL, page);
-  const turns = solve.scramble.replace(/\s+/g, "").replaceAll("'", "-");
+  const turns = writeTurns(cubeSize, solve.scramble);
   const time = Math.round(getSolveTime(solve) / 10);
   link.searchParams.set(PARAMETER, [cubeSize, time, turns].join("."));
   return link.href;
@@ -50,7 +65,7 @@ export const readLink = (search) => {
   const cubeSize = TIMER_SIZES.find((size) => String(size) === puzzle);
   const challenge = {
     cubeSize,
-    scramble: readTurns(turns.replaceAll("-", "'"), cubeSize).turns,
+    scramble: readTurns(readTurnsOfLink(cubeSize, turns), cubeSize).turns,
     time: Number(time) * 10,
     date: Date.now(),
   };

@@ -10,6 +10,13 @@ import { findSkewbSpots } from "../skewb/skewbFacelets.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { findWhiteSide } from "../skewb/skewbSide.js";
 import { WHITE_SIDE } from "../skewb/skewbStages.js";
+import {
+  SQUARE1,
+  getNameOfCode,
+  makeCube as makeSquare1,
+  readState,
+} from "../square1/square1Moves.js";
+import { findShortStar } from "../square1/square1Star.js";
 import { makeTimedSkewb } from "./timerScramble.js";
 
 // A mix is made with white on top, and solved with white at the bottom. The cubes of the
@@ -102,12 +109,28 @@ const planSkewb = (scramble) => {
   };
 };
 
+// steps: which corners become the star, and then the turns.
+const planSquare1 = (scramble) => {
+  const pieces = makeSquare1(scramble);
+  const { moves, codes } = findShortStar(readState(pieces));
+  const names = codes.map(getNameOfCode);
+  const marked = pieces
+    .filter(({ name }) => names.includes(name))
+    .map(({ id }) => id);
+  return {
+    kind: "square1",
+    moves,
+    steps: ["corners", "turns"].map((id) => ({ id, moves, marked })),
+  };
+};
+
 // The first stage of a big cube is no matter of a few moves, so it has no hint.
 const PLANS = {
   2: planLayer,
   3: planCross,
   [PYRAMID]: planPyramid,
   [SKEWB]: planSkewb,
+  [SQUARE1]: planSquare1,
 };
 
 export const planStart = (cubeSize, scramble) =>

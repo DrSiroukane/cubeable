@@ -72,10 +72,18 @@ const getDistances = () => {
   return distances;
 };
 
-// Every way of so many slashes to a cube shape, up to a number of them.
+// The same for a layer however it is turned.
+const nameLayer = (layer) =>
+  [...layer]
+    .map((_, unit) => layer.slice(unit) + layer.slice(0, unit))
+    .sort()[0];
+
+// Every way of so many slashes to a cube shape, up to a number of them. Only one of those
+// that lead to the same place.
 const listWaysToCube = (state, numSlashes, maxWays) => {
   const known = getDistances();
   const ways = [];
+  const seen = new Set();
   const search = (current, moves, numLeft) => {
     if (numLeft === 0) {
       ways.push({ state: current, moves });
@@ -86,6 +94,9 @@ const listWaysToCube = (state, numSlashes, maxWays) => {
       if (turn === "(0,0)" && moves.length > 0) continue;
       const next = slash(turnState(current, turn));
       if (known.get(getKey(next)) >= numLeft) continue;
+      const name = `${numLeft}${nameLayer(next.top)}${nameLayer(next.bottom)}`;
+      if (seen.has(name)) continue;
+      seen.add(name);
       search(next, [...moves, turn, SLASH], numLeft - 1);
       if (ways.length >= maxWays) return;
     }
@@ -331,9 +342,29 @@ const findColours = (state, numSlashes) => {
 };
 
 // More ways would take longer, and hardly ever save a slash.
-const MAX_WAYS = 200;
+const MAX_WAYS = 60;
 const MAX_MORE_SLASHES = 2;
 const MAX_SLASHES = 30;
+
+// The shortest way that has at most so many slashes, or null.
+const findWay = (state, maxSlashes = MAX_SLASHES) => {
+  const nearest = getDistances().get(getKey(state));
+  const ways = Array.from({ length: MAX_MORE_SLASHES + 1 }, () => null);
+  for (let numSlashes = nearest; numSlashes <= maxSlashes; numSlashes++) {
+    // Each slash turns the middle layer over, so only every second number is possible.
+    if (numSlashes % 2 !== Number(state.isFlipped)) continue;
+    for (let more = 0; more <= MAX_MORE_SLASHES; more++) {
+      const numFirst = nearest + more;
+      if (numFirst > numSlashes) break;
+      ways[more] ??= listWaysToCube(state, numFirst, MAX_WAYS);
+      for (const way of ways[more]) {
+        const colours = findColours(way.state, numSlashes - numFirst);
+        if (colours) return joinMoves([...way.moves, ...colours]).join(" ");
+      }
+    }
+  }
+  return null;
+};
 
 export const findShortWay = (state) => {
   if (!canSlash(state)) {
@@ -341,21 +372,11 @@ export const findShortWay = (state) => {
     const way = findShortWay(turnState(state, turn));
     return joinMoves([turn, ...way.split(" ").filter(Boolean)]).join(" ");
   }
-  const nearest = getDistances().get(getKey(state));
-  const ways = [];
-  for (let numSlashes = nearest; numSlashes < MAX_SLASHES; numSlashes++) {
-    if (numSlashes <= nearest + MAX_MORE_SLASHES) {
-      ways.push(
-        ...listWaysToCube(state, numSlashes, MAX_WAYS).map((way) => ({
-          ...way,
-          numSlashes,
-        }))
-      );
-    }
-    for (const way of ways) {
-      const colours = findColours(way.state, numSlashes - way.numSlashes);
-      if (colours) return joinMoves([...way.moves, ...colours]).join(" ");
-    }
-  }
-  throw new Error("Cannot solve this Square-1");
+  const way = findWay(state);
+  if (way === null) throw new Error("Cannot solve this Square-1");
+  return way;
 };
+
+// Whether it can be solved with so few slashes.
+export const isNear = (state, maxSlashes) =>
+  findWay(state, maxSlashes) !== null;

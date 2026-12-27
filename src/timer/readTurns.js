@@ -1,6 +1,13 @@
 // Reads the turns of a mix that somebody typed or copied from anywhere.
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import {
+  SOLVED_STATE,
+  SQUARE1,
+  canSlash,
+  turnState,
+  writeLayerMove,
+} from "../square1/square1Moves.js";
 
 const SUFFIX = "('2|2'|2|')?";
 const SMALL = new RegExp(`^([UDLRFB])${SUFFIX}`);
@@ -19,9 +26,42 @@ const MAX_TURNS = 200;
 const formatLayer = (layer) =>
   /[a-z]/.test(layer[0]) ? `${layer.toUpperCase()}w` : layer;
 
+const shortenWrong = (rest) => rest.split(/\s/)[0].slice(0, 12);
+
+const MINUS = /[\u2010-\u2015\u2212]/g;
+// Such as (1,0), also without the brackets, or the slash.
+const SQUARE1_TURN = /^(?:\(?([+-]?\d{1,2}),([+-]?\d{1,2})\)?|\/)/;
+
+// The beginning of a turn, while somebody still types.
+const SQUARE1_BEGINNING = /^\(?([+-]?\d{0,2}(,[+-]?)?)?$/;
+
+// Like below, for a Square-1. A slash only counts where it goes. Gives { unfinished }, the
+// turns so far, when only the end of the last one is missing.
+const readSquare1Turns = (text) => {
+  let rest = text.replace(MINUS, "-").replace(/\s+/g, "");
+  let state = SOLVED_STATE;
+  const turns = [];
+  while (rest) {
+    const match = SQUARE1_TURN.exec(rest);
+    const isSlash = match?.[0] === "/";
+    if (!match && SQUARE1_BEGINNING.test(rest)) {
+      return { unfinished: turns.join(" ") };
+    }
+    if (!match || turns.length === MAX_TURNS || (isSlash && !canSlash(state))) {
+      return { wrong: shortenWrong(rest) };
+    }
+    const turn = isSlash ? "/" : writeLayerMove(match.slice(1).map(Number));
+    if (turn !== "(0,0)") turns.push(turn);
+    state = turnState(state, turn);
+    rest = rest.slice(match[0].length).replace(/^[,;.]+/, "");
+  }
+  return { turns: turns.join(" ") };
+};
+
 // Gives { turns } as the app writes them, or { wrong }, the part that is no turn of this
 // cube. Spaces may be missing.
 export const readTurns = (text, cubeSize) => {
+  if (cubeSize === SQUARE1) return readSquare1Turns(text);
   const hasCornerTurns = cubeSize in CORNER_TURNS;
   const pattern = CORNER_TURNS[cubeSize] ?? (cubeSize > 3 ? BIG : SMALL);
   let rest = text.replace(APOSTROPHES, "'").replace(BETWEEN, "");
@@ -29,7 +69,7 @@ export const readTurns = (text, cubeSize) => {
   while (rest) {
     const match = pattern.exec(rest);
     if (!match || turns.length === MAX_TURNS) {
-      return { wrong: rest.split(/\s/)[0].slice(0, 12) };
+      return { wrong: shortenWrong(rest) };
     }
     const [all, layer, suffix = ""] = match;
     const isTwice = suffix.includes("2");

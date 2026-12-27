@@ -13,6 +13,8 @@ import { makePyramidScramble } from "../pyramid/pyramidScramble";
 import { readSkewbStickers } from "../skewb/skewbFacelets";
 import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves";
 import { makeSkewbScramble } from "../skewb/skewbScramble";
+import { SQUARE1, makeCube as makeSquare1 } from "../square1/square1Moves";
+import { makeSquare1Scramble } from "../square1/square1Scramble";
 
 const NUM_TURNS = 25;
 
@@ -70,10 +72,15 @@ const MAKERS = {
   5: () => makeRandomTurns(HUGE_LAYERS, 60),
   [PYRAMID]: () => makePyramidScramble(),
   [SKEWB]: () => makeSkewbScramble(),
+  [SQUARE1]: async () => {
+    // It can take a moment, so the screen gets the time to say so first.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    return makeSquare1Scramble();
+  },
 };
 
-// The sizes of the cubes, the pyramid and the Skewb.
-export const TIMER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB];
+// The sizes of the cubes, and the other puzzles.
+export const TIMER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB, SQUARE1];
 
 export const makeTimerScramble = async (cubeSize) => MAKERS[cubeSize]();
 
@@ -83,6 +90,7 @@ export const canMix = (cubeSize, scramble) => {
   try {
     if (cubeSize === PYRAMID) makePyramid(scramble);
     else if (cubeSize === SKEWB) makeSkewb(scramble);
+    else if (cubeSize === SQUARE1) makeSquare1(scramble);
     else readFaces(cubeSize, scramble);
     return true;
   } catch {

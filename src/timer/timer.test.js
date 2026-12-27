@@ -20,6 +20,12 @@ import {
   turnPyramid,
 } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import {
+  SQUARE1,
+  makeCube as makeSquare1,
+  readState,
+} from "../square1/square1Moves.js";
+import { isStar } from "../square1/square1Stages.js";
 import { timer as texts } from "../lessons/en.js";
 import { STEPS, getCubeSize } from "../lessons/lessons.js";
 import { getAdvice } from "./advice.js";
@@ -487,6 +493,28 @@ describe("hint for the start", () => {
     expect(marked.filter((spot) => colours[spot] === "D")).toHaveLength(5);
   });
 
+  it("knows the shortest way to the star of a Square-1", () => {
+    expect(planStart(SQUARE1, "")).toMatchObject({
+      kind: "square1",
+      moves: [],
+    });
+    const scramble =
+      "(1,6) / (-1,-4) / (1,-2) / (-1,2) / (1,4) / (-4,5) / (1,-2) / (-1,-3) / (-3,-3) / (0,-5) / (-2,4) / (-4,2) / (0,-3) /";
+    const { moves, steps } = planStart(SQUARE1, scramble);
+    expect(moves.filter((move) => move === "/")).toHaveLength(3);
+    const read = (turns) => readState(makeSquare1(turns));
+    expect(isStar(read(scramble))).toBe(false);
+    expect(isStar(read(`${scramble} ${moves.join(" ")}`))).toBe(true);
+    expect(steps.map(({ id }) => id)).toEqual(["corners", "turns"]);
+    // The corners on top at the end are those that were shown before.
+    const after = makeSquare1(`${scramble} ${moves.join(" ")}`);
+    const ofStar = after.filter(({ layer }) => layer === "U");
+    expect(steps[0].marked.toSorted()).toEqual(
+      ofStar.map(({ id }) => id).toSorted()
+    );
+    expect(steps[0].marked).toHaveLength(6);
+  });
+
   it("only says where to begin on a big cube", () => {
     expect(planStart(5, "R")).toEqual({ kind: "big" });
   });
@@ -589,6 +617,11 @@ describe("what somebody types", () => {
     [PYRAMID, "R F", null],
     [SKEWB, "R U\u2019Lb'", null],
     [SKEWB, "R U\u2019LB2 L2'", "R U' L B' L"],
+    [SQUARE1, "(1, 0) / (-1,-1) / (3,0)", "(1,0) / (-1,-1) / (3,0)"],
+    [SQUARE1, "1,0/\u22121,\u22121/ 0,9", "(1,0) / (-1,-1) / (0,-3)"],
+    [SQUARE1, "(0,0) / (0,0)", "/"],
+    [SQUARE1, "(1,0) R", null],
+    [SQUARE1, "(1,0) / (2,", null],
   ])("is read as the turns of a %s: %s", (size, text, turns) => {
     expect(readTurns(text, size).turns ?? null).toBe(turns);
   });
@@ -597,7 +630,17 @@ describe("what somebody types", () => {
     expect(readTurns("R U Rw F", 3).wrong).toBe("w");
     expect(readTurns("R r2 F", 3).wrong).toBe("r2");
     expect(readTurns("hello", 4).wrong).toBe("hello");
+    // A corner is over the cut after the last numbers.
+    expect(readTurns("(1,0) / (1,0) / (3,0)", SQUARE1).wrong).toBe("/(3,0)");
     expect(readTurns("R".repeat(5000), 3).wrong).toBeDefined();
+  });
+
+  it("is not wrong while a turn of a Square-1 is not finished", () => {
+    for (const end of ["(", "(1", "(1,", "(1,-", "-", "1,"]) {
+      expect(readTurns(`(1,0) / ${end}`, SQUARE1)).toEqual({
+        unfinished: "(1,0) /",
+      });
+    }
   });
 
   it.each([
@@ -638,6 +681,13 @@ describe("challenge", () => {
     expect(
       readLink(new URL(makeLink(SKEWB, ofSkewb, page)).search)
     ).toMatchObject({ cubeSize: SKEWB, scramble: "R' U L B'" });
+    const ofSquare1 = { ...solve, scramble: "(1,0) / (-3,3) / (0,-4) /" };
+    const link1 = new URL(makeLink(SQUARE1, ofSquare1, page));
+    expect(link1.search).toBe("?challenge=square1.2345.1x0s-3x3s0x-4s");
+    expect(readLink(link1.search)).toMatchObject({
+      cubeSize: SQUARE1,
+      scramble: "(1,0) / (-3,3) / (0,-4) /",
+    });
     expect(readLink("?challenge=clock.2345.R")).toBeNull();
   });
 
@@ -679,7 +729,8 @@ describe("solves from another timer", () => {
     ["444", "Normal", 62800, DATE + 4, "Rw2 B Fw'", 0, ""],
     ["pyra", "Normal", 8000, DATE + 5, "R L' u", 0, ""],
     ["clock", "Normal", 9000, DATE + 6, "", 0, ""],
-    ["skewb", "Normal", 7000, DATE + 7, "R L' U", 0, ""]
+    ["skewb", "Normal", 7000, DATE + 7, "R L' U", 0, ""],
+    ["sq1", "Normal", 60000, DATE + 8, "(1, 0) / (0, -3) /", 0, ""]
   );
   const SOLVES = [
     { time: 20_240, penalty: null, scramble: "B2 L2 U'", date: DATE },
@@ -716,6 +767,14 @@ describe("solves from another timer", () => {
               date: DATE + 7,
             },
           ],
+          [SQUARE1]: [
+            {
+              time: 60_000,
+              penalty: null,
+              scramble: "(1,0) / (0,-3) /",
+              date: DATE + 8,
+            },
+          ],
         },
         numOther: 2,
       });
@@ -735,8 +794,8 @@ describe("solves from another timer", () => {
       3: [...solves[3], solves[3][0]],
     });
     expect(result).toEqual({
-      added: { 3: 3, 4: 1, [PYRAMID]: 1, [SKEWB]: 1 },
-      numAdded: 6,
+      added: { 3: 3, 4: 1, [PYRAMID]: 1, [SKEWB]: 1, [SQUARE1]: 1 },
+      numAdded: 7,
       numKnown: 0,
       numTooOld: 0,
     });
@@ -747,7 +806,7 @@ describe("solves from another timer", () => {
     expect(bringSolves(solves)).toMatchObject({
       added: {},
       numAdded: 0,
-      numKnown: 6,
+      numKnown: 7,
     });
     expect(getTimerSolves()).toHaveLength(4);
     expect(getTimerSolves()[0].penalty).toBe(DNF);
@@ -833,6 +892,8 @@ describe("saved solves", () => {
     expect(canMix(PYRAMID, "R F")).toBe(false);
     expect(canMix(SKEWB, "R U' B")).toBe(true);
     expect(canMix(SKEWB, "R F")).toBe(false);
+    expect(canMix(SQUARE1, "(1,0) / (3,-3) /")).toBe(true);
+    expect(canMix(SQUARE1, "R U")).toBe(false);
   });
 
   it("can start again from zero, without losing the older ones", () => {

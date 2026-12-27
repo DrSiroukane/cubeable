@@ -96,7 +96,7 @@ The method needs little to remember: four ways to put in a white corner, which f
 
 ## How the Square-1 works
 
-The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1). It changes its shape, so more is different than with the other puzzles.
+The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), and in the [timer](timer.md). It changes its shape, so more is different than with the other puzzles.
 
 - `square1Moves.js` has the 8 corners, the 8 edges and the two halves of the middle layer, with the names and colours of those of a cube. Each layer has 12 units: an edge is one wide, and a corner two. Inside, a position is two texts with 12 letters (`readState`), a capital one for a corner. The moves are those of competitions: `(1,0)` turns the upper layer by one unit, `(0,1)` the lower one, and `/` turns the right half over. The words call it a slash. It only works when no corner is in the way (`canSlash`).
 - A learner turns a layer to the next place where `/` works, and `resolveTurn` finds it. While somebody follows a solution or a hint, one press goes as far as that says. `followPlan` compares what was turned with the plan, as a layer can get there in several steps.
@@ -105,7 +105,7 @@ The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a
 - `Square1Figure.jsx` shows both layers as flat pictures beside the 3D view, because nobody can see them at the same time there. The upper one is from above, and the lower one as if the puzzle was tipped back, so clockwise is clockwise in both. `drawSquare1.js` finds the lines. A step with `hidesLayers` does not have the pictures, as nobody has explained them yet.
 - `square1Stages.js`, `square1Solver.js` and `square1Lessons.js` have the stages, a solution with a reason for each part, and the lessons. A step can have `pieces`, which light up all the time. The words are in `src/lessons/enSquare1.js`, `frSquare1.js` and `arSquare1.js`.
 
-- `square1Search.js` has [a short solution](solving.md#the-computer-solver).
+- `square1Search.js` has [a short solution](solving.md#the-computer-solver). `square1Scramble.js` turns such a solution around for the scrambles of the timer: it picks one of the 3678 shapes in which `/` is possible, and fills it with the pieces. `square1Star.js` has the shortest way to the star, for the hint of the timer.
 
 The method first makes a star, with six corners on top. From there, five short sequences (`SHAPE_CASES`) lead to a cube. The rest keeps the shape: white corners down, white edges down, the corners and then the edges to their final places, and the middle layer. Only the case with two wrong edges, the parity, needs a long sequence.
 

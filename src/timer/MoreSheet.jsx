@@ -39,14 +39,19 @@ const SubmitButton = (props) => (
   />
 );
 
-const describeWrong = (part, cubeSize) =>
-  getPuzzleWords(cubeSize)?.wrongMove(part) ??
-  timer.extras.mix.wrong(part, cubeSize > 3);
+const describeWrong = (part, cubeSize) => {
+  const words = getPuzzleWords(cubeSize);
+  if (!words) return timer.extras.mix.wrong(part, cubeSize > 3);
+  // A slash is a move of the Square-1, but not everywhere.
+  return part.startsWith("/") && words.wrongSlash
+    ? words.wrongSlash
+    : words.wrongMove(part);
+};
 
 const MixForm = ({ cubeSize, onUse }) => {
   const words = timer.extras.mix;
   const [text, setText] = useState("");
-  const { turns, wrong } = readTurns(text, cubeSize);
+  const { turns, wrong, unfinished } = readTurns(text, cubeSize);
   return (
     <form
       onSubmit={(event) => {
@@ -77,7 +82,9 @@ const MixForm = ({ cubeSize, onUse }) => {
         }}
       />
       <div data-picture>
-        {!wrong && <CubeNet cubeSize={cubeSize} scramble={turns} />}
+        {!wrong && (
+          <CubeNet cubeSize={cubeSize} scramble={turns ?? unfinished} />
+        )}
       </div>
       <SubmitButton disabled={!turns}>{words.use}</SubmitButton>
     </form>

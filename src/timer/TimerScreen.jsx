@@ -11,6 +11,7 @@ import TopBar from "../TopBar";
 import { getProgress } from "../lessons/progress";
 import { timer as texts } from "../lessons/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
+import { SQUARE1 } from "../square1/square1Moves";
 import { useWakeLock } from "../useWakeLock";
 import { formatTime } from "../trainer/stopwatch";
 import ChallengeNote from "./ChallengeNote";
@@ -257,6 +258,10 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
               fontSize: cubeSize > 3 ? "1rem" : "1.35rem",
               lineHeight: cubeSize > 3 ? 1.3 : 1.4,
               wordSpacing: "0.3em",
+              ...(cubeSize === SQUARE1 && {
+                fontSize: "1.1rem",
+                wordSpacing: "0.15em",
+              }),
               ...(cubeSize === PYRAMID && {
                 fontSize: "1.2rem",
                 fontFamily: PYRAMID_FONT,
@@ -267,7 +272,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
             {scramble ?? texts.mixing}
           </Typography>
         </StyledScramble>
-        <StyledPicture>
+        <StyledPicture data-wide={cubeSize === SQUARE1}>
           {scramble && (
             <>
               <CubeNet cubeSize={cubeSize} scramble={scramble} />

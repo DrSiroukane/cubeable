@@ -15,8 +15,10 @@ const getTexts = ({ kind, moves, edges, front, face, steps }, cubeSize) => {
   const { count, done } = words[kind];
   if (moves.length === 0) return [done];
   if (steps) {
+    // The turns between two slashes are not worth counting.
+    const slashes = moves.filter((move) => move === "/");
     return [
-      count(moves.length),
+      count(slashes.length || moves.length),
       ...steps.map((step) => words[kind][step.id](step.moves.join(" "))),
     ];
   }

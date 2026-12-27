@@ -5169,6 +5169,68 @@ describe("solve timer", () => {
     ).toHaveTextContent("Meet the Skewb");
   });
 
+  it("times a Square-1 too, with a hint and the way to solve it", async () => {
+    openApp();
+    openTab("Practise");
+    fireEvent.click(screen.getByRole("button", { name: "Square-1" }));
+    fireEvent.click(screen.getByText("Start the timer"));
+    await screen.findByLabelText(/^The scrambled Square-1/, {}, waitLong);
+    expect(screen.getByText("Square-1 timer")).toBeInTheDocument();
+    expect(screen.getByText(/^Hold your Square-1 with yellow/)).toBeVisible();
+    expect(getScramble()).toMatch(/^(\(-?\d,-?\d\) \/ |\/ )+/);
+
+    openMore("Use another scramble");
+    const field = screen.getByLabelText("The scramble");
+    fireEvent.change(field, { target: { value: "1,0 / R" } });
+    expect(screen.getByText(/“R” is no move of the Square-1/)).toBeVisible();
+    fireEvent.change(field, { target: { value: "1,0/1,0/" } });
+    expect(screen.getByText(/One \/ does not go here/)).toBeVisible();
+    fireEvent.change(field, { target: { value: "1,0/3,-" } });
+    expect(screen.queryByText(/is no move|does not go here/)).toBeNull();
+    const use = screen.getByRole("button", { name: "Use this scramble" });
+    expect(use).toBeDisabled();
+    fireEvent.change(field, { target: { value: "1,0/3,-4/" } });
+    fireEvent.click(use);
+    await waitFor(() => expect(getScramble()).toBe("(1,0) / (3,-4) /"));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.click(screen.getByText("Hint"));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent(/get to the star by doing \/ \d times?\./);
+    expect(dialog.querySelectorAll("[data-lit]")).toHaveLength(0);
+    fireEvent.click(screen.getByText("Next hint"));
+    expect(dialog).toHaveTextContent("These 6 corners can become the star.");
+    expect(dialog.querySelectorAll("[data-lit]")).toHaveLength(6);
+    fireEvent.click(screen.getByText("Next hint"));
+    expect(dialog).toHaveTextContent(
+      /Hold your Square-1 like for the scramble/
+    );
+    expect(screen.queryByText("Next hint")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Show me the whole solution"));
+    await screen.findByText(/^To follow with your own Square-1/, {}, waitLong);
+    expect(screen.getByText("Solve this scramble")).toBeInTheDocument();
+    expect(countPieces()).toBe(18);
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    await screen.findByRole("timer");
+    expect(getScramble()).toBe("(1,0) / (3,-4) /");
+  }, 60_000);
+
+  it("knows how to get faster with a Square-1", () => {
+    const solve = { time: 50_000, penalty: null };
+    window.localStorage.setItem(
+      "rubiks-cube-timer",
+      JSON.stringify({
+        cubeSize: "square1",
+        solves: { square1: Array(5).fill(solve) },
+      })
+    );
+    openApp();
+    openTab("Practise");
+    expect(screen.getByText(/plan the whole way to the star/)).toBeVisible();
+    expect(screen.getByText("Next: Meet the Square-1")).toBeVisible();
+  });
+
   it("knows how to get faster with a pyramid", () => {
     window.localStorage.setItem(
       "rubiks-cube-timer",
