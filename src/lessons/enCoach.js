@@ -37,6 +37,8 @@ export const coach = {
   checkSkewb: "Look at each Skewb",
   checkSquare1: "Look at each Square-1",
   help: "If somebody is stuck",
+  // Above the sessions about a faster way.
+  faster: "Faster, for those who can already solve it",
   nextSession: "Next session:",
   more: {
     title: "More for your class",
@@ -356,6 +358,54 @@ export const coach = {
         },
       ],
     },
+    pyraFast: {
+      title: "The last edges in one go",
+      goal: "Everybody solves the last three edges with one algorithm.",
+      rounds: [
+        {
+          title: "All three go round",
+          task: "Work in pairs, with a solved pyramid. One of you does `R U R' U R U R'` or `R U' R' U' R U' R'`, and then turns the top a little. The other one turns the top right, looks at the upper row, and solves it with the other one of the two.",
+          checks: [
+            "They turn the top until its centre matches, before they look at the edges.",
+            "They say first what the front looks like. Like the right side means `U`, and like the left side means `U'`.",
+          ],
+          help: "Both algorithms turn `R` and `R'` in the same way. Only the top goes the other way. Let them say only the turns of the top aloud.",
+        },
+        {
+          title: "Round and flipped",
+          task: "In pairs again, with a solved pyramid. One of you does `R' U' L' U L R`, `L U R U' R' L'` or `R' L R L' U L' U' L`. The other one looks for matches in the upper row, holds the pyramid right, and solves it. The sheet shows how.",
+          checks: [
+            "They look at all three sides, and find two matches.",
+            "Both on the right: they begin with `R'`. Both on the left: with `L`. One on each: the side without a match is in front.",
+          ],
+          help: "Let them put a finger on each match, and say aloud: right, or left. Did it go wrong? Then solve the pyramid in the usual way, and make a new case.",
+        },
+      ],
+    },
+    pyraFaster: {
+      title: "A faster pyramid, with a plan",
+      goal: "Everybody can plan the start, and knows the average of five solves.",
+      rounds: [
+        {
+          title: "Look first, then turn",
+          task: "Scramble your pyramid. Look at it for 15 seconds, and say how you will turn the tips and the centres. Then do it all without a pause, and stop. Do this five times, with a new scramble each time.",
+          checks: [
+            "They turn a corner and its tip together, without letting go.",
+            "While they turn, their eyes already look for the first yellow edge.",
+          ],
+          help: "Let them plan only the tips first, and later the centres too. A short plan that they remember is better than a long one that they forget.",
+        },
+        {
+          title: "Five solves",
+          task: "Solve your pyramid five times, and write down each time. Leave out the best one and the worst one. The average of the three others is your Ao5. The timer in the app does that for you.",
+          checks: [
+            "They go on slowly from one part to the next, and do not stop. That saves more time than fast hands.",
+            "They want to beat their own average, and not the others.",
+          ],
+          help: "Ask where they stop the longest. Then let them practise only this part a few times, before the next solve.",
+        },
+      ],
+    },
     skewbMeet: {
       title: "Meet the Skewb",
       goal: "Everybody can read a move, and the white centre has its first corner.",
@@ -440,6 +490,78 @@ export const coach = {
             "Ask which moves they already know without the sheet, and be glad with them.",
           ],
           help: "Do not take the Skewb out of their hands. Ask what is finished already, and let them find that part on the sheet.",
+        },
+      ],
+    },
+    skewbFastCorners: {
+      title: "Yellow corners with four moves",
+      goal: "Everybody gets all the yellow corners right with the same four moves, once or twice.",
+      rounds: [
+        {
+          title: "All four are twisted",
+          task: "Work in pairs, with a solved Skewb and white below. One of you does `x'`, `B'`, `R U R'`, and turns the whole Skewb a little, with white still below. The other one holds it right, and does `R U' R' B`. Then bring white below again with `x`. Is it solved?",
+          checks: [
+            "Before they start, the side with two yellow stickers of the corners is on the left.",
+            "After the four moves they bring white below again, and only then they look.",
+          ],
+          help: "They know the beginning: `R U' R'` also puts in a white corner. Let them do only this first. Then add `B`, the half below at the back.",
+        },
+        {
+          title: "Two are twisted",
+          task: "Now one of you does `x'`, `B'`, `R U R'` twice. The other one looks for the two yellow corners without yellow on top, holds the Skewb right, and does `R U' R' B` and `x` twice.",
+          checks: [
+            "Both yellow stickers look at them: one in front on the left, and one on the right side at the back.",
+            "After the first time, all four are twisted. They see that this is right, and go on.",
+          ],
+          help: "Held the wrong way? The white side is still whole. Bring it below and look again: no yellow on top means once, and two with yellow on top means twice.",
+        },
+      ],
+    },
+    skewbFastCentres: {
+      title: "The last five centres",
+      goal: "Everybody finishes the five centres with one or two algorithms.",
+      rounds: [
+        {
+          title: "Three in a row",
+          task: "Work in pairs, with a solved Skewb. One of you does `L R L' R'`, `z2`, `R L R' L'`, and turns the whole Skewb in any way. Now three centres in a row are wrong. The other one holds the middle one in front, and on top the one that belongs there. Then do the same moves.",
+          checks: [
+            "They compare each centre with the corners around it, until they have found all three.",
+            "They ask: which of the two others belongs in front? This one is on top before they start.",
+          ],
+          help: "Was the wrong one on top? Then the same three centres are still wrong. Nothing is lost, so they look again, and do the moves once more.",
+        },
+        {
+          title: "Four are wrong",
+          task: "Now one of you does `R U L U' L' U' R' U` or `L' U' R' U R U L U'`, and turns the whole Skewb a little, with white still below. The other one looks for the only right centre on the sides, holds it right, and does the same moves.",
+          checks: [
+            "They count the wrong centres first: three, or four.",
+            "The right centre is in front, with yellow on the left. Or it is on the right, with yellow at the back.",
+          ],
+          help: "It does not fit after a scramble? Then do the moves for three once, with a centre on top that belongs in front. One more centre is right after that, and they look again.",
+        },
+      ],
+    },
+    skewbFaster: {
+      title: "A faster Skewb, with a plan",
+      goal: "Everybody can plan the start, and knows the average of five solves.",
+      rounds: [
+        {
+          title: "Look first, then turn",
+          task: "Scramble your Skewb. Look at it for 15 seconds, and say how the first white corner gets to its place. Then do it without a pause, and stop. Do this five times, with a new scramble each time. Who can plan two corners?",
+          checks: [
+            "They first look for a white corner that already matches beside the white centre.",
+            "While their hands put one corner in, their eyes look for the next one.",
+          ],
+          help: "Let them turn more slowly, but without a stop. Slow hands give the eyes time to look for the next corner.",
+        },
+        {
+          title: "Five solves",
+          task: "Solve your Skewb five times, and write down each time. Leave out the best one and the worst one. The average of the three others is your Ao5. The timer in the app does that for you.",
+          checks: [
+            "They go on slowly from one part to the next, and do not stop. That saves more time than fast hands.",
+            "They want to beat their own average, and not the others.",
+          ],
+          help: "Ask where they stop the longest. Then let them practise only this part a few times, before the next solve.",
         },
       ],
     },
@@ -551,6 +673,78 @@ export const coach = {
             "Ask which moves they already know without the sheet, and be glad with them.",
           ],
           help: "Do not take the Square-1 out of their hands. Ask what is finished already, and let them find that part on the sheet.",
+        },
+      ],
+    },
+    square1FastCorners: {
+      title: "White edges and all the corners",
+      goal: "Everybody looks at both layers at once, and solves all the corners with one algorithm.",
+      rounds: [
+        {
+          title: "Two white edges at once",
+          task: "Begin with a solved Square-1, and do `(0,-1) / (3,0) / (1,1) / (-3,0) / (-1,0)`. Now two white edges are next to each other on top. Bring both down with `(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)`. Do it again, until you no longer need the sheet.",
+          checks: [
+            "The white edges are in front and on the left on top. The yellow ones are in front and on the right below.",
+            "They tell apart: next to each other, or across from each other. Only then they choose the moves.",
+          ],
+          help: "After a scramble there are three or four white edges on top? Then do `(1,0) / (-1,-1) / (0,1)` first, with two that are across from each other in front and at the back. Then look again.",
+        },
+        {
+          title: "All the corners",
+          task: "Work in pairs, with a solved Square-1. One of you does one of the four algorithms for the corners from the sheet, and gives it to the other one. This one counts the pairs in both layers, finds the algorithm, and does it once more. Then it is solved.",
+          checks: [
+            "They count the pairs on top and below, before they turn anything.",
+            "One pair in both layers: both are at the back. A pair in only one layer: it is on the left.",
+          ],
+          help: "Let them put a finger on one side after the other, and compare the two corners there. All four algorithms begin with `(1,0)` and end with `(-1,0)`, so only the middle is new.",
+        },
+      ],
+    },
+    square1FastEdges: {
+      title: "All the edges",
+      goal: "Everybody finishes the edges with one or two algorithms, and has tried the long one.",
+      rounds: [
+        {
+          title: "Count, and then choose",
+          task: "Work in pairs, with a solved Square-1. One of you does `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` or `(1,0) / (5,-1) / (-5,1) / (5,0)`, and turns the layers a little. The other one counts the wrong edges, holds them right, and does the same moves.",
+          checks: [
+            "They turn each layer until its corners match, and only then they count.",
+            "Two neighbours are in front and on the right. Two across from each other are in front and at the back.",
+          ],
+          help: "Let them say it aloud, first for the upper layer and then for the lower one: two neighbours, two across, or three. For everything else they swap two neighbours once, and count again.",
+        },
+        {
+          title: "The long one",
+          task: "Begin with a solved Square-1, and do the long moves for parity from your sheet, one part after the other. Now two edges on top have changed places. Do the same moves once more, and it is solved again.",
+          checks: [
+            "One reads a part aloud, and the other one turns. Then they swap.",
+            "They look at the shape after each part. At the end it is a cube again.",
+          ],
+          help: "Nobody has to know it by heart today. Let them learn only the first part, and read the rest. Next time comes the next part.",
+        },
+      ],
+    },
+    square1Faster: {
+      title: "A faster Square-1, with a plan",
+      goal: "Everybody can plan the start, and knows the average of five solves.",
+      rounds: [
+        {
+          title: "Look first, then turn",
+          task: "Scramble your Square-1. Look at it for 15 seconds, find three corners next to each other, and say your first moves to the star. Then make the star without a pause, and stop. Do this five times, with a new scramble each time.",
+          checks: [
+            "They know their first moves before they turn anything.",
+            "They do the last turn of one algorithm and the first turn of the next one together: `(0,1)` and `(1,0)` become `(1,1)`.",
+          ],
+          help: "Let them plan only up to the first `/`, and later one more. A short plan that they remember is better than a long one that they forget.",
+        },
+        {
+          title: "Five solves",
+          task: "Solve your Square-1 five times, and write down each time. Leave out the best one and the worst one. The average of the three others is your Ao5. The timer in the app does that for you.",
+          checks: [
+            "They go on slowly from one part to the next, and do not stop. That saves more time than fast hands.",
+            "They want to beat their own average, and not the others.",
+          ],
+          help: "Not enough time for five? Then three are fine too, and the middle one counts. Ask where they stop the longest, and let them practise only this part.",
         },
       ],
     },

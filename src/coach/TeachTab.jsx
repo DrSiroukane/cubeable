@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { Fragment, useSyncExternalStore } from "react";
 import {
   Description as SheetIcon,
   ExpandMore as ExpandMoreIcon,
@@ -11,6 +11,7 @@ import {
   Card,
   CardContent,
   List,
+  ListSubheader,
   Typography,
 } from "@mui/material";
 import {
@@ -34,42 +35,51 @@ import { SESSIONS, countMinutes } from "./sessions";
 
 // On a phone, everything is in one column.
 const AFTER_TIPS = { order: 1, [WIDE]: { order: 0 } };
+const AT_THE_END = { order: 2, [WIDE]: { order: 0 } };
 
-const SessionsCard = ({ puzzle, lastSession, onOpenScreen }) => (
-  <Card sx={AFTER_TIPS}>
-    <StyledPuzzleHeader>
-      <PuzzleIcon puzzle={puzzle} />
-      <Typography variant="h6" component="h2">
-        {getPuzzleName(puzzle)}
-      </Typography>
-    </StyledPuzzleHeader>
-    <List disablePadding>
-      {SESSIONS.filter((session) => session.puzzle === puzzle).map(
-        (session, index) => (
-          <StepRow
-            key={session.id}
-            title={`${index + 1}. ${coach.sessions[session.id].title}`}
-            details={[
-              coach.minutes(countMinutes(session)),
-              ...(session.id === lastSession ? [coach.wasHere] : []),
-            ].join(" · ")}
-            onClick={() => onOpenScreen(`session-${session.id}`)}
-          />
-        )
-      )}
-    </List>
-    <StyledCardButtons>
-      <Button
-        fullWidth
-        startIcon={<SheetIcon />}
-        sx={{ minHeight: 48 }}
-        onClick={() => onOpenScreen(`sheet${puzzle}`)}
-      >
-        {sheet.open}
-      </Button>
-    </StyledCardButtons>
-  </Card>
-);
+const SessionsCard = ({ puzzle, lastSession, onOpenScreen }) => {
+  const sessions = SESSIONS.filter((session) => session.puzzle === puzzle);
+  const firstFaster = sessions.find(({ isFaster }) => isFaster);
+  return (
+    <Card sx={AFTER_TIPS}>
+      <StyledPuzzleHeader>
+        <PuzzleIcon puzzle={puzzle} />
+        <Typography variant="h6" component="h2">
+          {getPuzzleName(puzzle)}
+        </Typography>
+      </StyledPuzzleHeader>
+      <List disablePadding>
+        {sessions.map((session, index) => (
+          <Fragment key={session.id}>
+            {session === firstFaster && (
+              <ListSubheader disableSticky sx={{ pt: 1.5, lineHeight: 1.4 }}>
+                {coach.faster}
+              </ListSubheader>
+            )}
+            <StepRow
+              title={`${index + 1}. ${coach.sessions[session.id].title}`}
+              details={[
+                coach.minutes(countMinutes(session)),
+                ...(session.id === lastSession ? [coach.wasHere] : []),
+              ].join(" · ")}
+              onClick={() => onOpenScreen(`session-${session.id}`)}
+            />
+          </Fragment>
+        ))}
+      </List>
+      <StyledCardButtons>
+        <Button
+          fullWidth
+          startIcon={<SheetIcon />}
+          sx={{ minHeight: 48 }}
+          onClick={() => onOpenScreen(`sheet${puzzle}`)}
+        >
+          {sheet.open}
+        </Button>
+      </StyledCardButtons>
+    </Card>
+  );
+};
 
 // The first page of a coach: what to do with a class, and nothing about own progress.
 const TeachTab = ({ onOpenScreen }) => {
@@ -93,31 +103,7 @@ const TeachTab = ({ onOpenScreen }) => {
           {showSessions(3)}
           {showSessions(2)}
           {showSessions(PYRAMID)}
-        </StyledCardColumn>
-        <StyledCardColumn>
-          <StyledTips>
-            <Accordion
-              defaultExpanded={!session}
-              disableGutters
-              sx={{ borderRadius: 1 }}
-            >
-              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                <Typography variant="h6" component="h2">
-                  {before.title}
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails sx={{ pt: 0 }}>
-                <ul>
-                  {before.tips.map((tip) => (
-                    <li key={tip}>{tip}</li>
-                  ))}
-                </ul>
-              </AccordionDetails>
-            </Accordion>
-          </StyledTips>
-          {showSessions(SKEWB)}
-          {showSessions(SQUARE1)}
-          <Card sx={AFTER_TIPS}>
+          <Card sx={AT_THE_END}>
             <CardContent sx={{ pb: 0 }}>
               <Typography variant="h6" component="h2">
                 {more.title}
@@ -146,6 +132,30 @@ const TeachTab = ({ onOpenScreen }) => {
               </Button>
             </StyledCardButtons>
           </Card>
+        </StyledCardColumn>
+        <StyledCardColumn>
+          <StyledTips>
+            <Accordion
+              defaultExpanded={!session}
+              disableGutters
+              sx={{ borderRadius: 1 }}
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography variant="h6" component="h2">
+                  {before.title}
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails sx={{ pt: 0 }}>
+                <ul>
+                  {before.tips.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </AccordionDetails>
+            </Accordion>
+          </StyledTips>
+          {showSessions(SKEWB)}
+          {showSessions(SQUARE1)}
         </StyledCardColumn>
       </StyledCards>
     </>

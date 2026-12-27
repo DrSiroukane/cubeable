@@ -4,11 +4,11 @@ import { StyledCountdown } from "./Coach.styles";
 import { formatLeft } from "./useCountdown";
 
 // The time that everybody has to try, big enough for the whole room.
-const Countdown = ({ countdown }) => {
+const Countdown = ({ countdown, isSmall }) => {
   const { left, isRunning, isOver, toggle, add } = countdown;
   const words = coach.clock;
   return (
-    <StyledCountdown data-is-over={isOver}>
+    <StyledCountdown data-is-over={isOver} data-is-small={isSmall}>
       <p role="timer" aria-label={words.label}>
         {formatLeft(left)}
       </p>

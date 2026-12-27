@@ -39,6 +39,11 @@ const Moves = ({ children }) => {
   });
 };
 
+// The moves of a Square-1 are often wider than the text. They flow with it, as the full
+// stop after a block of two rows would be alone in the next one.
+const isLongInRow = (moves) =>
+  (moves.includes("(") && moves.length > 24) || undefined;
+
 // A comma or a full stop after a letter stays on the line of that letter.
 const SIGN_AT_START = /^[\u00a0\u202f]?[.,:;!?)،؛؟]/;
 const getSign = (part) => part?.text.match(SIGN_AT_START)?.[0] ?? "";
@@ -47,7 +52,7 @@ const MarkedWords = ({ parts }) =>
   parts.map(({ text, isMoves, isLetter, colour, isKeyWord }, index) => {
     if (isMoves) {
       return (
-        <code key={index} dir="ltr">
+        <code key={index} dir="ltr" data-is-long={isLongInRow(text)}>
           <Moves>{text}</Moves>
         </code>
       );

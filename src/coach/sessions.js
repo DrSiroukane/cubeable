@@ -8,7 +8,9 @@ import { SQUARE1 } from "../square1/square1Moves.js";
 
 // show: the steps, as lesson/step. goal: the step whose cube stays on the screen while
 // everybody tries. The minutes come from experience with lessons in general. They are
-// only a start, and the clock on the screen can be changed.
+// only a start, and the clock on the screen can be changed. isFaster: for people who can
+// already solve the puzzle. Their tasks start with a solved one, so everybody has the
+// right case at once.
 const makeRound = (show, goal, showMinutes, tryMinutes) => ({
   show: show.map((key) => STEPS.find((step) => step.key === key)),
   goal: STEPS.find((step) => step.key === goal),
@@ -222,6 +224,51 @@ export const SESSIONS = [
     rounds: [makeRound(["pyraSolve/full"], "pyraMeet/hold", 10, 25)],
   },
   {
+    id: "pyraFast",
+    puzzle: PYRAMID,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        [
+          ...inLesson(
+            "pyraRound",
+            "idea",
+            "look",
+            "roundRight",
+            "roundLeft",
+            "turnFirst"
+          ),
+        ],
+        "pyraMeet/hold",
+        10,
+        10
+      ),
+      makeRound(
+        [
+          ...inLesson("pyraMixed", "own", "mixedRight", "mixedLeft", "holding"),
+          ...inLesson("pyraEdges", "flip", "decide"),
+        ],
+        "pyraMeet/hold",
+        10,
+        20
+      ),
+    ],
+  },
+  {
+    id: "pyraFaster",
+    puzzle: PYRAMID,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        ["pyraEdges/mixed", "pyraSolveFaster/start"],
+        "pyraTips/goal",
+        10,
+        10
+      ),
+      makeRound(["pyraSolveFaster/full"], "pyraMeet/hold", 5, 25),
+    ],
+  },
+  {
     id: "skewbMeet",
     puzzle: SKEWB,
     rounds: [
@@ -291,6 +338,75 @@ export const SESSIONS = [
     id: "skewbWhole",
     puzzle: SKEWB,
     rounds: [makeRound(["skewbSolve/full"], "skewbMeet/hold", 10, 25)],
+  },
+  {
+    id: "skewbFastCorners",
+    puzzle: SKEWB,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        [...inLesson("skewbTwist", "idea", "four", "holding")],
+        "skewbMeet/hold",
+        10,
+        10
+      ),
+      makeRound(
+        ["skewbTwist/two", "skewbTwist/mixed"],
+        "skewbMeet/hold",
+        5,
+        15
+      ),
+    ],
+  },
+  {
+    id: "skewbFastCentres",
+    puzzle: SKEWB,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        [
+          ...inLesson(
+            "skewbRow",
+            "idea",
+            "overTop",
+            "aroundRight",
+            "aroundLeft"
+          ),
+        ],
+        "skewbMeet/hold",
+        10,
+        15
+      ),
+      makeRound(
+        [
+          ...inLesson(
+            "skewbFive",
+            "one",
+            "swapFront",
+            "swapRight",
+            "others",
+            "decide"
+          ),
+        ],
+        "skewbMeet/hold",
+        15,
+        15
+      ),
+    ],
+  },
+  {
+    id: "skewbFaster",
+    puzzle: SKEWB,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        ["skewbFive/mixed", "skewbSolveFaster/start"],
+        "skewbStart/goal",
+        10,
+        10
+      ),
+      makeRound(["skewbSolveFaster/full"], "skewbMeet/hold", 5, 30),
+    ],
   },
   {
     id: "square1Meet",
@@ -383,6 +499,78 @@ export const SESSIONS = [
     id: "square1Whole",
     puzzle: SQUARE1,
     rounds: [makeRound(["sq1Solve/full"], "sq1Meet/picture", 10, 35)],
+  },
+  {
+    id: "square1FastCorners",
+    puzzle: SQUARE1,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        [...inLesson("sq1Colours", "goal", "neighbours", "others")],
+        "sq1Meet/picture",
+        10,
+        10
+      ),
+      makeRound(
+        [
+          ...inLesson(
+            "sq1BothCorners",
+            "goal",
+            "count",
+            "pairs",
+            "none",
+            "noneOnTop",
+            "noneBelow",
+            "rest"
+          ),
+        ],
+        "sq1Meet/picture",
+        15,
+        20
+      ),
+    ],
+  },
+  {
+    id: "square1FastEdges",
+    puzzle: SQUARE1,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        [
+          ...inLesson(
+            "sq1BothEdges",
+            "goal",
+            "count",
+            "swap",
+            "opposite",
+            "three"
+          ),
+        ],
+        "sq1Meet/picture",
+        10,
+        15
+      ),
+      makeRound(
+        [...inLesson("sq1BothEdges", "others", "last")],
+        "sq1Meet/picture",
+        10,
+        15
+      ),
+    ],
+  },
+  {
+    id: "square1Faster",
+    puzzle: SQUARE1,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        ["sq1BothEdges/mixed", "sq1SolveFaster/start"],
+        "sq1Star/goal",
+        10,
+        10
+      ),
+      makeRound(["sq1SolveFaster/full"], "sq1Meet/picture", 5, 35),
+    ],
   },
 ];
 

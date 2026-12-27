@@ -124,6 +124,11 @@ export const StyledLessonText = styled.div`
     max-width: 100%;
     box-sizing: border-box;
   }
+  code[data-is-long] {
+    display: inline;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 `;
 
 // Keeps its height, so that the controls do not move from note to note.

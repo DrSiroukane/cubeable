@@ -7,6 +7,7 @@ import LessonText from "../LessonText";
 import TopBar from "../TopBar";
 import { getBlindWords } from "../blind/blindWords";
 import { getCoaching } from "../coach/coaching";
+import { SESSIONS } from "../coach/sessions";
 import RealName from "../home/RealName";
 import { findFigure } from "../lessons/caseFigure";
 import { getSizeOfPuzzle, STEPS } from "../lessons/lessons";
@@ -482,9 +483,12 @@ const useTitle = (title) => {
 const SheetScreen = ({ puzzle, onBack }) => {
   const sheets = getSheetsOf(puzzle);
   const [sheetId, setSheetId] = useState(() => {
-    // A class starts with the first one, wherever the coach is.
-    const lastStep = getCoaching().isCoach ? null : getProgress().lastStep;
-    const lesson = STEPS.find(({ key }) => key === lastStep)?.lesson;
+    // A class starts with the first one, wherever the coach is, or with that of the
+    // session.
+    const { isCoach, session } = getCoaching();
+    const lesson = isCoach
+      ? SESSIONS.find(({ id }) => id === session)?.rounds[0].show[0].lesson
+      : STEPS.find(({ key }) => key === getProgress().lastStep)?.lesson;
     const isFor = ({ level, levels = [level] }) =>
       levels.includes(lesson?.level);
     return (sheets.find(isFor) ?? sheets[0]).id;

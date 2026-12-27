@@ -80,6 +80,8 @@ const getNumPages = (slide, session) =>
 
 // In letters. Longer texts are a bit smaller.
 const LONG_TEXT = 150;
+// Beside these, a small clock leaves more room.
+const LONG_TASK = 220;
 
 // Clicked with the mouse, a button must not catch the keys of the presentation.
 const keepFocusAway = (event) => event.preventDefault();
@@ -333,7 +335,12 @@ const CoachPanel = ({ puzzle, session, startRound = 0, onBack }) => {
             />
           )}
           {isDone && <p role="status">{ui.wellDone}</p>}
-          {isTask && <Countdown countdown={countdown} />}
+          {isTask && (
+            <Countdown
+              countdown={countdown}
+              isSmall={words.length > LONG_TASK}
+            />
+          )}
         </StyledCoachWords>
         {(hasMoves || isYourTurn) && !lesson.hidesLetters && (
           <StyledCoachMoves>

@@ -37,6 +37,8 @@ export const coach = {
   checkSkewb: "Regarde chaque Skewb",
   checkSquare1: "Regarde chaque Square-1",
   help: "Si quelqu'un est bloqué",
+  // Above the sessions about a faster way.
+  faster: "Plus vite, pour ceux qui savent déjà le résoudre",
   nextSession: "Séance suivante :",
   more: {
     title: "Encore plus pour ton groupe",
@@ -355,6 +357,54 @@ export const coach = {
         },
       ],
     },
+    pyraFast: {
+      title: "Les dernières arêtes d'un coup",
+      goal: "Tout le monde résout les trois dernières arêtes avec un seul algorithme.",
+      rounds: [
+        {
+          title: "Les trois tournent en rond",
+          task: "Travaillez à deux, avec une pyramide résolue. L'un fait `R U R' U R U R'` ou `R U' R' U' R U' R'`, puis tourne un peu le haut. L'autre remet bien le haut, regarde la rangée du haut, et résout avec l'autre des deux algorithmes.",
+          checks: [
+            "Ils tournent le haut jusqu'à ce que son centre soit bon, avant de regarder les arêtes.",
+            "Ils disent d'abord à quoi ressemble la face avant. Comme le côté droit : `U`. Comme le côté gauche : `U'`.",
+          ],
+          help: "Les deux algorithmes tournent `R` et `R'` de la même façon. Seul le haut va dans l'autre sens. Fais-leur dire à voix haute seulement les tours du haut.",
+        },
+        {
+          title: "En rond et retournées",
+          task: "De nouveau à deux, avec une pyramide résolue. L'un fait `R' U' L' U L R`, `L U R U' R' L'` ou `R' L R L' U L' U' L`. L'autre cherche les bonnes arêtes dans la rangée du haut, tient bien la pyramide, et la résout. L'aide-mémoire montre comment.",
+          checks: [
+            "Ils regardent les trois côtés, et trouvent deux bonnes arêtes.",
+            "Les deux à droite : ils commencent par `R'`. Les deux à gauche : par `L`. Une de chaque : le côté sans bonne arête est devant.",
+          ],
+          help: "Fais-leur poser un doigt sur chaque bonne arête, et dire à voix haute : droite, ou gauche. Ça n'a pas marché ? Alors résolvez la pyramide comme d'habitude, et préparez un nouveau cas.",
+        },
+      ],
+    },
+    pyraFaster: {
+      title: "Une pyramide plus rapide, avec un plan",
+      goal: "Tout le monde sait prévoir le début, et connaît sa moyenne de cinq résolutions.",
+      rounds: [
+        {
+          title: "Regarde d'abord, tourne ensuite",
+          task: "Mélange ta pyramide. Regarde-la pendant 15 secondes, et dis comment tu vas tourner les pointes et les centres. Fais ensuite tout sans pause, et arrête-toi. Fais-le cinq fois, avec un nouveau mélange à chaque fois.",
+          checks: [
+            "Ils tournent un coin et sa pointe ensemble, sans lâcher.",
+            "Pendant qu'ils tournent, leurs yeux cherchent déjà la première arête jaune.",
+          ],
+          help: "Fais-leur d'abord prévoir seulement les pointes, et plus tard aussi les centres. Un plan court qu'on retient vaut mieux qu'un long qu'on oublie.",
+        },
+        {
+          title: "Cinq résolutions",
+          task: "Résous ta pyramide cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'appli le fait pour toi.",
+          checks: [
+            "Ils passent lentement d'une partie à la suivante, sans s'arrêter. Ça fait gagner plus de temps que des mains rapides.",
+            "Ils veulent battre leur propre moyenne, et pas les autres.",
+          ],
+          help: "Demande où ils s'arrêtent le plus longtemps. Fais-leur ensuite travailler seulement cette partie quelques fois, avant la résolution suivante.",
+        },
+      ],
+    },
     skewbMeet: {
       title: "Découvrir le Skewb",
       goal: "Tout le monde sait lire un mouvement, et le centre blanc a son premier coin.",
@@ -439,6 +489,78 @@ export const coach = {
             "Demande quels mouvements ils connaissent déjà sans l'aide-mémoire, et réjouis-toi avec eux.",
           ],
           help: "Ne leur prends pas le Skewb des mains. Demande ce qui est déjà fini, et laisse-les trouver cette partie sur l'aide-mémoire.",
+        },
+      ],
+    },
+    skewbFastCorners: {
+      title: "Les coins jaunes en quatre mouvements",
+      goal: "Tout le monde oriente bien tous les coins jaunes avec les mêmes quatre mouvements, une ou deux fois.",
+      rounds: [
+        {
+          title: "Les quatre sont mal orientés",
+          task: "Travaillez à deux, avec un Skewb résolu et le blanc en bas. L'un fait `x'`, `B'`, `R U R'`, et tourne un peu tout le Skewb, avec le blanc toujours en bas. L'autre le tient comme il faut, et fait `R U' R' B`. Remettez ensuite le blanc en bas avec `x`. Est-il résolu ?",
+          checks: [
+            "Avant qu'ils commencent, le côté avec deux autocollants jaunes des coins est à gauche.",
+            "Après les quatre mouvements, ils remettent le blanc en bas, et regardent seulement ensuite.",
+          ],
+          help: "Ils connaissent le début : `R U' R'` met aussi un coin blanc en place. Fais-leur d'abord faire seulement ça. Ajoutez ensuite `B`, la moitié du bas à l'arrière.",
+        },
+        {
+          title: "Deux sont mal orientés",
+          task: "Maintenant, l'un fait `x'`, `B'`, `R U R'` deux fois. L'autre cherche les deux coins jaunes sans jaune en haut, tient bien le Skewb, et fait `R U' R' B` et `x` deux fois.",
+          checks: [
+            "Les deux autocollants jaunes les regardent : un devant à gauche, et un sur le côté droit vers l'arrière.",
+            "Après la première fois, les quatre sont mal orientés. Ils voient que c'est normal, et continuent.",
+          ],
+          help: "Mal tenu ? Le côté blanc est toujours entier. Remettez-le en bas et regardez de nouveau : aucun jaune en haut, c'est une fois. Deux avec du jaune en haut, c'est deux fois.",
+        },
+      ],
+    },
+    skewbFastCentres: {
+      title: "Les cinq derniers centres",
+      goal: "Tout le monde finit les cinq centres avec un ou deux algorithmes.",
+      rounds: [
+        {
+          title: "Trois en ligne",
+          task: "Travaillez à deux, avec un Skewb résolu. L'un fait `L R L' R'`, `z2`, `R L R' L'`, et tourne tout le Skewb comme il veut. Maintenant, trois centres en ligne sont faux. L'autre tient celui du milieu devant, et en haut celui qui doit aller devant. Puis il fait les mêmes mouvements.",
+          checks: [
+            "Ils comparent chaque centre avec les coins autour, jusqu'à ce qu'ils aient trouvé les trois.",
+            "Ils se demandent : lequel des deux autres va devant ? Celui-là est en haut avant qu'ils commencent.",
+          ],
+          help: "Le mauvais était en haut ? Alors les trois mêmes centres sont encore faux. Rien n'est perdu : ils regardent de nouveau, et refont les mouvements.",
+        },
+        {
+          title: "Quatre sont faux",
+          task: "Maintenant, l'un fait `R U L U' L' U' R' U` ou `L' U' R' U R U L U'`, et tourne un peu tout le Skewb, avec le blanc toujours en bas. L'autre cherche le seul bon centre des côtés, le tient comme il faut, et fait les mêmes mouvements.",
+          checks: [
+            "Ils comptent d'abord les centres faux : trois, ou quatre.",
+            "Le bon centre est devant, avec le jaune à gauche. Ou il est à droite, avec le jaune derrière.",
+          ],
+          help: "Après un mélange, ça ne va pas ? Alors faites une fois les mouvements pour trois, avec en haut un centre qui va devant. Ensuite, un centre de plus est bon, et ils regardent de nouveau.",
+        },
+      ],
+    },
+    skewbFaster: {
+      title: "Un Skewb plus rapide, avec un plan",
+      goal: "Tout le monde sait prévoir le début, et connaît sa moyenne de cinq résolutions.",
+      rounds: [
+        {
+          title: "Regarde d'abord, tourne ensuite",
+          task: "Mélange ton Skewb. Regarde-le pendant 15 secondes, et dis comment le premier coin blanc va à sa place. Fais-le ensuite sans pause, et arrête-toi. Fais-le cinq fois, avec un nouveau mélange à chaque fois. Qui arrive à prévoir deux coins ?",
+          checks: [
+            "Ils cherchent d'abord un coin blanc qui va déjà bien à côté du centre blanc.",
+            "Pendant que leurs mains placent un coin, leurs yeux cherchent le suivant.",
+          ],
+          help: "Fais-les tourner plus lentement, mais sans s'arrêter. Des mains lentes laissent aux yeux le temps de chercher le coin suivant.",
+        },
+        {
+          title: "Cinq résolutions",
+          task: "Résous ton Skewb cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'appli le fait pour toi.",
+          checks: [
+            "Ils passent lentement d'une partie à la suivante, sans s'arrêter. Ça fait gagner plus de temps que des mains rapides.",
+            "Ils veulent battre leur propre moyenne, et pas les autres.",
+          ],
+          help: "Demande où ils s'arrêtent le plus longtemps. Fais-leur ensuite travailler seulement cette partie quelques fois, avant la résolution suivante.",
         },
       ],
     },
@@ -550,6 +672,78 @@ export const coach = {
             "Demande quels mouvements ils connaissent déjà sans l'aide-mémoire, et réjouis-toi avec eux.",
           ],
           help: "Ne leur prends pas le Square-1 des mains. Demande ce qui est déjà fini, et laisse-les trouver cette partie sur l'aide-mémoire.",
+        },
+      ],
+    },
+    square1FastCorners: {
+      title: "Arêtes blanches et tous les coins",
+      goal: "Tout le monde regarde les deux étages à la fois, et résout tous les coins avec un seul algorithme.",
+      rounds: [
+        {
+          title: "Deux arêtes blanches à la fois",
+          task: "Commence avec un Square-1 résolu, et fais `(0,-1) / (3,0) / (1,1) / (-3,0) / (-1,0)`. Maintenant, deux arêtes blanches sont côte à côte en haut. Fais descendre les deux avec `(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)`. Recommence, jusqu'à ne plus avoir besoin de l'aide-mémoire.",
+          checks: [
+            "En haut, les arêtes blanches sont devant et à gauche. En bas, les jaunes sont devant et à droite.",
+            "Ils font la différence : côte à côte, ou face à face. Ils choisissent les mouvements seulement ensuite.",
+          ],
+          help: "Après un mélange, il y a trois ou quatre arêtes blanches en haut ? Alors faites d'abord `(1,0) / (-1,-1) / (0,1)`, avec deux arêtes face à face devant et derrière. Puis regardez de nouveau.",
+        },
+        {
+          title: "Tous les coins",
+          task: "Travaillez à deux, avec un Square-1 résolu. L'un fait l'un des quatre algorithmes des coins de l'aide-mémoire, et donne le puzzle à l'autre. Celui-ci compte les paires des deux étages, trouve l'algorithme, et le refait. Et c'est résolu.",
+          checks: [
+            "Ils comptent les paires en haut et en bas, avant de tourner quoi que ce soit.",
+            "Une paire dans les deux étages : les deux sont derrière. Une paire dans un seul étage : elle est à gauche.",
+          ],
+          help: "Fais-leur poser un doigt sur un côté après l'autre, et comparer les deux coins qui y sont. Les quatre algorithmes commencent par `(1,0)` et finissent par `(-1,0)` : seul le milieu est nouveau.",
+        },
+      ],
+    },
+    square1FastEdges: {
+      title: "Toutes les arêtes",
+      goal: "Tout le monde finit les arêtes avec un ou deux algorithmes, et a essayé le long.",
+      rounds: [
+        {
+          title: "Compter, puis choisir",
+          task: "Travaillez à deux, avec un Square-1 résolu. L'un fait `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` ou `(1,0) / (5,-1) / (-5,1) / (5,0)`, et tourne un peu les étages. L'autre compte les arêtes fausses, les tient comme il faut, et fait les mêmes mouvements.",
+          checks: [
+            "Ils tournent chaque étage jusqu'à ce que ses coins aillent bien, et comptent seulement ensuite.",
+            "Deux voisines sont devant et à droite. Deux arêtes face à face sont devant et derrière.",
+          ],
+          help: "Fais-le-leur dire à voix haute, d'abord pour l'étage du haut, puis pour celui du bas : deux voisines, deux face à face, ou trois. Pour tout le reste, ils échangent une fois deux voisines, et recomptent.",
+        },
+        {
+          title: "Le long algorithme",
+          task: "Commence avec un Square-1 résolu, et fais les longs mouvements de la parité de ton aide-mémoire, une partie après l'autre. Maintenant, deux arêtes du haut ont changé de place. Refais les mêmes mouvements, et il est de nouveau résolu.",
+          checks: [
+            "L'un lit une partie à voix haute, et l'autre tourne. Puis ils échangent.",
+            "Ils regardent la forme après chaque partie. À la fin, c'est de nouveau un cube.",
+          ],
+          help: "Personne ne doit le savoir par cœur aujourd'hui. Fais-leur apprendre seulement la première partie, et lire le reste. La prochaine fois, ce sera la partie suivante.",
+        },
+      ],
+    },
+    square1Faster: {
+      title: "Un Square-1 plus rapide, avec un plan",
+      goal: "Tout le monde sait prévoir le début, et connaît sa moyenne de cinq résolutions.",
+      rounds: [
+        {
+          title: "Regarde d'abord, tourne ensuite",
+          task: "Mélange ton Square-1. Regarde-le pendant 15 secondes, trouve trois coins côte à côte, et dis tes premiers mouvements vers l'étoile. Fais ensuite l'étoile sans pause, et arrête-toi. Fais-le cinq fois, avec un nouveau mélange à chaque fois.",
+          checks: [
+            "Ils connaissent leurs premiers mouvements avant de tourner quoi que ce soit.",
+            "Ils font ensemble le dernier tour d'un algorithme et le premier du suivant : `(0,1)` et `(1,0)` deviennent `(1,1)`.",
+          ],
+          help: "Fais-leur prévoir seulement jusqu'au premier `/`, et plus tard un de plus. Un plan court qu'on retient vaut mieux qu'un long qu'on oublie.",
+        },
+        {
+          title: "Cinq résolutions",
+          task: "Résous ton Square-1 cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'appli le fait pour toi.",
+          checks: [
+            "Ils passent lentement d'une partie à la suivante, sans s'arrêter. Ça fait gagner plus de temps que des mains rapides.",
+            "Ils veulent battre leur propre moyenne, et pas les autres.",
+          ],
+          help: "Pas assez de temps pour cinq ? Trois suffisent aussi, et c'est le temps du milieu qui compte. Demande où ils s'arrêtent le plus longtemps, et fais-leur travailler seulement cette partie.",
         },
       ],
     },

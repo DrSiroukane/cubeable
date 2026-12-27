@@ -6004,6 +6004,35 @@ describe("coach mode", () => {
     expect(screen.getByRole("timer")).toHaveTextContent("15:00");
   });
 
+  it("shows a session about a faster way, with its own sheet", async () => {
+    saveCoach();
+    openApp("?animationSpeed=20");
+    expect(
+      screen.getAllByText("Faster, for those who can already solve it")
+    ).toHaveLength(3);
+    fireEvent.click(screen.getByText("7. All the edges"));
+    expect(await screen.findAllByText("Look at each Square-1")).toHaveLength(2);
+    expect(screen.getByText(/^Next session/)).toHaveTextContent(
+      "A faster Square-1, with a plan"
+    );
+    fireEvent.click(screen.getByText("Cheat sheets to print"));
+    expect(
+      await screen.findByRole("heading", { name: /Edges: both layers at once/ })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    fireEvent.click(
+      (
+        await screen.findAllByRole("button", { name: "Show it to the class" })
+      )[0]
+    );
+    await waitForSlide();
+    for (let index = 0; index < 5; index++) {
+      press("ArrowDown");
+    }
+    await seeTitle("Your turn!");
+    expect(getWords()).toMatch(/^Work in pairs, with a solved Square-1/);
+  });
+
   it("has pages for a coach, and others for a learner", async () => {
     openApp();
     const getTabs = () =>

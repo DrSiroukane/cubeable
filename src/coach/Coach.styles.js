@@ -123,6 +123,25 @@ export const StyledCountdown = styled.div`
   .MuiButton-root {
     min-height: 3rem;
   }
+
+  /* Beside a long task there is less room. The clock always stays in sight. */
+  &[data-is-small="true"] {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 1rem;
+    background: var(--screen);
+
+    [role="timer"] {
+      font-size: clamp(2.5rem, 5.5vw, 7rem);
+    }
+    > small {
+      flex-basis: 100%;
+    }
+  }
 `;
 
 // Where the class is in a session.
