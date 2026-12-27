@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from "react";
-import { getCoaching, subscribeToCoaching } from "./coach/coaching";
-import { SESSIONS } from "./coach/sessions";
+import { getCoaching, subscribeToCoaching } from "./features/coach/coaching";
+import { SESSIONS } from "./features/coach/sessions";
 import { getCubeOptions } from "./cube/cubeOptions";
-import HomeScreen from "./home/HomeScreen";
+import HomeScreen from "./features/home/HomeScreen";
 import { PUZZLES, getPuzzle, getSizeOfPuzzle } from "./lessons/lessons";
 import { saveLastStep } from "./lessons/progress";
 import { useNavigation } from "./navigation";
@@ -14,9 +14,9 @@ import {
   TimerScreen,
   TimesScreen,
 } from "./screens";
-import { SHEET_PUZZLES } from "./sheet/sheets";
-import { chooseOwnSize, getOwnCube } from "./own/ownCube";
-import UnsavedNotice from "./UnsavedNotice";
+import { SHEET_PUZZLES } from "./features/sheet/sheets";
+import { chooseOwnSize, getOwnCube } from "./features/own/ownCube";
+import UnsavedNotice from "./features/backup/UnsavedNotice";
 import { ALL_PUZZLES, getOther } from "./puzzles/puzzles";
 import { useQueryParams } from "./useQueryParams";
 import { getWatchingSpeed } from "./cube/watching";

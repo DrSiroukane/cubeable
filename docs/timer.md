@@ -108,39 +108,39 @@ After five solves with a cube, the card on the **Practise** tab says what would 
 
 For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. For the Square-1, it starts with the beginner lessons from 90 seconds, and with the faster way below that. Below 35 seconds it says to plan the whole way to the star.
 
-The limits are in `src/timer/advice.js`.
+The limits are in `src/features/timer/advice.js`.
 
 ## Files
 
 | File                                     | Contents                                                    |
 | ---------------------------------------- | ----------------------------------------------------------- |
-| `src/timer/solveTimer.js`                | Holding, starting and stopping                              |
-| `src/timer/timerScramble.js`             | The moves to scramble each cube, and the colours after them |
-| `src/timer/timerStats.js`                | Best times and averages                                     |
-| `src/timer/timerSolves.js`               | What the browser remembers                                  |
-| `src/timer/TimerScreen.jsx`              | The screen                                                  |
-| `src/timer/currentMix.js`                | The scramble that waits while another page is open          |
-| `src/timer/inspection.js`                | The time before the start, and its penalties                |
-| `src/timer/startHint.js`                 | The best way to begin with a scramble                       |
-| `src/timer/HintSheet.jsx`                | Shows it, one thing at a time                               |
-| `src/timer/MoreSheet.jsx`                | Another scramble, a typed time, and the challenge           |
-| `src/timer/BringForm.jsx`                | The solves from the file of another timer                   |
-| `src/timer/twistyTimer.js`               | Reads that file                                             |
-| `src/timer/readTurns.js`                 | Reads the turns and the times that somebody types           |
-| `src/timer/challenge.js`                 | The link to a friend, and what came with one                |
-| `src/timer/TimesScreen.jsx`              | All the times, day by day                                   |
-| `src/timer/timerDays.js`                 | Which solves belong to which day                            |
-| `src/timer/timerProgress.js`             | What the chart shows, and who was faster when               |
-| `src/timer/ProgressChart.jsx`            | The sentence and the chart                                  |
-| `src/timer/SolveSheet.jsx`               | One solve, to look at it and to correct it                  |
-| `src/timer/advice.js`                    | What to learn next                                          |
-| `src/timer/CubeNet.jsx`                  | The picture of the scrambled cube                           |
-| `src/timer/PyramidNet.jsx`               | The same for the pyramid                                    |
-| `src/timer/SkewbNet.jsx`                 | The same for the Skewb                                      |
-| `src/timer/Square1Net.jsx`               | The same for the Square-1                                   |
+| `src/features/timer/solveTimer.js`       | Holding, starting and stopping                              |
+| `src/features/timer/timerScramble.js`    | The moves to scramble each cube, and the colours after them |
+| `src/features/timer/timerStats.js`       | Best times and averages                                     |
+| `src/features/timer/timerSolves.js`      | What the browser remembers                                  |
+| `src/features/timer/TimerScreen.jsx`     | The screen                                                  |
+| `src/features/timer/currentMix.js`       | The scramble that waits while another page is open          |
+| `src/features/timer/inspection.js`       | The time before the start, and its penalties                |
+| `src/features/timer/startHint.js`        | The best way to begin with a scramble                       |
+| `src/features/timer/HintSheet.jsx`       | Shows it, one thing at a time                               |
+| `src/features/timer/MoreSheet.jsx`       | Another scramble, a typed time, and the challenge           |
+| `src/features/timer/BringForm.jsx`       | The solves from the file of another timer                   |
+| `src/features/timer/twistyTimer.js`      | Reads that file                                             |
+| `src/features/timer/readTurns.js`        | Reads the turns and the times that somebody types           |
+| `src/features/timer/challenge.js`        | The link to a friend, and what came with one                |
+| `src/features/timer/TimesScreen.jsx`     | All the times, day by day                                   |
+| `src/features/timer/timerDays.js`        | Which solves belong to which day                            |
+| `src/features/timer/timerProgress.js`    | What the chart shows, and who was faster when               |
+| `src/features/timer/ProgressChart.jsx`   | The sentence and the chart                                  |
+| `src/features/timer/SolveSheet.jsx`      | One solve, to look at it and to correct it                  |
+| `src/features/timer/advice.js`           | What to learn next                                          |
+| `src/features/timer/CubeNet.jsx`         | The picture of the scrambled cube                           |
+| `src/features/timer/PyramidNet.jsx`      | The same for the pyramid                                    |
+| `src/features/timer/SkewbNet.jsx`        | The same for the Skewb                                      |
+| `src/features/timer/Square1Net.jsx`      | The same for the Square-1                                   |
 | `src/puzzles/pyramid/pyramidScramble.js` | The moves to scramble a pyramid                             |
 | `src/puzzles/skewb/skewbScramble.js`     | The moves to scramble a Skewb                               |
 | `src/puzzles/skewb/skewbSide.js`         | The shortest way to its white side, for the hint            |
 | `src/puzzles/square1/square1Scramble.js` | The moves to scramble a Square-1                            |
 | `src/puzzles/square1/square1Star.js`     | The shortest way to its star, for the hint                  |
-| `src/timer/TimerCard.jsx`                | The card on the Practise tab                                |
+| `src/features/timer/TimerCard.jsx`       | The card on the Practise tab                                |

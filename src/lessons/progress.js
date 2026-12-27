@@ -1,5 +1,5 @@
 // Remembers in the browser which steps are done and where the learner stopped.
-import { createSavedState } from "./savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 // aloneSteps: whole cubes that were solved without any help.
 const EMPTY = { lastStep: null, doneSteps: [], aloneSteps: [] };

@@ -1,6 +1,6 @@
 // The keys that turn the cube open and close like the keyboard of a phone.
 import { useState, useSyncExternalStore } from "react";
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 // In an exercise it is the learner who turns, so the keys are there from the start.
 const { get, save, subscribe } = createSavedState(

@@ -1,0 +1,184 @@
+import { describe, expect, it } from "vitest";
+import {
+  getPuzzle,
+  isExercise,
+  isGoalReached,
+  makeCase,
+} from "../../lessons/lessons";
+import { LANGUAGES } from "../../localization/words";
+import { makeCube } from "../../puzzles/pyramid/pyramidMoves";
+import { makeCube as makeSkewb } from "../../puzzles/skewb/skewbMoves";
+import { makeCube as makeSquare1 } from "../../puzzles/square1/square1Moves";
+import {
+  SWAP_ACROSS,
+  SWAP_BOTH_CORNERS,
+  SWAP_NONE_BELOW,
+  SWAP_NONE_ON_TOP,
+  SWAP_ONE_PAIR,
+} from "../../puzzles/square1/square1Stages";
+import { SESSIONS, countMinutes, makeSlides } from "./sessions";
+import { formatLeft } from "./useCountdown";
+
+const makeCaseCube = (step) => makeCube(makeCase(step).setup);
+
+describe("the sessions for a coach", () => {
+  it("only have steps of their puzzle, each one once", () => {
+    const keys = SESSIONS.flatMap(({ puzzle, rounds }) =>
+      rounds.flatMap(({ show, goal }) => {
+        expect(show.length).toBeGreaterThan(0);
+        for (const step of [...show, goal]) {
+          expect(getPuzzle(step.lesson)).toBe(puzzle);
+        }
+        expect(goal.moves).toBeUndefined();
+        expect(isExercise(goal)).toBe(false);
+        return show.map(({ key }) => key);
+      })
+    );
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("show what everybody should reach, and not the problem", () => {
+    const { rounds } = SESSIONS.find(({ id }) => id === "pyraLast");
+    expect(isGoalReached("pyraPlaces", makeCaseCube(rounds[0].goal))).toBe(
+      true
+    );
+    expect(isGoalReached("pyraFlip", makeCaseCube(rounds[1].goal))).toBe(true);
+
+    const isSkewbReached = (sessionId, stageId, round) => {
+      const session = SESSIONS.find(({ id }) => id === sessionId);
+      const { setup } = makeCase(session.rounds[round].goal);
+      return isGoalReached(stageId, makeSkewb(setup));
+    };
+    expect(isSkewbReached("skewbMeet", "skewbStart", 1)).toBe(true);
+    expect(isSkewbReached("skewbLayer", "skewbLayer", 1)).toBe(true);
+    expect(isSkewbReached("skewbLast", "skewbCorners", 0)).toBe(true);
+    expect(isSkewbReached("skewbLast", "skewbSides", 1)).toBe(true);
+
+    const isSquare1Reached = (sessionId, stageId, round) => {
+      const session = SESSIONS.find(({ id }) => id === sessionId);
+      const { setup = "" } = makeCase(session.rounds[round].goal);
+      return isGoalReached(stageId, makeSquare1(setup));
+    };
+    expect(isSquare1Reached("square1Shape", "sq1Star", 0)).toBe(true);
+    expect(isSquare1Reached("square1Shape", "sq1Shape", 1)).toBe(true);
+    expect(isSquare1Reached("square1White", "sq1Corners", 0)).toBe(true);
+    expect(isSquare1Reached("square1White", "sq1Edges", 1)).toBe(true);
+    expect(isSquare1Reached("square1Last", "sq1Places", 0)).toBe(true);
+    expect(isSquare1Reached("square1Last", "sq1Middle", 1)).toBe(true);
+  });
+
+  // Each task begins with a solved puzzle: one makes a case, and the other one solves it.
+  it("make cases that the algorithms of the faster ways solve", async () => {
+    const { coach } = await LANGUAGES.en.load();
+    const check = ([sessionId, round], stageId, make, pairs) => {
+      const { task } = coach.sessions[sessionId].rounds[round];
+      for (const [before, moves] of pairs) {
+        for (const part of [before, moves].join(" z2 ").split(" z2 ")) {
+          expect(task).toContain(`\`${part}\``);
+        }
+        expect(isGoalReached(stageId, make(before))).toBe(false);
+        expect(isGoalReached(stageId, make(`${before} ${moves}`))).toBe(true);
+      }
+    };
+    const twice = (moves) => [moves, moves];
+
+    const round = ["R U R' U R U R'", "R U' R' U' R U' R'"];
+    check(["pyraFast", 0], "pyraEdges", makeCube, [
+      round,
+      [...round].reverse(),
+    ]);
+    const { pyraFast } = coach.sessions;
+    const makers = pyraFast.rounds[1].task.match(/`[^`]+`/g);
+    const solvers = ["R' L' U' L U R", "L R U R' U' L'", "R' L R L' U L' U' L"];
+    expect(makers).toHaveLength(solvers.length);
+    makers.forEach((maker, index) => {
+      const made = maker.replaceAll("`", "");
+      const solved = `${made} ${solvers[index]}`;
+      expect(isGoalReached("pyraEdges", makeCube(made))).toBe(false);
+      expect(isGoalReached("pyraEdges", makeCube(solved))).toBe(true);
+    });
+
+    const twist = "R U' R' B x";
+    const untwist = "x' B' R U R'";
+    const isSolved = (moves) => isGoalReached("skewbFive", makeSkewb(moves));
+    expect(isSolved(untwist)).toBe(false);
+    expect(isSolved(`${untwist} ${twist}`)).toBe(true);
+    expect(isSolved(`${untwist} ${untwist} ${twist}`)).toBe(false);
+    expect(isSolved(`${untwist} ${untwist} ${twist} ${twist}`)).toBe(true);
+    check(["skewbFastCentres", 0], "skewbFive", makeSkewb, [
+      twice("L R L' R' z2 R L R' L'"),
+    ]);
+    check(["skewbFastCentres", 1], "skewbFive", makeSkewb, [
+      twice("R U L U' L' U' R' U"),
+      twice("L' U' R' U R U L U'"),
+    ]);
+
+    check(["square1FastCorners", 0], "sq1Middle", makeSquare1, [
+      [
+        "(0,-1) / (3,0) / (1,1) / (-3,0) / (-1,0)",
+        "(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)",
+      ],
+    ]);
+    for (const moves of [
+      SWAP_BOTH_CORNERS,
+      SWAP_ACROSS,
+      SWAP_NONE_ON_TOP,
+      SWAP_NONE_BELOW,
+      SWAP_ONE_PAIR,
+    ]) {
+      expect(isGoalReached("sq1Middle", makeSquare1(moves))).toBe(false);
+      expect(isGoalReached("sq1Middle", makeSquare1(`${moves} ${moves}`))).toBe(
+        true
+      );
+    }
+    check(["square1FastEdges", 0], "sq1Middle", makeSquare1, [
+      twice("(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)"),
+      twice("(1,0) / (5,-1) / (-5,1) / (5,0)"),
+    ]);
+  });
+
+  it("come with the easier ones first", () => {
+    for (const puzzle of new Set(SESSIONS.map((one) => one.puzzle))) {
+      const kinds = SESSIONS.filter((one) => one.puzzle === puzzle).map(
+        ({ isFaster = false }) => isFaster
+      );
+      expect(kinds).toEqual([...kinds].sort());
+    }
+  });
+
+  it("fit into an hour", () => {
+    for (const session of SESSIONS) {
+      expect(countMinutes(session)).toBeGreaterThanOrEqual(25);
+      expect(countMinutes(session)).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("have words for every round in each language", async () => {
+    for (const { load } of Object.values(LANGUAGES)) {
+      const { coach } = await load();
+      expect(Object.keys(coach.sessions)).toEqual(SESSIONS.map(({ id }) => id));
+      for (const { id, rounds } of SESSIONS) {
+        expect(coach.sessions[id].rounds.length).toBe(rounds.length);
+      }
+    }
+  });
+
+  it("end each round with a task", () => {
+    const slides = makeSlides(SESSIONS[1]);
+    expect(slides.map(({ inRound }) => inRound)).toEqual([
+      0, 0, 0, 0, 0, 0, 0, 1, 1, 1,
+    ]);
+    expect(slides[6].round).toBe(0);
+    expect(slides[5].round).toBeUndefined();
+    expect(slides.at(-1).round).toBe(1);
+  });
+
+  it("show the time that is left", () => {
+    expect([600, 61, 9, 0].map(formatLeft)).toEqual([
+      "10:00",
+      "1:01",
+      "0:09",
+      "0:00",
+    ]);
+  });
+});

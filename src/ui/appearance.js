@@ -1,6 +1,6 @@
 // How the app looks: its colours and the size of the text. The browser remembers it.
 // index.html reads the same when the page opens, so that it does not flash.
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 export const THEMES = ["system", "light", "dark"];
 

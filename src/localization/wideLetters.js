@@ -1,6 +1,6 @@
 // A turn of two layers has two names: r, or Rw. The small letter is short, but easy to
 // take for R. The app works with r, and only what the user reads changes.
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 export const WIDE_LETTERS = { small: "r, u, f", w: "Rw, Uw, Fw" };
 

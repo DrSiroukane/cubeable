@@ -1,4 +1,4 @@
-import { StyledRealName } from "../home/Home.styles";
+import { StyledRealName } from "./Home.styles";
 
 // What cubers call it, if it has a name. It is written like that in every language.
 const RealName = ({ children }) =>

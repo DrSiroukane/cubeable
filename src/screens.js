@@ -2,15 +2,21 @@
 import { makeLaterScreen } from "./ui/laterScreen";
 
 export const CubeScreen = makeLaterScreen(() => import("./CubeScreen"));
-export const TimerScreen = makeLaterScreen(() => import("./timer/TimerScreen"));
-export const TimesScreen = makeLaterScreen(() => import("./timer/TimesScreen"));
-export const SheetScreen = makeLaterScreen(() => import("./sheet/SheetScreen"));
+export const TimerScreen = makeLaterScreen(
+  () => import("./features/timer/TimerScreen")
+);
+export const TimesScreen = makeLaterScreen(
+  () => import("./features/timer/TimesScreen")
+);
+export const SheetScreen = makeLaterScreen(
+  () => import("./features/sheet/SheetScreen")
+);
 export const OwnCubeScreen = makeLaterScreen(
-  () => import("./own/OwnCubeScreen")
+  () => import("./features/own/OwnCubeScreen")
 );
 
 export const SessionScreen = makeLaterScreen(
-  () => import("./coach/SessionScreen")
+  () => import("./features/coach/SessionScreen")
 );
 
 // The cube first, as the lessons need it.

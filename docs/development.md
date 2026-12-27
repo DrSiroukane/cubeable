@@ -15,35 +15,34 @@ You need the Node.js version in `.nvmrc`.
 
 ## Structure
 
-| Path                                     | Contents                                                                                            |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `src/three-app.js`                       | The 3D cube: drawing, animation and turning                                                         |
-| `src/logic/`                             | The cube as data: pieces, moves, notation, solver and player                                        |
-| `src/cube/swipe.js`                      | Turns a swipe over the cube into a move                                                             |
-| `src/lessons/`                           | What the [lessons](lessons.md) teach, and the progress of the learner                               |
-| `src/solvers/`                           | The ways to solve the cubes, with their reasons and algorithms                                      |
-| `src/localization/`                      | All words, in a folder for each language                                                            |
-| `src/puzzles/pyramid/`                   | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons                           |
-| `src/puzzles/skewb/`                     | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons                               |
-| `src/puzzles/square1/`                   | The [Square-1](lessons.md#how-the-square-1-works), in the same way                                  |
-| `src/cube/`                              | What the screens with a cube share: turning, the player, arrows, light, keys and sound              |
-| `src/puzzles/`                           | What the app knows about each puzzle, see [below](#adding-a-puzzle)                                 |
-| `src/trainer/`                           | The [algorithm trainer](trainer.md)                                                                 |
-| `src/own/`                               | [My own cube](own-cube.md): its colours, and if they can be right                                   |
-| `src/ui/`                                | Shared parts of the screens: bars, pickers, texts, colours, the layout and the signs of the colours |
-| `src/timer/`                             | The [solve timer](timer.md) for a real cube                                                         |
-| `src/coach/`                             | [Coach mode](coach.md), which shows a lesson to a class                                             |
-| `src/sheet/`                             | The [cheat sheets](lessons.md#cheat-sheets), with their pictures                                    |
-| `src/home/`                              | The four tabs of the main menu                                                                      |
-| `src/offline/`                           | Keeps the app on the device, see [below](#without-internet)                                         |
-| `src/LessonPanel.jsx`, `MovePlayer.jsx`  | What is next to the cube, in a lesson and on the cube screens                                       |
-| `src/ui/Screen.styles.js`                | The layout of the screens with a cube                                                               |
-| `src/ui/wide.js`                         | When a screen counts as wide, see [below](#phones-tablets-and-computers)                            |
-| `src/LessonContents.jsx`                 | The lessons and steps beside the cube, on a computer                                                |
-| `src/home/LevelList.jsx`                 | The levels beside their lessons or exercises, on a computer                                         |
-| `src/ui/appearance.js`, `appearance.css` | Light and dark colours, and the size of the text                                                    |
-| `src/navigation.js`                      | The open tab and screen, kept in the browser history                                                |
-| `public/cube-bevelled.glb`               | The shape of one piece, made in Blender (`cube-bevelled.blend`)                                     |
+| Path                       | Contents                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/three-app.js`         | The 3D cube: drawing, animation and turning                                                         |
+| `src/logic/`               | The cube as data: pieces, moves, notation, solver and player                                        |
+| `src/storage/`             | What stays in the browser, see [below](#saved-progress)                                             |
+| `src/puzzles/`             | What the app knows about each puzzle, see [below](#adding-a-puzzle)                                 |
+| `src/puzzles/pyramid/`     | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons                           |
+| `src/puzzles/skewb/`       | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons                               |
+| `src/puzzles/square1/`     | The [Square-1](lessons.md#how-the-square-1-works), in the same way                                  |
+| `src/solvers/`             | The ways to solve the cubes, with their reasons and algorithms                                      |
+| `src/lessons/`             | What the [lessons](lessons.md) teach, and the progress of the learner                               |
+| `src/localization/`        | All words, in a folder for each language                                                            |
+| `src/ui/`                  | Shared parts of the screens: bars, pickers, texts, colours, the layout and the signs of the colours |
+| `src/cube/`                | What the screens with a cube share: turning, the player, arrows, light, keys and sound              |
+| `src/features/home/`       | The four tabs of the main menu                                                                      |
+| `src/features/lessons/`    | The screen of a lesson                                                                              |
+| `src/features/solve/`      | The screen of the Solve tab, with a cube to scramble and solve                                      |
+| `src/features/trainer/`    | The [algorithm trainer](trainer.md)                                                                 |
+| `src/features/timer/`      | The [solve timer](timer.md) for a real cube                                                         |
+| `src/features/own/`        | [My own cube](own-cube.md): its colours, and if they can be right                                   |
+| `src/features/blind/`      | The letters for solving blindfolded, and the tasks with them                                        |
+| `src/features/coach/`      | [Coach mode](coach.md), which shows a lesson to a class                                             |
+| `src/features/sheet/`      | The [cheat sheets](lessons.md#cheat-sheets), with their pictures                                    |
+| `src/features/backup/`     | The progress in a file, or in [Google Drive](drive.md)                                              |
+| `src/features/feedback/`   | The ["Something unclear?"](feedback.md) button                                                      |
+| `src/offline/`             | Keeps the app on the device, see [below](#without-internet)                                         |
+| `src/navigation.js`        | The open tab and screen, kept in the browser history                                                |
+| `public/cube-bevelled.glb` | The shape of one piece, made in Blender (`cube-bevelled.blend`)                                     |
 
 Colours that do not come from MUI are variables in `src/ui/appearance.css`, once for dark and once for light. Use those instead of fixed colours, and look at a new screen in both, and with very large text on a small phone.
 
@@ -58,7 +57,7 @@ The code of the original project is mostly in `src/three-app.js` and `src/logic/
 - Lessons, solvers and times know nothing about the screens. In the folders of `src/`, only components (`.jsx`), styles (`.styles.js`), hooks (`use….js`) and two files about the layout may lead to React or MUI. So the rest can be tested without a screen.
 - Only a few files draw in 3D. They have a list in that test, and nothing that solves or teaches may lead to them.
 - The first page does not load anything in 3D, so that it opens quickly. The screens in `src/screens.js` load it later.
-- Only `src/lessons/savedState.js` and the backup use the storage of the browser.
+- Only `src/storage/savedState.js` and the backup use the storage of the browser.
 - No files import each other in a circle.
 
 If a rule is in the way, first look for another place for the new code. Only change the rule if it is really wrong.
@@ -117,13 +116,13 @@ After the first visit, the app also opens without internet. `npm run build` writ
 
 ## Saved progress
 
-Everything that a learner has done is only in their browser, in `localStorage`. `src/lessons/savedState.js` is the only file that reads and writes it, apart from the backup in `src/home/backup.js`, and it checks each value, as it can be anything.
+Everything that a learner has done is only in their browser, in `localStorage`. `src/storage/savedState.js` is the only file that reads and writes it, apart from the backup in `src/features/backup/backup.js`, and it checks each value, as it can be anything.
 
-A browser may delete that when the device runs out of room. `src/home/protect.js` asks it not to, as soon as there is some progress. Most browsers decide without a word. Firefox shows a question, so there it only comes after a tap on "Save my progress".
+A browser may delete that when the device runs out of room. `src/features/backup/protect.js` asks it not to, as soon as there is some progress. Most browsers decide without a word. Firefox shows a question, so there it only comes after a tap on "Save my progress".
 
 ## Installing
 
-`public/manifest.webmanifest` lets browsers install the site, with its own icon and window. It is still the same website. `src/home/install.js` knows if the browser can do it: Chrome and Edge can show their question after a tap on our button, and on an iPhone or iPad the card explains how to do it by hand. `scripts/generate-favicons.py` makes the icons.
+`public/manifest.webmanifest` lets browsers install the site, with its own icon and window. It is still the same website. `src/features/home/install.js` knows if the browser can do it: Chrome and Edge can show their question after a tap on our button, and on an iPhone or iPad the card explains how to do it by hand. `scripts/generate-favicons.py` makes the icons.
 
 An installed app on an iPhone or iPad does not share its data with Safari, so the card also says how to take the progress along.
 

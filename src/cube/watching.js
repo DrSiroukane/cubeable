@@ -1,5 +1,5 @@
 // How the user likes to watch the moves that the app makes.
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 export const SPEEDS = [
   { id: "slow", value: 1200 },

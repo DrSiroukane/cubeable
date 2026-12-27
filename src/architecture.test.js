@@ -145,8 +145,8 @@ describe("the parts of the code", () => {
       /\b(localStorage|sessionStorage|indexedDB)\b/.test(TEXTS.get(path))
     );
     expect(files.sort()).toEqual([
-      "src/home/backup.js",
-      "src/lessons/savedState.js",
+      "src/features/backup/backup.js",
+      "src/storage/savedState.js",
     ]);
   });
 

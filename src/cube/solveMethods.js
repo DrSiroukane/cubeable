@@ -1,6 +1,6 @@
 // The ways to solve a cube of each size, and which one the user chose. Somebody who
 // solves a 4x4 the faster way may still want the beginner method for a 3x3.
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 import { forEachOther } from "../puzzles/puzzles.js";
 
 export const METHODS = {

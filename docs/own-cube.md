@@ -52,7 +52,7 @@ If the picture is still the same as for the side before, or if its centre has an
 
 A phone that is held close to the cube puts it in its own shadow, and cannot see it sharply. So the camera on the back of a phone starts with a zoom of 2x, and the phone can be twice as far away. The buttons at the top change that. The zoom only takes a smaller part of the picture, so it works with every camera, and the app asks for a large picture.
 
-One hand holds the cube, and the other one the phone. So the button to take a picture is large, and right below the picture on the right, where the thumb is, in every language. The arrows beside it move it to the left for the other hand, and `src/own/hand.js` remembers that. On a phone held sideways it is on the right of the picture.
+One hand holds the cube, and the other one the phone. So the button to take a picture is large, and right below the picture on the right, where the thumb is, in every language. The arrows beside it move it to the left for the other hand, and `src/features/own/hand.js` remembers that. On a phone held sideways it is on the right of the picture.
 
 ### Holding every side the right way up
 
@@ -114,25 +114,25 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 
 | File                                     | What it does                                                     |
 | ---------------------------------------- | ---------------------------------------------------------------- |
-| `src/own/facelets.js`                    | The stickers, the checks, and the 2×2 as a 3×3                   |
-| `src/own/ownCube.js`                     | What the browser remembers, and the moves that scramble the cube |
-| `src/own/OwnCubeScreen.jsx`              | The screen for the colours                                       |
-| `src/own/CameraScan.jsx`                 | The camera, side after side                                      |
-| `src/own/HoldFrame.jsx`                  | The coloured edges that show how to hold a side                  |
-| `src/own/CornerPictures.jsx`             | The cube from two corners, to compare it                         |
-| `src/own/cornerSides.js`                 | Which stickers are where in those pictures                       |
-| `src/own/straighten.js`                  | Turns the sides that were held in another way                    |
-| `src/own/arrange.js`                     | Moves the sides that were shown in another order                 |
-| `src/own/useCamera.js`                   | Turns the camera on and off                                      |
-| `src/own/cameraColours.js`               | Names the colours that the camera sees                           |
+| `src/features/own/facelets.js`           | The stickers, the checks, and the 2×2 as a 3×3                   |
+| `src/features/own/ownCube.js`            | What the browser remembers, and the moves that scramble the cube |
+| `src/features/own/OwnCubeScreen.jsx`     | The screen for the colours                                       |
+| `src/features/own/CameraScan.jsx`        | The camera, side after side                                      |
+| `src/features/own/HoldFrame.jsx`         | The coloured edges that show how to hold a side                  |
+| `src/features/own/CornerPictures.jsx`    | The cube from two corners, to compare it                         |
+| `src/features/own/cornerSides.js`        | Which stickers are where in those pictures                       |
+| `src/features/own/straighten.js`         | Turns the sides that were held in another way                    |
+| `src/features/own/arrange.js`            | Moves the sides that were shown in another order                 |
+| `src/features/own/useCamera.js`          | Turns the camera on and off                                      |
+| `src/features/own/cameraColours.js`      | Names the colours that the camera sees                           |
 | `src/cube/checks.js`                     | Where to stop and compare                                        |
-| `src/own/slips.js`                       | Finds the mistake, and the way back                              |
-| `src/own/useRealCube.js`                 | What is asked, and what the answers do                           |
-| `src/own/RealCubeCheck.jsx`              | The questions                                                    |
-| `src/own/OwnBySides.jsx`                 | The screen for the colours of a pyramid or a Skewb               |
-| `src/own/OwnSkewb.jsx`                   | What it needs to know about a Skewb                              |
+| `src/features/own/slips.js`              | Finds the mistake, and the way back                              |
+| `src/features/own/useRealCube.js`        | What is asked, and what the answers do                           |
+| `src/features/own/RealCubeCheck.jsx`     | The questions                                                    |
+| `src/features/own/OwnBySides.jsx`        | The screen for the colours of a pyramid or a Skewb               |
+| `src/features/own/OwnSkewb.jsx`          | What it needs to know about a Skewb                              |
 | `src/puzzles/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
-| `src/own/OwnSquare1.jsx`                 | The screen for the pieces of a Square-1                          |
+| `src/features/own/OwnSquare1.jsx`        | The screen for the pieces of a Square-1                          |
 | `src/puzzles/square1/square1Entry.js`    | Its pieces one by one, and the moves that scramble it            |
-| `src/own/OwnPyramid.jsx`                 | What it needs to know about a pyramid                            |
+| `src/features/own/OwnPyramid.jsx`        | What it needs to know about a pyramid                            |
 | `src/puzzles/pyramid/pyramidFacelets.js` | Its stickers, the checks, and the moves that scramble it         |

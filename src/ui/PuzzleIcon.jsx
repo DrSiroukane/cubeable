@@ -2,7 +2,7 @@ import { BLIND_PUZZLES, getSizeOfPuzzle } from "../lessons/lessons";
 import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
 import { SKEWB } from "../puzzles/skewb/skewbMoves";
 import { SQUARE1 } from "../puzzles/square1/square1Moves";
-import { StyledPuzzleIcon } from "../home/Home.styles";
+import { StyledPuzzleIcon } from "./Home.styles";
 
 const COLOURS = ["#ffff00", "#ff8c00", "#008000", "#ff0000", "#0060ff"];
 const BLIND_COLOURS = ["#3a3f48"];

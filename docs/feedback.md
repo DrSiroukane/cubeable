@@ -12,4 +12,4 @@ The app fills in one answer: the last step that was open, the language, the size
 2. In its settings, do not collect email addresses, and do not limit it to one response, as both need an account.
 3. Publish it, for anyone with the link.
 4. In the menu of the form, choose "Get pre-filled link", write `PLACE` as the answer to where it was, and copy the link.
-5. Put the link in `src/feedback/form.js`. To try one first, start the app with `VITE_FEEDBACK_FORM`.
+5. Put the link in `src/features/feedback/form.js`. To try one first, start the app with `VITE_FEEDBACK_FORM`.

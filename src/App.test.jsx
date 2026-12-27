@@ -20,13 +20,13 @@ import {
   vi,
 } from "vitest";
 import App from "./App";
-import { installFakeDrive } from "./drive/fakeDrive";
+import { installFakeDrive } from "./features/backup/fakeDrive";
 import { solveLikeBeginner } from "./solvers/beginnerSolver";
 import { BLIND_WAYS, getMovesOfLetters } from "./solvers/blindSolver";
 import { getBigMoves } from "./logic/bigMoves";
 import { invertAlgorithm, makeCube } from "./logic/moves3x3";
 import { findChecks } from "./cube/checks";
-import { getSpots, isCentre, readStickers } from "./own/facelets";
+import { getSpots, isCentre, readStickers } from "./features/own/facelets";
 import {
   PYRAMID_SIDES,
   getPyramidSpots,
@@ -61,7 +61,7 @@ import {
 import { getProgress, markStepDone } from "./lessons/progress";
 import { loadWords } from "./localization/words";
 import { preloadScreens } from "./screens";
-import { acceptChallengeOfLink, makeLink } from "./timer/challenge";
+import { acceptChallengeOfLink, makeLink } from "./features/timer/challenge";
 
 // jsdom has no WebGL, so only the parts of three.js that need it are faked.
 const fake = vi.hoisted(() => ({

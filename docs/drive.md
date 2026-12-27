@@ -30,14 +30,14 @@ A website cannot work while it is closed. Google gives a website without a serve
 
 ## The code
 
-| File                       | What it does                                                    |
-| -------------------------- | --------------------------------------------------------------- |
-| `src/drive/clientId.js`    | The client ID. Without one, nothing about Google Drive is shown |
-| `src/drive/google.js`      | Loads the script of Google and opens its window                 |
-| `src/drive/driveFiles.js`  | The files in the hidden folder of the app                       |
-| `src/drive/driveBackup.js` | When a backup is due, making one and bringing one back          |
-| `src/drive/fakeDrive.js`   | A pretend Google, only for the tests                            |
-| `public/privacy.html`      | What happens with the data, in the three languages              |
+| File                                 | What it does                                                    |
+| ------------------------------------ | --------------------------------------------------------------- |
+| `src/features/backup/clientId.js`    | The client ID. Without one, nothing about Google Drive is shown |
+| `src/features/backup/google.js`      | Loads the script of Google and opens its window                 |
+| `src/features/backup/driveFiles.js`  | The files in the hidden folder of the app                       |
+| `src/features/backup/driveBackup.js` | When a backup is due, making one and bringing one back          |
+| `src/features/backup/fakeDrive.js`   | A pretend Google, only for the tests                            |
+| `public/privacy.html`                | What happens with the data, in the three languages              |
 
 The script of Google is only loaded when the user opens the dialog, or has connected Google Drive before.
 
@@ -50,7 +50,7 @@ With a free project in the [Google Cloud console](https://console.cloud.google.c
 3. Under **Audience → Test users**, choose **Add users** and add the Google accounts to test with.
 4. Under **Data Access → Add or remove scopes**, add only `https://www.googleapis.com/auth/drive.appdata`, and save.
 5. Under **Clients**, choose **Create client** and **Web application**. Under **Authorized JavaScript origins**, add `https://drsiroukane.github.io`, without a path and without a slash at the end.
-6. Put the client ID in `src/drive/clientId.js`. It is not a secret. If Google also shows a **client secret**, this app does not need it: never put it in the code.
+6. Put the client ID in `src/features/backup/clientId.js`. It is not a secret. If Google also shows a **client secret**, this app does not need it: never put it in the code.
 
 While the project is in **Testing**, only the test users can connect, and Google asks them again after seven days. **Publish app** opens it to everyone. The privacy page is at `https://drsiroukane.github.io/rubiks-cube-siroukane/privacy.html`.
 

@@ -3,7 +3,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import CubeSizePicker from "../ui/CubeSizePicker";
-import { SESSIONS } from "../coach/sessions";
+import { SESSIONS } from "../features/coach/sessions";
 import PuzzleIcon from "../ui/PuzzleIcon";
 import { getPuzzleName } from "../ui/puzzleName";
 import { LESSONS, PUZZLES, PUZZLE_LEVELS } from "../lessons/lessons";
@@ -16,24 +16,28 @@ import {
   timer,
   ui,
 } from "../localization/words";
-import OwnCubeScreen from "../own/OwnCubeScreen";
+import OwnCubeScreen from "../features/own/OwnCubeScreen";
 import {
   OWN_SIZES,
   chooseOwnSize,
   findSetup,
   getOwnCube,
   saveCube,
-} from "../own/ownCube";
-import SheetScreen from "../sheet/SheetScreen";
-import { getSheetsOf } from "../sheet/sheets";
+} from "../features/own/ownCube";
+import SheetScreen from "../features/sheet/SheetScreen";
+import { getSheetsOf } from "../features/sheet/sheets";
 import { METHODS } from "../cube/solveMethods";
-import CubeNet from "../timer/CubeNet";
-import { getAdvice } from "../timer/advice";
-import { readTurns } from "../timer/readTurns";
-import { planStart } from "../timer/startHint";
-import { TIMER_SIZES, canMix, makeTimerScramble } from "../timer/timerScramble";
-import CaseIcon from "../trainer/CaseIcon";
-import { TRAINER_SETS, TRAINER_SIZES } from "../trainer/trainerCases";
+import CubeNet from "../features/timer/CubeNet";
+import { getAdvice } from "../features/timer/advice";
+import { readTurns } from "../features/timer/readTurns";
+import { planStart } from "../features/timer/startHint";
+import {
+  TIMER_SIZES,
+  canMix,
+  makeTimerScramble,
+} from "../features/timer/timerScramble";
+import CaseIcon from "../features/trainer/CaseIcon";
+import { TRAINER_SETS, TRAINER_SIZES } from "../features/trainer/trainerCases";
 import {
   ALL_PUZZLES,
   CUBE_SIZES,

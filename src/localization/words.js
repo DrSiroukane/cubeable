@@ -2,7 +2,7 @@
 // Everything outside of the lessons folder must get its words from here.
 import { addFrenchSigns } from "./fr/frenchSigns.js";
 import { MARKS } from "./markWords.js";
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 // To add a language, translate en.js and the files that belong to it, and add it
 // here and to markWords.js. The tests of both check that nothing is missing.

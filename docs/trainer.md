@@ -52,15 +52,15 @@ The pairs of 3-style, for solving blindfolded, have cards of their own: one for 
 
 ## Files
 
-| File                            | Contents                                          |
-| ------------------------------- | ------------------------------------------------- |
-| `src/trainer/trainerCases.js`   | The cases, and how the next one is picked         |
-| `src/trainer/basicCases.js`     | The beginner algorithms, only for the review      |
-| `src/trainer/bigIcon.js`        | The pictures of the cases of the big cubes        |
-| `src/trainer/trainerResults.js` | What the browser remembers                        |
-| `src/trainer/useTrainerView.js` | Which case is on the screen now                   |
-| `src/trainer/TrainerPanel.jsx`  | The exercise next to the cube                     |
-| `src/trainer/reviews.js`        | When each case comes back                         |
-| `src/trainer/ReviewCard.jsx`    | The card on the Learn tab                         |
-| `src/trainer/TrainerCard.jsx`   | The card on the Practise tab, to choose the cases |
-| `src/trainer/PairCard.jsx`      | The cards for the pairs of letters                |
+| File                                     | Contents                                          |
+| ---------------------------------------- | ------------------------------------------------- |
+| `src/features/trainer/trainerCases.js`   | The cases, and how the next one is picked         |
+| `src/features/trainer/basicCases.js`     | The beginner algorithms, only for the review      |
+| `src/features/trainer/bigIcon.js`        | The pictures of the cases of the big cubes        |
+| `src/features/trainer/trainerResults.js` | What the browser remembers                        |
+| `src/features/trainer/useTrainerView.js` | Which case is on the screen now                   |
+| `src/features/trainer/TrainerPanel.jsx`  | The exercise next to the cube                     |
+| `src/features/trainer/reviews.js`        | When each case comes back                         |
+| `src/features/trainer/ReviewCard.jsx`    | The card on the Learn tab                         |
+| `src/features/trainer/TrainerCard.jsx`   | The card on the Practise tab, to choose the cases |
+| `src/features/trainer/PairCard.jsx`      | The cards for the pairs of letters                |

@@ -1,7 +1,7 @@
 // What turning does: one choice for everything that locks layers. Beginners
 // often swipe over the middle by accident, so "faces" locks it. "wide" locks
 // two layers together, so that R does Rw. That is what big cubes need most.
-import { createSavedState } from "../lessons/savedState.js";
+import { createSavedState } from "../storage/savedState.js";
 
 export const TURN_MODES = ["faces", "layers", "wide"];
 

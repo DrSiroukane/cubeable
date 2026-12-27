@@ -8,11 +8,11 @@ import "./ui/appearance.css";
 import App from "./App";
 import AppearanceProvider from "./ui/AppearanceProvider";
 import LanguageProvider from "./localization/LanguageProvider";
-import { listenForInstall } from "./home/install";
-import { protectFirstProgress } from "./home/protect";
+import { listenForInstall } from "./features/home/install";
+import { protectFirstProgress } from "./features/backup/protect";
 import { keepForOffline } from "./offline/offline";
 import { preloadScreens } from "./screens";
-import { acceptChallengeOfLink } from "./timer/challenge";
+import { acceptChallengeOfLink } from "./features/timer/challenge";
 
 listenForInstall();
 acceptChallengeOfLink();
