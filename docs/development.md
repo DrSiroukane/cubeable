@@ -47,6 +47,18 @@ Some people see red, orange and green alike. They can turn on a sign for each co
 
 The code of the original project is mostly in `src/three-app.js` and `src/logic/`. Changes there are kept small.
 
+## Rules for the code
+
+`src/architecture.test.js` checks these, and says which file breaks one and how it gets there:
+
+- Lessons, solvers and times know nothing about the screens. In the folders of `src/`, only components (`.jsx`), styles (`.styles.js`) and hooks (`use….js`) may lead to React or MUI. So the rest can be tested without a screen.
+- Only a few files draw in 3D. They have a list in that test, and nothing that solves or teaches may lead to them.
+- The first page does not load anything in 3D, so that it opens quickly. The screens in `src/screens.js` load it later.
+- Only `src/lessons/savedState.js` and the backup use the storage of the browser.
+- No files import each other in a circle.
+
+If a rule is in the way, first look for another place for the new code. Only change the rule if it is really wrong.
+
 ## Phones, tablets and computers
 
 The styles are made for a phone first. `src/wide.js` has the sizes from which on something else comes on top, so that a change for a computer cannot reach a phone:
