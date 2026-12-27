@@ -504,7 +504,7 @@ const SheetScreen = ({ puzzle, onBack }) => {
     <StyledSheetScreen>
       <Global styles={PAGE} />
       <TopBar title={sheet.open} onBack={onBack} />
-      <StyledPrintRow>
+      <StyledPrintRow aria-label={sheet.open}>
         {sheets.length > 1 && (
           <SheetPicker sheets={sheets} shown={shown} onChoose={setSheetId} />
         )}

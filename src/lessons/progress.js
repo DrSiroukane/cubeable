@@ -4,13 +4,18 @@ import { createSavedState } from "./savedState.js";
 // aloneSteps: whole cubes that were solved without any help.
 const EMPTY = { lastStep: null, doneSteps: [], aloneSteps: [] };
 
+// Something else, such as after an extension of the browser has changed it, would stop
+// the page from showing.
+const keepKeys = (list) =>
+  Array.isArray(list) ? list.filter((key) => typeof key === "string") : [];
+
 const { get, save, subscribe, clean } = createSavedState(
   "rubiks-cube-lessons",
   EMPTY,
   ({ lastStep, doneSteps, aloneSteps }) => ({
     lastStep: typeof lastStep === "string" ? lastStep : null,
-    doneSteps: Array.isArray(doneSteps) ? doneSteps : [],
-    aloneSteps: Array.isArray(aloneSteps) ? aloneSteps : [],
+    doneSteps: keepKeys(doneSteps),
+    aloneSteps: keepKeys(aloneSteps),
   })
 );
 
@@ -37,12 +42,7 @@ export const markSolvedAlone = (key) => addTo("aloneSteps", key);
 export const addSavedProgress = (value) => {
   const saved = clean(value);
   const current = getProgress();
-  const join = (list) => [
-    ...new Set([
-      ...current[list],
-      ...saved[list].filter((key) => typeof key === "string"),
-    ]),
-  ];
+  const join = (list) => [...new Set([...current[list], ...saved[list]])];
   // Somebody who has already done more here goes on here.
   const goesOnHere = current.doneSteps.length > saved.doneSteps.length;
   const [first, second] = goesOnHere ? [current, saved] : [saved, current];

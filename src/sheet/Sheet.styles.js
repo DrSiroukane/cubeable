@@ -30,7 +30,7 @@ export const StyledSheetScreen = styled.div`
   }
 `;
 
-export const StyledPrintRow = styled.div`
+export const StyledPrintRow = styled.nav`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -50,8 +50,8 @@ export const StyledPage = styled(StyledLessonText)`
   --soft: rgba(20, 40, 70, 0.1);
   --accent: #1257a8;
   --part-plain: rgba(20, 40, 70, 0.65);
-  --part-right-hand: #8e24aa;
-  --part-left-hand: #00796b;
+  --part-right-hand: #7b1fa2;
+  --part-left-hand: #006b5f;
   --part-hammer: #c2185b;
   --part-lift: #1565c0;
 

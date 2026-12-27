@@ -310,6 +310,8 @@ export const ui = {
   enterFullscreen: "Enter fullscreen",
   exitFullscreen: "Exit fullscreen",
   cubeFailed: "Sorry, the cube could not be displayed.",
+  cubeFailedHelp:
+    "Close the browser and open it again, or try another browser. Your progress is still there.",
   backToMainMenu: "Back To Main Menu",
   whichCube: "Which cube",
   cubeSize: (size) => `${size}x${size}`,

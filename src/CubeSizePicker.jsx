@@ -14,7 +14,11 @@ const CubeSizePicker = ({ sizes, value, onChange }) => (
     color="primary"
     value={value}
     aria-label={ui.whichCube}
-    sx={{ mb: 1.5 }}
+    sx={{
+      mb: 1.5,
+      // The usual grey is hard to read on the light screen.
+      "& .MuiToggleButton-root:not(.Mui-selected)": { color: "text.secondary" },
+    }}
     onChange={(_event, size) => size && onChange(size)}
   >
     {sizes.map((size) => (

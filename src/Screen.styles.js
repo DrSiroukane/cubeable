@@ -10,7 +10,7 @@ const SHORT = "@media (max-height: 600px) and (orientation: portrait)";
 export const SMALL = "@media (max-height: 700px) and (orientation: portrait)";
 
 // A cube, with a bar on top and maybe a panel with everything about the cube.
-export const StyledScreen = styled.div`
+export const StyledScreen = styled.main`
   position: fixed;
   inset: 0;
   box-sizing: border-box;
@@ -82,6 +82,13 @@ export const StyledScreen = styled.div`
       grid-template-rows:
         auto clamp(144px, max(var(--cube-height), 100dvh - 27rem), 30rem)
         minmax(0, 1fr);
+    }
+  }
+
+  /* Three rows of keys would leave no room for the words. */
+  ${SMALL} and (max-width: 500px) {
+    &[data-layout="lessons"]:has([data-many="true"]) {
+      grid-template-rows: auto 144px minmax(0, 1fr);
     }
   }
 

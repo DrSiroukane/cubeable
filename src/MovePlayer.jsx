@@ -113,6 +113,7 @@ const MovePlayer = ({
       <StyledWords>
         <Typography
           variant="subtitle1"
+          component="p"
           aria-live="polite"
           sx={{ textAlign: "center" }}
         >

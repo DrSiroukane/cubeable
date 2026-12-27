@@ -432,11 +432,14 @@ export const StyledSteps = styled(StyledStageButtons)`
 
     div {
       flex: 1;
+      gap: 0;
     }
 
+    /* Nothing between them that can be touched without any effect. */
     button {
       flex: 1;
       min-width: 0;
+      padding-inline: 0.125rem;
       min-height: 2rem;
       font-size: 0;
 

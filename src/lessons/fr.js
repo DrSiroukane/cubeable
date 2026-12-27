@@ -308,7 +308,9 @@ export const ui = {
     `${layer}, sens contraire des aiguilles d'une montre`,
   enterFullscreen: "Plein écran",
   exitFullscreen: "Quitter le plein écran",
-  cubeFailed: "Désolé, le cube n'a pas pu être affiché.",
+  cubeFailed: "Désolé, le cube n’a pas pu être affiché.",
+  cubeFailedHelp:
+    "Ferme le navigateur et ouvre-le à nouveau, ou essaie un autre navigateur. Ta progression est toujours là.",
   backToMainMenu: "Retour au menu principal",
   whichCube: "Quel cube",
   cubeSize: (size) => `${size}x${size}`,

@@ -15,14 +15,15 @@ export const StyledOwnCube = styled.div`
   display: grid;
   gap: 0.75rem;
   align-content: safe space-between;
+  /* The camera is beside the net, as the puzzles need the whole row above it. */
   grid-template:
-    "size camera" auto
-    "net net" auto
-    "words words" auto
-    "side side" auto
-    "colours colours" auto
-    "buttons buttons" auto
-    / minmax(0, 1fr) auto;
+    "size size size" auto
+    ". net camera" auto
+    "words words words" auto
+    "side side side" auto
+    "colours colours colours" auto
+    "buttons buttons buttons" auto
+    / minmax(0, 1fr) auto minmax(0, 1fr);
 
   @media (max-height: 700px) {
     gap: 0.375rem;
@@ -69,10 +70,11 @@ export const StyledSize = styled.div`
   }
 `;
 
-// Beside the choice of the cube, if the device has a camera.
+// If the device has a camera.
 export const StyledCameraButton = styled.div`
   grid-area: camera;
-  margin-inline-start: 0.75rem;
+  align-self: center;
+  justify-self: end;
 
   button {
     min-height: 2.75rem;

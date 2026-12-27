@@ -31,6 +31,7 @@ const MoveStep = () => {
   return (
     <Typography
       variant="subtitle1"
+      component="p"
       aria-live="polite"
       sx={{
         position: "fixed",

@@ -137,8 +137,13 @@ const CubeView = ({
 
   if (hasFailed) {
     return (
-      <Stack spacing={2} sx={{ alignItems: "center", pt: 4 }}>
-        <Typography>{ui.cubeFailed}</Typography>
+      <Stack
+        component="main"
+        spacing={2}
+        sx={{ alignItems: "center", textAlign: "center", pt: 4, px: 2 }}
+      >
+        <Typography component="h1">{ui.cubeFailed}</Typography>
+        <Typography>{ui.cubeFailedHelp}</Typography>
         <Button onClick={backToMainMenu}>{ui.backToMainMenu}</Button>
       </Stack>
     );

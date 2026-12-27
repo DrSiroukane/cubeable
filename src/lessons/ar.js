@@ -306,6 +306,8 @@ export const ui = {
   enterFullscreen: "ملء الشاشة",
   exitFullscreen: "الخروج من ملء الشاشة",
   cubeFailed: "عذرًا، تعذّر عرض المكعب.",
+  cubeFailedHelp:
+    "أغلق المتصفح وافتحه من جديد، أو جرّب متصفحًا آخر. تقدّمك ما زال محفوظًا.",
   backToMainMenu: "العودة إلى القائمة الرئيسية",
   whichCube: "أي مكعب",
   cubeSize: (size) => `${size}x${size}`,

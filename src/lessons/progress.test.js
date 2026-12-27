@@ -20,6 +20,16 @@ describe("progress", () => {
     });
   });
 
+  it("leaves out what is no step", () => {
+    const saved = { lastStep: 7, doneSteps: [null, 3, "cross/goal"] };
+    window.localStorage.setItem("rubiks-cube-lessons", JSON.stringify(saved));
+    expect(getProgress()).toEqual({
+      lastStep: null,
+      doneSteps: ["cross/goal"],
+      aloneSteps: [],
+    });
+  });
+
   it("is kept in the browser", () => {
     saveLastStep("cross/daisy");
     markStepDone("cross/goal");
