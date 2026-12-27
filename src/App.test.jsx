@@ -306,6 +306,19 @@ const openScreen = async (label, search) => {
   await wait(100);
 };
 
+// Scrambles a 3x3 until its solution begins with the white cross. Very rarely a scramble
+// leaves the cross solved, and then the solution begins with stage 2.
+const scrambleUntilCross = async () => {
+  const findTitle = async () => {
+    fireEvent.click(screen.getByText("Scramble"));
+    await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
+    return screen.getByRole("heading", { name: /^\d\. / }).textContent;
+  };
+  let title = await findTitle();
+  if (title.startsWith("2. ")) title = await findTitle();
+  expect(title).toBe("1. White cross");
+};
+
 const openLessons = async (search) => {
   openApp(search);
   fireEvent.click(screen.getByText(/^(Start|Continue)$/));
@@ -859,8 +872,7 @@ describe("move player", () => {
 
   it("explains a beginner solution and can jump to a stage", async () => {
     await openScreen("3x3 cube", "?scrambleMoves=30");
-    fireEvent.click(screen.getByText("Scramble"));
-    await screen.findByText("1. White cross", {}, { timeout: 15_000 });
+    await scrambleUntilCross();
     // Only the current part is shown.
     expect(getMoves().length).toBeLessThan(25);
 
@@ -876,8 +888,7 @@ describe("move player", () => {
   it("lights up the pieces of each part of a solution", async () => {
     await openScreen("3x3 cube", "?scrambleMoves=30&animationSpeed=300");
     expect(getLitPieces()).toEqual([]);
-    fireEvent.click(screen.getByText("Scramble"));
-    await screen.findByText("1. White cross", {}, { timeout: 15_000 });
+    await scrambleUntilCross();
     await waitFor(() => expect(getLitPieces().length).toBeGreaterThan(0));
 
     // Also in the middle of a move, when some pieces are in another group.
@@ -909,8 +920,7 @@ describe("move player", () => {
     await wait(400);
     fireEvent.click(screen.getByLabelText("Turn M'"));
     await wait(400);
-    fireEvent.click(screen.getByText("Scramble"));
-    await screen.findByText("1. White cross", {}, { timeout: 15_000 });
+    await scrambleUntilCross();
     const label = "Go to stage 2. Corner and edge pairs";
     fireEvent.click(screen.getByLabelText(label));
     expect(screen.getByText("2. Corner and edge pairs")).toBeInTheDocument();
@@ -4608,8 +4618,7 @@ describe("main menu", () => {
   it("can show the pieces without the arrows", async () => {
     await openScreen("3x3 cube", "?scrambleMoves=30&animationSpeed=300");
     await chooseLight("Only the pieces");
-    fireEvent.click(screen.getByText("Scramble"));
-    await screen.findByText("1. White cross", {}, { timeout: 15_000 });
+    await scrambleUntilCross();
     // They light up a moment after the words are there.
     await waitFor(() => expect(getLitPieces().length).toBeGreaterThan(0));
     expect(findArrows()).toEqual([]);
