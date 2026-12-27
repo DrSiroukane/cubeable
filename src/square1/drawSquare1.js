@@ -138,6 +138,39 @@ export const drawCut = (layer) =>
 export const getPlaceOfUnit = (unit, layer, length) =>
   toPoint(unit, layer, length);
 
+// An arrow around a layer, a quarter turn clockwise. It stands on the side, where the cut is
+// far away. Gives the points of its line, and the two of its head.
+const TURN_LENGTH = 1.62;
+const HEAD = 0.26;
+
+export const drawTurn = (layer) => {
+  // The units go the other way round when they are seen from above.
+  const units = [0, 1, 2, 3].map((unit) =>
+    layer === "U" ? 4 - unit : 1 + unit
+  );
+  const line = units.map((unit) => toPoint(unit, layer, TURN_LENGTH));
+  const end = line.at(-1);
+  const before = toPoint(
+    units.at(-1) + (layer === "U" ? HEAD : -HEAD) * 2,
+    layer,
+    TURN_LENGTH
+  );
+  const back = end.map((value, axis) => before[axis] - value);
+  const aside = [-back[1], back[0]];
+  const head = [1, -1].map((side) =>
+    end.map(
+      (value, axis) => value + 0.8 * back[axis] + side * 0.6 * aside[axis]
+    )
+  );
+  const [from, to] = [line[0], end].map((point) =>
+    point.map((value) => value.toFixed(3)).join()
+  );
+  const [one, other] = head.map((point) =>
+    point.map((value) => value.toFixed(3)).join()
+  );
+  return `M${from} A${TURN_LENGTH},${TURN_LENGTH} 0 0 1 ${to} M${one} L${to} L${other}`;
+};
+
 // The middle layer from the front: the left half never moves, and the right one is narrow and
 // has the colour of the back while it is turned over. From 0 to 1.
 const CUT_IN_FRONT = (1 - Math.tan(Math.PI / UNITS)) / 2;

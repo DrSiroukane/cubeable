@@ -4,6 +4,7 @@
 import { STEPS } from "../lessons/lessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 
 // show: the steps, as lesson/step. goal: the step whose cube stays on the screen while
 // everybody tries. The minutes come from experience with lessons in general. They are
@@ -290,6 +291,98 @@ export const SESSIONS = [
     id: "skewbWhole",
     puzzle: SKEWB,
     rounds: [makeRound(["skewbSolve/full"], "skewbMeet/hold", 10, 25)],
+  },
+  {
+    id: "square1Meet",
+    puzzle: SQUARE1,
+    rounds: [
+      makeRound(
+        inLesson(
+          "sq1Meet",
+          ...["shape", "corners", "edges", "middle", "hold", "picture", "quiz"]
+        ),
+        "sq1Meet/hold",
+        10,
+        5
+      ),
+      makeRound(
+        inLesson(
+          "sq1Moves",
+          ...["slash", "top", "bottom", "sizes", "both", "blocked"]
+        ),
+        "sq1Meet/picture",
+        10,
+        15
+      ),
+    ],
+  },
+  {
+    id: "square1Shape",
+    puzzle: SQUARE1,
+    rounds: [
+      makeRound(
+        inLesson("sq1Star", "goal", "three", "below", "last", "longer"),
+        "sq1Star/goal",
+        10,
+        15
+      ),
+      makeRound(
+        inLesson(
+          "sq1Shape",
+          ...["goal", "count", "two", "four", "none", "one", "three"]
+        ),
+        "sq1Shape/goal",
+        10,
+        20
+      ),
+    ],
+  },
+  {
+    id: "square1White",
+    puzzle: SQUARE1,
+    rounds: [
+      makeRound(
+        inLesson(
+          "sq1Corners",
+          ...["goal", "small", "two", "one", "across", "four"]
+        ),
+        "sq1Corners/goal",
+        10,
+        15
+      ),
+      makeRound(
+        inLesson("sq1Edges", "goal", "two", "one"),
+        "sq1Edges/goal",
+        5,
+        15
+      ),
+    ],
+  },
+  {
+    id: "square1Last",
+    puzzle: SQUARE1,
+    rounds: [
+      makeRound(
+        inLesson("sq1Places", "goal", "look", "top", "bottom", "none"),
+        "sq1Places/goal",
+        10,
+        10
+      ),
+      makeRound(
+        [
+          ...inLesson("sq1Sides", "goal", "look", "swap", "again", "last"),
+          ...["sq1Sides/match", "sq1Middle/goal", "sq1Middle/fix"],
+        ],
+        "sq1Meet/picture",
+        15,
+        20
+      ),
+    ],
+  },
+  {
+    id: "square1Whole",
+    puzzle: SQUARE1,
+    rounds: [makeRound(["sq1Solve/full"], "sq1Meet/picture", 10, 35)],
   },
 ];
 

@@ -5449,9 +5449,34 @@ describe("cheat sheet", () => {
     expect(document.title).toBe("Skewb: Your first solve");
   });
 
+  it("has the whole method for a Square-1 on two pages", () => {
+    openApp();
+    openSheets(4);
+    expect(getHeadings()).toEqual([
+      "1. The star",
+      "2. The shape of a cube",
+      "3. White corners down",
+      "4. White edges down",
+      "5. Corners to their final places",
+      "6. Edges to their final places",
+      "7. The middle layer",
+    ]);
+    expect(
+      screen.getAllByRole("img", {
+        name: "The layers of the Square-1 before the moves",
+      })
+    ).toHaveLength(18);
+    expect(screen.getAllByRole("img", { name: /^Done/ })).toHaveLength(7);
+    expect(screen.getByText("2 / 2")).toBeInTheDocument();
+    expect(screen.getByText("(/ (6,0))×3")).toBeInTheDocument();
+    // The moves have brackets of their own.
+    expect(document.querySelector("main")).not.toHaveTextContent("((");
+    expect(document.title).toBe("Square-1: Your first solve");
+  });
+
   it.each([
-    [4, 6, "u"],
-    [5, 5, "d"],
+    [5, 6, "u"],
+    [6, 5, "d"],
   ])(
     "has the stages of a big cube, and its letters",
     (puzzle, count, letter) => {
@@ -5476,9 +5501,10 @@ describe("cheat sheet", () => {
 describe("cheat sheets for solving blindfolded", () => {
   it("have the letters, the plan, and the turns for every letter", () => {
     openApp();
-    // After those of the 3x3, 2x2, pyramid, Skewb, 4x4 and 5x5, and of the 2x2 blindfolded.
+    // After those of the 3x3, 2x2, pyramid, Skewb, Square-1, 4x4 and 5x5, and of the 2x2
+    // blindfolded.
     fireEvent.click(
-      screen.getAllByRole("button", { name: "Cheat sheets to print" })[7]
+      screen.getAllByRole("button", { name: "Cheat sheets to print" })[8]
     );
     const picker = screen.getByLabelText("Which sheet");
     expect([...picker.options].map(({ text }) => text)).toEqual([
@@ -5719,6 +5745,27 @@ describe("coach mode", () => {
     }
     await seeTitle("Your turn!");
     expect(getWords()).toMatch(/^Finish the white side/);
+    expect(screen.getByRole("timer")).toHaveTextContent("15:00");
+  });
+
+  it("shows a session about the Square-1", async () => {
+    saveCoach();
+    openApp("?animationSpeed=20");
+    fireEvent.click(screen.getByText("2. From any shape to a cube"));
+    expect(await screen.findAllByText("Look at each Square-1")).toHaveLength(2);
+    expect(screen.getByText(/^Next session/)).toHaveTextContent(
+      "White below, yellow on top"
+    );
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Show it to the class" })[0]
+    );
+    await waitForSlide();
+    expect(screen.getByText("Part 1 of 2")).toBeInTheDocument();
+    for (let index = 0; index < 5; index++) {
+      press("ArrowDown");
+    }
+    await seeTitle("Your turn!");
+    expect(getWords()).toMatch(/^Scramble the shape of your Square-1/);
     expect(screen.getByRole("timer")).toHaveTextContent("15:00");
   });
 

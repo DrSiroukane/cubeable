@@ -1,7 +1,8 @@
+import { Line } from "../Arrow";
 import { FIGURE_COLOURS, FIGURE_HIDDEN } from "../figureColours";
 import { Sign } from "../signs/Sign";
 import { getColourOfSide } from "./square1Colours";
-import { drawCut, drawLayer, drawMiddle } from "./drawSquare1";
+import { drawCut, drawLayer, drawMiddle, drawTurn } from "./drawSquare1";
 import { makeCube, readState } from "./square1Moves";
 
 const DARK = "#1b1f26";
@@ -13,7 +14,7 @@ const SIZE = 1.95;
 const getPaint = (letter) =>
   FIGURE_COLOURS[getColourOfSide(letter)] ?? FIGURE_HIDDEN;
 
-const Layer = ({ pieces, layer, shown, lit, hasCut }) => {
+const Layer = ({ pieces, layer, shown, lit, hasCut, hasTurn }) => {
   const drawings = drawLayer(pieces, layer, shown);
   const [from, to] = drawCut(layer);
   return (
@@ -70,6 +71,12 @@ const Layer = ({ pieces, layer, shown, lit, hasCut }) => {
           strokeDasharray="0.17 0.12"
         />
       )}
+      {hasTurn && (
+        <g data-turn={layer}>
+          <Line path={drawTurn(layer)} width={0.2} />
+          <Line path={drawTurn(layer)} stroke="#ffffff" width={0.09} />
+        </g>
+      )}
     </>
   );
 };
@@ -100,7 +107,7 @@ const PLACES = {
 
 // One layer of a Square-1, or both of them. layers: "U", "D" or "UD". It is one from the 3D
 // view, or else as it is after the moves of setup. shown: the stickers with their colours.
-// lit: the ids of pieces with a rim. isWide: beside each other and not one above the other.
+// lit: the ids of pieces with a rim. hasTurn: with an arrow for a quarter turn. isWide: beside each other and not one above the other.
 // hasMiddle: with the middle layer before each front.
 const Square1Picture = ({
   setup,
@@ -110,6 +117,7 @@ const Square1Picture = ({
   lit,
   label,
   hasCut = true,
+  hasTurn = false,
   isWide = false,
   hasMiddle = false,
 }) => {
@@ -145,6 +153,7 @@ const Square1Picture = ({
               shown={shown}
               lit={lit}
               hasCut={hasCut}
+              hasTurn={hasTurn}
             />
             {hasMiddle && isWide && layer === "D" && (
               <Middle isFlipped={isFlipped} y={middleY} />

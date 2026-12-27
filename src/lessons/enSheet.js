@@ -14,6 +14,8 @@ export const sheet = {
     pyraWhole: "The whole method",
     skewbWhite: "The white side",
     skewbYellow: "The yellow corners and the centres",
+    square1Shape: "From any shape to a cube",
+    square1Colours: "The colours",
     bigParts: "Make it as simple as a 3x3",
     bigEnd: "Solve it like a 3x3",
     hugeParts: "The centres",
@@ -58,6 +60,21 @@ export const sheet = {
         "`R` half of the Skewb, clockwise when you look at the corner of the letter",
       back: "`R'` the other way",
       wheel: "`z2` the whole Skewb, half a turn like a wheel",
+    },
+  },
+  // The same for a Square-1. Its moves have numbers.
+  square1: {
+    picture: "The layers of the Square-1 before the moves",
+    signs: [
+      "An edge is 1 wide, a corner 2",
+      "3 is a quarter turn, 6 half a turn",
+      "With a minus: the other way",
+      "Dashed line: here `/` cuts",
+    ],
+    moves: {
+      top: "`(3,0)` the upper layer, clockwise seen from above",
+      bottom: "`(0,3)` the lower layer, clockwise seen from below",
+      slash: "`/` the right half over: what is above and below changes places",
     },
   },
   otherLetters: {
@@ -200,6 +217,14 @@ export const sheet = {
     skewbYellow: [
       "The white side stays done from now on. All three stages go the same way: four moves, half a turn like a wheel (`z2`), and the four moves backwards. Do them without a break.",
       "The arrow shows where the centre goes. Grey stickers do not matter yet.",
+    ],
+    square1Shape: [
+      "Hold the Square-1 with yellow on top, and the small part of the middle layer in front on the left. On most of them it is red. Always hold it like that.",
+      "Every picture shows both layers before the moves. On the left is the upper one from above, with the front below. On the right is the lower one as you see it when you tip the puzzle back, with the front above. Grey pieces do not matter yet.",
+      "`/` only works when no corner lies across the cut. If it does not move, turn a layer a little further, without force.",
+    ],
+    square1Colours: [
+      "From now on it always becomes a cube again. The pieces with a rim are those that change places. Grey stickers do not matter yet.",
     ],
     bigParts: [
       "First make the 4x4 as simple as a 3x3: complete the centres, and then join the two halves of every edge. You should know how to solve a 3x3.",
@@ -487,6 +512,86 @@ export const sheet = {
         "Hold white and yellow on the left and on the right. The moves are the same as before.",
         "Is one of the 4 other centres right? Roll the Skewb until it is at the back.",
         "The centre on top must have the colour of the corners in front. If not, turn the Skewb upside down first: `z2`.",
+      ],
+    },
+    sq1Star: {
+      cases: {
+        below:
+          "3 below: hold them on the right, bring them up and then to the left",
+        longer:
+          "3 on top on the left, but not 3 below yet: the row gets longer",
+        last: "3 on top on the left, 3 below on the right: a star",
+      },
+      points: [
+        "Only the shape counts now. Look for 3 corners next to each other. There are none? Turn the layers a little, do `/`, and look again.",
+        "They are on top? Turn them to the left of the cut, where `/` cannot reach them. From then on, the upper layer does not turn any more.",
+        "Now turn only the lower layer and do `/`, until 3 corners are next to each other below too. Hold a corner there on the left of the cut, where another one comes down beside it.",
+      ],
+    },
+    sq1Shape: {
+      cases: {
+        none: "0: both at the back, on the two sides of the cut",
+        one: "1: one in front beside the cut, both on the right",
+        two: "2: both at the back, the cut in the middle",
+        three:
+          "3: one in front beside the cut, the other at the back on the left",
+        four: "4: one on the left, one on the right",
+      },
+      points: [
+        "Look at the lower layer. Count the edges between its two corners, on the shorter way round: 0, 1, 2, 3 or 4.",
+        "Turn the lower layer until it looks like the picture with this number. On top only the cut has to be free.",
+        "Then do its moves. The colours do not matter.",
+      ],
+    },
+    sq1Corners: {
+      cases: {
+        two: "Two and two next to each other:",
+        one: "Only one white one is on top:",
+        four: "All four are on top:",
+      },
+      points: [
+        "First the small turn `(1,0)`, so that `/` keeps the shape. Then turn only by 3 or by 6. At the end, `(-1,0)` makes it straight again.",
+        "Turn the layers until it looks like a picture, and do its moves. Something else? Do `(1,0)` and `/`, and look again.",
+      ],
+    },
+    sq1Edges: {
+      cases: {
+        two: "Two across from each other, on top and below:",
+        one: "Otherwise: white on top at the right, yellow below in front:",
+      },
+      points: [
+        "Turn the layers by 3 or by 6 until it looks like a picture.",
+        "Are there still white edges on top? Then do the moves of the second picture again for each of them.",
+      ],
+    },
+    sq1Places: {
+      cases: {
+        top: "On top:",
+        bottom: "Below:",
+      },
+      points: [
+        "Two corners next to each other are a pair if they have the same colour on their side. A layer with four pairs is done.",
+        "Is there one pair? Hold it at the back. The other two corners change places.",
+        "No pair? Do the moves once, and look again.",
+      ],
+    },
+    sq1Sides: {
+      cases: {
+        both: "In front and on the right, on top and below:",
+        last: "Only two on top are still wrong (parity):",
+      },
+      points: [
+        "Each edge goes between the two corners with its colour. First finish the lower layer, then the upper one.",
+        "The moves always change both layers. So for the upper one do them twice, and in between turn only the upper layer. Then the lower one is right again.",
+        "At the end, turn both layers until they match the left half of the middle layer.",
+      ],
+    },
+    sq1Middle: {
+      cases: {
+        turned: "The right half is turned over:",
+      },
+      points: [
+        "Is it straight? Then you are finished! If not, do these moves. Everything goes away and comes back.",
       ],
     },
     bigFirst: {

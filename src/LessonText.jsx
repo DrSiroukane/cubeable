@@ -15,6 +15,15 @@ const Moves = ({ children }) => {
   if (parts.every(({ notations }) => notations.length === 1)) {
     return writeMoves(children);
   }
+  // The moves of a Square-1 have brackets of their own.
+  if (children.includes("(")) {
+    return parts
+      .map(({ notations, times }) => {
+        const moves = notations.join(" ");
+        return times > 1 ? `(${moves})×${times}` : moves;
+      })
+      .join(" ");
+  }
   return parts.map(({ start, notations, times, colour }, index) => {
     const moves = writeMoves(notations.join(" "));
     const isInBrackets = notations.length > 1 && parts.length > 1;

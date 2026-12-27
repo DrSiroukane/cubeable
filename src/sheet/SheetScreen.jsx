@@ -20,9 +20,12 @@ import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages";
 import SkewbPicture from "../skewb/SkewbPicture";
 import { SKEWB } from "../skewb/skewbMoves";
 import { ALL_SKEWB_STICKERS } from "../skewb/skewbStages";
+import Square1Picture from "../square1/Square1Picture";
+import { SQUARE1, makeCube as makeSquare1 } from "../square1/square1Moves";
 import CaseList from "./CaseList";
 import CubePicture from "./CubePicture";
 import LetterPage from "./LetterPage";
+import Square1Key from "./Square1Key";
 import {
   StyledCases,
   StyledGoal,
@@ -63,6 +66,22 @@ const MainMoves = ({ moves, name }) => (
   </StyledMainMoves>
 );
 
+// lit: the names of the pieces that matter.
+const Square1Case = ({ sheetCase, ...props }) => {
+  const { setup, shown, lit, layers, hasMiddle } = sheetCase;
+  const pieces = useMemo(() => makeSquare1(setup), [setup]);
+  return (
+    <Square1Picture
+      pieces={pieces}
+      shown={shown}
+      layers={layers}
+      hasMiddle={hasMiddle}
+      lit={pieces.filter(({ name }) => lit?.includes(name)).map(({ id }) => id)}
+      {...props}
+    />
+  );
+};
+
 const Case = ({ stage, sheetCase, text }) => {
   const { setup, shown, moves, name, times, isLeft, open, hasWays, way } =
     sheetCase;
@@ -90,7 +109,14 @@ const Case = ({ stage, sheetCase, text }) => {
           label={sheet.skewb.picture}
         />
       )}
-      {!figure && ![PYRAMID, SKEWB].includes(size) && (
+      {size === SQUARE1 && (
+        <Square1Case
+          sheetCase={sheetCase}
+          isWide
+          label={sheet.square1.picture}
+        />
+      )}
+      {!figure && ![PYRAMID, SKEWB, SQUARE1].includes(size) && (
         <CubePicture
           setup={setup}
           shown={shown}
@@ -137,6 +163,8 @@ const Goal = ({ goal, size }) => {
         />
       ) : size === SKEWB ? (
         <SkewbPicture setup={goal.setup} shown={goal.shown} label={text} />
+      ) : size === SQUARE1 ? (
+        <Square1Case sheetCase={goal} hasCut={false} label={text} />
       ) : (
         <CubePicture
           setup={goal.setup}
@@ -158,7 +186,7 @@ const Stage = ({ stage, title }) => {
     ({ moves }) => moves
   );
   return (
-    <section>
+    <section data-layout={stage.layout}>
       <Goal goal={stage.goal} size={stage.size} />
       <div>
         <h2>{title}</h2>
@@ -282,7 +310,11 @@ const SkewbKey = () => (
   </StyledKey>
 );
 
-const KEYS = { [PYRAMID]: PyramidKey, [SKEWB]: SkewbKey };
+const KEYS = {
+  [PYRAMID]: PyramidKey,
+  [SKEWB]: SkewbKey,
+  [SQUARE1]: Square1Key,
+};
 
 // The same in a few lines, for who has read them often.
 const Letters = ({ shown }) => {

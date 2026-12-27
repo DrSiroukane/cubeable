@@ -6,7 +6,7 @@ The app has pages for a coach and pages for a learner, so that nobody has to loo
 
 ## Ready-made sessions
 
-The **Teach** tab has seven sessions for the 3x3, from the first look at a cube to a whole solve, three for the 2x2, and four each for the pyramid (Pyraminx) and the Skewb. Each one takes less than an hour and has one or two parts:
+The **Teach** tab has seven sessions for the 3x3, from the first look at a cube to a whole solve, three for the 2x2, four each for the pyramid (Pyraminx) and the Skewb, and five for the Square-1. Each one takes at most an hour and has one or two parts:
 
 1. **Show it**: a few steps of the lessons, on the big screen.
 2. **Everybody tries**: a task, on a real cube. It is on the big screen too, beside the cube that they want to reach and a clock.
@@ -14,6 +14,8 @@ The **Teach** tab has seven sessions for the 3x3, from the first look at a cube 
 4. **If somebody is stuck**: what helps most.
 
 Every Skewb of a class can have its colours in other places. The tasks only need white and yellow opposite each other.
+
+For the Square-1, everybody should have the cheat sheet from the second session on, as nobody has to know its longer moves by heart.
 
 Read the plan before, or keep it on your phone during the session: a phone shows the plan, and a computer or a tablet also has the button **Show it to the class**. The times are only a start, as every class is different. `+1` and `−1` beside the clock change them.
 

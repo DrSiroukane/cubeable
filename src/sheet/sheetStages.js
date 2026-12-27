@@ -37,7 +37,8 @@ export const makeGoal = (id, isBelow) => ({
 
 // goal: how the cube looks at the end of the stage. moves: of the whole stage, or of a
 // case. name: of the moves. times: how often they are made. The figure is a cube, or for
-// some of the last layer its top from above.
+// some of the last layer its top from above. layout: "wide" if the cases need
+// the whole width, or "half" if they need half of it.
 const SHEET = {
   cross: {
     goal: makeGoal("cross", true),
@@ -123,12 +124,13 @@ const PAGES = {
 // size: how many layers the cube has. figureId: the stage whose flat picture is used.
 export const makeStages = (stages, size) =>
   Object.entries(stages).map(
-    ([id, { goal, moves, name, hasCubes, figureId = id, cases }]) => ({
+    ([id, { goal, moves, name, layout, hasCubes, figureId = id, cases }]) => ({
       id,
       size,
       goal,
       moves,
       name,
+      layout,
       figureId,
       isFlat: hasFigure(figureId) && !hasCubes,
       cases: Object.entries(cases).map(([caseId, one]) => ({

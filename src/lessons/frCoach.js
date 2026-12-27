@@ -35,6 +35,7 @@ export const coach = {
   check: "Regarde chaque cube",
   checkPyramid: "Regarde chaque pyramide",
   checkSkewb: "Regarde chaque Skewb",
+  checkSquare1: "Regarde chaque Square-1",
   help: "Si quelqu'un est bloqué",
   nextSession: "Séance suivante :",
   more: {
@@ -438,6 +439,117 @@ export const coach = {
             "Demande quels mouvements ils connaissent déjà sans l'aide-mémoire, et réjouis-toi avec eux.",
           ],
           help: "Ne leur prends pas le Skewb des mains. Demande ce qui est déjà fini, et laisse-les trouver cette partie sur l'aide-mémoire.",
+        },
+      ],
+    },
+    square1Meet: {
+      title: "Découvrir le Square-1",
+      goal: "Tout le monde connaît les pièces, et sait lire et faire un mouvement.",
+      rounds: [
+        {
+          title: "Les pièces",
+          task: "Tiens ton Square-1 avec le jaune en haut, et la petite partie de l'étage du milieu devant à gauche. Trouve un coin et une arête. Combien de coins a l'étage du haut ? Et combien d'arêtes ?",
+          checks: [
+            "Ils le tiennent comme il faut : le jaune en haut, et la petite partie devant à gauche.",
+            "Ils distinguent les pièces : un coin est aussi large que deux arêtes.",
+          ],
+          help: "Pose ton doigt sur la coupe, et montre les deux moitiés de l'étage du milieu. Celle de gauche ne bouge jamais : elle leur dit donc toujours comment tenir le puzzle.",
+        },
+        {
+          title: "Les mouvements",
+          task: "Fais `/ (3,0) /` lentement, et dis chaque mouvement à voix haute. Puis reviens en arrière : `/ (-3,0) /`. Est-il de nouveau résolu ? Fais maintenant `/ (6,0)` trois fois, et regarde l'étage du milieu.",
+          checks: [
+            "Le premier nombre tourne l'étage du haut, et le deuxième celui du bas.",
+            "Personne ne force. Si `/` ne va pas, un coin est sur le chemin.",
+          ],
+          help: "Fais-les compter sur le puzzle : une arête a une largeur de un, un coin de deux, et les deux ensemble font un quart de tour. Pour l'étage du bas, ils basculent le puzzle vers l'arrière et le regardent d'en bas.",
+        },
+      ],
+    },
+    square1Shape: {
+      title: "De n'importe quelle forme au cube",
+      goal: "Tout le monde sait redonner la forme d'un cube à un Square-1 mélangé.",
+      rounds: [
+        {
+          title: "L'étoile",
+          task: "Mélange la forme de ton Square-1. Amène trois coins côte à côte, et tiens-les en haut à gauche. Tourne ensuite seulement l'étage du bas et fais `/`, jusqu'à ce que trois coins soient côte à côte là aussi. Fais-les monter, et tu as une étoile.",
+          checks: [
+            "Ils ne regardent que la forme, et pas les couleurs.",
+            "Les trois coins du haut restent à gauche de la coupe.",
+          ],
+          help: "Demande où trois coins sont côte à côte. S'il n'y en a nulle part, on tourne un peu les étages, on fait `/`, et on regarde de nouveau. Ici, rien ne peut mal se passer, alors laisse-les essayer.",
+        },
+        {
+          title: "La forme d'un cube",
+          task: "Compte les arêtes entre les deux coins de l'étage du bas, par le chemin le plus court. Trouve ce nombre sur ton aide-mémoire, tiens l'étage du bas comme là, et fais les mouvements.",
+          checks: [
+            "Ils comptent par le chemin le plus court, donc jamais plus de 4.",
+            "L'étage du bas est exactement comme sur le dessin avant de commencer.",
+          ],
+          help: "L'un lit les mouvements à voix haute, et l'autre tourne. Ça a raté ? Alors on refait une étoile. C'est un bon entraînement, et la deuxième fois va beaucoup plus vite.",
+        },
+      ],
+    },
+    square1White: {
+      title: "Le blanc en bas, le jaune en haut",
+      goal: "Tout le monde sait faire descendre toutes les pièces blanches, et le cube garde sa forme.",
+      rounds: [
+        {
+          title: "Les coins blancs",
+          task: "Tourne deux coins blancs du haut vers la moitié droite, et deux coins jaunes du bas vers la moitié droite. Puis fais `(1,0) / (-1,0)`. Continue jusqu'à ce que tous les coins blancs soient en bas.",
+          checks: [
+            "Ils n'oublient jamais le petit tour `(1,0)` avant le premier `/`.",
+            "Entre les deux, ils ne tournent les étages que par quarts de tour.",
+          ],
+          help: "La forme est cassée ? Alors il manquait le petit tour. Un `/` de plus, et le cube est revenu. Commencez ensuite par `(1,0)`.",
+        },
+        {
+          title: "Les arêtes blanches",
+          task: "Tiens une arête blanche en haut à droite, et une jaune en bas devant. Puis fais `(0,-1) / (1,-2) / (0,3)`, `/`, `(0,-3) / (-1,2) / (0,1)`. Continue jusqu'à ce que tout le bas soit blanc.",
+          checks: [
+            "Le cube est bien droit avant le premier mouvement.",
+            "Ils cherchent d'abord le chemin rapide : deux arêtes blanches face à face en haut, et deux jaunes en bas.",
+          ],
+          help: "La deuxième moitié est la première à l'envers. Fais-le-leur dire : l'aller, un slash, et le retour.",
+        },
+      ],
+    },
+    square1Last: {
+      title: "Les places finales",
+      goal: "Tout le monde a résolu un Square-1 avec ton aide.",
+      rounds: [
+        {
+          title: "Les coins",
+          task: "Cherche deux coins avec la même couleur sur leur côté, et tiens-les derrière. Les deux autres du haut sont faux ? Alors fais `/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)`. C'est en bas ? Alors `/ (3,-3) / (0,-3) / (0,3) / (-3,0) / (0,3) / (0,-3)`.",
+          checks: [
+            "Ils regardent les quatre côtés d'un étage avant de commencer.",
+            "Ils ne tournent que par quarts de tour : la forme ne peut donc pas se casser.",
+          ],
+          help: "Aucun coin ne va avec son voisin ? Alors on fait les mouvements une fois, de n'importe quel côté, et on regarde de nouveau. Si quelqu'un se perd, on refait descendre les pièces blanches et on recommence cette partie.",
+        },
+        {
+          title: "Les arêtes et le milieu",
+          task: "Finis d'abord l'étage du bas, puis celui du haut : `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`. Il ne reste que deux arêtes en haut ? Alors prends les longs mouvements sur ton aide-mémoire. À la fin, remets le milieu bien droit : `/ (6,0)` trois fois.",
+          checks: [
+            "Les deux arêtes qui changent de place sont devant et à droite, en haut et en bas.",
+            "Ils font les longs mouvements avec quelqu'un qui les lit à voix haute.",
+          ],
+          help: "Les longs mouvements arrivent environ une fois sur deux. Ce n'est pas une erreur de leur part, alors dis-le avant qu'ils commencent. Au milieu, la forme disparaît, et elle revient.",
+        },
+      ],
+    },
+    square1Whole: {
+      title: "Un Square-1 entier, sans aide",
+      goal: "Tout le monde a résolu un Square-1 entier, avec ou sans l'aide-mémoire.",
+      rounds: [
+        {
+          title: "Du mélange à la résolution",
+          task: "Mélange bien ton Square-1, et résous-le. Regarde ton aide-mémoire quand tu ne sais pas comment continuer.",
+          checks: [
+            "Ils savent quelle partie vient ensuite.",
+            "Demande quels mouvements ils connaissent déjà sans l'aide-mémoire, et réjouis-toi avec eux.",
+          ],
+          help: "Ne leur prends pas le Square-1 des mains. Demande ce qui est déjà fini, et laisse-les trouver cette partie sur l'aide-mémoire.",
         },
       ],
     },

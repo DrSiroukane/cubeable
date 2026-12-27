@@ -7,6 +7,8 @@ import {
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import { SQUARE1_LEVEL } from "../square1/square1Lessons.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import { TRAINER_GROUPS } from "../trainer/trainerCases.js";
 import { FAST_STAGES } from "./fastStages.js";
 import { LETTER_SHEETS } from "./letterSheets.js";
@@ -14,6 +16,7 @@ import { BIG_STAGES, HUGE_STAGES, MINI_STAGES } from "./otherStages.js";
 import { PYRAMID_SHEET_STAGES } from "./pyramidStages.js";
 import { SHEET_PAGES } from "./sheetStages.js";
 import { SKEWB_SHEET_STAGES } from "./skewbStages.js";
+import { SQUARE1_SHEET_STAGES } from "./square1Stages.js";
 import { HUGE_YAU_STAGES, YAU_STAGES } from "./yauStages.js";
 
 // The lessons on each page, so that no page ends in the middle of one. before: a page with
@@ -103,6 +106,15 @@ const METHODS = [
     pages: [
       { id: "skewbWhite", stages: SKEWB_SHEET_STAGES.slice(0, 2) },
       { id: "skewbYellow", stages: SKEWB_SHEET_STAGES.slice(2) },
+    ],
+  },
+  {
+    id: "square1Beginner",
+    puzzle: SQUARE1,
+    level: SQUARE1_LEVEL,
+    pages: [
+      { id: "square1Shape", stages: SQUARE1_SHEET_STAGES.slice(0, 2) },
+      { id: "square1Colours", stages: SQUARE1_SHEET_STAGES.slice(2) },
     ],
   },
   {

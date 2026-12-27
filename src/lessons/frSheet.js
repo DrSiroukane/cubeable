@@ -13,6 +13,8 @@ export const sheet = {
     pyraWhole: "Toute la méthode",
     skewbWhite: "Le côté blanc",
     skewbYellow: "Les coins jaunes et les centres",
+    square1Shape: "De n'importe quelle forme au cube",
+    square1Colours: "Les couleurs",
     bigParts: "Le rendre aussi simple qu'un 3x3",
     bigEnd: "Le résoudre comme un 3x3",
     hugeParts: "Les centres",
@@ -55,6 +57,20 @@ export const sheet = {
         "`R` la moitié du Skewb, comme une montre vue face au coin de la lettre",
       back: "`R'` dans l'autre sens",
       wheel: "`z2` tout le Skewb, un demi-tour comme une roue",
+    },
+  },
+  square1: {
+    picture: "Les étages du Square-1 avant les mouvements",
+    signs: [
+      "Une arête a une largeur de 1, un coin de 2",
+      "3 est un quart de tour, 6 un demi-tour",
+      "Avec un moins : dans l'autre sens",
+      "Ligne en pointillés : ici, `/` coupe",
+    ],
+    moves: {
+      top: "`(3,0)` l'étage du haut, comme une montre vue d'en haut",
+      bottom: "`(0,3)` l'étage du bas, comme une montre vue d'en bas",
+      slash: "`/` retourne la moitié droite : le haut et le bas s'échangent",
     },
   },
   otherLetters: {
@@ -197,6 +213,14 @@ export const sheet = {
     skewbYellow: [
       "À partir de maintenant, le côté blanc reste fini. Les trois étapes se font de la même façon : quatre mouvements, un demi-tour comme une roue (`z2`), et les quatre mouvements à l'envers. Fais-les sans t'arrêter.",
       "La flèche montre où va le centre. Les autocollants gris ne comptent pas encore.",
+    ],
+    square1Shape: [
+      "Tiens le Square-1 avec le jaune en haut, et la petite partie de l'étage du milieu devant à gauche. Sur la plupart, elle est rouge. Tiens-le toujours comme ça.",
+      "Chaque dessin montre les deux étages avant les mouvements. À gauche, celui du haut vu d'en haut, avec l'avant en bas. À droite, celui du bas comme tu le vois en basculant le puzzle vers l'arrière, avec l'avant en haut. Les pièces grises ne comptent pas encore.",
+      "`/` marche seulement si aucun coin n'est en travers de la coupe. Ça ne bouge pas ? Tourne un étage un peu plus loin, sans forcer.",
+    ],
+    square1Colours: [
+      "À partir de maintenant, il redevient toujours un cube. Les pièces entourées changent de place. Les autocollants gris ne comptent pas encore.",
     ],
     bigParts: [
       "Rends d'abord le 4x4 aussi simple qu'un 3x3 : complète les centres, puis réunis les deux moitiés de chaque arête. Tu dois savoir résoudre un 3x3.",
@@ -483,6 +507,85 @@ export const sheet = {
         "Tiens le blanc et le jaune à gauche et à droite. Les mouvements sont les mêmes qu'avant.",
         "Un des 4 autres centres est bon ? Fais rouler le Skewb jusqu'à ce qu'il soit derrière.",
         "Le centre du haut doit avoir la couleur des coins de devant. Sinon, retourne d'abord le Skewb : `z2`.",
+      ],
+    },
+    sq1Star: {
+      cases: {
+        below:
+          "3 en bas : tiens-les à droite, fais-les monter, puis passer à gauche",
+        longer:
+          "3 en haut à gauche, mais pas encore 3 en bas : la rangée s'allonge",
+        last: "3 en haut à gauche, 3 en bas à droite : une étoile",
+      },
+      points: [
+        "Seule la forme compte maintenant. Cherche 3 coins côte à côte. Il n'y en a pas ? Tourne un peu les étages, fais `/`, et regarde de nouveau.",
+        "Ils sont en haut ? Tourne-les à gauche de la coupe, où `/` ne peut pas les atteindre. À partir de là, l'étage du haut ne tourne plus.",
+        "Tourne maintenant seulement l'étage du bas et fais `/`, jusqu'à ce que 3 coins soient aussi côte à côte en bas. Tiens-y un coin à gauche de la coupe, là où un autre arrive à côté de lui.",
+      ],
+    },
+    sq1Shape: {
+      cases: {
+        none: "0 : les deux derrière, de chaque côté de la coupe",
+        one: "1 : un devant contre la coupe, les deux à droite",
+        two: "2 : les deux derrière, la coupe au milieu",
+        three: "3 : un devant contre la coupe, l'autre derrière à gauche",
+        four: "4 : un à gauche, un à droite",
+      },
+      points: [
+        "Regarde l'étage du bas. Compte les arêtes entre ses deux coins, par le chemin le plus court : 0, 1, 2, 3 ou 4.",
+        "Tourne l'étage du bas jusqu'à ce qu'il ressemble au dessin avec ce nombre. En haut, il suffit que la coupe soit libre.",
+        "Puis fais ses mouvements. Les couleurs ne comptent pas.",
+      ],
+    },
+    sq1Corners: {
+      cases: {
+        two: "Deux et deux côte à côte :",
+        one: "Un seul blanc est en haut :",
+        four: "Les quatre sont en haut :",
+      },
+      points: [
+        "D'abord le petit tour `(1,0)`, pour que `/` garde la forme. Tourne ensuite seulement de 3 ou de 6. À la fin, `(-1,0)` le remet bien droit.",
+        "Tourne les étages jusqu'à ce que ça ressemble à un dessin, et fais ses mouvements. Autre chose ? Fais `(1,0)` et `/`, et regarde de nouveau.",
+      ],
+    },
+    sq1Edges: {
+      cases: {
+        two: "Deux face à face, en haut et en bas :",
+        one: "Sinon : blanche en haut à droite, jaune en bas devant :",
+      },
+      points: [
+        "Tourne les étages de 3 ou de 6 jusqu'à ce que ça ressemble à un dessin.",
+        "Il reste des arêtes blanches en haut ? Refais pour chacune les mouvements du deuxième dessin.",
+      ],
+    },
+    sq1Places: {
+      cases: {
+        top: "En haut :",
+        bottom: "En bas :",
+      },
+      points: [
+        "Deux coins côte à côte forment une paire s'ils ont la même couleur sur leur côté. Un étage avec quatre paires est fini.",
+        "Il y a une paire ? Tiens-la derrière. Les deux autres coins changent de place.",
+        "Aucune paire ? Fais les mouvements une fois, et regarde de nouveau.",
+      ],
+    },
+    sq1Sides: {
+      cases: {
+        both: "Devant et à droite, en haut et en bas :",
+        last: "Seulement deux en haut sont encore fausses (parité) :",
+      },
+      points: [
+        "Chaque arête va entre les deux coins qui ont sa couleur. Finis d'abord l'étage du bas, puis celui du haut.",
+        "Les mouvements changent toujours les deux étages. Pour celui du haut, fais-les donc deux fois, et entre les deux ne tourne que lui. Celui du bas est alors de nouveau bon.",
+        "À la fin, tourne les deux étages jusqu'à ce qu'ils aillent avec la moitié gauche de l'étage du milieu.",
+      ],
+    },
+    sq1Middle: {
+      cases: {
+        turned: "La moitié droite est à l'envers :",
+      },
+      points: [
+        "Il est droit ? Alors tu as fini ! Sinon, fais ces mouvements. Tout s'en va et revient.",
       ],
     },
     bigFirst: {

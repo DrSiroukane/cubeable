@@ -35,6 +35,7 @@ export const coach = {
   check: "Look at each cube",
   checkPyramid: "Look at each pyramid",
   checkSkewb: "Look at each Skewb",
+  checkSquare1: "Look at each Square-1",
   help: "If somebody is stuck",
   nextSession: "Next session:",
   more: {
@@ -439,6 +440,117 @@ export const coach = {
             "Ask which moves they already know without the sheet, and be glad with them.",
           ],
           help: "Do not take the Skewb out of their hands. Ask what is finished already, and let them find that part on the sheet.",
+        },
+      ],
+    },
+    square1Meet: {
+      title: "Meet the Square-1",
+      goal: "Everybody knows the pieces, and can read and do a move.",
+      rounds: [
+        {
+          title: "The pieces",
+          task: "Hold your Square-1 with yellow on top, and with the small part of the middle layer in front on the left. Find a corner and an edge. How many corners does the upper layer have? And how many edges?",
+          checks: [
+            "They hold it right: yellow on top, and the small part in front on the left.",
+            "They tell the pieces apart: a corner is as wide as two edges.",
+          ],
+          help: "Put your finger on the cut, and show both halves of the middle layer. The left one never moves, so it always tells them how to hold the puzzle.",
+        },
+        {
+          title: "The moves",
+          task: "Do `/ (3,0) /` slowly, and say each move aloud. Then go back: `/ (-3,0) /`. Is it solved again? Now do `/ (6,0)` three times, and look at the middle layer.",
+          checks: [
+            "The first number turns the upper layer, and the second one the lower layer.",
+            "Nobody uses force. If `/` does not go, a corner is in the way.",
+          ],
+          help: "Let them count on the puzzle: an edge is one wide, a corner two, and both together make a quarter turn. For the lower layer, they tip the puzzle back and look at it from below.",
+        },
+      ],
+    },
+    square1Shape: {
+      title: "From any shape to a cube",
+      goal: "Everybody can bring a scrambled Square-1 back to the shape of a cube.",
+      rounds: [
+        {
+          title: "The star",
+          task: "Scramble the shape of your Square-1. Bring three corners next to each other, and hold them on the left on top. Then turn only the lower layer and do `/`, until three corners are next to each other there too. Bring them up, and you have a star.",
+          checks: [
+            "They only look at the shape, and not at the colours.",
+            "The three corners on top stay on the left of the cut.",
+          ],
+          help: "Ask where three corners are next to each other. If they are nowhere, turn the layers a little, do `/`, and look again. Nothing can go wrong here, so let them try.",
+        },
+        {
+          title: "The shape of a cube",
+          task: "Count the edges between the two corners in the lower layer, on the shorter way round. Find this number on your sheet, hold the lower layer like there, and do the moves.",
+          checks: [
+            "They count on the shorter way round, so never more than 4.",
+            "The lower layer looks exactly like the picture before they start.",
+          ],
+          help: "One reads the moves aloud, and the other one turns. Did it go wrong? Then make a new star. That is good practice, and the second time it is much faster.",
+        },
+      ],
+    },
+    square1White: {
+      title: "White below, yellow on top",
+      goal: "Everybody can bring all the white pieces down, and the cube keeps its shape.",
+      rounds: [
+        {
+          title: "The white corners",
+          task: "Turn two white corners on top to the right half, and two yellow ones below to the right half. Then do `(1,0) / (-1,0)`. Go on until all the white corners are below.",
+          checks: [
+            "They never forget the small turn `(1,0)` before the first `/`.",
+            "In between, they turn the layers only by quarter turns.",
+          ],
+          help: "Did the shape break? Then there was no small turn. Do `/` once more, and the cube is back. Then begin with `(1,0)`.",
+        },
+        {
+          title: "The white edges",
+          task: "Hold a white edge on top at the right, and a yellow one below in front. Then do `(0,-1) / (1,-2) / (0,3)`, `/`, `(0,-3) / (-1,2) / (0,1)`. Go on until the whole bottom is white.",
+          checks: [
+            "The cube is straight before the first move.",
+            "They look for the quick way first: two white edges across from each other on top, and two yellow ones below.",
+          ],
+          help: "The second half is the first one backwards. Let them say it: there, a slash, and back.",
+        },
+      ],
+    },
+    square1Last: {
+      title: "The final places",
+      goal: "Everybody has solved a Square-1 with your help.",
+      rounds: [
+        {
+          title: "The corners",
+          task: "Look for two corners with the same colour on their side, and hold them at the back. Is the other pair on top wrong? Then do `/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)`. Is it below? Then `/ (3,-3) / (0,-3) / (0,3) / (-3,0) / (0,3) / (0,-3)`.",
+          checks: [
+            "They look at all four sides of a layer before they begin.",
+            "They turn only by quarter turns, so the shape cannot break.",
+          ],
+          help: "No two corners fit together? Then do the moves once, from any side, and look again. If somebody loses the way, bring the white pieces down again and start this part once more.",
+        },
+        {
+          title: "The edges and the middle",
+          task: "Finish the lower layer first, and then the upper one: `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`. Are only two edges on top left? Then take the long moves from your sheet. At the end, make the middle straight: `/ (6,0)` three times.",
+          checks: [
+            "The two edges that change places are in front and on the right, on top and below.",
+            "They do the long moves together with somebody who reads them aloud.",
+          ],
+          help: "The long moves come about every second time. That is no mistake of theirs, so say it before they begin. The shape goes away in the middle of them, and it comes back.",
+        },
+      ],
+    },
+    square1Whole: {
+      title: "A whole Square-1, alone",
+      goal: "Everybody has solved a whole Square-1, with or without the sheet.",
+      rounds: [
+        {
+          title: "From scrambled to solved",
+          task: "Scramble your Square-1 well, and solve it. Look at your sheet when you do not know how to go on.",
+          checks: [
+            "They know which part comes next.",
+            "Ask which moves they already know without the sheet, and be glad with them.",
+          ],
+          help: "Do not take the Square-1 out of their hands. Ask what is finished already, and let them find that part on the sheet.",
         },
       ],
     },

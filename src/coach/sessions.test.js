@@ -8,6 +8,7 @@ import {
 import { LANGUAGES } from "../lessons/words";
 import { makeCube } from "../pyramid/pyramidMoves";
 import { makeCube as makeSkewb } from "../skewb/skewbMoves";
+import { makeCube as makeSquare1 } from "../square1/square1Moves";
 import { SESSIONS, countMinutes, makeSlides } from "./sessions";
 import { formatLeft } from "./useCountdown";
 
@@ -45,6 +46,18 @@ describe("the sessions for a coach", () => {
     expect(isSkewbReached("skewbLayer", "skewbLayer", 1)).toBe(true);
     expect(isSkewbReached("skewbLast", "skewbCorners", 0)).toBe(true);
     expect(isSkewbReached("skewbLast", "skewbSides", 1)).toBe(true);
+
+    const isSquare1Reached = (sessionId, stageId, round) => {
+      const session = SESSIONS.find(({ id }) => id === sessionId);
+      const { setup = "" } = makeCase(session.rounds[round].goal);
+      return isGoalReached(stageId, makeSquare1(setup));
+    };
+    expect(isSquare1Reached("square1Shape", "sq1Star", 0)).toBe(true);
+    expect(isSquare1Reached("square1Shape", "sq1Shape", 1)).toBe(true);
+    expect(isSquare1Reached("square1White", "sq1Corners", 0)).toBe(true);
+    expect(isSquare1Reached("square1White", "sq1Edges", 1)).toBe(true);
+    expect(isSquare1Reached("square1Last", "sq1Places", 0)).toBe(true);
+    expect(isSquare1Reached("square1Last", "sq1Middle", 1)).toBe(true);
   });
 
   it("fit into an hour", () => {

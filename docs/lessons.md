@@ -96,7 +96,7 @@ The method needs little to remember: four ways to put in a white corner, which f
 
 ## How the Square-1 works
 
-The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), and in the [timer](timer.md). It changes its shape, so more is different than with the other puzzles.
+The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). It is not in the trainer yet. It changes its shape, so more is different than with the other puzzles.
 
 - `square1Moves.js` has the 8 corners, the 8 edges and the two halves of the middle layer, with the names and colours of those of a cube. Each layer has 12 units: an edge is one wide, and a corner two. Inside, a position is two texts with 12 letters (`readState`), a capital one for a corner. The moves are those of competitions: `(1,0)` turns the upper layer by one unit, `(0,1)` the lower one, and `/` turns the right half over. The words call it a slash. It only works when no corner is in the way (`canSlash`).
 - A learner turns a layer to the next place where `/` works, and `resolveTurn` finds it. While somebody follows a solution or a hint, one press goes as far as that says. `followPlan` compares what was turned with the plan, as a layer can get there in several steps.
@@ -274,6 +274,7 @@ When you change an English text, change it in the other languages too. The tests
 | Pyramid (Pyraminx)                | 1     | The whole beginner method                         |
 | Pyramid, faster                   | 1     | The five cases of the last three edges (L3E)      |
 | Skewb                             | 2     | The whole beginner method                         |
+| Square-1                          | 2     | The whole beginner method                         |
 | 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has |
 | 4×4, faster                       | 2     | Yau                                               |
 | 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges   |
@@ -292,6 +293,8 @@ The sheet of the pyramid has all four stages on one page. Its pictures show the 
 
 The sheet of the Skewb has the white side on its first page, and the yellow corners and the centres on the second. Nothing folds out there either, as the words say where white is when no picture can show it. An arrow shows where a centre goes.
 
+The sheet of the Square-1 goes from any shape to a cube on its first page, and has the colours on the second. Its pictures are the flat ones of the lessons, with both layers side by side, so nothing is hidden. The pieces that change places have a rim.
+
 The beginner sheets of the 2×2, the 4×4 and the 5×5 work in the same way. Those of the big cubes expect that the reader can solve a 3×3, so they only explain the letters that are new. The faster ones start after the first two centres, which are solved as before.
 
 The blindfolded sheets have the plan from the first letter to the last turn, the cube folded open with all its letters, and a table for each kind of piece: which turns go there, the swap, and what comes after an odd number of letters. The sheets for 3-style have all the 378 pairs of corners and the 440 of edges, on two sheets, as most people learn one of them at a time. The other way round, a pair is the same with its parts exchanged, so each algorithm is there once, under the letter that comes first in the alphabet. A letter that is left at the end needs the M2 sheet.
@@ -304,6 +307,7 @@ The others are lists of cases, in the order of their lessons: the picture, the n
 - `src/sheet/otherStages.js` has the same for the other sizes, `yauStages.js` for the faster way of the big ones, and `fastStages.js` for the first page of Level 2, with `otherStages.test.js`.
 - `src/sheet/pyramidStages.js` has the same for the pyramid, with `pyramidStages.test.js`. The pictures are those of `src/pyramid/PyramidPicture.jsx`.
 - `src/sheet/skewbStages.js` has the same for the Skewb, with `skewbStages.test.js`. `src/skewb/drawSkewb.js` finds out what is in sight, and `SkewbPicture.jsx` draws it. `src/Arrow.jsx` is for both puzzles.
+- `src/sheet/square1Stages.js` has the same for the Square-1, with `square1Stages.test.js`. The pictures are those of `src/square1/Square1Picture.jsx`, and `Square1Key.jsx` explains the numbers and the slash.
 - `src/sheet/openSides.js` says which pictures open which hidden sides. `drawCube.js` finds the stickers that matter there, and `sheets.test.js` checks that no side is open for nothing.
 - `src/sheet/letterSheets.js` has the blindfolded sheets. The turns are those of `src/lessons/blindSolver.js`, the pairs those of `blindPairs.js`, and `letterSheets.test.js` solves cubes with nothing but what is on the sheets. `LetterPage.jsx` shows them.
 - `src/sheet/sheets.js` has all the sheets, and says which lessons of a list are on which page. The cases come from the [trainer](trainer.md), so a new case there only needs its lesson on a page. `CaseList.jsx` shows them.

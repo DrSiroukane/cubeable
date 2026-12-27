@@ -4,6 +4,7 @@ import { lessons, sheet } from "../lessons/words";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
+import { SQUARE1 } from "../square1/square1Moves";
 import { TRAINER_CASES } from "../trainer/trainerCases";
 import { findColours } from "./caseColours";
 import { drawCube } from "./drawCube";
@@ -63,9 +64,11 @@ describe("the sheets with instructions", () => {
   it("explain every letter of their moves", () => {
     for (const { id, puzzle, letters = [], pages: own } of METHODS) {
       // On a pyramid, a small letter only turns the tip.
-      const known = { [PYRAMID]: [..."ULRBr"], [SKEWB]: [..."RLUz"] }[
-        puzzle
-      ] ?? [..."UDFBRL", ...letters];
+      const known = {
+        [PYRAMID]: [..."ULRBr"],
+        [SKEWB]: [..."RLUz"],
+        [SQUARE1]: [],
+      }[puzzle] ?? [..."UDFBRL", ...letters];
       const used = own
         .flatMap((page) => page.stages)
         .flatMap(({ moves, cases }) => [moves, ...cases.map((c) => c.moves)])
@@ -94,6 +97,9 @@ describe("the lists of cases", () => {
       "pyraFast",
     ]);
     expect(getSheetsOf(SKEWB).map(({ id }) => id)).toEqual(["skewbBeginner"]);
+    expect(getSheetsOf(SQUARE1).map(({ id }) => id)).toEqual([
+      "square1Beginner",
+    ]);
   });
 
   it("have every case of the trainer for a 2x2, a 3x3 and a pyramid", () => {

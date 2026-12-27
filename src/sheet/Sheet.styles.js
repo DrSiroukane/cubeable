@@ -98,6 +98,17 @@ export const StyledPage = styled(StyledLessonText)`
     break-inside: avoid;
   }
 
+  /* The cases are below, over the whole width, in as many columns as fit in. */
+
+  > section[data-layout="wide"] > div:nth-of-type(1) {
+    grid-column: 2 / -1;
+  }
+  > section[data-layout="wide"] > div:last-child {
+    grid-column: 1 / -1;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+
   @media (min-width: 48rem) {
     display: flex;
     flex-direction: column;
@@ -109,6 +120,9 @@ export const StyledPage = styled(StyledLessonText)`
       grid-template-columns: 5rem minmax(0, 1.25fr) minmax(0, 1fr);
       gap: 1.25rem;
       align-items: center;
+    }
+    > section[data-layout="half"] {
+      grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.1fr);
     }
   }
 
@@ -140,6 +154,15 @@ export const StyledPage = styled(StyledLessonText)`
       gap: 4mm;
       align-items: center;
       padding: 2mm 0;
+    }
+    > section[data-layout="half"] {
+      grid-template-columns: 18mm minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+    > section[data-layout="wide"] {
+      row-gap: 2mm;
+    }
+    > section[data-layout="wide"] svg {
+      max-width: 27mm;
     }
   }
 

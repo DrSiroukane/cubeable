@@ -26,6 +26,7 @@ import { PUZZLES } from "../lessons/lessons";
 import { coach, sheet } from "../lessons/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
+import { SQUARE1 } from "../square1/square1Moves";
 import { WIDE, useIsWide } from "../wide";
 import { StyledTips } from "./Coach.styles";
 import { getCoaching, subscribeToCoaching } from "./coaching";
@@ -113,6 +114,7 @@ const TeachTab = ({ onOpenScreen }) => {
           {showSessions(2)}
           {showSessions(PYRAMID)}
           {showSessions(SKEWB)}
+          {showSessions(SQUARE1)}
           <Card sx={AFTER_TIPS}>
             <CardContent sx={{ pb: 0 }}>
               <Typography variant="h6" component="h2">
