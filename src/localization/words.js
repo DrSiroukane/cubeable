@@ -1,5 +1,5 @@
 // The words of the app, in the language of the user. Only this language is loaded.
-// Everything outside of the lessons folder must get its words from here.
+// Everything outside of this folder must get its words from here.
 import { addFrenchSigns } from "./fr/frenchSigns.js";
 import { MARKS } from "./markWords.js";
 import { createSavedState } from "../storage/savedState.js";

@@ -103,6 +103,65 @@ const FILES_WITH_3D = [
   "src/cube/turnClock.js",
 ];
 
+// Each folder only uses those before it, or in the same row. The files right in src/ hold
+// everything together. Only these two are used from there, which are of the original
+// project.
+const USED_FROM_ROOT = ["src/context.jsx", "src/Version.jsx"];
+
+const LAYERS = [
+  ["logic", "offline", "storage"],
+  ["puzzles", "solvers"],
+  ["lessons"],
+  ["localization"],
+  ["ui"],
+  ["cube"],
+  ["features"],
+];
+
+const getFolder = (path) => (isInFolder(path) ? path.split("/")[1] : null);
+
+const getLayer = (path) => {
+  // The pictures of the puzzles are parts of screens, although they are with them.
+  const folder =
+    getFolder(path) === "puzzles" && isAboutScreens(path)
+      ? "ui"
+      : getFolder(path);
+  return LAYERS.findIndex((folders) => folders.includes(folder));
+};
+
+const getFeature = (path) =>
+  getFolder(path) === "features" ? path.split("/")[2] : null;
+
+// Which other features a feature may use. The main menu shows something of most of them,
+// and none of them needs the menu. A new one here is fine if it makes no circle.
+const USED_FEATURES = {
+  backup: ["own", "timer", "trainer"],
+  blind: [],
+  coach: ["lessons"],
+  feedback: [],
+  home: ["backup", "coach", "feedback", "sheet", "timer", "trainer"],
+  lessons: ["blind", "trainer"],
+  own: [],
+  sheet: ["blind", "coach", "trainer"],
+  solve: ["own"],
+  timer: ["own", "trainer"],
+  trainer: ["blind"],
+};
+
+// { from, to } for each import of a file in a folder.
+const LINKS = FILES.filter(isInFolder).flatMap((from) =>
+  IMPORTS.get(from).files.map((to) => ({ from, to }))
+);
+
+const name = ({ from, to }) => `${from} > ${to}`;
+
+// What docs/development.md says about everything that is saved: { key, file, isInBackup }.
+const SAVED = [
+  ...readFileSync("docs/development.md", "utf8").matchAll(
+    /^\| `(rubiks-cube-[a-z-]+)` +\| `([^`]+)` +\|.*\| (Yes|No)\b[^|]*\|\r?$/gm
+  ),
+].map(([, key, file, answer]) => ({ key, file, isInBackup: answer === "Yes" }));
+
 describe("the parts of the code", () => {
   it("finds the files and what they import", () => {
     expect(FILES.length).toBeGreaterThan(400);
@@ -148,6 +207,66 @@ describe("the parts of the code", () => {
       "src/features/backup/backup.js",
       "src/storage/savedState.js",
     ]);
+  });
+
+  it("lists everything that is saved, and what the backup has", () => {
+    const saved = FILES.flatMap((file) =>
+      [...TEXTS.get(file).matchAll(/createSavedState\(\s*"([^"]+)"/g)].map(
+        ([, key]) => ({ key, file })
+      )
+    );
+    // Each state is found, whatever the call looks like.
+    const isSaving = /\bcreateSavedState\(/;
+    expect(saved).toHaveLength(
+      FILES.filter((path) => isSaving.test(TEXTS.get(path))).length
+    );
+
+    const backup = "src/features/backup/backup.js";
+    const isInBackup = ({ key, file }) =>
+      TEXTS.get(backup).includes(`"${key}"`) ||
+      IMPORTS.get(backup).files.includes(file);
+    const sort = (list) =>
+      list.toSorted((one, other) => one.key.localeCompare(other.key));
+    expect(sort(SAVED)).toEqual(
+      sort(saved.map((one) => ({ ...one, isInBackup: isInBackup(one) })))
+    );
+  });
+
+  it("builds each part on those below it", () => {
+    const unknown = FILES.filter(isInFolder).filter(
+      (path) => getLayer(path) < 0
+    );
+    expect(unknown).toEqual([]);
+    const isWrong = ({ from, to }) =>
+      isInFolder(to)
+        ? getLayer(to) > getLayer(from)
+        : !USED_FROM_ROOT.includes(to);
+    expect(LINKS.filter(isWrong).map(name)).toEqual([]);
+  });
+
+  it("keeps the features apart", () => {
+    const links = LINKS.map((link) => ({
+      ...link,
+      feature: getFeature(link.from),
+      used: getFeature(link.to),
+    })).filter(({ feature, used }) => feature && used && feature !== used);
+    expect(
+      links
+        .filter(({ feature, used }) => !USED_FEATURES[feature]?.includes(used))
+        .map(name)
+    ).toEqual([]);
+
+    // What is allowed is also needed, and leads to no circle.
+    const visit = (feature, way) => {
+      expect(way).not.toContain(feature);
+      for (const used of USED_FEATURES[feature]) {
+        expect(
+          links.some((link) => link.feature === feature && link.used === used)
+        ).toBe(true);
+        visit(used, [...way, feature]);
+      }
+    };
+    Object.keys(USED_FEATURES).forEach((feature) => visit(feature, []));
   });
 
   it("has no files that import each other in a circle", () => {

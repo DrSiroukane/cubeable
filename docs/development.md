@@ -58,6 +58,9 @@ The code of the original project is mostly in `src/three-app.js` and `src/logic/
 - Only a few files draw in 3D. They have a list in that test, and nothing that solves or teaches may lead to them.
 - The first page does not load anything in 3D, so that it opens quickly. The screens in `src/screens.js` load it later.
 - Only `src/storage/savedState.js` and the backup use the storage of the browser.
+- Each folder only uses those before it: `logic`, `storage` and `offline`, then `puzzles` and `solvers`, `lessons`, `localization`, `ui`, `cube`, and at last `features`. The files right in `src/` hold everything together.
+- A feature only uses another one if the list in that test allows it. None of them uses the main menu in `src/features/home/`. What two features need goes into `src/ui/` or `src/cube/`.
+- Everything that is saved is in the list [below](#saved-progress).
 - No files import each other in a circle.
 
 If a rule is in the way, first look for another place for the new code. Only change the rule if it is really wrong.
@@ -119,6 +122,30 @@ After the first visit, the app also opens without internet. `npm run build` writ
 Everything that a learner has done is only in their browser, in `localStorage`. `src/storage/savedState.js` is the only file that reads and writes it, apart from the backup in `src/features/backup/backup.js`, and it checks each value, as it can be anything.
 
 A browser may delete that when the device runs out of room. `src/features/backup/protect.js` asks it not to, as soon as there is some progress. Most browsers decide without a word. Firefox shows a question, so there it only comes after a tap on "Save my progress".
+
+This is everything that it saves. A new one needs a line here, and a test asks for it. It also asks whether the backup has it, so that nobody forgets that.
+
+| Name                       | File                                     | What it is                                               | In the backup               |
+| -------------------------- | ---------------------------------------- | -------------------------------------------------------- | --------------------------- |
+| `rubiks-cube-lessons`      | `src/lessons/progress.js`                | The steps that are done, and where the learner stopped   | Yes                         |
+| `rubiks-cube-trainer`      | `src/features/trainer/trainerResults.js` | The cases to train, and how well they go                 | Yes                         |
+| `rubiks-cube-reviews`      | `src/features/trainer/reviews.js`        | When each case comes back in the daily review            | Yes                         |
+| `rubiks-cube-timer`        | `src/features/timer/timerSolves.js`      | The solves of each puzzle, and the choices for the timer | Yes                         |
+| `rubiks-cube-days`         | `src/storage/practiceDays.js`            | The days of practice                                     | Yes                         |
+| `rubiks-cube-own`          | `src/features/own/ownCube.js`            | The colours of the user's own puzzles                    | Yes                         |
+| `rubiks-cube-appearance`   | `src/ui/appearance.js`                   | Light or dark, the size of the text, sounds and signs    | Yes                         |
+| `rubiks-cube-language`     | `src/localization/words.js`              | The language                                             | Yes                         |
+| `rubiks-cube-wide-letters` | `src/localization/wideLetters.js`        | `r` or `Rw` for two layers                               | Yes                         |
+| `rubiks-cube-methods`      | `src/cube/solveMethods.js`               | The way to solve each puzzle on the Solve tab            | Yes                         |
+| `rubiks-cube-turn-mode`    | `src/cube/turnModes.js`                  | Which layers are locked                                  | Yes                         |
+| `rubiks-cube-turn-keys`    | `src/cube/useTurnKeys.js`                | Whether the keys that turn the cube are open             | Yes                         |
+| `rubiks-cube-watching`     | `src/cube/watching.js`                   | How to watch the moves of the app: speed, light, pauses  | Yes                         |
+| `rubiks-cube-hand`         | `src/features/own/hand.js`               | The hand that holds the phone for the camera             | Yes                         |
+| `rubiks-cube-coach`        | `src/features/coach/coaching.js`         | Whether the app is used by a coach                       | Yes                         |
+| `rubiks-cube-challenge`    | `src/features/timer/challenge.js`        | The challenge of a friend that is open                   | No, only for a moment       |
+| `rubiks-cube-drive`        | `src/features/backup/driveBackup.js`     | How often to back up to Google Drive, and the last time  | No, it is about this device |
+
+What is not saved: the open screen is in the history of the browser (`src/navigation.js`), and the cube on the screen, with its moves, in `src/three-app.js`. The screens get both from there.
 
 ## Installing
 
