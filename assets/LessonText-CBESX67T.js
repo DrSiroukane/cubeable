@@ -1,9 +1,9 @@
-import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn as l,pi as u}from"./index-CA5e87vk.js";var d=o(c(),1),f=n.span`
+import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi as l,wl as u}from"./index-LT4elJbg.js";var d=t(u(),1),f=r.span`
   &[data-colour] {
-    ${t}
+    ${n}
     color: var(--part);
   }
-`,p=n.b`
+`,p=r.b`
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -15,9 +15,9 @@ import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn 
   color: #ffffff;
   font-size: 0.9em;
   line-height: 1;
-`,m=n.span`
+`,m=r.span`
   white-space: nowrap;
-`,h=n.div`
+`,h=r.div`
   line-height: 1.5;
 
   p {
@@ -128,7 +128,7 @@ import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn 
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-`,g=n.div`
+`,g=r.div`
   border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
@@ -138,7 +138,7 @@ import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn 
   box-sizing: border-box;
 
   /* The words above it need the room. */
-  ${i} {
+  ${a} {
     padding: 0.25rem 0.75rem;
   }
 
@@ -150,7 +150,7 @@ import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn 
     border-inline-start-color: var(--bad);
     background: var(--bad-soft);
   }
-`,_=n.ol`
+`,_=r.ol`
   list-style: none;
   margin: 0.25rem 0 0;
   padding: 0.625rem 0.75rem;
@@ -169,4 +169,4 @@ import{Ci as e,M as t,Qa as n,Si as r,W as i,Za as a,_l as o,_t as s,hl as c,nn 
   li[data-done="false"] {
     opacity: 0.65;
   }
-`,v=a(),y=({children:e})=>{let t=l(e);return t.every(({notations:e})=>e.length===1)?s(e):e.includes(`(`)?t.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):t.map(({start:e,notations:n,times:r,colour:i},a)=>{let o=s(n.join(` `)),c=n.length>1&&t.length>1;return v.jsxs(d.Fragment,{children:[a>0&&` `,v.jsx(f,{"data-colour":i,children:c?`(${o})`:o}),r>1&&`×${r}`]},e)})},b=e=>e.includes(`(`)&&e.length>24||void 0,x=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,S=e=>e?.text.match(x)?.[0]??``,C=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>n?v.jsx(`code`,{dir:`ltr`,"data-is-long":b(t),children:v.jsx(y,{children:t})},o):r?v.jsxs(m,{children:[v.jsx(p,{children:t}),S(e[o+1])]},o):i?v.jsx(`b`,{"data-colour":i,children:t},o):a?v.jsx(`strong`,{children:t},o):e[o-1]?.isLetter?t.slice(S({text:t}).length):t),w=({children:t})=>v.jsx(C,{parts:e(t,u)}),T=({texts:e})=>r(e,u).map((e,t)=>v.jsx(`p`,{children:v.jsx(C,{parts:e})},t));export{_ as a,g as i,w as n,h as r,T as t};
+`,v=o(),y=({children:e})=>{let t=c(e);return t.every(({notations:e})=>e.length===1)?s(e):e.includes(`(`)?t.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):t.map(({start:e,notations:n,times:r,colour:i},a)=>{let o=s(n.join(` `)),c=n.length>1&&t.length>1;return v.jsxs(d.Fragment,{children:[a>0&&` `,v.jsx(f,{"data-colour":i,children:c?`(${o})`:o}),r>1&&`×${r}`]},e)})},b=e=>e.includes(`(`)&&e.length>24||void 0,x=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,S=e=>e?.text.match(x)?.[0]??``,C=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>n?v.jsx(`code`,{dir:`ltr`,"data-is-long":b(t),children:v.jsx(y,{children:t})},o):r?v.jsxs(m,{children:[v.jsx(p,{children:t}),S(e[o+1])]},o):i?v.jsx(`b`,{"data-colour":i,children:t},o):a?v.jsx(`strong`,{children:t},o):e[o-1]?.isLetter?t.slice(S({text:t}).length):t),w=({children:t})=>v.jsx(C,{parts:e(t,l)}),T=({texts:e})=>i(e,l).map((e,t)=>v.jsx(`p`,{children:v.jsx(C,{parts:e})},t));export{_ as a,g as i,w as n,h as r,T as t};
