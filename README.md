@@ -147,6 +147,7 @@ Then open the address that it shows.
 - [Algorithm trainer](docs/trainer.md) — how it picks cases and measures time
 - [My own cube](docs/own-cube.md) — typing in the colours of a real cube, and what can be wrong with them
 - [Backups in Google Drive](docs/drive.md) — how they work, and how to turn them on
+- [What is unclear](docs/feedback.md) — the form where somebody can write it, and how to turn it on
 - [Coach mode](docs/coach.md) — ready-made sessions, and how to show a lesson to a class
 - [Solve timer](docs/timer.md) — how it scrambles, times and counts
 - [Step player](docs/step-player.md) — every control and keyboard shortcut

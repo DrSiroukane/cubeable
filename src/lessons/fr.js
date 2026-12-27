@@ -592,6 +592,12 @@ export const app = {
   },
 
   yourProgress: "Ta progression",
+  feedback: {
+    title: "Quelque chose de confus ou de faux ?",
+    text: "Dis-le en quelques mots, dans ta langue. Tu n’as pas besoin de compte, et n’écris pas ton nom. Le formulaire est fait avec Google. L’application ajoute l’étape où tu en étais, ta langue, la taille de ton écran et la version de l’application.",
+    open: "Écris-nous",
+    inStep: "Quelque chose de confus dans cette étape ?",
+  },
   about: "À propos",
   trademark:
     "Rubik’s Cube est une marque de son propriétaire. Cette application est indépendante : il ne l’a ni créée ni approuvée.",

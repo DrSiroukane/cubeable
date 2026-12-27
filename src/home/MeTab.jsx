@@ -26,6 +26,7 @@ import {
   subscribeToProgress,
 } from "../lessons/progress";
 import DriveCard from "../drive/DriveCard";
+import FeedbackCard from "../feedback/FeedbackCard";
 import { clearReviews } from "../trainer/reviews";
 import { clearTrainerResults } from "../trainer/trainerResults";
 import { clearSolves } from "../timer/timerSolves";
@@ -151,6 +152,7 @@ const MeTab = ({ onSelectTab }) => {
         )}
         <OfflineCard />
         <InstallCard hasProgress={!isEmpty} />
+        <FeedbackCard step={lastStep} />
         {!isCoach && <CoachSwitch onSwitch={onSelectTab} />}
         <Card>
           <CardContent>

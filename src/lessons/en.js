@@ -579,6 +579,12 @@ export const app = {
   },
 
   yourProgress: "Your progress",
+  feedback: {
+    title: "Something unclear or wrong?",
+    text: "Tell us in a few words, in your language. You need no account, and please leave out your name. The form is made with Google. The app adds the step where you stopped, your language, the size of your screen and the version of the app.",
+    open: "Tell us",
+    inStep: "Something unclear in this step?",
+  },
   about: "About",
   trademark:
     "Rubik’s Cube is a trademark of its owner. This app is independent: they did not make it or approve it.",

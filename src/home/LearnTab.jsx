@@ -40,6 +40,7 @@ import {
 import { getLessonName, getLevelName } from "../lessons/realNames";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import UsedBefore from "../drive/UsedBefore";
+import FeedbackButton from "../feedback/FeedbackButton";
 import { SHEET_PUZZLES } from "../sheet/sheets";
 import ReviewCard from "../trainer/ReviewCard";
 import { useIsDesktop, useIsWide } from "../wide";
@@ -126,6 +127,11 @@ const ContinueCard = ({ lastStep, onOpenStep }) => {
           >
             {step ? app.continue : app.start}
           </Button>
+          {step && (
+            <FeedbackButton fullWidth step={step.key} sx={{ minHeight: 44 }}>
+              {app.feedback.inStep}
+            </FeedbackButton>
+          )}
           <LastDays />
         </CardContent>
       </StyledContinue>
