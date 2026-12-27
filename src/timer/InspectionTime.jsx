@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { playBeeps } from "../turnSound";
+import { playBeeps } from "../cube/turnSound";
 import { countBeeps, formatInspection } from "./inspection";
 
 // Counts down, and beeps when a judge would call out the time, as the user looks at

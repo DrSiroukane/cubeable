@@ -21,7 +21,7 @@ import LearnTab from "./LearnTab";
 import MeTab from "./MeTab";
 import { NewVersionNotice, RefreshButton } from "./NewVersion";
 import PractiseTab from "./PractiseTab";
-import PuzzleIcon from "./PuzzleIcon";
+import PuzzleIcon from "../ui/PuzzleIcon";
 import SolveTab from "./SolveTab";
 
 const TAB_ICONS = {

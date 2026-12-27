@@ -10,7 +10,7 @@ import { solveMini } from "../solvers/miniSolver.js";
 import { solveBig } from "../solvers/bigSolver.js";
 import { solveHugeYau } from "../solvers/hugeYauSolver.js";
 import { getBigMoves } from "../logic/bigMoves.js";
-import { findChecks } from "./checks.js";
+import { findChecks } from "../cube/checks.js";
 import {
   COLOURS,
   ROTATIONS,
@@ -33,16 +33,19 @@ import {
   setSticker,
   setStickers,
 } from "./ownCube.js";
-import { readPyramidStickers } from "../pyramid/pyramidFacelets.js";
-import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
-import { readSkewbStickers } from "../skewb/skewbFacelets.js";
-import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves.js";
-import { readSquare1Entries } from "../square1/square1Entry.js";
+import { readPyramidStickers } from "../puzzles/pyramid/pyramidFacelets.js";
+import {
+  PYRAMID,
+  makeCube as makePyramid,
+} from "../puzzles/pyramid/pyramidMoves.js";
+import { readSkewbStickers } from "../puzzles/skewb/skewbFacelets.js";
+import { SKEWB, makeCube as makeSkewb } from "../puzzles/skewb/skewbMoves.js";
+import { readSquare1Entries } from "../puzzles/square1/square1Entry.js";
 import {
   SQUARE1,
   makeCube as makeSquare1,
   readState,
-} from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Moves.js";
 import { putTogether, swapSides } from "./arrange.js";
 import { straighten, turnFace } from "./straighten.js";
 import { addWayBack, findSlips, matchSlips } from "./slips.js";

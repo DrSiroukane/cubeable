@@ -1,5 +1,5 @@
 // The English words of the lessons about a pyramid, which belong to en.js.
-import { getShownLetter } from "../../pyramid/pyramidColours.js";
+import { getShownLetter } from "../../puzzles/pyramid/pyramidColours.js";
 import { quiz as quizOfCube } from "./enQuestions.js";
 
 const colours = { D: "yellow", F: "green", L: "red", R: "blue" };

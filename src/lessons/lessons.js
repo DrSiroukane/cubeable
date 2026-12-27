@@ -80,20 +80,26 @@ import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LESSONS,
   PYRAMID_LEVEL,
-} from "../pyramid/pyramidLessons.js";
-import { solvePyramid, solvePyramidFast } from "../pyramid/pyramidSolver.js";
+} from "../puzzles/pyramid/pyramidLessons.js";
+import {
+  solvePyramid,
+  solvePyramidFast,
+} from "../puzzles/pyramid/pyramidSolver.js";
 import {
   SKEWB_FAST_LEVEL,
   SKEWB_LESSONS,
   SKEWB_LEVEL,
-} from "../skewb/skewbLessons.js";
-import { solveSkewb, solveSkewbFast } from "../skewb/skewbSolver.js";
+} from "../puzzles/skewb/skewbLessons.js";
+import { solveSkewb, solveSkewbFast } from "../puzzles/skewb/skewbSolver.js";
 import {
   SQUARE1_FAST_LEVEL,
   SQUARE1_LESSONS,
   SQUARE1_LEVEL,
-} from "../square1/square1Lessons.js";
-import { solveSquare1, solveSquare1Fast } from "../square1/square1Solver.js";
+} from "../puzzles/square1/square1Lessons.js";
+import {
+  solveSquare1,
+  solveSquare1Fast,
+} from "../puzzles/square1/square1Solver.js";
 import {
   ALL_STICKERS,
   CENTRES,

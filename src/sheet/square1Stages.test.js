@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawTurn } from "../square1/drawSquare1";
+import { drawTurn } from "../puzzles/square1/drawSquare1";
 import {
   SOLVED_STATE,
   canSlash,
@@ -8,8 +8,8 @@ import {
   readState,
   turnState,
   viewState,
-} from "../square1/square1Moves";
-import { SQUARE1_STAGES, getShape } from "../square1/square1Stages";
+} from "../puzzles/square1/square1Moves";
+import { SQUARE1_STAGES, getShape } from "../puzzles/square1/square1Stages";
 import { SQUARE1_SHEET_STAGES } from "./square1Stages";
 
 const read = (setup) => readState(makeCube(setup));

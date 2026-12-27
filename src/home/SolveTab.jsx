@@ -2,7 +2,7 @@ import { Card, CardActionArea, Typography } from "@mui/material";
 import { NORMAL_PUZZLES } from "../lessons/lessons";
 import { app } from "../localization/words";
 import { StyledPuzzleHeader, StyledTiles } from "./Home.styles";
-import PuzzleIcon from "./PuzzleIcon";
+import PuzzleIcon from "../ui/PuzzleIcon";
 
 // The screens of this tab, and the picture of each.
 const TILES = [

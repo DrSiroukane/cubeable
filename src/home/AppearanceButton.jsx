@@ -19,24 +19,24 @@ import {
   chooseTheme,
   getAppearance,
   subscribeToAppearance,
-} from "../appearance";
+} from "../ui/appearance";
 import { app } from "../localization/words";
 import { getPaint } from "../own/paint";
-import { SignOfButton } from "../signs/Sign";
-import { SIGNS } from "../signs/shapes";
-import { playTurnSound } from "../turnSound";
+import { SignOfButton } from "../ui/signs/Sign";
+import { SIGNS } from "../ui/signs/shapes";
+import { playTurnSound } from "../cube/turnSound";
 import {
   chooseDimColours,
   getWatching,
   subscribeToWatching,
-} from "../watching";
+} from "../cube/watching";
 import {
   WIDE_LETTERS,
   chooseWideLetters,
   getWideLetters,
   subscribeToWideLetters,
 } from "../localization/wideLetters";
-import { useIsWide } from "../wide";
+import { useIsWide } from "../ui/wide";
 import { StyledSettings, StyledSignSample } from "./Home.styles";
 
 const Choice = ({ title, options, names, value, onChange }) => (

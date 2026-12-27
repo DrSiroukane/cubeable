@@ -1,5 +1,5 @@
 import { Drawer } from "@mui/material";
-import { useIsWide } from "../wide";
+import { useIsWide } from "../ui/wide";
 import { StyledSheet } from "./Times.styles";
 
 // Comes from below on a phone, and from the side where the page can stay in sight.

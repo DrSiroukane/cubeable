@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Typography } from "@mui/material";
-import CaseFigure from "../CaseFigure";
-import { HintButton } from "../FocusButton";
-import { StyledLessonText } from "../LessonPanel.styles";
-import { LessonParagraphs } from "../LessonText";
+import CaseFigure from "../cube/CaseFigure";
+import { HintButton } from "../cube/FocusButton";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import { LessonParagraphs } from "../ui/LessonText";
 import { LessonPicker, StepButtons } from "../LessonNavigation";
-import MemoryRow from "../MemoryRow";
-import MoveList from "../MoveList";
-import PlayerControls from "../PlayerControls";
-import QuestionBox from "../QuestionBox";
-import SolutionGuide from "../SolutionGuide";
-import TopBar from "../TopBar";
-import { PracticeTurnMode } from "../TurnMode";
+import MemoryRow from "../cube/MemoryRow";
+import MoveList from "../cube/MoveList";
+import PlayerControls from "../cube/PlayerControls";
+import QuestionBox from "../cube/QuestionBox";
+import SolutionGuide from "../cube/SolutionGuide";
+import TopBar from "../ui/TopBar";
+import { PracticeTurnMode } from "../cube/TurnMode";
 import { useThreeAppActions } from "../context";
-import { toggleFullscreen } from "../fullscreen";
+import { toggleFullscreen } from "../ui/fullscreen";
 import { findNames } from "../lessons/algorithmParts";
 import { getGroupIndex } from "../solvers/moveGroups";
 import {
@@ -27,14 +27,18 @@ import {
 } from "../lessons/lessons";
 import { makeQuestionCase } from "../lessons/questionCase";
 import { coach, lessons as lessonTexts, ui } from "../localization/words";
-import { canFocus, useHint, usePieceFocus } from "../pieceFocus";
-import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "../useCaseOnCube";
-import { useFrontLabel } from "../useFrontLabel";
-import Square1Figure from "../square1/Square1Figure";
-import { usePauses } from "../usePauses";
-import { usePlayer } from "../usePlayer";
-import { useQuestion } from "../useQuestion";
-import { useWakeLock } from "../useWakeLock";
+import { canFocus, useHint, usePieceFocus } from "../cube/usePieceFocus";
+import {
+  FRONT_LEVELS,
+  findStartMode,
+  useCaseOnCube,
+} from "../cube/useCaseOnCube";
+import { useFrontLabel } from "../cube/useFrontLabel";
+import Square1Figure from "../puzzles/square1/Square1Figure";
+import { usePauses } from "../cube/usePauses";
+import { usePlayer } from "../cube/usePlayer";
+import { useQuestion } from "../cube/useQuestion";
+import { useWakeLock } from "../ui/useWakeLock";
 import {
   StyledCoachButtons,
   StyledCoachMoves,

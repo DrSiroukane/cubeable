@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { getCoaching, subscribeToCoaching } from "./coach/coaching";
 import { SESSIONS } from "./coach/sessions";
-import { getCubeOptions } from "./cubeOptions";
+import { getCubeOptions } from "./cube/cubeOptions";
 import HomeScreen from "./home/HomeScreen";
 import { PUZZLES, getPuzzle, getSizeOfPuzzle } from "./lessons/lessons";
 import { saveLastStep } from "./lessons/progress";
@@ -19,7 +19,7 @@ import { chooseOwnSize, getOwnCube } from "./own/ownCube";
 import UnsavedNotice from "./UnsavedNotice";
 import { ALL_PUZZLES, getOther } from "./puzzles/puzzles";
 import { useQueryParams } from "./useQueryParams";
-import { getWatchingSpeed } from "./watching";
+import { getWatchingSpeed } from "./cube/watching";
 
 const SCREENS = [
   ...PUZZLES.map((puzzle) => ({

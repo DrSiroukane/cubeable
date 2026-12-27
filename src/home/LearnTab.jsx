@@ -14,7 +14,7 @@ import {
   LinearProgress,
   Typography,
 } from "@mui/material";
-import { prefersLessMotion } from "../lessMotion";
+import { prefersLessMotion } from "../ui/lessMotion";
 import { startCoaching } from "../coach/coaching";
 import {
   app,
@@ -43,7 +43,7 @@ import UsedBefore from "../drive/UsedBefore";
 import FeedbackButton from "../feedback/FeedbackButton";
 import { SHEET_PUZZLES } from "../sheet/sheets";
 import ReviewCard from "../trainer/ReviewCard";
-import { useIsDesktop, useIsWide } from "../wide";
+import { useIsDesktop, useIsWide } from "../ui/wide";
 import {
   StyledCardButtons,
   StyledCardColumn,
@@ -59,9 +59,9 @@ import { hasProgress, subscribeToAll } from "./backup";
 import LessonPath from "./LessonPath";
 import LevelList from "./LevelList";
 import LastDays from "./LastDays";
-import PuzzleIcon from "./PuzzleIcon";
-import { getPuzzleName } from "./puzzleName";
-import RealName from "./RealName";
+import PuzzleIcon from "../ui/PuzzleIcon";
+import { getPuzzleName } from "../ui/puzzleName";
+import RealName from "../ui/RealName";
 import ShowAllButton from "./ShowAllButton";
 
 const FIRST_FASTER_STEP = STEPS.find(({ lesson }) => lesson.level === 2);

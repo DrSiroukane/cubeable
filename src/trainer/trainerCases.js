@@ -48,17 +48,21 @@ import { WHOLE_TOP } from "../solvers/wholeTop.js";
 import { WINTER_TOP } from "../solvers/winterTop.js";
 import { solveYau } from "../solvers/yauSolver.js";
 import { ALL_PUZZLES, OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
-import { solvePyramidFast } from "../pyramid/pyramidSolver.js";
-import { LAST_THREE } from "../pyramid/pyramidStages.js";
-import { solveSquare1Fast } from "../square1/square1Solver.js";
+import { solvePyramidFast } from "../puzzles/pyramid/pyramidSolver.js";
+import { LAST_THREE } from "../puzzles/pyramid/pyramidStages.js";
+import { solveSquare1Fast } from "../puzzles/square1/square1Solver.js";
 import {
   BOTH_CORNERS,
   BOTH_EDGES,
   SAME_COLOURS,
-} from "../square1/square1Stages.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
-import { solveSkewbFast } from "../skewb/skewbSolver.js";
-import { LAST_CENTRES, LAST_CORNERS, LAST_ENDS } from "../skewb/skewbStages.js";
+} from "../puzzles/square1/square1Stages.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
+import { solveSkewbFast } from "../puzzles/skewb/skewbSolver.js";
+import {
+  LAST_CENTRES,
+  LAST_CORNERS,
+  LAST_ENDS,
+} from "../puzzles/skewb/skewbStages.js";
 import {
   HOLDS,
   TOP_TURNS,

@@ -20,13 +20,13 @@ import {
   StyledCards,
   StyledPuzzleHeader,
 } from "../home/Home.styles";
-import PuzzleIcon from "../home/PuzzleIcon";
+import PuzzleIcon from "../ui/PuzzleIcon";
 import StepRow from "../home/StepRow";
-import { getPuzzleName } from "../home/puzzleName";
+import { getPuzzleName } from "../ui/puzzleName";
 import { PUZZLES } from "../lessons/lessons";
 import { coach, sheet } from "../localization/words";
 import { OTHER_PUZZLES } from "../puzzles/puzzles";
-import { WIDE, useIsWide } from "../wide";
+import { WIDE, useIsWide } from "../ui/wide";
 import { StyledTips } from "./Coach.styles";
 import { getCoaching, subscribeToCoaching } from "./coaching";
 import { SESSIONS, countMinutes } from "./sessions";

@@ -5,24 +5,24 @@ import {
   StyledLessonText,
   StyledNote,
   StyledStages,
-} from "./LessonPanel.styles";
+} from "./ui/LessonPanel.styles";
 import FindPair from "./blind/FindPair";
 import LetterMap from "./blind/LetterMap";
 import LetterTask from "./blind/LetterTask";
 import SwapButtons from "./blind/SwapButtons";
 import WholeTask from "./blind/WholeTask";
-import CaseFigure from "./CaseFigure";
-import CubeMessage from "./CubeMessage";
-import { FocusButton, HintButton } from "./FocusButton";
+import CaseFigure from "./cube/CaseFigure";
+import CubeMessage from "./ui/CubeMessage";
+import { FocusButton, HintButton } from "./cube/FocusButton";
 import LessonContents from "./LessonContents";
 import { LessonPicker, StepButtons } from "./LessonNavigation";
-import LessonText, { LessonParagraphs } from "./LessonText";
-import MemoryRow from "./MemoryRow";
-import MoveList from "./MoveList";
+import LessonText, { LessonParagraphs } from "./ui/LessonText";
+import MemoryRow from "./cube/MemoryRow";
+import MoveList from "./cube/MoveList";
 import PauseMeter from "./PauseMeter";
-import PlayerControls from "./PlayerControls";
-import PracticeStatus from "./PracticeStatus";
-import QuestionBox from "./QuestionBox";
+import PlayerControls from "./cube/PlayerControls";
+import PracticeStatus from "./cube/PracticeStatus";
+import QuestionBox from "./cube/QuestionBox";
 import {
   StyledButtonRows,
   StyledControls,
@@ -30,12 +30,12 @@ import {
   StyledRow,
   StyledStepInBar,
   StyledWords,
-} from "./Screen.styles";
-import SolutionGuide from "./SolutionGuide";
-import TopBar from "./TopBar";
-import TurnButtons from "./TurnButtons";
-import TurnKeysButton from "./TurnKeysButton";
-import { PracticeTurnMode } from "./TurnMode";
+} from "./ui/Screen.styles";
+import SolutionGuide from "./cube/SolutionGuide";
+import TopBar from "./ui/TopBar";
+import TurnButtons from "./cube/TurnButtons";
+import TurnKeysButton from "./cube/TurnKeysButton";
+import { PracticeTurnMode } from "./cube/TurnMode";
 import { useThreeAppActions } from "./context";
 import { markPracticeDay } from "./home/practiceDays";
 import { findNames } from "./lessons/algorithmParts";
@@ -77,23 +77,39 @@ import {
   YAU_STAGES,
   countStages,
 } from "./solvers/stages";
-import { canFocus, useHint, usePieceFocus } from "./pieceFocus";
-import { usePracticeKeys } from "./turnKeys";
-import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "./useCaseOnCube";
+import { canFocus, useHint, usePieceFocus } from "./cube/usePieceFocus";
+import { usePracticeKeys } from "./cube/useTurnKeys";
+import {
+  FRONT_LEVELS,
+  findStartMode,
+  useCaseOnCube,
+} from "./cube/useCaseOnCube";
 import { useDemo } from "./useDemo";
-import { usePauses } from "./usePauses";
-import { usePlayer } from "./usePlayer";
-import { useQuestion } from "./useQuestion";
-import { useFrontLabel } from "./useFrontLabel";
-import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
-import { FAST_PYRAMID_STAGES, PYRAMID_STAGES } from "./pyramid/pyramidStages";
+import { usePauses } from "./cube/usePauses";
+import { usePlayer } from "./cube/usePlayer";
+import { useQuestion } from "./cube/useQuestion";
+import { useFrontLabel } from "./cube/useFrontLabel";
+import {
+  PYRAMID_FAST_LEVEL,
+  PYRAMID_LEVEL,
+} from "./puzzles/pyramid/pyramidLessons";
+import {
+  FAST_PYRAMID_STAGES,
+  PYRAMID_STAGES,
+} from "./puzzles/pyramid/pyramidStages";
 import { OTHER_PUZZLES, getWordsOf } from "./puzzles/puzzles";
 import { getPlainTitle } from "./sheet/titles";
-import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./skewb/skewbLessons";
-import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "./skewb/skewbStages";
-import Square1Figure from "./square1/Square1Figure";
-import { SQUARE1_FAST_LEVEL, SQUARE1_LEVEL } from "./square1/square1Lessons";
-import { FAST_SQUARE1_STAGES, SQUARE1_STAGES } from "./square1/square1Stages";
+import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./puzzles/skewb/skewbLessons";
+import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "./puzzles/skewb/skewbStages";
+import Square1Figure from "./puzzles/square1/Square1Figure";
+import {
+  SQUARE1_FAST_LEVEL,
+  SQUARE1_LEVEL,
+} from "./puzzles/square1/square1Lessons";
+import {
+  FAST_SQUARE1_STAGES,
+  SQUARE1_STAGES,
+} from "./puzzles/square1/square1Stages";
 import { findBasicId } from "./trainer/basicCases";
 import { saveReviewed } from "./trainer/reviews";
 import { useWatched } from "./useWatched";

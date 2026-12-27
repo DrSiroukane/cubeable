@@ -9,7 +9,7 @@ On every cube screen but the playground, **Scramble** scrambles the cube and fin
 - **Expert** — the four stages of Level 4: cross, pairs, the yellow top and the last pieces (CFOP), in about 60 moves.
 - **Computer** — [Kociemba's algorithm](solving.md#the-computer-solver), in about 20 moves.
 
-The 2×2 has three of them: **Beginner** in about 85 moves, **Faster** in about 25, and **Computer**, which finds the shortest way and never needs more than 11. The 4×4 has **Beginner** in about 340, **Faster** in about 200 and **Computer** in about 60. The 5×5 has **Beginner** in about 430, **Faster** in about 340 and **Computer** in about 85. The pyramid has **Beginner** in about 29, **Faster** in about 23 and **Computer** in about 11, with the tips. The Skewb has **Beginner** in about 41, **Faster** in about 33 and **Computer** in at most 11. The Square-1 has **Beginner** in about 100, **Faster** in about 77 and **Computer** in about 23. The browser remembers the method for each size of cube (`src/solveMethods.js`).
+The 2×2 has three of them: **Beginner** in about 85 moves, **Faster** in about 25, and **Computer**, which finds the shortest way and never needs more than 11. The 4×4 has **Beginner** in about 340, **Faster** in about 200 and **Computer** in about 60. The 5×5 has **Beginner** in about 430, **Faster** in about 340 and **Computer** in about 85. The pyramid has **Beginner** in about 29, **Faster** in about 23 and **Computer** in about 11, with the tips. The Skewb has **Beginner** in about 41, **Faster** in about 33 and **Computer** in at most 11. The Square-1 has **Beginner** in about 100, **Faster** in about 77 and **Computer** in about 23. The browser remembers the method for each size of cube (`src/cube/solveMethods.js`).
 
 You can also turn the cube yourself. If you make the next move of the solution, it moves on. If you turn another way, the app keeps the solution: an arrow shows how to take back your last turn, and **Back to the solution** takes back all of them. As soon as the cube is at any point of the solution again, it goes on from there, however you got back. Or **Solve** finds a new solution from where you are.
 
@@ -29,7 +29,7 @@ With **Rw**, the turn buttons and the keyboard turn two layers too. The keyboard
 
 The exercises and the trainer have the same button as soon as it is your turn. There the middle starts locked wherever it is not needed, which is everywhere before the last edges of Level 2. Another choice lasts until the next lesson. The first lesson about the cube has no such button.
 
-The 4×4 and the 5×5 have only the last two, as nobody can solve them with the faces alone. With the open lock, a swipe on the layer next to a face takes that face along: it does `r`, and not the inner layer alone. The middle layer of a 5×5 turns alone. The rules are in `src/turnModes.js`.
+The 4×4 and the 5×5 have only the last two, as nobody can solve them with the faces alone. With the open lock, a swipe on the layer next to a face takes that face along: it does `r`, and not the inner layer alone. The middle layer of a 5×5 turns alone. The rules are in `src/cube/turnModes.js`.
 
 In a lesson you can swipe when it is your turn. While you watch the moves, dragging only looks around.
 
@@ -46,7 +46,7 @@ The keys **U**, **U'**, **D**… open and close like the keyboard of a phone, wi
 
 The two must not look alike. The moves of a solution are a flat line to read, and the keys are raised and lie in a tray of their own, below the play buttons.
 
-`src/turnKeys.js` knows when they are open, and `src/TurnButtons.jsx` draws them. You can always swipe instead.
+`src/cube/useTurnKeys.js` knows when they are open, and `src/cube/TurnButtons.jsx` draws them. You can always swipe instead.
 
 ## Controls
 
@@ -64,7 +64,7 @@ The cube is held with white below and yellow on top.
 
 The app starts slowly, so that you can follow the pieces, and the browser remembers another speed. Your own turns never take longer than 400 ms.
 
-Each turn ends with a soft click, like a real cube. `src/turnSound.js` makes it, so there is no sound file. It is silent when the whole cube is turned, while a lesson repeats a few moves by itself, and if it is switched off in the settings.
+Each turn ends with a soft click, like a real cube. `src/cube/turnSound.js` makes it, so there is no sound file. It is silent when the whole cube is turned, while a lesson repeats a few moves by itself, and if it is switched off in the settings.
 
 ## Pauses
 
@@ -76,13 +76,13 @@ A solution does not run to its end in one go, as nobody could follow that:
 
 Somebody who only wants to watch can switch the pauses off in the menu of the light bulb, with **Stop after each part that is solved**. With a real cube, the app stops where it asks if both cubes still look the same, and that cannot be switched off.
 
-`src/solvers/pauses.js` finds where they are, and `src/usePauses.js` tells the player.
+`src/solvers/pauses.js` finds where they are, and `src/cube/usePauses.js` tells the player.
 
 ## Pieces that light up, and arrows
 
 While the app makes the moves, the pieces that the current part is about get a bright rim. The centres and all the other pieces that matter keep a softer colour from the beginning to the end, as they show where the pieces belong. Everything else gets grey in the lessons and in the trainer. On a whole cube that gets solved it gets dim colours instead, as a real cube has nothing grey to compare with. Arrows on the cube show which layers turn next and in which direction, and an arrow with two heads is a half turn. They turn along with the layers. While playing, each move waits a little, so that you can see its arrow first.
 
-The light bulb at the top opens a menu to choose what you see of this: pieces and arrows, only the pieces, only the arrows, or nothing. The browser remembers it (`src/watching.js`). It works in the lessons, in the trainer after **Show me**, and for every solution. The one of the computer has only arrows, as it is not about certain pieces. So with “only the pieces” it shows nothing. In an exercise, the second tap on the light bulb still shows an arrow.
+The light bulb at the top opens a menu to choose what you see of this: pieces and arrows, only the pieces, only the arrows, or nothing. The browser remembers it (`src/cube/watching.js`). It works in the lessons, in the trainer after **Show me**, and for every solution. The one of the computer has only arrows, as it is not about certain pieces. So with “only the pieces” it shows nothing. In an exercise, the second tap on the light bulb still shows an arrow.
 
 **Always dim colours** in the settings uses the dim colours also in the lessons and in the trainer. Only Level 0 keeps its grey, as its texts are about it.
 
@@ -92,7 +92,7 @@ In an exercise, the light bulb is a hint: it lights up the pieces to solve next,
 
 The lesson “Read the moves” draws a clock on the face that turns. The numbers stay where they are, and the hand turns along with the face: 12 goes to 3 for `R`, to 9 for `R'` and to 6 for `R2`. That is the same for every face, if you look straight at it. On the sides 12 is at the top, on `U` it is at the back and on `D` at the front. Some questions ask where 12 goes, first with the numbers and then without them.
 
-A step has the clock if it says `hasClock`. `src/lessons/clock.js` knows where the numbers are, and `src/turnClock.js` draws them.
+A step has the clock if it says `hasClock`. `src/lessons/clock.js` knows where the numbers are, and `src/cube/turnClock.js` draws them.
 
 ### Algorithms in parts
 
@@ -108,16 +108,16 @@ The front and the top can always be seen, and also the right side or the left on
 
 On the last layer, what to do often depends on the back. So in those lessons the cube slowly shows all its sides once before the moves are played, with a short stop at each, and **Play** waits for it. In some steps it does that again before a later part. **Next move** does not wait. The exercises that start on the last layer begin with the same look, and your first turn ends it.
 
-In the other corner, a flat picture shows the top layer from above, like cubers draw it. If the step is about the yellow face, it has a yellow bar for each yellow sticker on the sides. If pieces have to change places, arrows show where they go. It follows the cube, and stays as it was in the middle of an algorithm. The exercises and the algorithm trainer have it too, but not the questions, as it would answer them. `src/lessons/caseFigure.js` finds what is on it, and `src/CaseFigure.jsx` draws it.
+In the other corner, a flat picture shows the top layer from above, like cubers draw it. If the step is about the yellow face, it has a yellow bar for each yellow sticker on the sides. If pieces have to change places, arrows show where they go. It follows the cube, and stays as it was in the middle of an algorithm. The exercises and the algorithm trainer have it too, but not the questions, as it would answer them. `src/lessons/caseFigure.js` finds what is on it, and `src/cube/CaseFigure.jsx` draws it.
 
-For beginners, a small label says which side is the front. It is in Level 0, in both first solves with the beginner method, and for a real cube. `src/frontLabel.js` puts it at the edge of the front face, wherever the camera is.
+For beginners, a small label says which side is the front. It is in Level 0, in both first solves with the beginner method, and for a real cube. `src/cube/frontLabel.js` puts it at the edge of the front face, wherever the camera is.
 
 The button in the corner beside the cube shows the other side at any time, and you can still drag beside the cube.
 
 `src/lessons/viewSide.js` picks the side. The solvers help too: the first cross and the pairs of `src/solvers/beginnerSolver.js` and `src/solvers/fastSolver.js` never end where nobody can see them, and `src/solvers/shortCross.js` picks the shortest way that is the easiest to see.
 
-`src/lessons/focus.js` finds the pieces by comparing the cube before and after each part. `src/pieceFocus.js` connects it to the screens. `src/turnArrows.js` draws the arrows, and `src/lessons/nextMove.js` finds the next move of a hint.
+`src/lessons/focus.js` finds the pieces by comparing the cube before and after each part. `src/cube/usePieceFocus.js` connects it to the screens. `src/cube/turnArrows.js` draws the arrows, and `src/lessons/nextMove.js` finds the next move of a hint.
 
-On a computer, these keys are also beside the cube (`src/KeysHelp.jsx`).
+On a computer, these keys are also beside the cube (`src/cube/KeysHelp.jsx`).
 
 On the playground, which has no step player, other keys apply: see [URL options](url-options.md#keyboard-shortcuts).

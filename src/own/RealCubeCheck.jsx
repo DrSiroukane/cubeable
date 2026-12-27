@@ -1,19 +1,19 @@
 import { Button, Typography } from "@mui/material";
-import { StyledLessonText } from "../LessonPanel.styles";
-import FinishedStage from "../FinishedStage";
-import LessonText from "../LessonText";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import FinishedStage from "../cube/FinishedStage";
+import LessonText from "../ui/LessonText";
 import {
   StyledButtonRows,
   StyledControls,
   StyledPanel,
   StyledRow,
   StyledWords,
-} from "../Screen.styles";
+} from "../ui/Screen.styles";
 import { getGroupIndex } from "../solvers/moveGroups";
 import { findFinishedStage } from "../solvers/pauses";
 import { own } from "../localization/words";
 import { ColourButtons, SideEditor } from "./SideEditor";
-import { looksBroken } from "./checks";
+import { looksBroken } from "../cube/checks";
 import { getSpots, hasFixedCentres, readStickers } from "./facelets";
 import { getWordsOf } from "../puzzles/puzzles";
 

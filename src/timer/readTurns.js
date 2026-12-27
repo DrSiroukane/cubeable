@@ -1,13 +1,13 @@
 // Reads the turns of a mix that somebody typed or copied from anywhere.
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
 import {
   SOLVED_STATE,
   SQUARE1,
   canSlash,
   turnState,
   writeLayerMove,
-} from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Moves.js";
 
 const SUFFIX = "('2|2'|2|')?";
 const SMALL = new RegExp(`^([UDLRFB])${SUFFIX}`);

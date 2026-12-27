@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { LOW } from "../Screen.styles";
-import { BESIDE } from "../wide";
+import { LOW } from "../ui/Screen.styles";
+import { BESIDE } from "../ui/wide";
 
 // All the sides as they are around the front, to go from one to another.
 export const StyledSides = styled.div`

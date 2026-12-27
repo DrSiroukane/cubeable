@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Typography } from "@mui/material";
 import { timer } from "../localization/words";
-import { formatTime } from "../trainer/stopwatch";
+import { formatTime } from "../cube/stopwatch";
 import { StyledChart } from "./Times.styles";
 import { formatShortDate } from "./timerDays";
 import {

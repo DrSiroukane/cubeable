@@ -5,7 +5,7 @@ import {
 } from "@mui/icons-material";
 import { Typography } from "@mui/material";
 import { ui } from "../localization/words";
-import RealName from "./RealName";
+import RealName from "../ui/RealName";
 import {
   StyledLessonButton,
   StyledNode,

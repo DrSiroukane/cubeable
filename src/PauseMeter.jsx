@@ -3,7 +3,7 @@ import { Typography } from "@mui/material";
 import { useThreeAppActions } from "./context";
 import { ui } from "./localization/words";
 import { isGoalReached } from "./lessons/lessons";
-import { createStopwatch, formatTime } from "./trainer/stopwatch";
+import { createStopwatch, formatTime } from "./cube/stopwatch";
 
 const NOTHING = { numMoves: 0, longest: 0 };
 

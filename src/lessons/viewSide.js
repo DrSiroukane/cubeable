@@ -1,7 +1,7 @@
 // From which side the cube is seen best. The front and the top can always be seen,
 // and also the right side or the left one.
-import { isSkewb } from "../skewb/skewbMoves.js";
-import { isSquare1 } from "../square1/square1Moves.js";
+import { isSkewb } from "../puzzles/skewb/skewbMoves.js";
+import { isSquare1 } from "../puzzles/square1/square1Moves.js";
 import { getStickerFaces } from "../solvers/stages.js";
 
 const SIDES = [

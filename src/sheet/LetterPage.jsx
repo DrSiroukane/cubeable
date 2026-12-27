@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import LessonText from "../LessonText";
+import LessonText from "../ui/LessonText";
 import LetterNet from "../blind/LetterNet";
 import { getBlindWords } from "../blind/blindWords";
 import { lessons, sheet } from "../localization/words";

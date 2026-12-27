@@ -12,11 +12,11 @@ import {
   isGoalReached,
 } from "../lessons/lessons.js";
 import { countStages, getStagesOf } from "../solvers/stages.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { getBigStickers } from "./bigIcon.js";
-import { createStopwatch, formatTime } from "./stopwatch.js";
+import { createStopwatch, formatTime } from "../cube/stopwatch.js";
 import {
   PAIR_CASES,
   TRAINER_CASES,

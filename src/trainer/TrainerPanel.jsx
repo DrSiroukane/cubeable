@@ -1,25 +1,25 @@
 import { useEffect, useState } from "react";
 import { Button, Typography } from "@mui/material";
-import CaseFigure from "../CaseFigure";
-import { FocusButton } from "../FocusButton";
-import { StyledLessonText } from "../LessonPanel.styles";
-import LessonText from "../LessonText";
-import MemoryRow from "../MemoryRow";
-import MoveList from "../MoveList";
-import PlayerControls from "../PlayerControls";
-import PracticeStatus from "../PracticeStatus";
+import CaseFigure from "../cube/CaseFigure";
+import { FocusButton } from "../cube/FocusButton";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import LessonText from "../ui/LessonText";
+import MemoryRow from "../cube/MemoryRow";
+import MoveList from "../cube/MoveList";
+import PlayerControls from "../cube/PlayerControls";
+import PracticeStatus from "../cube/PracticeStatus";
 import {
   StyledButtonRows,
   StyledControls,
   StyledPanel,
   StyledRow,
   StyledWords,
-} from "../Screen.styles";
-import SolutionGuide from "../SolutionGuide";
-import TopBar from "../TopBar";
-import TurnButtons from "../TurnButtons";
-import TurnKeysButton from "../TurnKeysButton";
-import { PracticeTurnMode } from "../TurnMode";
+} from "../ui/Screen.styles";
+import SolutionGuide from "../cube/SolutionGuide";
+import TopBar from "../ui/TopBar";
+import TurnButtons from "../cube/TurnButtons";
+import TurnKeysButton from "../cube/TurnKeysButton";
+import { PracticeTurnMode } from "../cube/TurnMode";
 import LetterMap from "../blind/LetterMap";
 import { useThreeAppActions } from "../context";
 import { markPracticeDay } from "../home/practiceDays";
@@ -37,18 +37,18 @@ import {
 } from "../lessons/lessons";
 import { countQuarterTurns } from "../solvers/solverTools";
 import { getStage, makeStickerFilter } from "../solvers/stages";
-import { usePieceFocus } from "../pieceFocus";
-import Square1Figure from "../square1/Square1Figure";
-import { SQUARE1, joinMoves } from "../square1/square1Moves";
-import { usePracticeKeys } from "../turnKeys";
-import { useFrontLabel } from "../useFrontLabel";
-import { usePauses } from "../usePauses";
-import { usePlayer } from "../usePlayer";
-import { getWatchingSpeed } from "../watching";
+import { usePieceFocus } from "../cube/usePieceFocus";
+import Square1Figure from "../puzzles/square1/Square1Figure";
+import { SQUARE1, joinMoves } from "../puzzles/square1/square1Moves";
+import { usePracticeKeys } from "../cube/useTurnKeys";
+import { useFrontLabel } from "../cube/useFrontLabel";
+import { usePauses } from "../cube/usePauses";
+import { usePlayer } from "../cube/usePlayer";
+import { getWatchingSpeed } from "../cube/watching";
 import ReviewDone from "./ReviewDone";
 import { getBasicName } from "./basicCases";
 import { saveForgotten, saveReviewed } from "./reviews";
-import { createStopwatch, formatTime } from "./stopwatch";
+import { createStopwatch, formatTime } from "../cube/stopwatch";
 import { MAX_LEVEL } from "./trainerCases";
 import {
   getTrainerState,

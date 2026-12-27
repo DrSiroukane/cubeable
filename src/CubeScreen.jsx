@@ -1,25 +1,25 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button, Stack, Typography } from "@mui/material";
-import { FocusButton } from "./FocusButton";
+import { FocusButton } from "./cube/FocusButton";
 import LessonPanel from "./LessonPanel";
 import MovePlayer from "./MovePlayer";
-import MoveStep from "./MoveStep";
-import { StyledScreen } from "./Screen.styles";
+import MoveStep from "./cube/MoveStep";
+import { StyledScreen } from "./ui/Screen.styles";
 import SettingsButton from "./SettingsButton";
-import SideButton from "./SideButton";
-import TopBar from "./TopBar";
-import { getAppearance, subscribeToAppearance } from "./appearance";
+import SideButton from "./cube/SideButton";
+import TopBar from "./ui/TopBar";
+import { getAppearance, subscribeToAppearance } from "./ui/appearance";
 import CoachPanel from "./coach/CoachPanel";
 import { ThreeAppActionsProvider } from "./context";
 import { app, ui } from "./localization/words";
-import { getSolveMethod } from "./solveMethods";
+import { getSolveMethod } from "./cube/solveMethods";
 import { isOwnPyramidSwapped } from "./own/ownCube";
-import { setSwappedColours } from "./pyramid/pyramidColours";
-import { PYRAMID } from "./pyramid/pyramidMoves";
+import { setSwappedColours } from "./puzzles/pyramid/pyramidColours";
+import { PYRAMID } from "./puzzles/pyramid/pyramidMoves";
 import threeApp from "./three-app";
 import TrainerPanel from "./trainer/TrainerPanel";
 import { useTrainerView } from "./trainer/useTrainerView";
-import { FreeTurnMode } from "./TurnMode";
+import { FreeTurnMode } from "./cube/TurnMode";
 import { setHasTips } from "./localization/wideLetters";
 
 const getLayout = (playerEnabled, hasSidePanel, isCoach) => {

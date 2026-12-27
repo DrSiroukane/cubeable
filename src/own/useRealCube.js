@@ -4,8 +4,8 @@
 import { useState } from "react";
 import { useThreeAppActions } from "../context";
 import { invertAlgorithm, parseAlgorithm } from "../logic/moves3x3";
-import { usePauses } from "../usePauses";
-import { findChecks } from "./checks";
+import { usePauses } from "../cube/usePauses";
+import { findChecks } from "../cube/checks";
 import { getSpots, isCentre, readStickers } from "./facelets";
 import { saveCube } from "./ownCube";
 import { addWayBack, findSlips, matchSlips } from "./slips";

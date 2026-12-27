@@ -25,22 +25,22 @@ import { solveLikeBeginner } from "./solvers/beginnerSolver";
 import { BLIND_WAYS, getMovesOfLetters } from "./solvers/blindSolver";
 import { getBigMoves } from "./logic/bigMoves";
 import { invertAlgorithm, makeCube } from "./logic/moves3x3";
-import { findChecks } from "./own/checks";
+import { findChecks } from "./cube/checks";
 import { getSpots, isCentre, readStickers } from "./own/facelets";
 import {
   PYRAMID_SIDES,
   getPyramidSpots,
   readPyramidStickers,
-} from "./pyramid/pyramidFacelets";
-import { makeCube as makePyramid } from "./pyramid/pyramidMoves";
+} from "./puzzles/pyramid/pyramidFacelets";
+import { makeCube as makePyramid } from "./puzzles/pyramid/pyramidMoves";
 import {
   SKEWB_SIDES,
   getSkewbSpots,
   readSkewbStickers,
-} from "./skewb/skewbFacelets";
-import { makeCube as makeSkewb } from "./skewb/skewbMoves";
-import { getColourOfSide } from "./square1/square1Colours";
-import { readSquare1Entries } from "./square1/square1Entry";
+} from "./puzzles/skewb/skewbFacelets";
+import { makeCube as makeSkewb } from "./puzzles/skewb/skewbMoves";
+import { getColourOfSide } from "./puzzles/square1/square1Colours";
+import { readSquare1Entries } from "./puzzles/square1/square1Entry";
 import {
   getNameOfCode,
   makeCube as makeSquare1,
@@ -48,8 +48,8 @@ import {
   readLayerMove,
   readState,
   resolveTurn,
-} from "./square1/square1Moves";
-import AppearanceProvider from "./AppearanceProvider";
+} from "./puzzles/square1/square1Moves";
+import AppearanceProvider from "./ui/AppearanceProvider";
 import LanguageProvider from "./localization/LanguageProvider";
 import {
   LESSONS,

@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { Refresh as RefreshIcon } from "@mui/icons-material";
 import { Button, IconButton, Snackbar } from "@mui/material";
 import { app } from "../localization/words";
-import { ABOVE_TABS } from "../wide";
+import { ABOVE_TABS } from "../ui/wide";
 import {
   isNewVersionOut,
   lookForNewVersion,

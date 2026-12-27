@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { LOW } from "../Screen.styles";
-import { BESIDE, UPRIGHT } from "../wide";
+import { LOW } from "../ui/Screen.styles";
+import { BESIDE, UPRIGHT } from "../ui/wide";
 
 // Everything below the top bar, for one side of the cube after the other.
 export const StyledOwnCube = styled.div`

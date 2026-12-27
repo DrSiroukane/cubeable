@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
-import { makeCube as makeSkewb } from "../skewb/skewbMoves.js";
-import { makeCube as makeSquare1 } from "../square1/square1Moves.js";
+import { makeCube as makePyramid } from "../puzzles/pyramid/pyramidMoves.js";
+import { makeCube as makeSkewb } from "../puzzles/skewb/skewbMoves.js";
+import { makeCube as makeSquare1 } from "../puzzles/square1/square1Moves.js";
 import { makeCube } from "./moves3x3.js";
 import { isSameCube } from "./sameCube.js";
 

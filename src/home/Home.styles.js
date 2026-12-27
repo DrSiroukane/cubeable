@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { DESKTOP, LARGE, WIDE } from "../wide";
+import { DESKTOP, LARGE, WIDE } from "../ui/wide";
 
 const RAIL = "5.5rem";
 const SIDEBAR = "15.5rem";

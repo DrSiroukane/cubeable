@@ -1,12 +1,12 @@
 // The stages of the beginner method for a Skewb, as on the sheet of the 3x3.
-import { SKEWB, invertAlgorithm } from "../skewb/skewbMoves.js";
+import { SKEWB, invertAlgorithm } from "../puzzles/skewb/skewbMoves.js";
 import {
   FIRST,
   MOVE_CENTRES,
   PUT,
   SKEWB_STAGES,
   TURN_CORNERS,
-} from "../skewb/skewbStages.js";
+} from "../puzzles/skewb/skewbStages.js";
 import { makeStages } from "./sheetStages.js";
 
 // White is below, so the Skewb is turned over to see it.

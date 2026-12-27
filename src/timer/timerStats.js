@@ -1,6 +1,6 @@
 // The numbers that cubers compare. A solve is { time, penalty }, in ms.
 import { timer } from "../localization/words.js";
-import { formatTime } from "../trainer/stopwatch";
+import { formatTime } from "../cube/stopwatch";
 
 export const PLUS_TWO = "+2";
 export const DNF = "DNF"; // "Did not finish"

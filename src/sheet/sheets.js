@@ -3,15 +3,18 @@
 import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
-} from "../pyramid/pyramidLessons.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
+} from "../puzzles/pyramid/pyramidLessons.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import {
+  SKEWB_FAST_LEVEL,
+  SKEWB_LEVEL,
+} from "../puzzles/skewb/skewbLessons.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
 import {
   SQUARE1_FAST_LEVEL,
   SQUARE1_LEVEL,
-} from "../square1/square1Lessons.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Lessons.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { TRAINER_GROUPS } from "../trainer/trainerCases.js";
 import { FAST_STAGES } from "./fastStages.js";
 import { LETTER_SHEETS } from "./letterSheets.js";

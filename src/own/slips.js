@@ -7,7 +7,7 @@ import {
   makeCube,
   parseMove,
 } from "../logic/moves3x3.js";
-import { GO_BACK, SLIP } from "./checks.js";
+import { GO_BACK, SLIP } from "../cube/checks.js";
 import { FACES, ROTATIONS, isCentre, readStickers } from "./facelets.js";
 
 const SUFFIXES = ["", "'", "2"];

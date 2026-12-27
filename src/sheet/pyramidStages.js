@@ -1,12 +1,15 @@
 // The stages of the beginner method for a pyramid, as on the sheet of the 3x3.
-import { PUT_FROM_LEFT, PUT_FROM_RIGHT } from "../pyramid/pyramidInserts.js";
-import { PYRAMID, invertAlgorithm } from "../pyramid/pyramidMoves.js";
+import {
+  PUT_FROM_LEFT,
+  PUT_FROM_RIGHT,
+} from "../puzzles/pyramid/pyramidInserts.js";
+import { PYRAMID, invertAlgorithm } from "../puzzles/pyramid/pyramidMoves.js";
 import {
   CYCLE,
   FLIP,
   PYRAMID_STAGES,
   TOP_CENTRE,
-} from "../pyramid/pyramidStages.js";
+} from "../puzzles/pyramid/pyramidStages.js";
 import { makeStages } from "./sheetStages.js";
 
 // Before the last edges, it does not matter how the top is turned.

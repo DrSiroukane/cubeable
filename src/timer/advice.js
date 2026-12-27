@@ -1,17 +1,20 @@
 // What would save the most time now, as the timer and the lessons know it.
 import { LESSONS, getNextStep, isLessonDone } from "../lessons/lessons.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
 import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
-} from "../pyramid/pyramidLessons.js";
-import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
+} from "../puzzles/pyramid/pyramidLessons.js";
+import {
+  SKEWB_FAST_LEVEL,
+  SKEWB_LEVEL,
+} from "../puzzles/skewb/skewbLessons.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
 import {
   SQUARE1_FAST_LEVEL,
   SQUARE1_LEVEL,
-} from "../square1/square1Lessons.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Lessons.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { getAverage } from "./timerStats.js";
 
 export const SOLVES_NEEDED = 5;

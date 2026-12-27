@@ -1,7 +1,7 @@
 // Goes to another lesson, or to another step of it.
 import { EmojiEvents as AloneIcon } from "@mui/icons-material";
 import { TextField, Typography } from "@mui/material";
-import { StyledMove, StyledSteps } from "./MovePlayer.styles";
+import { StyledMove, StyledSteps } from "./ui/MovePlayer.styles";
 import { LESSONS, isLessonDone } from "./lessons/lessons";
 import { lessons as lessonTexts, ui } from "./localization/words";
 

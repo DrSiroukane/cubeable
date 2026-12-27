@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { LOW } from "../Screen.styles";
+import { LOW } from "../ui/Screen.styles";
 
 // How much of the picture the cube has to fill.
 export const FRAME = 0.76;

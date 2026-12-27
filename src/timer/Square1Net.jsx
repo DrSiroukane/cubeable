@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { timer } from "../localization/words";
-import Square1Picture from "../square1/Square1Picture";
-import { makeCube } from "../square1/square1Moves";
+import Square1Picture from "../puzzles/square1/Square1Picture";
+import { makeCube } from "../puzzles/square1/square1Moves";
 
 // Both layers of the scrambled Square-1, to compare with a real one. marked: the ids of the
 // pieces to look at, which get a rim.

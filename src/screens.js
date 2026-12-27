@@ -1,5 +1,5 @@
 // The screens that come after the home screen. See laterScreen.jsx.
-import { makeLaterScreen } from "./laterScreen";
+import { makeLaterScreen } from "./ui/laterScreen";
 
 export const CubeScreen = makeLaterScreen(() => import("./CubeScreen"));
 export const TimerScreen = makeLaterScreen(() => import("./timer/TimerScreen"));

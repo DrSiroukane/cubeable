@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { viewStickers } from "../solvers/stages";
-import { drawSkewb } from "../skewb/drawSkewb";
+import { drawSkewb } from "../puzzles/skewb/drawSkewb";
 import {
   getPlaceOnSkewbSide,
   getSideOfSkewbSpot,
-} from "../skewb/skewbFacelets";
-import { makeCube, nameAfterCorner } from "../skewb/skewbMoves";
-import { ALL_SKEWB_STICKERS, SKEWB_STAGES } from "../skewb/skewbStages";
+} from "../puzzles/skewb/skewbFacelets";
+import { makeCube, nameAfterCorner } from "../puzzles/skewb/skewbMoves";
+import { ALL_SKEWB_STICKERS, SKEWB_STAGES } from "../puzzles/skewb/skewbStages";
 import { SKEWB_SHEET_STAGES } from "./skewbStages";
 
 // However it is held, the first white corner is right on this sheet.

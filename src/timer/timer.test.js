@@ -11,21 +11,21 @@ import {
 import { isMiniSolved, makeCube } from "../logic/moves3x3.js";
 import { getBigMoves } from "../logic/bigMoves.js";
 import { viewStickers } from "../solvers/stages.js";
-import { findPyramidSpots } from "../pyramid/pyramidFacelets.js";
+import { findPyramidSpots } from "../puzzles/pyramid/pyramidFacelets.js";
 import {
   PYRAMID,
   getSolvedPyramid,
   isSolvedHoweverHeld,
   makeCube as makePyramid,
   turnPyramid,
-} from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
+} from "../puzzles/pyramid/pyramidMoves.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
 import {
   SQUARE1,
   makeCube as makeSquare1,
   readState,
-} from "../square1/square1Moves.js";
-import { isStar } from "../square1/square1Stages.js";
+} from "../puzzles/square1/square1Moves.js";
+import { isStar } from "../puzzles/square1/square1Stages.js";
 import { timer as texts } from "../localization/en/en.js";
 import { STEPS, getCubeSize } from "../lessons/lessons.js";
 import { getAdvice } from "./advice.js";

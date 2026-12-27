@@ -4,11 +4,11 @@ import {
   Slideshow as PresentIcon,
 } from "@mui/icons-material";
 import { Button, Card, CardContent, Typography } from "@mui/material";
-import LessonText from "../LessonText";
-import TopBar from "../TopBar";
+import LessonText from "../ui/LessonText";
+import TopBar from "../ui/TopBar";
 import { coach, lessons as lessonTexts, sheet } from "../localization/words";
 import { getWordsOf } from "../puzzles/puzzles";
-import { useIsWide } from "../wide";
+import { useIsWide } from "../ui/wide";
 import { StyledSession } from "./Coach.styles";
 import { saveSession } from "./coaching";
 import { SESSIONS } from "./sessions";

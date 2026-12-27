@@ -2,10 +2,10 @@
 // still missing.
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import CubeSizePicker from "../CubeSizePicker";
+import CubeSizePicker from "../ui/CubeSizePicker";
 import { SESSIONS } from "../coach/sessions";
-import PuzzleIcon from "../home/PuzzleIcon";
-import { getPuzzleName } from "../home/puzzleName";
+import PuzzleIcon from "../ui/PuzzleIcon";
+import { getPuzzleName } from "../ui/puzzleName";
 import { LESSONS, PUZZLES, PUZZLE_LEVELS } from "../lessons/lessons";
 import {
   app,
@@ -26,7 +26,7 @@ import {
 } from "../own/ownCube";
 import SheetScreen from "../sheet/SheetScreen";
 import { getSheetsOf } from "../sheet/sheets";
-import { METHODS } from "../solveMethods";
+import { METHODS } from "../cube/solveMethods";
 import CubeNet from "../timer/CubeNet";
 import { getAdvice } from "../timer/advice";
 import { readTurns } from "../timer/readTurns";

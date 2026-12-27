@@ -18,10 +18,10 @@
 // - pickSticker: the same, but finds one on the piece that the question is about.
 // - letterKind: whether these letters are those of the corners or of the edges.
 // - words: the words to use, if they are not under the id of the question.
-import { CORNERS, OPPOSITE_CORNERS } from "../pyramid/pyramidMoves.js";
-import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages.js";
-import { ALL_SKEWB_STICKERS } from "../skewb/skewbStages.js";
-import { ALL_SQUARE1_STICKERS } from "../square1/square1Stages.js";
+import { CORNERS, OPPOSITE_CORNERS } from "../puzzles/pyramid/pyramidMoves.js";
+import { ALL_PYRAMID_STICKERS } from "../puzzles/pyramid/pyramidStages.js";
+import { ALL_SKEWB_STICKERS } from "../puzzles/skewb/skewbStages.js";
+import { ALL_SQUARE1_STICKERS } from "../puzzles/square1/square1Stages.js";
 import { DAISY } from "../solvers/algorithms.js";
 import {
   LETTER_SETS,

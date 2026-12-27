@@ -2,9 +2,9 @@
 // of the lessons, everybody tries on a real cube, and the coach looks at the cubes. The
 // words are in enCoach.js and the files beside it.
 import { STEPS } from "../lessons/lessons.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 
 // show: the steps, as lesson/step. goal: the step whose cube stays on the screen while
 // everybody tries. The minutes come from experience with lessons in general. They are

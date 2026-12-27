@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { StyledLessonText } from "../LessonPanel.styles";
-import { FIGURE_LINES } from "../Screen.styles";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import { FIGURE_LINES } from "../ui/Screen.styles";
 
 // It looks like paper on the screen too, whatever colours the app has.
 export const StyledSheetScreen = styled.div`

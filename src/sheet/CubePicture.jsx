@@ -1,5 +1,9 @@
-import { FIGURE_COLOURS, FIGURE_HIDDEN, PAGE_COLOURS } from "../figureColours";
-import { Sign } from "../signs/Sign";
+import {
+  FIGURE_COLOURS,
+  FIGURE_HIDDEN,
+  PAGE_COLOURS,
+} from "../ui/figureColours";
+import { Sign } from "../ui/signs/Sign";
 import { drawCube, findMiddle, getRightArrow } from "./drawCube";
 
 const DARK = "#16202c";

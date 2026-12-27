@@ -1,5 +1,5 @@
 import { Button } from "@mui/material";
-import { StyledRow } from "../Screen.styles";
+import { StyledRow } from "../ui/Screen.styles";
 import { useThreeAppActions } from "../context";
 import {
   BIG_CORNER_REPAIR,

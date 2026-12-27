@@ -6,16 +6,16 @@ import {
   makeCase,
 } from "../lessons/lessons";
 import { LANGUAGES } from "../localization/words";
-import { makeCube } from "../pyramid/pyramidMoves";
-import { makeCube as makeSkewb } from "../skewb/skewbMoves";
-import { makeCube as makeSquare1 } from "../square1/square1Moves";
+import { makeCube } from "../puzzles/pyramid/pyramidMoves";
+import { makeCube as makeSkewb } from "../puzzles/skewb/skewbMoves";
+import { makeCube as makeSquare1 } from "../puzzles/square1/square1Moves";
 import {
   SWAP_ACROSS,
   SWAP_BOTH_CORNERS,
   SWAP_NONE_BELOW,
   SWAP_NONE_ON_TOP,
   SWAP_ONE_PAIR,
-} from "../square1/square1Stages";
+} from "../puzzles/square1/square1Stages";
 import { SESSIONS, countMinutes, makeSlides } from "./sessions";
 import { formatLeft } from "./useCountdown";
 

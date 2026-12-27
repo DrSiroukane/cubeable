@@ -7,7 +7,7 @@ import {
   isCorner,
   makeCube,
   readState,
-} from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Moves.js";
 import {
   CHANGE_ONE_EDGE,
   CHANGE_TWO_EDGES,
@@ -18,7 +18,7 @@ import {
   SWAP_LOWER_CORNERS,
   SWAP_ONE_PAIR,
   SWAP_UPPER_CORNERS,
-} from "../square1/square1Stages.js";
+} from "../puzzles/square1/square1Stages.js";
 import { makeStages } from "./sheetStages.js";
 
 const join = (...parts) => parts.filter(Boolean).join(" ");

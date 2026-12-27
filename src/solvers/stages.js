@@ -39,29 +39,32 @@ import {
   PYRAMID_NORMALS,
   isPyramidView,
   nameAfterColours,
-} from "../pyramid/pyramidMoves.js";
+} from "../puzzles/pyramid/pyramidMoves.js";
 import {
   FAST_PYRAMID_STAGES,
   PYRAMID_STAGES,
-} from "../pyramid/pyramidStages.js";
+} from "../puzzles/pyramid/pyramidStages.js";
 import {
   isSkewb,
   isSkewbView,
   markAsSkewb,
   nameAfterCorners,
-} from "../skewb/skewbMoves.js";
-import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "../skewb/skewbStages.js";
+} from "../puzzles/skewb/skewbMoves.js";
+import {
+  FAST_SKEWB_STAGES,
+  SKEWB_STAGES,
+} from "../puzzles/skewb/skewbStages.js";
 import {
   getPlaces,
   isSquare1,
   isSquare1Piece,
   isSquare1View,
   viewSquare1,
-} from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Moves.js";
 import {
   FAST_SQUARE1_STAGES,
   SQUARE1_STAGES,
-} from "../square1/square1Stages.js";
+} from "../puzzles/square1/square1Stages.js";
 
 const { areThreeWhiteEdgesDone, isWhiteCrossDone } = bigWhiteEdges;
 

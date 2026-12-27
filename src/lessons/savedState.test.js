@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { chooseSolveMethod, getSolveMethod } from "../solveMethods.js";
+import { chooseSolveMethod, getSolveMethod } from "../cube/solveMethods.js";
 import {
   createSavedState,
   hasUnsaved,

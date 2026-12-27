@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { SQUARE1_FAST_LEVEL, SQUARE1_LEVEL } from "../square1/square1Lessons";
+import {
+  SQUARE1_FAST_LEVEL,
+  SQUARE1_LEVEL,
+} from "../puzzles/square1/square1Lessons";
 import { STEPS, makeCase } from "./lessons";
 import { getPieceName } from "../solvers/stages";
 import { findBestSide, findTurnedSide } from "./viewSide";

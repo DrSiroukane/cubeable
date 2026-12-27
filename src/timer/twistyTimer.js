@@ -1,7 +1,7 @@
 // Reads the backup of Twisty Timer, another timer for the phone. It has a line for each
 // solve: puzzle, category, time, date, scramble, penalty and comment.
 import { OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { readTurns } from "./readTurns.js";
 import { PLUS_TWO, DNF } from "./timerStats.js";
 

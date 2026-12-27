@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { LOW, NARROW, TOUCH } from "../Screen.styles";
-import { BESIDE, UPRIGHT } from "../wide";
+import { LOW, NARROW, TOUCH } from "../ui/Screen.styles";
+import { BESIDE, UPRIGHT } from "../ui/wide";
 
 // Everything about the timer below the top bar. Only the time is left while it
 // runs, at the same place, so that nothing can be touched by accident.

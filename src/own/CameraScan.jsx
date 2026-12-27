@@ -12,8 +12,8 @@ import {
   ToggleButtonGroup,
   Typography,
 } from "@mui/material";
-import { StyledLessonText } from "../LessonPanel.styles";
-import LessonText from "../LessonText";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import LessonText from "../ui/LessonText";
 import { own } from "../localization/words";
 import {
   FRAME,

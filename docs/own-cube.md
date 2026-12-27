@@ -112,27 +112,27 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 
 ## Files
 
-| File                             | What it does                                                     |
-| -------------------------------- | ---------------------------------------------------------------- |
-| `src/own/facelets.js`            | The stickers, the checks, and the 2×2 as a 3×3                   |
-| `src/own/ownCube.js`             | What the browser remembers, and the moves that scramble the cube |
-| `src/own/OwnCubeScreen.jsx`      | The screen for the colours                                       |
-| `src/own/CameraScan.jsx`         | The camera, side after side                                      |
-| `src/own/HoldFrame.jsx`          | The coloured edges that show how to hold a side                  |
-| `src/own/CornerPictures.jsx`     | The cube from two corners, to compare it                         |
-| `src/own/cornerSides.js`         | Which stickers are where in those pictures                       |
-| `src/own/straighten.js`          | Turns the sides that were held in another way                    |
-| `src/own/arrange.js`             | Moves the sides that were shown in another order                 |
-| `src/own/useCamera.js`           | Turns the camera on and off                                      |
-| `src/own/cameraColours.js`       | Names the colours that the camera sees                           |
-| `src/own/checks.js`              | Where to stop and compare                                        |
-| `src/own/slips.js`               | Finds the mistake, and the way back                              |
-| `src/own/useRealCube.js`         | What is asked, and what the answers do                           |
-| `src/own/RealCubeCheck.jsx`      | The questions                                                    |
-| `src/own/OwnBySides.jsx`         | The screen for the colours of a pyramid or a Skewb               |
-| `src/skewb/OwnSkewb.jsx`         | What it needs to know about a Skewb                              |
-| `src/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
-| `src/square1/OwnSquare1.jsx`     | The screen for the pieces of a Square-1                          |
-| `src/square1/square1Entry.js`    | Its pieces one by one, and the moves that scramble it            |
-| `src/pyramid/OwnPyramid.jsx`     | What it needs to know about a pyramid                            |
-| `src/pyramid/pyramidFacelets.js` | Its stickers, the checks, and the moves that scramble it         |
+| File                                     | What it does                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------- |
+| `src/own/facelets.js`                    | The stickers, the checks, and the 2×2 as a 3×3                   |
+| `src/own/ownCube.js`                     | What the browser remembers, and the moves that scramble the cube |
+| `src/own/OwnCubeScreen.jsx`              | The screen for the colours                                       |
+| `src/own/CameraScan.jsx`                 | The camera, side after side                                      |
+| `src/own/HoldFrame.jsx`                  | The coloured edges that show how to hold a side                  |
+| `src/own/CornerPictures.jsx`             | The cube from two corners, to compare it                         |
+| `src/own/cornerSides.js`                 | Which stickers are where in those pictures                       |
+| `src/own/straighten.js`                  | Turns the sides that were held in another way                    |
+| `src/own/arrange.js`                     | Moves the sides that were shown in another order                 |
+| `src/own/useCamera.js`                   | Turns the camera on and off                                      |
+| `src/own/cameraColours.js`               | Names the colours that the camera sees                           |
+| `src/cube/checks.js`                     | Where to stop and compare                                        |
+| `src/own/slips.js`                       | Finds the mistake, and the way back                              |
+| `src/own/useRealCube.js`                 | What is asked, and what the answers do                           |
+| `src/own/RealCubeCheck.jsx`              | The questions                                                    |
+| `src/own/OwnBySides.jsx`                 | The screen for the colours of a pyramid or a Skewb               |
+| `src/own/OwnSkewb.jsx`                   | What it needs to know about a Skewb                              |
+| `src/puzzles/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
+| `src/own/OwnSquare1.jsx`                 | The screen for the pieces of a Square-1                          |
+| `src/puzzles/square1/square1Entry.js`    | Its pieces one by one, and the moves that scramble it            |
+| `src/own/OwnPyramid.jsx`                 | What it needs to know about a pyramid                            |
+| `src/puzzles/pyramid/pyramidFacelets.js` | Its stickers, the checks, and the moves that scramble it         |

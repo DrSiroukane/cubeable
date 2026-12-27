@@ -1,5 +1,5 @@
 import { own } from "../localization/words";
-import { Sign } from "../signs/Sign";
+import { Sign } from "../ui/signs/Sign";
 import { StyledCorners } from "./CornerPictures.styles";
 import { getCorners } from "./cornerSides";
 import { hasFixedCentres } from "./facelets";

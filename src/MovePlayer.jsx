@@ -1,33 +1,33 @@
 import { useEffect } from "react";
 import { Button, TextField, Typography } from "@mui/material";
-import KeysHelp from "./KeysHelp";
-import { StyledLessonText, StyledNote } from "./LessonPanel.styles";
-import MoveList from "./MoveList";
-import PlayerControls from "./PlayerControls";
+import KeysHelp from "./cube/KeysHelp";
+import { StyledLessonText, StyledNote } from "./ui/LessonPanel.styles";
+import MoveList from "./cube/MoveList";
+import PlayerControls from "./cube/PlayerControls";
 import {
   StyledControls,
   StyledPanel,
   StyledRow,
   StyledWords,
-} from "./Screen.styles";
-import SolutionGuide from "./SolutionGuide";
-import TurnButtons from "./TurnButtons";
-import TurnKeysButton from "./TurnKeysButton";
+} from "./ui/Screen.styles";
+import SolutionGuide from "./cube/SolutionGuide";
+import TurnButtons from "./cube/TurnButtons";
+import TurnKeysButton from "./cube/TurnKeysButton";
 import { useThreeAppActions } from "./context";
 import { prepareHugeInBackground } from "./solvers/hugeInBackground";
 import { own, timer, ui } from "./localization/words";
-import { usePieceFocus } from "./pieceFocus";
+import { usePieceFocus } from "./cube/usePieceFocus";
 import { getPlayerStatus } from "./playerStatus";
-import { METHODS, chooseSolveMethod } from "./solveMethods";
-import { useSolvingKeys } from "./turnKeys";
-import { usePlayer } from "./usePlayer";
-import { useFrontLabel } from "./useFrontLabel";
-import { useWakeLock } from "./useWakeLock";
-import { useHasMouse } from "./wide";
+import { METHODS, chooseSolveMethod } from "./cube/solveMethods";
+import { useSolvingKeys } from "./cube/useTurnKeys";
+import { usePlayer } from "./cube/usePlayer";
+import { useFrontLabel } from "./cube/useFrontLabel";
+import { useWakeLock } from "./ui/useWakeLock";
+import { useHasMouse } from "./ui/wide";
 import RealCubeCheck from "./own/RealCubeCheck";
 import { useRealCube } from "./own/useRealCube";
-import Square1Figure from "./square1/Square1Figure";
-import { SQUARE1 } from "./square1/square1Moves";
+import Square1Figure from "./puzzles/square1/Square1Figure";
+import { SQUARE1 } from "./puzzles/square1/square1Moves";
 import { getOther, getWordsOf, isOther } from "./puzzles/puzzles";
 
 const MethodPicker = ({ cubeSize, value, disabled, onChange }) => (

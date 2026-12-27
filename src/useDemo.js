@@ -2,9 +2,9 @@
 // belongs to each of them. It stops as soon as the user takes over.
 import { useEffect, useState } from "react";
 import { useThreeAppActions } from "./context";
-import { prefersLessMotion } from "./lessMotion";
+import { prefersLessMotion } from "./ui/lessMotion";
 import { getGroupIndex, getGroupRange } from "./solvers/moveGroups";
-import { setQuiet } from "./turnSound";
+import { setQuiet } from "./cube/turnSound";
 
 // In milliseconds.
 const TIME_IN_GROUP = 150;

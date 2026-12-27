@@ -1,8 +1,8 @@
 // Makes moves on the result of viewStickers. This is much faster than turning a
 // whole cube, so the solvers can try many moves.
-import { isPyramidView, turnPyramid } from "../pyramid/pyramidMoves.js";
-import { isSkewbView, turnSkewb } from "../skewb/skewbMoves.js";
-import { isSquare1View, turnSquare1 } from "../square1/square1Moves.js";
+import { isPyramidView, turnPyramid } from "../puzzles/pyramid/pyramidMoves.js";
+import { isSkewbView, turnSkewb } from "../puzzles/skewb/skewbMoves.js";
+import { isSquare1View, turnSquare1 } from "../puzzles/square1/square1Moves.js";
 
 const CYCLES = {
   U: "FLBR",

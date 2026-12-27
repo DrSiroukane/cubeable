@@ -6,8 +6,8 @@ import {
   DialogContent,
   DialogTitle,
 } from "@mui/material";
-import { StyledLessonText } from "../LessonPanel.styles";
-import LessonText from "../LessonText";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import LessonText from "../ui/LessonText";
 import LetterNet from "./LetterNet";
 import { getBlindWords } from "./blindWords";
 

@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { StyledTurnButtons } from "../MovePlayer.styles";
-import { LOW } from "../Screen.styles";
+import { StyledTurnButtons } from "../ui/MovePlayer.styles";
+import { LOW } from "../ui/Screen.styles";
 
 export const StyledMap = styled.svg`
   display: block;

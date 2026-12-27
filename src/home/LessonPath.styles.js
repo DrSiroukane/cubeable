@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { WIDE } from "../wide";
+import { WIDE } from "../ui/wide";
 
 const NODE = "4rem";
 

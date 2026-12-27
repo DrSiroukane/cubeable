@@ -16,12 +16,12 @@ import {
   ListSubheader,
   Typography,
 } from "@mui/material";
-import CubeSizePicker from "../CubeSizePicker";
+import CubeSizePicker from "../ui/CubeSizePicker";
 import { lessons as lessonTexts, trainer } from "../localization/words";
-import { WIDE } from "../wide";
+import { WIDE } from "../ui/wide";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import CaseIcon from "./CaseIcon";
-import { formatTime } from "./stopwatch";
+import { formatTime } from "../cube/stopwatch";
 import { MAX_LEVEL, TRAINER_GROUPS, TRAINER_SIZES } from "./trainerCases";
 import {
   chooseCases,

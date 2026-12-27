@@ -3,20 +3,23 @@ import { findMiniLayer } from "../solvers/miniShortest.js";
 import { planShortCross } from "../solvers/shortCross.js";
 import { viewStickers } from "../solvers/stages.js";
 import { makeCube } from "../logic/moves3x3.js";
-import { findPyramidSpots } from "../pyramid/pyramidFacelets.js";
-import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
-import { solvePyramid } from "../pyramid/pyramidSolver.js";
-import { findSkewbSpots } from "../skewb/skewbFacelets.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
-import { findWhiteSide } from "../skewb/skewbSide.js";
-import { WHITE_SIDE } from "../skewb/skewbStages.js";
+import { findPyramidSpots } from "../puzzles/pyramid/pyramidFacelets.js";
+import {
+  PYRAMID,
+  makeCube as makePyramid,
+} from "../puzzles/pyramid/pyramidMoves.js";
+import { solvePyramid } from "../puzzles/pyramid/pyramidSolver.js";
+import { findSkewbSpots } from "../puzzles/skewb/skewbFacelets.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
+import { findWhiteSide } from "../puzzles/skewb/skewbSide.js";
+import { WHITE_SIDE } from "../puzzles/skewb/skewbStages.js";
 import {
   SQUARE1,
   getNameOfCode,
   makeCube as makeSquare1,
   readState,
-} from "../square1/square1Moves.js";
-import { findShortStar } from "../square1/square1Star.js";
+} from "../puzzles/square1/square1Moves.js";
+import { findShortStar } from "../puzzles/square1/square1Star.js";
 import { makeTimedSkewb } from "./timerScramble.js";
 
 // A mix is made with white on top, and solved with white at the bottom. The cubes of the

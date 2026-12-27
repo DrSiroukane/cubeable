@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button } from "@mui/material";
-import { StyledLessonText, StyledNote } from "../LessonPanel.styles";
-import LessonText from "../LessonText";
-import { StyledRow } from "../Screen.styles";
+import { StyledLessonText, StyledNote } from "../ui/LessonPanel.styles";
+import LessonText from "../ui/LessonText";
+import { StyledRow } from "../ui/Screen.styles";
 import { getPair, getPairGroups, hasPair } from "../solvers/blindPairs";
 import { explanations, ui } from "../localization/words";
 import { writeMoves } from "../localization/wideLetters";

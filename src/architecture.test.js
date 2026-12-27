@@ -75,27 +75,32 @@ const findCircles = () => {
 const SCREENS = /^(react|react-dom|@mui|@emotion)(\/|$)/;
 const DRAWING_3D = /^three(\/|$)/;
 
+// The layout, for the styles and components. scripts/pagesPlugin.js needs the name of the
+// first one.
+const LAYOUT = ["src/ui/rightToLeft.js", "src/ui/wide.js"];
+
 // What puts something on the screen: components, styles and hooks.
 const isAboutScreens = (path) =>
-  /\.jsx$|\.styles\.js$|\/use[A-Z][A-Za-z]*\.js$/.test(path);
+  /\.jsx$|\.styles\.js$|\/use[A-Z][A-Za-z]*\.js$/.test(path) ||
+  LAYOUT.includes(path);
 
 // The files right in src/ hold the screens together.
 const isInFolder = (path) => path.split("/").length > 2;
 
 // Shapes, and what is drawn on them.
 const FILES_WITH_3D = [
-  "src/blind/stickerLetters.js",
-  "src/frontLabel.js",
+  "src/cube/stickerLetters.js",
+  "src/cube/frontLabel.js",
   "src/puzzles/shapes.js",
-  "src/pyramid/pyramidShape.js",
-  "src/signs/stickerSigns.js",
-  "src/skewb/roundPiece.js",
-  "src/skewb/skewbShape.js",
-  "src/square1/square1Shape.js",
-  "src/swipe.js",
+  "src/puzzles/pyramid/pyramidShape.js",
+  "src/ui/signs/stickerSigns.js",
+  "src/puzzles/skewb/roundPiece.js",
+  "src/puzzles/skewb/skewbShape.js",
+  "src/puzzles/square1/square1Shape.js",
+  "src/cube/swipe.js",
   "src/three-app.js",
-  "src/turnArrows.js",
-  "src/turnClock.js",
+  "src/cube/turnArrows.js",
+  "src/cube/turnClock.js",
 ];
 
 describe("the parts of the code", () => {
@@ -103,7 +108,8 @@ describe("the parts of the code", () => {
     expect(FILES.length).toBeGreaterThan(400);
     expect(findWay("src/index.jsx", SCREENS)).toBe("src/index.jsx > react");
     expect(findWay("src/CubeScreen.jsx", DRAWING_3D)).toMatch(/ > three/);
-    FILES_WITH_3D.forEach((path) => expect(existsSync(path)).toBe(true));
+    const named = [...FILES_WITH_3D, ...LAYOUT];
+    expect(named.filter((path) => !existsSync(path))).toEqual([]);
   });
 
   it("keeps lessons, solvers and times apart from the screens", () => {

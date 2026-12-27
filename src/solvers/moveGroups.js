@@ -1,4 +1,4 @@
-import { countUnits } from "../square1/square1Moves.js";
+import { countUnits } from "../puzzles/square1/square1Moves.js";
 
 // (x,y) is a move of a Square-1, which has units instead.
 const countOne = (notation) => {

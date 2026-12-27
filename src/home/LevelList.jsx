@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Typography } from "@mui/material";
 import { ui } from "../localization/words";
 import { StyledLevelButton, StyledLevelList } from "./LevelList.styles";
-import RealName from "./RealName";
+import RealName from "../ui/RealName";
 
 // For a computer: the levels on one side, and what one of them has beside it. Rows that
 // open below each other would be long and nearly empty there.

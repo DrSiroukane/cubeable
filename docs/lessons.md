@@ -70,7 +70,7 @@ Your progress is saved in the browser. A step with moves gets a tick when you ha
 
 ## How the pyramid works
 
-The Pyraminx has its own files in `src/pyramid/`, so that the code of the cubes stays as it is. Where a cube has its size, it has the name `PYRAMID`.
+The Pyraminx has its own files in `src/puzzles/pyramid/`, so that the code of the cubes stays as it is. Where a cube has its size, it has the name `PYRAMID`.
 
 - `pyramidMoves.js` has the pieces and the moves, in the same form as those of a cube. The four corners are every second corner of a cube, and the six edges are in the middle of its faces, so a third of a turn only needs whole numbers. `U`, `L`, `R` and `B` turn a corner, a small letter only its tip, and `y` the whole pyramid. A turn only has `'` behind it, as two turns are one turn the other way.
 - `pyramidShape.js` is all that `three-app.js` asks when it does not show a cube: how the pieces look, where the arrows and signs go, what a swipe turns, and from where the camera looks. Each piece is a block of its own with round edges. The space between two stickers is as wide as on a cube, so that both look as if they were made in the same way.
@@ -82,7 +82,7 @@ The Pyraminx has its own files in `src/pyramid/`, so that the code of the cubes 
 
 ## How the Skewb works
 
-The Skewb has its own files in `src/skewb/`, and the name `SKEWB` where a cube has its size. It has lessons, and it is on the Solve tab, also [with the colours of a real one](own-cube.md#a-skewb). It is also in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2.
+The Skewb has its own files in `src/puzzles/skewb/`, and the name `SKEWB` where a cube has its size. It has lessons, and it is on the Solve tab, also [with the colours of a real one](own-cube.md#a-skewb). It is also in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2.
 
 - `skewbMoves.js` has the 8 corners and the 6 centres, with the names and colours of those of a cube, and the moves. The letters are those of competitions: `R`, `L`, `U` and `B` turn half of the Skewb around a corner, and the corner that points at you never moves. `x`, `y` and `z` turn the whole. A corner turn only has `'` behind it, but `z2` is there, as the method needs it. A 2×2 view can also have 14 pieces, so `markAsSkewb` puts a sign on the views of a Skewb.
 - `skewbShape.js` is what `three-app.js` asks when it shows one, like `pyramidShape.js`. `roundPiece.js` gives the pieces the same round edges and spaces as those of a cube.
@@ -98,7 +98,7 @@ Level 2 begins in the same way, and takes about 33. White then stays below. `LAS
 
 ## How the Square-1 works
 
-The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2. It changes its shape, so more is different than with the other puzzles.
+The Square-1 has its own files in `src/puzzles/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2. It changes its shape, so more is different than with the other puzzles.
 
 - `square1Moves.js` has the 8 corners, the 8 edges and the two halves of the middle layer, with the names and colours of those of a cube. Each layer has 12 units: an edge is one wide, and a corner two. Inside, a position is two texts with 12 letters (`readState`), a capital one for a corner. The moves are those of competitions: `(1,0)` turns the upper layer by one unit, `(0,1)` the lower one, and `/` turns the right half over. The words call it a slash. It only works when no corner is in the way (`canSlash`).
 - A learner turns a layer to the next place where `/` works, and `resolveTurn` finds it. While somebody follows a solution or a hint, one press goes as far as that says. `followPlan` compares what was turned with the plan, as a layer can get there in several steps.
@@ -178,7 +178,7 @@ An exercise, moves that were watched to the end, a case of the trainer or a solv
 | `src/solvers/stages.js`              | The stages of each method, and how to tell if one is done         |
 | `src/solvers/algorithms.js`          | The algorithms that the lessons and the solvers use               |
 | `src/lessons/memory.js`              | How far a learner got with an algorithm from memory               |
-| `src/MemoryRow.jsx`                  | Shows that, with an empty place for each move                     |
+| `src/cube/MemoryRow.jsx`             | Shows that, with an empty place for each move                     |
 | `src/lessons/progress.js`            | What the browser remembers                                        |
 | `src/solvers/beginnerSolver.js`      | Solves any cube like Level 1, and says why for each part          |
 | `src/solvers/fastSolver.js`          | The same for Level 2 to Level 4 and the extra levels              |
@@ -201,7 +201,7 @@ An exercise, moves that were watched to the end, a case of the trainer or a solv
 | `src/blind/WholeTask.jsx`            | Both lists of letters of a whole 3×3, from memory                 |
 | `src/blind/SwapButtons.jsx`          | The buttons that make a whole algorithm                           |
 | `src/blind/LetterMap.jsx`            | The button "Letters", which shows all of them                     |
-| `src/blind/stickerLetters.js`        | Puts the letters on the stickers of the 3D cube                   |
+| `src/cube/stickerLetters.js`         | Puts the letters on the stickers of the 3D cube                   |
 | `src/solvers/bigCube.js`             | What counts as a finished centre or edge on a big cube            |
 | `src/solvers/bigCentres.js`          | Builds the centres of both big cubes                              |
 | `src/solvers/hugeSolver.js`          | Solves a 5×5, with the reasons                                    |
@@ -219,9 +219,9 @@ An exercise, moves that were watched to the end, a case of the trainer or a solv
 | `src/lessons/questionCase.js`        | Makes a cube for a question                                       |
 | `src/localization/en/enQuestions.js` | The words of the questions, which belong to `en.js`               |
 | `src/useDemo.js`                     | Plays short moves over and over                                   |
-| `src/useQuestion.js`                 | Remembers the answer, and lights up the pieces                    |
-| `src/QuestionBox.jsx`                | Shows the question and what to know about the answer              |
-| `src/taps.js`                        | Tells a tap on the cube from a drag                               |
+| `src/cube/useQuestion.js`            | Remembers the answer, and lights up the pieces                    |
+| `src/cube/QuestionBox.jsx`           | Shows the question and what to know about the answer              |
+| `src/cube/taps.js`                   | Tells a tap on the cube from a drag                               |
 | `src/PauseMeter.jsx`                 | Counts the moves and measures the longest pause                   |
 
 ## Add a step
@@ -317,12 +317,12 @@ The others are lists of cases, in the order of their lessons: the picture, the n
 
 - `src/sheet/sheetStages.js` has the cases, and says which stages are on which page. So a page always ends where a part of the method ends. Most cubes come from the steps of the lessons, and `sheetStages.test.js` checks that the moves do what the sheet says.
 - `src/sheet/otherStages.js` has the same for the other sizes, `yauStages.js` for the faster way of the big ones, and `fastStages.js` for the first page of Level 2, with `otherStages.test.js`.
-- `src/sheet/pyramidStages.js` has the same for the pyramid, with `pyramidStages.test.js`. The pictures are those of `src/pyramid/PyramidPicture.jsx`.
-- `src/sheet/skewbStages.js` has the same for the Skewb, with `skewbStages.test.js`. `src/skewb/drawSkewb.js` finds out what is in sight, and `SkewbPicture.jsx` draws it. `src/Arrow.jsx` is for both puzzles.
-- `src/sheet/square1Stages.js` has the same for the Square-1, with `square1Stages.test.js`. The pictures are those of `src/square1/Square1Picture.jsx`, and `Square1Key.jsx` explains the numbers and the slash.
+- `src/sheet/pyramidStages.js` has the same for the pyramid, with `pyramidStages.test.js`. The pictures are those of `src/puzzles/pyramid/PyramidPicture.jsx`.
+- `src/sheet/skewbStages.js` has the same for the Skewb, with `skewbStages.test.js`. `src/puzzles/skewb/drawSkewb.js` finds out what is in sight, and `SkewbPicture.jsx` draws it. `src/ui/Arrow.jsx` is for both puzzles.
+- `src/sheet/square1Stages.js` has the same for the Square-1, with `square1Stages.test.js`. The pictures are those of `src/puzzles/square1/Square1Picture.jsx`, and `Square1Key.jsx` explains the numbers and the slash.
 - `src/sheet/openSides.js` says which pictures open which hidden sides. `drawCube.js` finds the stickers that matter there, and `sheets.test.js` checks that no side is open for nothing.
 - `src/sheet/letterSheets.js` has the blindfolded sheets. The turns are those of `src/solvers/blindSolver.js`, the pairs those of `blindPairs.js`, and `letterSheets.test.js` solves cubes with nothing but what is on the sheets. `LetterPage.jsx` shows them.
 - `src/sheet/sheets.js` has all the sheets, and says which lessons of a list are on which page. The cases come from the [trainer](trainer.md), so a new case there only needs its lesson on a page. `CaseList.jsx` shows them.
-- `src/sheet/drawCube.js` draws a cube with flat shapes, so that it stays sharp on paper. The last layer uses the flat picture of the lessons (`src/FlatFigure.jsx`).
+- `src/sheet/drawCube.js` draws a cube with flat shapes, so that it stays sharp on paper. The last layer uses the flat picture of the lessons (`src/ui/FlatFigure.jsx`).
 - The words are in `src/localization/en/enSheet.js` and the same files of the other languages.
 - `Sheet.styles.js` gives the pages their shape on a wide screen and on paper. After longer words, print it as a PDF and check that there are not more pages.

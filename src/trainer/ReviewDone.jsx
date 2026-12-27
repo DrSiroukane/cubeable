@@ -5,8 +5,8 @@ import {
   StyledPanel,
   StyledRow,
   StyledWords,
-} from "../Screen.styles";
-import TopBar from "../TopBar";
+} from "../ui/Screen.styles";
+import TopBar from "../ui/TopBar";
 import { review } from "../localization/words";
 import { useReviews } from "./useReviews";
 

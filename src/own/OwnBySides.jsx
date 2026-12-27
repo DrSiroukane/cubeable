@@ -2,11 +2,11 @@
 import { useState } from "react";
 import { RotateRight as TurnIcon } from "@mui/icons-material";
 import { Button, Typography } from "@mui/material";
-import { StyledLessonText } from "../LessonPanel.styles";
-import LessonText from "../LessonText";
-import { StyledRow } from "../Screen.styles";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import LessonText from "../ui/LessonText";
+import { StyledRow } from "../ui/Screen.styles";
 import { own } from "../localization/words";
-import { Sign } from "../signs/Sign";
+import { Sign } from "../ui/signs/Sign";
 import { StyledBigRow, StyledBigSide, StyledSides } from "./OwnBySides.styles";
 import { StyledHowTo, StyledOwnButtons } from "./OwnCubeScreen.styles";
 import { ColourButtons } from "./SideEditor";

@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Close as CloseIcon } from "@mui/icons-material";
 import { Button, IconButton, Typography } from "@mui/material";
-import { StyledLessonText } from "../LessonPanel.styles";
-import LessonText from "../LessonText";
+import { StyledLessonText } from "../ui/LessonPanel.styles";
+import LessonText from "../ui/LessonText";
 import { explanations, timer } from "../localization/words";
 import CubeNet from "./CubeNet";
 import TimerSheet from "./TimerSheet";

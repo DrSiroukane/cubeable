@@ -6,9 +6,9 @@ import {
   LinearProgress,
   Typography,
 } from "@mui/material";
-import PuzzleIcon from "./PuzzleIcon";
+import PuzzleIcon from "../ui/PuzzleIcon";
 import { StyledPuzzleTitle } from "./Home.styles";
-import { getPuzzleName } from "./puzzleName";
+import { getPuzzleName } from "../ui/puzzleName";
 
 // A puzzle with its picture and how much of it is done, like on the Learn tab.
 export const PuzzleTitle = ({ puzzle, details, part }) => (

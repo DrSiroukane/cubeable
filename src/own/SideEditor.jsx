@@ -1,6 +1,6 @@
 // One side of a real cube to type in, and the colours for it.
 import { own } from "../localization/words";
-import { SignOfButton } from "../signs/Sign";
+import { SignOfButton } from "../ui/signs/Sign";
 import { StyledColours, StyledSide } from "./OwnCubeScreen.styles";
 import { COLOURS, isFixedCentre } from "./facelets";
 import { getPaint } from "./paint";

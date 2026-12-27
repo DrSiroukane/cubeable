@@ -1,7 +1,7 @@
 // A friend solves the same mix, and both see who was faster. Everything about it is in
 // the link, so nobody needs an account.
 import { createSavedState } from "../lessons/savedState.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { keepMix } from "./currentMix.js";
 import { readTurns } from "./readTurns.js";
 import { TIMER_SIZES } from "./timerScramble.js";

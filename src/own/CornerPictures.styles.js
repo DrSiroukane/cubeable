@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { LOW } from "../Screen.styles";
+import { LOW } from "../ui/Screen.styles";
 
 export const StyledCorners = styled.div`
   grid-area: side;

@@ -17,12 +17,12 @@ import {
   isExtra,
 } from "../lessons/lessons";
 import { app, lessons as lessonTexts, ui } from "../localization/words";
-import { WIDE, useIsDesktop } from "../wide";
+import { WIDE, useIsDesktop } from "../ui/wide";
 import { StyledPartHeader } from "./Home.styles";
 import LevelList from "./LevelList";
 import PuzzleRow, { PuzzleTitle } from "./PuzzleRow";
 import StepRow from "./StepRow";
-import { getPuzzleName } from "./puzzleName";
+import { getPuzzleName } from "../ui/puzzleName";
 
 export const ExerciseList = ({ steps, doneSteps, onOpenStep }) => (
   <List

@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import FlatFigure from "../FlatFigure";
-import LessonText from "../LessonText";
-import RealName from "../home/RealName";
+import FlatFigure from "../ui/FlatFigure";
+import LessonText from "../ui/LessonText";
+import RealName from "../ui/RealName";
 import { findFigure, hasFigure } from "../lessons/caseFigure";
 import { getLessonName } from "../lessons/realNames";
 import { trainer } from "../localization/words";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3";
-import { SQUARE1 } from "../square1/square1Moves";
+import { SQUARE1 } from "../puzzles/square1/square1Moves";
 import CaseIcon from "../trainer/CaseIcon";
 import { isOwnShape } from "../trainer/useTrainerView";
 import { StyledGroup } from "./Sheet.styles";

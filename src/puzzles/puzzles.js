@@ -2,9 +2,9 @@
 // edge. The others are described here, and most of the app asks this file instead of
 // asking which puzzle it is. puzzles.test.jsx checks that none of them lacks anything,
 // and docs/development.md says how to add one.
-import * as pyramidMoves from "../pyramid/pyramidMoves.js";
-import * as skewbMoves from "../skewb/skewbMoves.js";
-import * as square1Moves from "../square1/square1Moves.js";
+import * as pyramidMoves from "./pyramid/pyramidMoves.js";
+import * as skewbMoves from "./skewb/skewbMoves.js";
+import * as square1Moves from "./square1/square1Moves.js";
 
 export const CUBE_SIZES = [2, 3, 4, 5];
 

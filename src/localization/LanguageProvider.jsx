@@ -14,7 +14,7 @@ const addDirection = (theme) => ({ ...theme, direction: "rtl" });
 const load = async (language) => {
   const { isRightToLeft } = LANGUAGES[language];
   const [styles] = await Promise.all([
-    isRightToLeft ? import("../rightToLeft") : null,
+    isRightToLeft ? import("../ui/rightToLeft") : null,
     loadWords(language),
   ]);
   document.title = PAGE_WORDS[language].title;

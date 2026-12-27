@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { makeCube } from "../logic/moves3x3.js";
 import { questions as words } from "../localization/en/en.js";
 import {

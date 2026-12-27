@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { timer } from "../localization/words";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { SKEWB } from "../skewb/skewbMoves";
-import { SQUARE1 } from "../square1/square1Moves";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
+import { SKEWB } from "../puzzles/skewb/skewbMoves";
+import { SQUARE1 } from "../puzzles/square1/square1Moves";
 import PyramidNet from "./PyramidNet";
 import SkewbNet from "./SkewbNet";
 import Square1Net from "./Square1Net";

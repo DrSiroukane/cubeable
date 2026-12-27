@@ -25,9 +25,9 @@ import {
   isPractice,
   makeCase,
 } from "./lessons.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { getGroupIndex, getGroupRange } from "../solvers/moveGroups.js";
 import {
   STAGES,

@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { viewStickers } from "../solvers/stages";
-import { getSideOfSpot } from "../pyramid/pyramidFacelets";
-import { makeCube, nameAfterColours } from "../pyramid/pyramidMoves";
-import { drawPyramid } from "../pyramid/drawPyramid";
-import { ALL_PYRAMID_STICKERS, PYRAMID_STAGES } from "../pyramid/pyramidStages";
+import { getSideOfSpot } from "../puzzles/pyramid/pyramidFacelets";
+import { makeCube, nameAfterColours } from "../puzzles/pyramid/pyramidMoves";
+import { drawPyramid } from "../puzzles/pyramid/drawPyramid";
+import {
+  ALL_PYRAMID_STICKERS,
+  PYRAMID_STAGES,
+} from "../puzzles/pyramid/pyramidStages";
 import { PYRAMID_SHEET_STAGES } from "./pyramidStages";
 
 const isReached = (stageId, moves) =>

@@ -1,8 +1,8 @@
-import LessonText from "../LessonText";
+import LessonText from "../ui/LessonText";
 import { sheet } from "../localization/words";
-import Square1Picture from "../square1/Square1Picture";
-import { SOLVED_STATE, getNameOfCode } from "../square1/square1Moves";
-import { ALL_SQUARE1_STICKERS } from "../square1/square1Stages";
+import Square1Picture from "../puzzles/square1/Square1Picture";
+import { SOLVED_STATE, getNameOfCode } from "../puzzles/square1/square1Moves";
+import { ALL_SQUARE1_STICKERS } from "../puzzles/square1/square1Stages";
 import { StyledKey } from "./Sheet.styles";
 
 const { top, bottom } = SOLVED_STATE;

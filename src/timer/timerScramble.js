@@ -9,13 +9,13 @@ import { formatSingmaster, generateFaceTurnScramble } from "../logic/notation";
 import { makeRandomScramble } from "../logic/solver";
 import { solveMiniShortest } from "../solvers/miniShortest";
 import { ALL_PUZZLES, getOther } from "../puzzles/puzzles";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { makePyramidScramble } from "../pyramid/pyramidScramble";
-import { readSkewbStickers } from "../skewb/skewbFacelets";
-import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves";
-import { makeSkewbScramble } from "../skewb/skewbScramble";
-import { SQUARE1 } from "../square1/square1Moves";
-import { makeSquare1Scramble } from "../square1/square1Scramble";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
+import { makePyramidScramble } from "../puzzles/pyramid/pyramidScramble";
+import { readSkewbStickers } from "../puzzles/skewb/skewbFacelets";
+import { SKEWB, makeCube as makeSkewb } from "../puzzles/skewb/skewbMoves";
+import { makeSkewbScramble } from "../puzzles/skewb/skewbScramble";
+import { SQUARE1 } from "../puzzles/square1/square1Moves";
+import { makeSquare1Scramble } from "../puzzles/square1/square1Scramble";
 
 const NUM_TURNS = 25;
 

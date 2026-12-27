@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { BESIDE, WIDE } from "../wide";
+import { BESIDE, WIDE } from "../ui/wide";
 
 // The page with all the times. The results stay in sight beside a long list.
 export const StyledTimes = styled.div`

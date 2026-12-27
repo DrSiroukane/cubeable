@@ -1,12 +1,12 @@
 import { useMemo } from "react";
 import { timer } from "../localization/words";
-import { SKEWB_SIDE_SIZE, drawSkewbSide } from "../skewb/drawSkewbSide";
+import { SKEWB_SIDE_SIZE, drawSkewbSide } from "../puzzles/skewb/drawSkewbSide";
 import {
   SKEWB_SIDES,
   getPlaceOnSkewbSide,
   getSideOfSkewbSpot,
   getSkewbSpots,
-} from "../skewb/skewbFacelets";
+} from "../puzzles/skewb/skewbFacelets";
 import { readTimedSkewb } from "./timerScramble";
 
 const COLOURS = {

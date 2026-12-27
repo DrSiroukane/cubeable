@@ -1,5 +1,5 @@
 import { IconButton } from "@mui/material";
-import { StyledMove } from "../MovePlayer.styles";
+import { StyledMove } from "../ui/MovePlayer.styles";
 import { ALL_LETTERS, LETTER_SETS } from "../solvers/blindLetters";
 import { ui } from "../localization/words";
 import { StyledLetterKeys, StyledWritten } from "./Blind.styles";

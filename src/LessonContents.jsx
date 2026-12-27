@@ -4,11 +4,11 @@ import {
   EmojiEvents as AloneIcon,
 } from "@mui/icons-material";
 import { Typography } from "@mui/material";
-import KeysHelp from "./KeysHelp";
+import KeysHelp from "./cube/KeysHelp";
 import { StyledContents } from "./LessonContents.styles";
 import { LESSONS, isLessonDone } from "./lessons/lessons";
 import { lessons as lessonTexts, ui } from "./localization/words";
-import { useIsDesktop } from "./wide";
+import { useIsDesktop } from "./ui/wide";
 
 // A click leaves the keyboard to the cube.
 const keepFocusAway = (event) => event.preventDefault();

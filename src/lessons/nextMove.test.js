@@ -9,14 +9,14 @@ import {
   solveFrom,
 } from "./lessons";
 import { findNextMove, joinTurns } from "./nextMove";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { SKEWB } from "../skewb/skewbMoves";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
+import { SKEWB } from "../puzzles/skewb/skewbMoves";
 import {
   SQUARE1,
   followPlan,
   getKeyOfMove,
   resolveTurn,
-} from "../square1/square1Moves";
+} from "../puzzles/square1/square1Moves";
 
 describe("findNextMove", () => {
   const plan = { start: 0, moves: "R U2 R' F" };

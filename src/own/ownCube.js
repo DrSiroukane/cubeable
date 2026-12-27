@@ -14,23 +14,23 @@ import {
   hasSwappedColours,
   makeEmptyPyramid,
   readPyramidStickers,
-} from "../pyramid/pyramidFacelets.js";
+} from "../puzzles/pyramid/pyramidFacelets.js";
 import { OTHER_PUZZLES, getOther } from "../puzzles/puzzles.js";
-import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
 import {
   SKEWB_COLOURS,
   findSkewbSetup,
   makeEmptySkewb,
   readSkewbStickers,
-} from "../skewb/skewbFacelets.js";
-import { SKEWB } from "../skewb/skewbMoves.js";
+} from "../puzzles/skewb/skewbFacelets.js";
+import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
 import {
   SQUARE1_ENTRIES,
   findSquare1Setup,
   makeEmptySquare1,
   readSquare1Entries,
-} from "../square1/square1Entry.js";
-import { SQUARE1 } from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Entry.js";
+import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import {
   COLOURS,
   FACES,

@@ -15,38 +15,39 @@ You need the Node.js version in `.nvmrc`.
 
 ## Structure
 
-| Path                                    | Contents                                                                  |
-| --------------------------------------- | ------------------------------------------------------------------------- |
-| `src/three-app.js`                      | The 3D cube: drawing, animation and turning                               |
-| `src/logic/`                            | The cube as data: pieces, moves, notation, solver and player              |
-| `src/swipe.js`                          | Turns a swipe over the cube into a move                                   |
-| `src/lessons/`                          | What the [lessons](lessons.md) teach, and the progress of the learner     |
-| `src/solvers/`                          | The ways to solve the cubes, with their reasons and algorithms            |
-| `src/localization/`                     | All words, in a folder for each language                                  |
-| `src/pyramid/`                          | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons |
-| `src/skewb/`                            | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons     |
-| `src/square1/`                          | The [Square-1](lessons.md#how-the-square-1-works), in the same way        |
-| `src/puzzles/`                          | What the app knows about each puzzle, see [below](#adding-a-puzzle)       |
-| `src/trainer/`                          | The [algorithm trainer](trainer.md)                                       |
-| `src/own/`                              | [My own cube](own-cube.md): its colours, and if they can be right         |
-| `src/signs/`                            | The sign of each colour, on the cube and in the drawings                  |
-| `src/timer/`                            | The [solve timer](timer.md) for a real cube                               |
-| `src/coach/`                            | [Coach mode](coach.md), which shows a lesson to a class                   |
-| `src/sheet/`                            | The [cheat sheets](lessons.md#cheat-sheets), with their pictures          |
-| `src/home/`                             | The four tabs of the main menu                                            |
-| `src/offline/`                          | Keeps the app on the device, see [below](#without-internet)               |
-| `src/LessonPanel.jsx`, `MovePlayer.jsx` | What is next to the cube, in a lesson and on the cube screens             |
-| `src/Screen.styles.js`                  | The layout of the screens with a cube                                     |
-| `src/wide.js`                           | When a screen counts as wide, see [below](#phones-tablets-and-computers)  |
-| `src/LessonContents.jsx`                | The lessons and steps beside the cube, on a computer                      |
-| `src/home/LevelList.jsx`                | The levels beside their lessons or exercises, on a computer               |
-| `src/appearance.js`, `appearance.css`   | Light and dark colours, and the size of the text                          |
-| `src/navigation.js`                     | The open tab and screen, kept in the browser history                      |
-| `public/cube-bevelled.glb`              | The shape of one piece, made in Blender (`cube-bevelled.blend`)           |
+| Path                                     | Contents                                                                                            |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/three-app.js`                       | The 3D cube: drawing, animation and turning                                                         |
+| `src/logic/`                             | The cube as data: pieces, moves, notation, solver and player                                        |
+| `src/cube/swipe.js`                      | Turns a swipe over the cube into a move                                                             |
+| `src/lessons/`                           | What the [lessons](lessons.md) teach, and the progress of the learner                               |
+| `src/solvers/`                           | The ways to solve the cubes, with their reasons and algorithms                                      |
+| `src/localization/`                      | All words, in a folder for each language                                                            |
+| `src/puzzles/pyramid/`                   | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons                           |
+| `src/puzzles/skewb/`                     | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons                               |
+| `src/puzzles/square1/`                   | The [Square-1](lessons.md#how-the-square-1-works), in the same way                                  |
+| `src/cube/`                              | What the screens with a cube share: turning, the player, arrows, light, keys and sound              |
+| `src/puzzles/`                           | What the app knows about each puzzle, see [below](#adding-a-puzzle)                                 |
+| `src/trainer/`                           | The [algorithm trainer](trainer.md)                                                                 |
+| `src/own/`                               | [My own cube](own-cube.md): its colours, and if they can be right                                   |
+| `src/ui/`                                | Shared parts of the screens: bars, pickers, texts, colours, the layout and the signs of the colours |
+| `src/timer/`                             | The [solve timer](timer.md) for a real cube                                                         |
+| `src/coach/`                             | [Coach mode](coach.md), which shows a lesson to a class                                             |
+| `src/sheet/`                             | The [cheat sheets](lessons.md#cheat-sheets), with their pictures                                    |
+| `src/home/`                              | The four tabs of the main menu                                                                      |
+| `src/offline/`                           | Keeps the app on the device, see [below](#without-internet)                                         |
+| `src/LessonPanel.jsx`, `MovePlayer.jsx`  | What is next to the cube, in a lesson and on the cube screens                                       |
+| `src/ui/Screen.styles.js`                | The layout of the screens with a cube                                                               |
+| `src/ui/wide.js`                         | When a screen counts as wide, see [below](#phones-tablets-and-computers)                            |
+| `src/LessonContents.jsx`                 | The lessons and steps beside the cube, on a computer                                                |
+| `src/home/LevelList.jsx`                 | The levels beside their lessons or exercises, on a computer                                         |
+| `src/ui/appearance.js`, `appearance.css` | Light and dark colours, and the size of the text                                                    |
+| `src/navigation.js`                      | The open tab and screen, kept in the browser history                                                |
+| `public/cube-bevelled.glb`               | The shape of one piece, made in Blender (`cube-bevelled.blend`)                                     |
 
-Colours that do not come from MUI are variables in `src/appearance.css`, once for dark and once for light. Use those instead of fixed colours, and look at a new screen in both, and with very large text on a small phone.
+Colours that do not come from MUI are variables in `src/ui/appearance.css`, once for dark and once for light. Use those instead of fixed colours, and look at a new screen in both, and with very large text on a small phone.
 
-Some people see red, orange and green alike. They can turn on a sign for each colour in the settings. So whatever draws stickers needs `Sign` from `src/signs/Sign.jsx`, which only shows it when it is on. The names of the colours in the lessons get theirs from `LessonPanel.styles.js`.
+Some people see red, orange and green alike. They can turn on a sign for each colour in the settings. So whatever draws stickers needs `Sign` from `src/ui/signs/Sign.jsx`, which only shows it when it is on. The names of the colours in the lessons get theirs from `LessonPanel.styles.js`.
 
 The code of the original project is mostly in `src/three-app.js` and `src/logic/`. Changes there are kept small.
 
@@ -54,7 +55,7 @@ The code of the original project is mostly in `src/three-app.js` and `src/logic/
 
 `src/architecture.test.js` checks these, and says which file breaks one and how it gets there:
 
-- Lessons, solvers and times know nothing about the screens. In the folders of `src/`, only components (`.jsx`), styles (`.styles.js`) and hooks (`use….js`) may lead to React or MUI. So the rest can be tested without a screen.
+- Lessons, solvers and times know nothing about the screens. In the folders of `src/`, only components (`.jsx`), styles (`.styles.js`), hooks (`use….js`) and two files about the layout may lead to React or MUI. So the rest can be tested without a screen.
 - Only a few files draw in 3D. They have a list in that test, and nothing that solves or teaches may lead to them.
 - The first page does not load anything in 3D, so that it opens quickly. The screens in `src/screens.js` load it later.
 - Only `src/lessons/savedState.js` and the backup use the storage of the browser.
@@ -66,7 +67,7 @@ If a rule is in the way, first look for another place for the new code. Only cha
 
 A cube is only a number, the stickers along one edge. Every other puzzle has an entry in `src/puzzles/puzzles.js`: its moves, its levels, the names of its texts, its ways to solve it, and what is special about it. The lists of the app, such as the pickers, the timer and the trainer, come from there.
 
-1. Make a folder for it, like `src/skewb/`: the moves first, then the solvers, the stages and the lessons.
+1. Make a folder for it, in `src/puzzles/`, like `src/puzzles/skewb/`: the moves first, then the solvers, the stages and the lessons.
 2. Add its entry to `src/puzzles/puzzles.js`, its solvers to `solvers.js` and its shape in 3D to `shapes.js`.
 3. Run `npx vitest run src/puzzles`. For each part that the app needs, the test says if the new puzzle has it: texts, a solver for each method, scrambles, a net, sheets, cases to train, sessions for a class and so on. Add them one by one, until nothing is missing.
 4. Write its texts in all three languages. `src/localization/words.test.js` compares them.
@@ -75,7 +76,7 @@ Do not ask "is it a Skewb?" outside its own folder if a line in the table can sa
 
 ## Phones, tablets and computers
 
-The styles are made for a phone first. `src/wide.js` has the sizes from which on something else comes on top, so that a change for a computer cannot reach a phone:
+The styles are made for a phone first. `src/ui/wide.js` has the sizes from which on something else comes on top, so that a change for a computer cannot reach a phone:
 
 | Name      | When                                                | What it is for                                                                      |
 | --------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -85,7 +86,7 @@ The styles are made for a phone first. `src/wide.js` has the sizes from which on
 | `BESIDE`  | On its side: the cube, the timer and one's own cube | Two parts beside each other: what to look at, and what to do                        |
 | `UPRIGHT` | A tablet that is held upright                       | One part above the other, with a bigger cube than on a phone                        |
 
-A phone that is held sideways is wide but low. It has `LOW` in `src/Screen.styles.js`, and none of these.
+A phone that is held sideways is wide but low. It has `LOW` in `src/ui/Screen.styles.js`, and none of these.
 
 On the main tabs, `StyledCards` puts cards beside each other. On a phone it is `display: contents`, as if it was not there. Use a hook such as `useIsDesktop` only for what must not be in the page at all otherwise.
 
@@ -93,7 +94,7 @@ On the main tabs, `StyledCards` puts cards beside each other. On a phone it is `
 
 Somebody who only wants to have a look does not wait for the whole app:
 
-- The first file has the home screen only. `src/screens.js` lists the other screens, such as the cube with three.js. They come right after the home screen is there, so opening one is usually instant. `src/laterScreen.jsx` shows a sign while one is on its way, and a button to try again without internet.
+- The first file has the home screen only. `src/screens.js` lists the other screens, such as the cube with three.js. They come right after the home screen is there, so opening one is usually instant. `src/ui/laterScreen.jsx` shows a sign while one is on its way, and a button to try again without internet.
 - The computer solvers run beside the app, in a worker (`src/logic/askWorker.js`). The one of the 3x3 has to make its tables first, and a lesson could not move in that time.
 - The app needs four small things for its matrices, which are in `src/logic/matrices.js`. mathjs is only used to test them.
 - The words of the language are asked for before the app itself is there, by the script that `scripts/pagesPlugin.js` puts in the page.

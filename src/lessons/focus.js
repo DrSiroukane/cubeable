@@ -2,14 +2,18 @@
 // on the cube. It compares the cube before and after the part, so it works for
 // every method and every size.
 import { LETTER_SETS, describePart } from "../solvers/blindLetters.js";
-import { isPyramidView } from "../pyramid/pyramidMoves.js";
-import { isSkewb, isSkewbView, markAsSkewb } from "../skewb/skewbMoves.js";
+import { isPyramidView } from "../puzzles/pyramid/pyramidMoves.js";
+import {
+  isSkewb,
+  isSkewbView,
+  markAsSkewb,
+} from "../puzzles/skewb/skewbMoves.js";
 import {
   isSquare1,
   isSquare1View,
   readState,
   wrapState,
-} from "../square1/square1Moves.js";
+} from "../puzzles/square1/square1Moves.js";
 import { turnStickers } from "../solvers/stickerMoves.js";
 import {
   YELLOW_CORNERS,

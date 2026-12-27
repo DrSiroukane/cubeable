@@ -1,12 +1,12 @@
 import { invertAlgorithm } from "../logic/moves3x3";
 import { ALL_STICKERS, getStage, parseSticker } from "../solvers/stages";
 import { turnStickers } from "../solvers/stickerMoves";
-import PyramidPicture from "../pyramid/PyramidPicture";
-import { PYRAMID } from "../pyramid/pyramidMoves";
-import { SKEWB } from "../skewb/skewbMoves";
-import SkewbPicture from "../skewb/SkewbPicture";
-import Square1Picture from "../square1/Square1Picture";
-import { SQUARE1 } from "../square1/square1Moves";
+import PyramidPicture from "../puzzles/pyramid/PyramidPicture";
+import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
+import { SKEWB } from "../puzzles/skewb/skewbMoves";
+import SkewbPicture from "../puzzles/skewb/SkewbPicture";
+import Square1Picture from "../puzzles/square1/Square1Picture";
+import { SQUARE1 } from "../puzzles/square1/square1Moves";
 import { getBigStickers } from "./bigIcon";
 import { getCaseSetup } from "./trainerCases";
 

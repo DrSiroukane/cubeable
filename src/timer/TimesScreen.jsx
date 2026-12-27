@@ -6,8 +6,8 @@ import {
   ToggleButtonGroup,
   Typography,
 } from "@mui/material";
-import { StyledScreen } from "../Screen.styles";
-import TopBar from "../TopBar";
+import { StyledScreen } from "../ui/Screen.styles";
+import TopBar from "../ui/TopBar";
 import { timer } from "../localization/words";
 import ProgressChart from "./ProgressChart";
 import ResultsTable from "./ResultsTable";

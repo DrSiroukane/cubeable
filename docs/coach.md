@@ -51,5 +51,5 @@ Nothing of this counts for you: no ticks, no days of practice, and your own less
 - `src/coach/coaching.js` remembers whether somebody is a coach. `src/App.jsx` has the tabs for both.
 - `src/coach/sessions.js` has the sessions, made of the steps of the lessons. Their words are in `src/localization/en/enCoach.js` and the files beside it.
 - `src/coach/coachSteps.js` decides where the next press leads to, and `useCoachKeys.js` has the keys.
-- `CoachPanel.jsx` takes the place of `LessonPanel.jsx` beside the same cube. Both use `src/useCaseOnCube.js` to show a case, and `src/LessonNavigation.jsx` to choose the lesson and the step.
+- `CoachPanel.jsx` takes the place of `LessonPanel.jsx` beside the same cube. Both use `src/cube/useCaseOnCube.js` to show a case, and `src/LessonNavigation.jsx` to choose the lesson and the step.
 - The words are those of the lessons, so a new lesson can be presented at once.

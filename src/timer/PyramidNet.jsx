@@ -7,9 +7,13 @@ import {
   getPyramidSpots,
   getSideOfSpot,
   readPyramidStickers,
-} from "../pyramid/pyramidFacelets";
-import { makeCube } from "../pyramid/pyramidMoves";
-import { SIDE_HEIGHT, SIDE_WIDTH, drawSideBetween } from "../pyramid/triangles";
+} from "../puzzles/pyramid/pyramidFacelets";
+import { makeCube } from "../puzzles/pyramid/pyramidMoves";
+import {
+  SIDE_HEIGHT,
+  SIDE_WIDTH,
+  drawSideBetween,
+} from "../puzzles/pyramid/triangles";
 
 const COLOURS = { U: "#ffff00", F: "#009a00", L: "#e00000", B: "#0050ff" };
 
