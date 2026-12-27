@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-DqOmlTNK.js","assets/index-BJWzLKfu.js","assets/index-BZHbh_uw.css","assets/bigShortest-C6jot3HU.js"])))=>i.map(i=>d[i]);
-import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li as l,qa as u,wt as d,yi as f}from"./index-BJWzLKfu.js";var p=t(()=>new Worker(new URL(`/rubiks-cube-siroukane/assets/hugeWorker-BI1AiIcB.js`,``+import.meta.url),{type:`module`})),m=!1,h=()=>{!m&&i()&&(m=!0,p(null).catch(e=>{m=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},g=async e=>{if(i())try{return await p(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:t}=await s(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-DqOmlTNK.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return t(e)},_=u.div`
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-D9TWeHFg.js","assets/index-BYACZCoK.js","assets/index-BZHbh_uw.css","assets/bigShortest-R06Z4gVd.js"])))=>i.map(i=>d[i]);
+import{Dt as e,Gn as t,Hr as n,Ka as r,Tt as i,Vr as a,ar as o,bi as s,gi as c,li as l,qa as u,yi as d,z as f}from"./index-BYACZCoK.js";var p=n(()=>new Worker(new URL(`/rubiks-cube-siroukane/assets/hugeWorker-DPHKplI4.js`,``+import.meta.url),{type:`module`})),m=!1,h=()=>{!m&&a()&&(m=!0,p(null).catch(e=>{m=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},g=async e=>{if(a())try{return await p(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:t}=await c(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-D9TWeHFg.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return t(e)},_=u.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -24,13 +24,13 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
     gap: 0.375rem;
   }
 
-  ${o} {
+  ${s} {
     max-width: 40rem;
     padding-block: 1.25rem 1.5rem;
   }
 
   /* The whole cube on one side, and what to do now on the other. */
-  ${f} {
+  ${d} {
     max-width: 72rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 4rem;
@@ -44,7 +44,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
       / minmax(0, 2fr) auto minmax(0, 3fr);
   }
 
-  ${r} {
+  ${f} {
     max-width: 56rem;
     gap: 0.25rem 1.5rem;
     grid-template:
@@ -76,7 +76,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
     height: 11vh;
   }
 
-  ${f} {
+  ${d} {
     height: clamp(8rem, 28vh, 17rem);
   }
 
@@ -128,7 +128,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
     text-align: start;
   }
 
-  ${r} {
+  ${f} {
     &::before {
       height: 0;
     }
@@ -178,7 +178,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
   &[data-size="2"] button {
     width: clamp(3.75rem, 10vh, 6rem);
   }
-  ${f} {
+  ${d} {
     button {
       width: clamp(3rem, 10.5vh, 6rem);
     }
@@ -203,7 +203,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
     box-shadow: 0 0 0 4px #ff3df2;
   }
 
-  ${r} {
+  ${f} {
     align-self: center;
 
     button,
@@ -230,7 +230,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
     svg {
       height: 1.75rem;
     }
-    ${r} {
+    ${f} {
       svg {
         height: 1rem;
       }
@@ -243,7 +243,7 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
-  ${r} {
+  ${f} {
     button {
       min-height: 2.25rem;
     }
@@ -258,4 +258,4 @@ import{Et as e,Hr as t,Ka as n,R as r,Vr as i,Wn as a,bi as o,gi as s,ir as c,li
   z-index: 1;
   padding: 0.25rem 0 0.75rem;
   background: var(--screen);
-`,D=n(),O=({stickers:t,cubeSize:n,side:r,spots:i,spot:a,wrongSpots:o=[],onChoose:s})=>D.jsx(w,{dir:`ltr`,role:`group`,"aria-label":l.sides[r],"data-size":n,style:{gridTemplateColumns:`repeat(${n}, auto)`},children:i.map((r,i)=>D.jsx(`button`,{type:`button`,"aria-label":l.sticker(i+1,l.colours[t[r]]??l.noColour),"aria-pressed":r===a,"data-empty":!t[r],"data-wrong":o.includes(r),disabled:c(r,n),style:e(t[r]),onClick:()=>s(r),children:D.jsx(d,{letter:t[r]})},r))}),k=({colours:t=a,getNumLeft:n,onPaint:r})=>D.jsx(T,{role:`group`,"aria-label":l.chooseColour,"data-count":t.length,children:t.map(t=>{let i=l.colours[t],a=n?.(t);return D.jsxs(`button`,{type:`button`,"aria-label":n?l.colourLeft(i,a):i,"data-over":a<0,style:e(t),onClick:()=>r(t),children:[D.jsx(d,{letter:t}),a]},t)})});export{b as a,C as c,g as d,x as i,v as l,O as n,E as o,y as r,_ as s,k as t,h as u};
+`,D=r(),O=({stickers:t,cubeSize:n,side:r,spots:a,spot:s,wrongSpots:c=[],onChoose:u})=>D.jsx(w,{dir:`ltr`,role:`group`,"aria-label":l.sides[r],"data-size":n,style:{gridTemplateColumns:`repeat(${n}, auto)`},children:a.map((r,a)=>D.jsx(`button`,{type:`button`,"aria-label":l.sticker(a+1,l.colours[t[r]]??l.noColour),"aria-pressed":r===s,"data-empty":!t[r],"data-wrong":c.includes(r),disabled:o(r,n),style:e(t[r]),onClick:()=>u(r),children:D.jsx(i,{letter:t[r]})},r))}),k=({colours:n=t,getNumLeft:r,onPaint:a})=>D.jsx(T,{role:`group`,"aria-label":l.chooseColour,"data-count":n.length,children:n.map(t=>{let n=l.colours[t],o=r?.(t);return D.jsxs(`button`,{type:`button`,"aria-label":r?l.colourLeft(n,o):n,"data-over":o<0,style:e(t),onClick:()=>a(t),children:[D.jsx(i,{letter:t}),o]},t)})});export{b as a,C as c,g as d,x as i,v as l,O as n,E as o,y as r,_ as s,k as t,h as u};
