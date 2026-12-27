@@ -39,7 +39,9 @@ import {
   readSkewbStickers,
 } from "./skewb/skewbFacelets";
 import { makeCube as makeSkewb } from "./skewb/skewbMoves";
+import { readSquare1Entries } from "./square1/square1Entry";
 import {
+  getNameOfCode,
   makeCube as makeSquare1,
   parseMove as parseSquare1Move,
   readLayerMove,
@@ -2286,6 +2288,14 @@ describe("lessons", () => {
       expect(findLayers().innerHTML).not.toBe(drawn);
     }, 20_000);
 
+    it("helps with a real Square-1", async () => {
+      await openSquare1("sq1Star/practice");
+      click("Lost with your real Square-1?");
+      await wait(100);
+      expect(screen.getByText("My own Square-1")).toBeInTheDocument();
+      expect(screen.getByText("First hold it right")).toBeInTheDocument();
+    });
+
     it("shows the layers only after they are explained", async () => {
       await openSquare1("sq1Meet/shape");
       expect(findLayers()).toBeNull();
@@ -3736,6 +3746,97 @@ describe("main menu", () => {
     click("Yes, solved!");
     expect(document.body).toHaveTextContent("This Skewb is solved.");
   }, 40_000);
+
+  it("solves the user's own Square-1, typed in piece by piece", async () => {
+    const setup = "(1,0) / (3,0) /";
+    const click = (text) => fireEvent.click(screen.getByText(text));
+    const entries = readSquare1Entries(makeSquare1(setup));
+    const colours = {
+      ...{ U: "Yellow", D: "White", F: "Green" },
+      ...{ B: "Blue", R: "Orange", L: "Red" },
+    };
+    const describe = (code) =>
+      [...getNameOfCode(code)].map((letter) => colours[letter]).join(", ");
+    const getButton = (code) =>
+      within(
+        screen.getByRole("group", { name: "Pieces that are left" })
+      ).getByLabelText(describe(code));
+    await openScreen("My own cube", "?animationSpeed=10");
+    fireEvent.click(screen.getByLabelText("Square-1"));
+    expect(screen.getByText("My own Square-1")).toBeInTheDocument();
+    expect(screen.getByText("First hold it right")).toBeInTheDocument();
+    click("I hold it like this");
+    const pieces = entries.slice(0, 16);
+    // The first two of the same size in the wrong order.
+    const isCornerCode = (code) => getNameOfCode(code).length === 3;
+    const second = pieces.findIndex(
+      (code, index) =>
+        index > 0 && isCornerCode(code) === isCornerCode(pieces[0])
+    );
+    const wrong = [...pieces];
+    [wrong[0], wrong[second]] = [pieces[second], pieces[0]];
+    expect(screen.getByText("The upper layer")).toBeInTheDocument();
+    wrong.forEach((code, index) => {
+      fireEvent.click(getButton(code));
+      if (index === 0) {
+        expect(getButton(code)).toBeDisabled();
+        click("Take the last one back");
+        fireEvent.click(getButton(code));
+      }
+    });
+    expect(screen.getByText("Last, the middle layer")).toBeInTheDocument();
+    click("Straight, all green");
+    expect(screen.getByText("Is this your Square-1?")).toBeInTheDocument();
+    const picture = screen.getByRole("group", { name: /^Both layers/ });
+    const choose = (code) =>
+      fireEvent.click(
+        within(picture).getByRole("button", {
+          name: new RegExp(`: ${describe(code)}$`),
+        })
+      );
+    choose(pieces[0]);
+    expect(screen.getByText("Correct this piece")).toBeInTheDocument();
+    choose(pieces[second]);
+    click("Solve it");
+    expect(
+      await screen.findByText(
+        "Does yours look like this?",
+        {},
+        { timeout: 10_000 }
+      )
+    ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("Hold your Square-1 as at the");
+    click("Yes, go on");
+    fireEvent.change(screen.getByLabelText("Method"), {
+      target: { value: "computer" },
+    });
+    expect(
+      await screen.findByText("Next move 1 of 4: /", {}, { timeout: 10_000 })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Play"));
+    expect(
+      await screen.findByText("Is yours solved too?", {}, { timeout: 10_000 })
+    ).toBeInTheDocument();
+    click("Yes, solved!");
+    expect(document.body).toHaveTextContent("This Square-1 is solved.");
+  }, 60_000);
+
+  it("scrambles a Square-1, and shows how to solve it", async () => {
+    await openScreen("Square-1", "?animationSpeed=60");
+    expect(
+      screen.getByRole("img", { name: /^The upper layer/ })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Scramble"));
+    expect(
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 5_000 })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Stages" })).toBeInTheDocument();
+    const method = screen.getByLabelText("Method");
+    expect([...method.options].map(({ text }) => text)).toEqual([
+      "Beginner",
+      "Computer",
+    ]);
+  });
 
   it("scrambles a Skewb, and shows how to solve it", async () => {
     await openScreen("Skewb", "?animationSpeed=60");

@@ -24,6 +24,7 @@ import { solveSkewb } from "./skewb/skewbSolver";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest";
 import * as square1Moves from "./square1/square1Moves";
 import { createSquare1Shape } from "./square1/square1Shape";
+import { findShortWay } from "./square1/square1Search";
 import { solveSquare1 } from "./square1/square1Solver";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
@@ -1217,6 +1218,11 @@ const threeApp = ({
       }
       if (globals.cubeSize === skewbMoves.SKEWB) {
         return cubeMoves.parseAlgorithm(solveSkewbShortest(globals.cube));
+      }
+      if (globals.cubeSize === square1Moves.SQUARE1) {
+        return cubeMoves.parseAlgorithm(
+          findShortWay(square1Moves.readState(globals.cube))
+        );
       }
       return isMini
         ? cubeMoves.parseAlgorithm(solveMiniShortest(globals.cube))

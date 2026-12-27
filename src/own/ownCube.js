@@ -24,6 +24,13 @@ import {
 } from "../skewb/skewbFacelets.js";
 import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves.js";
 import {
+  SQUARE1_ENTRIES,
+  findSquare1Setup,
+  makeEmptySquare1,
+  readSquare1Entries,
+} from "../square1/square1Entry.js";
+import { SQUARE1, makeCube as makeSquare1 } from "../square1/square1Moves.js";
+import {
   COLOURS,
   FACES,
   ROTATIONS,
@@ -35,7 +42,7 @@ import {
   readStickersHeldNormally,
 } from "./facelets.js";
 
-export const OWN_SIZES = [3, 2, 4, 5, PYRAMID, SKEWB];
+export const OWN_SIZES = [3, 2, 4, 5, PYRAMID, SKEWB, SQUARE1];
 
 // What is not the same for a puzzle that is no cube.
 const OTHERS = {
@@ -53,6 +60,14 @@ const OTHERS = {
     makePuzzle: makeSkewb,
     findSetup: findSkewbSetup,
     readStickers: readSkewbStickers,
+  },
+  // Its pieces have no fixed places, so these are not stickers but the pieces one by one.
+  [SQUARE1]: {
+    colours: SQUARE1_ENTRIES,
+    makeEmpty: makeEmptySquare1,
+    makePuzzle: makeSquare1,
+    findSetup: findSquare1Setup,
+    readStickers: readSquare1Entries,
   },
 };
 

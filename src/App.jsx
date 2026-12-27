@@ -19,6 +19,7 @@ import { chooseOwnSize, getOwnCube } from "./own/ownCube";
 import UnsavedNotice from "./UnsavedNotice";
 import { PYRAMID } from "./pyramid/pyramidMoves";
 import { SKEWB } from "./skewb/skewbMoves";
+import { SQUARE1 } from "./square1/square1Moves";
 import { useQueryParams } from "./useQueryParams";
 import { getWatchingSpeed } from "./watching";
 
@@ -80,6 +81,7 @@ const SCREENS = [
   { id: "cube5", cubeSize: 5, hasPlayer: true },
   { id: `cube${PYRAMID}`, cubeSize: PYRAMID, hasPlayer: true },
   { id: `cube${SKEWB}`, cubeSize: SKEWB, hasPlayer: true },
+  { id: `cube${SQUARE1}`, cubeSize: SQUARE1, hasPlayer: true },
   { id: "own" },
   { id: "own2", cubeSize: 2, hasPlayer: true, isOwn: true },
   { id: "own3", cubeSize: 3, hasPlayer: true, isOwn: true },
@@ -87,6 +89,7 @@ const SCREENS = [
   { id: "own5", cubeSize: 5, hasPlayer: true, isOwn: true },
   { id: `own${PYRAMID}`, cubeSize: PYRAMID, hasPlayer: true, isOwn: true },
   { id: `own${SKEWB}`, cubeSize: SKEWB, hasPlayer: true, isOwn: true },
+  { id: `own${SQUARE1}`, cubeSize: SQUARE1, hasPlayer: true, isOwn: true },
   { id: "example", isExample: true },
 ];
 

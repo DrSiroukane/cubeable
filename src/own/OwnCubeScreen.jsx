@@ -16,6 +16,8 @@ import OwnPyramid from "../pyramid/OwnPyramid";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import OwnSkewb from "../skewb/OwnSkewb";
 import { SKEWB } from "../skewb/skewbMoves";
+import OwnSquare1 from "../square1/OwnSquare1";
+import { SQUARE1 } from "../square1/square1Moves";
 import { app, own } from "../lessons/words";
 import CameraScan from "./CameraScan";
 import { putTogether, swapSides } from "./arrange";
@@ -399,7 +401,11 @@ const EntryPanel = ({ stickers, cubeSize, onSolve }) => {
 };
 
 // The screens of the puzzles that are no cubes.
-const OTHERS = { [PYRAMID]: OwnPyramid, [SKEWB]: OwnSkewb };
+const OTHERS = {
+  [PYRAMID]: OwnPyramid,
+  [SKEWB]: OwnSkewb,
+  [SQUARE1]: OwnSquare1,
+};
 
 // Here the user types in the colours of a real cube, side after side.
 const OwnCubeScreen = ({ onBack, onOpenSolution }) => {

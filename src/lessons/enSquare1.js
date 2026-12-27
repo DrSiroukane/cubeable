@@ -748,3 +748,66 @@ export const square1Lessons = {
     },
   },
 };
+
+export const ownSquare1 = {
+  layers: "Both layers: the upper one from above, the lower one from below",
+  pieces: "Pieces that are left",
+  middleLayer: "Middle layer",
+  steps: {
+    hold: {
+      title: "First hold it right",
+      text: "Turn both layers until `/` works. Now look at the middle layer in front: the part on the left of the cut must be small and green. Is it blue? Turn the whole puzzle halfway round, like on a table. Is it big? Turn the puzzle upside down.",
+    },
+    upper: {
+      title: "The upper layer",
+      text: "Look at it from above. Start in front, on the right of the cut, and go around to the right. Tap each piece here in that order. The bright place is the next one.",
+    },
+    lower: {
+      title: "Now the lower layer",
+      text: "Tip the puzzle back, so that you see it from below. Start above, on the right of the cut, and go around to the right again.",
+    },
+    correct: {
+      title: "Correct this piece",
+      text: "Tap the right piece below. Or tap another one of the same size in the picture, and the two change places.",
+    },
+    swap: {
+      title: "Correct this piece",
+      text: "Tap the piece that belongs there. If both have the same size, they change places.",
+    },
+    middle: {
+      title: "Last, the middle layer",
+      text: "Hold the puzzle normally again, and look at the middle layer from the front. Which one is it?",
+    },
+    compare: {
+      title: "Is this your Square-1?",
+      text: "Compare both layers with it. Is something different? Tap that piece in the picture to correct it.",
+    },
+  },
+  middle: {
+    straight: "Straight, all green",
+    turned: "Not straight, with blue",
+  },
+  likeThis: "Like this",
+  orLikeThis: "or like this",
+  changeColours: "Change pieces",
+  undo: "Take the last one back",
+  ready: "I hold it like this",
+  confirmClear: "Remove all the pieces of this Square-1?",
+  problems: {
+    overCut:
+      "Only an edge fits into this place, because a corner would lie over the cut. Is there a corner on yours? Then compare the pieces before it again, or turn the layer until `/` works.",
+    otherSize:
+      "A corner is twice as wide as an edge, so they cannot simply change places. Tap the marked piece again to leave it, and take back the last ones until you are there.",
+  },
+  finished:
+    "This Square-1 is solved. To solve another one, type in its pieces.",
+  check: {
+    holdMiniAtStart:
+      "Hold your Square-1 as at the start: the small green part of the middle layer in front on the left.",
+    holdMini: "Hold your Square-1 the same way as this one.",
+    look: "Compare both layers with the flat picture, and the middle layer too.",
+    lostTitle: "Then we start from your Square-1",
+    lostWithoutCentres:
+      "That does not matter. Type in all the pieces again, and the app finds the way from there.",
+  },
+};

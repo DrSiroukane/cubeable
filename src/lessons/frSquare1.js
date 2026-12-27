@@ -747,3 +747,67 @@ export const square1Lessons = {
     },
   },
 };
+
+export const ownSquare1 = {
+  layers:
+    "Les deux étages : celui du haut vu d'en haut, celui du bas vu d'en dessous",
+  pieces: "Pièces qui restent",
+  middleLayer: "Étage du milieu",
+  steps: {
+    hold: {
+      title: "D'abord, tiens-le bien",
+      text: "Tourne les deux étages jusqu'à ce que `/` marche. Regarde l'étage du milieu de face : la partie à gauche de la coupe doit être petite et verte. Elle est bleue ? Fais faire un demi-tour à tout le puzzle, comme sur une table. Elle est grande ? Retourne le puzzle à l'envers.",
+    },
+    upper: {
+      title: "L'étage du haut",
+      text: "Regarde-le d'en haut. Commence devant, à droite de la coupe, et fais le tour vers la droite. Touche chaque pièce ici dans cet ordre. La place éclairée est la prochaine.",
+    },
+    lower: {
+      title: "Maintenant l'étage du bas",
+      text: "Bascule le puzzle en arrière, pour le voir d'en dessous. Commence en haut, à droite de la coupe, et fais encore le tour vers la droite.",
+    },
+    correct: {
+      title: "Corrige cette pièce",
+      text: "Touche la bonne pièce ci-dessous. Ou touche une autre pièce de la même taille dans l'image, et les deux s'échangent.",
+    },
+    swap: {
+      title: "Corrige cette pièce",
+      text: "Touche la pièce qui va à cette place. Si les deux ont la même taille, elles s'échangent.",
+    },
+    middle: {
+      title: "Enfin, l'étage du milieu",
+      text: "Tiens de nouveau le puzzle normalement, et regarde l'étage du milieu de face. Lequel est-ce ?",
+    },
+    compare: {
+      title: "C'est bien ton Square-1 ?",
+      text: "Compare les deux étages avec le tien. Quelque chose est différent ? Touche cette pièce dans l'image pour la corriger.",
+    },
+  },
+  middle: {
+    straight: "Droit, tout vert",
+    turned: "Pas droit, avec du bleu",
+  },
+  likeThis: "Comme ça",
+  orLikeThis: "ou comme ça",
+  changeColours: "Changer les pièces",
+  undo: "Enlever la dernière",
+  ready: "Je le tiens comme ça",
+  confirmClear: "Effacer toutes les pièces de ce Square-1 ?",
+  problems: {
+    overCut:
+      "Seule une arête va à cette place, car un coin serait sur la coupe. Il y a un coin sur le tien ? Alors compare encore les pièces d'avant, ou tourne l'étage jusqu'à ce que `/` marche.",
+    otherSize:
+      "Un coin est deux fois plus large qu'une arête, donc ils ne peuvent pas simplement s'échanger. Touche encore la pièce marquée pour la laisser, et enlève les dernières jusqu'à celle-là.",
+  },
+  finished:
+    "Ce Square-1 est résolu. Pour en résoudre un autre, entre ses pièces.",
+  check: {
+    holdMiniAtStart:
+      "Tiens ton Square-1 comme au début : la petite partie verte de l'étage du milieu devant à gauche.",
+    holdMini: "Tiens ton Square-1 de la même façon que celui-ci.",
+    look: "Compare les deux étages avec l'image à plat, et l'étage du milieu aussi.",
+    lostTitle: "Alors on repart de ton Square-1",
+    lostWithoutCentres:
+      "Ce n'est pas grave. Entre encore toutes les pièces, et l'application trouve le chemin à partir de là.",
+  },
+};

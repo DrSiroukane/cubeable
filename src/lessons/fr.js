@@ -30,6 +30,7 @@ import {
   skewbQuestions,
 } from "./frSkewb.js";
 import {
+  ownSquare1,
   square1Explanations,
   square1Lessons,
   square1Questions,
@@ -150,6 +151,7 @@ export const ui = {
   lostWithRealCube: "Perdu avec ton vrai cube ?",
   lostWithRealPyramid: "Perdu avec ta vraie pyramide ?",
   lostWithRealSkewb: "Perdu avec ton vrai Skewb ?",
+  lostWithRealSquare1: "Perdu avec ton vrai Square-1 ?",
   withoutHint: "Bravo ! Essaie maintenant un autre cube sans la lumière.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -523,7 +525,7 @@ export const app = {
     own: {
       title: "Mon propre cube",
       details:
-        "Entre ses couleurs, et vois comment le résoudre pas à pas. Aussi pour une pyramide ou un Skewb.",
+        "Entre ses couleurs, et vois comment le résoudre pas à pas. Aussi pour une pyramide, un Skewb ou un Square-1.",
     },
     own2: { title: "Mon propre cube" },
     own3: { title: "Mon propre cube" },
@@ -531,12 +533,14 @@ export const app = {
     own5: { title: "Mon propre cube" },
     ownpyraminx: { title: "Ma propre pyramide" },
     ownskewb: { title: "Mon propre Skewb" },
+    ownsquare1: { title: "Mon propre Square-1" },
     replay2: { title: "Résoudre ce mélange" },
     replay3: { title: "Résoudre ce mélange" },
     replay4: { title: "Résoudre ce mélange" },
     replay5: { title: "Résoudre ce mélange" },
     replaypyraminx: { title: "Résoudre ce mélange" },
     replayskewb: { title: "Résoudre ce mélange" },
+    replaysquare1: { title: "Résoudre ce mélange" },
     cube3: {
       title: "Cube 3x3",
       details:
@@ -556,6 +560,11 @@ export const app = {
       title: "Skewb",
       details:
         "Il tourne autour de ses coins : mélange-le, tourne-le, et regarde comment on le résout",
+    },
+    cubesquare1: {
+      title: "Square-1",
+      details:
+        "Il perd sa forme : mélange-le, tourne-le, et regarde comment on le résout",
     },
     cube4: {
       title: "Cube 4x4",
@@ -746,6 +755,7 @@ export const review = {
 export const own = {
   pyramid: ownPyramid,
   skewb: ownSkewb,
+  square1: ownSquare1,
   allSides: "Toutes les faces",
   sides: {
     F: "Avant",

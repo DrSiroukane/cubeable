@@ -37,6 +37,12 @@ import { readPyramidStickers } from "../pyramid/pyramidFacelets.js";
 import { PYRAMID, makeCube as makePyramid } from "../pyramid/pyramidMoves.js";
 import { readSkewbStickers } from "../skewb/skewbFacelets.js";
 import { SKEWB, makeCube as makeSkewb } from "../skewb/skewbMoves.js";
+import { readSquare1Entries } from "../square1/square1Entry.js";
+import {
+  SQUARE1,
+  makeCube as makeSquare1,
+  readState,
+} from "../square1/square1Moves.js";
 import { putTogether, swapSides } from "./arrange.js";
 import { straighten, turnFace } from "./straighten.js";
 import { addWayBack, findSlips, matchSlips } from "./slips.js";
@@ -477,6 +483,21 @@ describe("what the browser remembers of it", () => {
     chooseOwnSize(3);
   });
 
+  it("keeps a Square-1 too, piece by piece", async () => {
+    chooseOwnSize(SQUARE1);
+    const own = makeSquare1("(1,0) / (3,0) / (-1,3) / (0,3)");
+    setStickers(readSquare1Entries(own));
+    const setup = await findSetup(getOwnCube().stickers[SQUARE1], SQUARE1);
+    expect(readState(makeSquare1(setup))).toEqual(readState(own));
+    saveCube(makeSquare1(`${setup} (0,-3) /`), setup);
+    expect(getOwnCube().setups[SQUARE1]).toBe(setup);
+    expect(getOwnCube().stickers[SQUARE1]).toEqual(
+      readSquare1Entries(makeSquare1("(1,0) / (3,0) / (-1,3)"))
+    );
+    clearStickers();
+    expect(getOwnCube().stickers[SQUARE1]).toEqual(Array(17).fill(null));
+  });
+
   it("keeps a Skewb too, and how far it is", async () => {
     chooseOwnSize(SKEWB);
     setStickers(readSkewbStickers(makeSkewb("x R L' U")));
@@ -505,7 +526,7 @@ describe("what the browser remembers of it", () => {
     expect(stickers[3].slice(0, 5)).toEqual([null, "U", null, "U", "U"]);
     expect(setups).toEqual({
       ...{ 2: "", 3: "", 4: "", 5: "" },
-      ...{ pyraminx: "", skewb: "" },
+      ...{ pyraminx: "", skewb: "", square1: "" },
     });
     expect(stickers[4]).toEqual(makeEmpty(4));
     expect(COLOURS).toHaveLength(6);

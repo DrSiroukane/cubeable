@@ -54,7 +54,11 @@ const RealCubeCheck = ({
   onChangeColours,
 }) => {
   const { mode, talk, isAtStart, isAtEnd, side, spots } = realCube;
-  const check = { ...own.check, ...getOwnWords(cubeSize)?.check };
+  const { changeColours, check: checkOfPuzzle } = {
+    ...own,
+    ...getOwnWords(cubeSize),
+  };
+  const check = { ...own.check, ...checkOfPuzzle };
   const hold = describeHold(playerState.cube, cubeSize);
 
   const describe = () => {
@@ -130,7 +134,7 @@ const RealCubeCheck = ({
               <Button onClick={realCube.askForSide}>{check.tryAgain}</Button>
             )}
             <Button variant="contained" onClick={onChangeColours}>
-              {cubeSize === 3 ? check.typeAll : own.changeColours}
+              {cubeSize === 3 ? check.typeAll : changeColours}
             </Button>
           </>
         );
@@ -138,7 +142,7 @@ const RealCubeCheck = ({
         return (
           <>
             <Button onClick={isAtStart ? onChangeColours : realCube.askForHelp}>
-              {isAtStart ? own.changeColours : check.different}
+              {isAtStart ? changeColours : check.different}
             </Button>
             <Button variant="contained" onClick={realCube.confirm}>
               {isAtEnd ? check.solved : check.same}

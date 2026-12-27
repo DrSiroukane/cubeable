@@ -2,9 +2,9 @@
 
 [← Back to the README](../README.md)
 
-On the **Solve** tab, **My own cube** takes the colours of a real cube and then shows how to solve it. It works from the 2×2 to the 5×5 and for the [pyramid](#a-pyramid) and the [Skewb](#a-skewb), with the usual colours: yellow opposite white, green opposite blue, orange opposite red.
+On the **Solve** tab, **My own cube** takes the colours of a real cube and then shows how to solve it. It works from the 2×2 to the 5×5 and for the [pyramid](#a-pyramid), the [Skewb](#a-skewb) and the [Square-1](#a-square-1), with the usual colours: yellow opposite white, green opposite blue, orange opposite red.
 
-The lessons of Level 1 lead there too: **Lost with your real cube?** opens it for a 3×3, a pyramid or a Skewb, and the way back goes to the same step of the lesson.
+The lessons of Level 1 lead there too: **Lost with your real cube?** opens it for a 3×3, a pyramid, a Skewb or a Square-1, and the way back goes to the same step of the lesson.
 
 ## Typing in the colours
 
@@ -28,11 +28,19 @@ There is no camera for it yet, and no search for a single wrong move. If yours l
 
 ## A Skewb
 
-The last choice at the top is the Skewb. `OwnSkewb.jsx` uses the same screen as the pyramid, with six sides in the same order as those of a cube. Its centres move, so any side can be the front, and **Turn this side** helps if one was typed in while the Skewb was held in another way.
+Next to it is the Skewb. `OwnSkewb.jsx` uses the same screen as the pyramid, with six sides in the same order as those of a cube. Its centres move, so any side can be the front, and **Turn this side** helps if one was typed in while the Skewb was held in another way.
 
 `skewbFacelets.js` checks the colours. If all the pieces are there, `skewbSearch.js` knows whether turns can lead to that position. Four corners that are not next to each other always stay among themselves. So if somebody has twisted a corner by hand, only the four of the same kind can put it right, and the app marks them. If other colours are opposite each other than on the usual Skewb, the app says so, but it cannot solve such a Skewb yet.
 
 Sides that were held in another way or that came in another order are put right as for the pyramid. There is no camera for it yet either.
+
+## A Square-1
+
+The last choice at the top is the Square-1. It has no six sides with fixed places, so `OwnSquare1.jsx` does not ask for colours but for the 16 pieces, one after the other: first the upper layer from above, beginning at the cut in front, and then the lower one from below. Each piece can only be chosen once, and a corner only where it does not lie over the cut. Then the app asks if the middle layer is straight. The words say how to hold it, with the small green part of the middle layer in front on the left.
+
+Turns can lead to every order of the pieces, so nothing can be wrong in itself, only different from the real one. To correct a piece, tap it in the picture and then the one that belongs there. The two change places.
+
+`square1Entry.js` keeps the pieces where the other puzzles keep their stickers, and finds the moves that lead there. There is no camera for it.
 
 ## With the camera
 
@@ -124,5 +132,7 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 | `src/own/OwnBySides.jsx`         | The screen for the colours of a pyramid or a Skewb               |
 | `src/skewb/OwnSkewb.jsx`         | What it needs to know about a Skewb                              |
 | `src/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
+| `src/square1/OwnSquare1.jsx`     | The screen for the pieces of a Square-1                          |
+| `src/square1/square1Entry.js`    | Its pieces one by one, and the moves that scramble it            |
 | `src/pyramid/OwnPyramid.jsx`     | What it needs to know about a pyramid                            |
 | `src/pyramid/pyramidFacelets.js` | Its stickers, the checks, and the moves that scramble it         |

@@ -2,6 +2,7 @@ import { Card, CardActionArea, Typography } from "@mui/material";
 import { app } from "../lessons/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
+import { SQUARE1 } from "../square1/square1Moves";
 import { StyledPuzzleHeader, StyledTiles } from "./Home.styles";
 import PuzzleIcon from "./PuzzleIcon";
 
@@ -11,6 +12,7 @@ const ICON_SIZES = {
   cube2: 2,
   [`cube${PYRAMID}`]: PYRAMID,
   [`cube${SKEWB}`]: SKEWB,
+  [`cube${SQUARE1}`]: SQUARE1,
   cube4: 4,
   cube5: 5,
   example: 3,

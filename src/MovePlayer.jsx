@@ -165,7 +165,9 @@ const MovePlayer = ({
           )}
           <StyledRow as="span" style={{ width: "auto", rowGap: "0.75rem" }}>
             {isOwnCube && (
-              <Button onClick={onChangeColours}>{own.changeColours}</Button>
+              <Button onClick={onChangeColours}>
+                {getOwnWords(cubeSize)?.changeColours ?? own.changeColours}
+              </Button>
             )}
             {!isOwnCube && !isReplay && (
               <Button

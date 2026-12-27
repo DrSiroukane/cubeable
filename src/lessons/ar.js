@@ -30,6 +30,7 @@ import {
   skewbQuestions,
 } from "./arSkewb.js";
 import {
+  ownSquare1,
   square1Explanations,
   square1Lessons,
   square1Questions,
@@ -150,6 +151,7 @@ export const ui = {
   lostWithRealCube: "هل ضعت مع مكعبك الحقيقي؟",
   lostWithRealPyramid: "هل ضعت مع هرمك الحقيقي؟",
   lostWithRealSkewb: "هل ضعت مع Skewb الحقيقي؟",
+  lostWithRealSquare1: "هل ضعت مع Square-1 الحقيقي؟",
   withoutHint: "أحسنت! جرّب الآن مكعبًا آخر دون الضوء.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
@@ -501,7 +503,8 @@ export const app = {
     edgePairs: { title: "أزواج الأحرف: الحوافّ" },
     own: {
       title: "مكعبي أنا",
-      details: "أدخل ألوانه، وشاهد كيف يُحلّ خطوة بخطوة. وللهرم و Skewb أيضًا.",
+      details:
+        "أدخل ألوانه، وشاهد كيف يُحلّ خطوة بخطوة. وللهرم و Skewb و Square-1 أيضًا.",
     },
     own2: { title: "مكعبي أنا" },
     own3: { title: "مكعبي أنا" },
@@ -509,12 +512,14 @@ export const app = {
     own5: { title: "مكعبي أنا" },
     ownpyraminx: { title: "هرمي أنا" },
     ownskewb: { title: "Skewb الذي معي" },
+    ownsquare1: { title: "Square-1 الذي معي" },
     replay2: { title: "حلّ هذه الخلطة" },
     replay3: { title: "حلّ هذه الخلطة" },
     replay4: { title: "حلّ هذه الخلطة" },
     replay5: { title: "حلّ هذه الخلطة" },
     replaypyraminx: { title: "حلّ هذه الخلطة" },
     replayskewb: { title: "حلّ هذه الخلطة" },
+    replaysquare1: { title: "حلّ هذه الخلطة" },
     cube3: {
       title: "مكعب 3x3",
       details: "اخلطه وأدره، وشاهد كيف يُحلّ خطوة بخطوة",
@@ -530,6 +535,10 @@ export const app = {
     cubeskewb: {
       title: "مكعب Skewb",
       details: "يدور حول زواياه: اخلطه وأدره، وشاهد كيف يُحلّ",
+    },
+    cubesquare1: {
+      title: "لغز Square-1",
+      details: "يفقد شكله: اخلطه وأدره، وشاهد كيف يُحلّ",
     },
     cube4: {
       title: "مكعب 4x4",
@@ -714,6 +723,7 @@ export const review = {
 export const own = {
   pyramid: ownPyramid,
   skewb: ownSkewb,
+  square1: ownSquare1,
   allSides: "كل الأوجه",
   sides: {
     F: "الأمام",
