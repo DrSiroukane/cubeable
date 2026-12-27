@@ -50,6 +50,13 @@ import { solveYau } from "../lessons/yauSolver.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import { LAST_THREE } from "../pyramid/pyramidStages.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
+import { solveSquare1Fast } from "../square1/square1Solver.js";
+import {
+  BOTH_CORNERS,
+  BOTH_EDGES,
+  SAME_COLOURS,
+} from "../square1/square1Stages.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { solveSkewbFast } from "../skewb/skewbSolver.js";
 import { LAST_CENTRES, LAST_CORNERS, LAST_ENDS } from "../skewb/skewbStages.js";
@@ -97,9 +104,12 @@ const SETS = {
   pyraEdges: LAST_THREE,
   skewbTwist: LAST_CORNERS,
   skewbFive: LAST_CENTRES,
+  sq1Colours: SAME_COLOURS,
+  sq1BothCorners: BOTH_CORNERS,
+  sq1BothEdges: BOTH_EDGES,
 };
 
-export const TRAINER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB];
+export const TRAINER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB, SQUARE1];
 
 // How the names of the stages start, if they are not for a 3x3.
 const SIZES = {
@@ -109,6 +119,7 @@ const SIZES = {
   huge: 5,
   pyra: PYRAMID,
   skewb: SKEWB,
+  sq1: SQUARE1,
 };
 
 const getSize = (stageId) =>
@@ -278,9 +289,17 @@ const SOLVERS = {
   pyraEdges: solvePyramidFast,
   skewbTwist: solveSkewbFast,
   skewbFive: solveSkewbFast,
+  sq1Colours: solveSquare1Fast,
+  sq1BothCorners: solveSquare1Fast,
+  sq1BothEdges: solveSquare1Fast,
 };
 
 const PAIR_SOLVERS = { corners: solveBlindPairs, m2: solveBlindEdgePairs };
+
+// Both layers of a Square-1 turn alone, and it is always held in the same way.
+const BOTH_LAYERS = [0, 3, 6, -3].flatMap((upper) =>
+  [0, 3, 6, -3].map((lower) => (upper || lower ? `(${upper},${lower})` : ""))
+);
 
 // Everywhere else, the case is the same however the top is turned.
 const TURNS = {
@@ -299,6 +318,9 @@ const TURNS = {
   // Its top does not turn alone.
   skewbTwist: HOLDS,
   skewbFive: HOLDS,
+  sq1Colours: BOTH_LAYERS,
+  sq1BothCorners: BOTH_LAYERS,
+  sq1BothEdges: BOTH_LAYERS,
   // The letters are only right when the cube is held like this.
   blindOdd: [""],
 };

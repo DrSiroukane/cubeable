@@ -3585,6 +3585,30 @@ describe("algorithm trainer", () => {
     expect(getResults()["skewbFive/swapFront"].level).toBe(1);
   });
 
+  it("trains the corners of both layers of a Square-1", async () => {
+    mockRandom();
+    openApp("?animationSpeed=100");
+    openTab("Practise");
+    fireEvent.click(screen.getAllByLabelText("Square-1")[0]);
+    fireEvent.click(screen.getByText("Choose the cases"));
+    expect(screen.getByText("1 of 9 cases chosen")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByLabelText("Choose none: White edges: two neighbours at once")
+    );
+    fireEvent.click(screen.getByText("No pair on top, one below"));
+    fireEvent.click(screen.getByText("Start training"));
+    await wait(100);
+    expect(countPieces()).toBe(18);
+    expect(
+      screen.getByRole("img", { name: /^The upper layer/ })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Show me"));
+    await wait(100);
+    expect(document.querySelector("[data-note]")).toHaveTextContent(
+      "There is no pair on top, and one pair below."
+    );
+  });
+
   it("does not offer a review before there is something to repeat", () => {
     openApp();
     expect(screen.queryByText("Daily review")).not.toBeInTheDocument();
@@ -3996,6 +4020,7 @@ describe("main menu", () => {
     const method = screen.getByLabelText("Method");
     expect([...method.options].map(({ text }) => text)).toEqual([
       "Beginner",
+      "Faster",
       "Computer",
     ]);
   });
@@ -5335,7 +5360,8 @@ describe("solve timer", () => {
   it("times a Square-1 too, with a hint and the way to solve it", async () => {
     openApp();
     openTab("Practise");
-    fireEvent.click(screen.getByRole("button", { name: "Square-1" }));
+    // The trainer comes first, and then the timer.
+    fireEvent.click(screen.getAllByRole("button", { name: "Square-1" })[1]);
     fireEvent.click(screen.getByText("Start the timer"));
     await screen.findByLabelText(/^The scrambled Square-1/, {}, waitLong);
     expect(screen.getByText("Square-1 timer")).toBeInTheDocument();
@@ -5390,8 +5416,12 @@ describe("solve timer", () => {
     );
     openApp();
     openTab("Practise");
-    expect(screen.getByText(/plan the whole way to the star/)).toBeVisible();
-    expect(screen.getByText("Next: Meet the Square-1")).toBeVisible();
+    expect(
+      screen.getByText(/the corners of both layers together/)
+    ).toBeVisible();
+    expect(
+      screen.getByText("Next: White edges: two neighbours at once")
+    ).toBeVisible();
   });
 
   it("knows how to get faster with a pyramid", () => {
@@ -5644,6 +5674,19 @@ describe("cheat sheet", () => {
     // The moves have brackets of their own.
     expect(document.querySelector("main")).not.toHaveTextContent("((");
     expect(document.title).toBe("Square-1: Your first solve");
+
+    const picker = screen.getByLabelText("Which sheet");
+    fireEvent.change(picker, { target: { value: picker.options[1].value } });
+    expect(getHeadings()).toEqual([
+      "White edges: two neighbours at once",
+      "Corners: both layers at once",
+      "Edges: both layers at once",
+    ]);
+    expect(document.querySelectorAll("main li > svg")).toHaveLength(9);
+    expect(
+      screen.getByText("3 is a quarter turn, 6 half a turn")
+    ).toBeVisible();
+    expect(document.querySelector("main")).not.toHaveTextContent("((");
   });
 
   it.each([

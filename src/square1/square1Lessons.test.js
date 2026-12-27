@@ -4,7 +4,7 @@ import { square1Lessons } from "../lessons/enSquare1.js";
 import { STEPS, makeCase } from "../lessons/lessons.js";
 import { getColourOfSide } from "./square1Colours.js";
 import { drawLayer, drawMiddle } from "./drawSquare1.js";
-import { SQUARE1_LESSONS } from "./square1Lessons.js";
+import { SQUARE1_FAST_LEVEL, SQUARE1_LESSONS } from "./square1Lessons.js";
 import {
   SOLVED_STATE,
   canSlash,
@@ -17,9 +17,11 @@ import {
   makeScramble,
   readState,
   turnState,
+  viewState,
 } from "./square1Moves.js";
-import { solveSquare1 } from "./square1Solver.js";
+import { solveSquare1, solveSquare1Fast } from "./square1Solver.js";
 import {
+  FAST_SQUARE1_STAGES,
   SQUARE1_STAGES,
   getShape,
   isCubeShape,
@@ -217,6 +219,157 @@ describe("the lessons for a Square-1", () => {
       expect(number).toBeGreaterThan(NUM * 0.25);
       expect(number).toBeLessThan(NUM * 0.75);
     }
+  });
+});
+
+describe("the faster way", () => {
+  // In front, on the right, at the back and on the left.
+  const readSides = (layer) => [0, 3, 6, 9].map((unit) => layer[unit]);
+  const readColours = (layer) =>
+    readSides(layer)
+      .map((code) => (isWhite(code) ? "w" : "y"))
+      .join("");
+  const readCorners = (layer) => list(layer).filter(isCorner).join("");
+  const countPairs = (layer, solved) => {
+    const corners = readCorners(layer).slice(0, 4);
+    const row = solved + solved;
+    return [...corners].filter((code, index) =>
+      row.includes(code + corners[(index + 1) % 4])
+    ).length;
+  };
+  const countBothPairs = ({ top, bottom }) => [
+    countPairs(top, "ABCD"),
+    countPairs(bottom, "EFGH"),
+  ];
+
+  it("has the white edges where the text says", () => {
+    const { top, bottom } = getStart("sq1Colours/neighbours");
+    expect([readColours(top), readColours(bottom)]).toEqual(["wyyw", "yyww"]);
+    const others = getStart("sq1Colours/others");
+    expect(countWhiteEdges(others.top)).toBe(3);
+    const [once, held] = getGroups("sq1Colours/others");
+    expect(countWhiteEdges(once.top)).toBe(1);
+    expect(readColours(held.top)).toBe("ywyy");
+    expect(readColours(held.bottom)[0]).toBe("y");
+  });
+
+  it("has as many pairs in both layers as the title says", () => {
+    const pairs = {
+      count: [1, 0],
+      pairs: [1, 1],
+      none: [0, 0],
+      noneOnTop: [0, 1],
+      noneBelow: [1, 0],
+      rest: [0, 4],
+    };
+    for (const [id, wanted] of Object.entries(pairs)) {
+      const key = `sq1BothCorners/${id}`;
+      expect([id, countBothPairs(getStart(key))]).toEqual([id, wanted]);
+      if (id === "count") continue;
+      expect(countBothPairs(getGroups(key).at(-1))).toEqual([4, 4]);
+    }
+    const [once] = getGroups("sq1BothCorners/rest");
+    expect(countBothPairs(once)).toEqual([1, 1]);
+  });
+
+  it("holds the pairs where the text says", () => {
+    // From the front on the right: at the back are the second and the third one, and on the
+    // left the third and the fourth one.
+    const both = getStart("sq1BothCorners/pairs");
+    expect(readCorners(both.top).slice(1, 3)).toBe("BC");
+    expect(readCorners(both.bottom).slice(1, 3)).toBe("FG");
+    for (const id of ["count", "noneBelow"]) {
+      const { top } = getStart(`sq1BothCorners/${id}`);
+      expect(readCorners(top).slice(2, 4)).toBe("CD");
+    }
+    const { bottom } = getStart("sq1BothCorners/noneOnTop");
+    expect(readCorners(bottom).slice(2, 4)).toBe("GH");
+  });
+
+  it("has the wrong edges where the text says", () => {
+    const read = (key) => {
+      const { top, bottom } = getStart(key);
+      return [top, bottom].map((layer) => readSides(layer).join(""));
+    };
+    expect(read("sq1BothEdges/count")).toEqual(["cbad", "gfeh"]);
+    expect(read("sq1BothEdges/swap")).toEqual(["bacd", "fegh"]);
+    expect(read("sq1BothEdges/opposite")).toEqual(["cbad", "gfeh"]);
+    // The one in front belongs at the back on top, and on the right below.
+    expect(read("sq1BothEdges/three")).toEqual(["cabd", "fgeh"]);
+    expect(read("sq1BothEdges/last")).toEqual(["bacd", "efgh"]);
+  });
+
+  it("begins with four wrong ones on top, then three and three", () => {
+    // How many edges have their own corner on the right.
+    const countRight = (layer, solved) => {
+      const row = list(layer).join("");
+      const wanted = solved + solved;
+      return [...(row + row).matchAll(/[a-h](?=[A-H])/g)]
+        .slice(0, 4)
+        .filter(({ 0: edge, index }) =>
+          wanted.includes(edge + (row + row)[index + 1])
+        ).length;
+    };
+    const count = ({ top, bottom }) => [
+      countRight(top, "aAbBcCdD"),
+      countRight(bottom, "eEfFgGhH"),
+    ];
+    expect(count(getStart("sq1BothEdges/others"))).toEqual([0, 2]);
+    expect(count(getGroups("sq1BothEdges/others")[0])).toEqual([1, 1]);
+  });
+
+  it("reaches the goal of each step with its moves", () => {
+    const steps = STEPS.filter(
+      ({ lesson, moves }) => lesson.level === SQUARE1_FAST_LEVEL && moves
+    );
+    expect(steps).toHaveLength(13);
+    for (const { key, goal } of steps) {
+      const end = getGroups(key).at(-1);
+      if (!goal) {
+        expect(end).toEqual(SOLVED_STATE);
+        continue;
+      }
+      const { isReached } = FAST_SQUARE1_STAGES.find(({ id }) => id === goal);
+      expect([key, isReached(viewState(getStart(key)))]).toEqual([key, false]);
+      expect([key, isReached(viewState(end))]).toEqual([key, true]);
+    }
+  });
+
+  it("needs a quarter fewer moves, and says what is true", () => {
+    const count = { slow: 0, fast: 0 };
+    const countMoves = (parts) =>
+      parts.reduce((sum, { moves }) => sum + moves.split(" ").length, 0);
+    for (let index = 0; index < 60; index++) {
+      const cube = makeCube(makeScramble().map(formatMove).join(" "));
+      const parts = solveSquare1Fast(cube);
+      count.slow += countMoves(solveSquare1(cube));
+      count.fast += countMoves(parts);
+      let state = readState(cube);
+      for (const { note, moves } of parts) {
+        const pairs = isCubeShape(state) && countBothPairs(state);
+        const wanted = {
+          sq1BothPairs: [1, 1],
+          sq1NoPairs: [0, 0],
+          sq1NoneOnTop: [0, 1],
+          sq1NoneBelow: [1, 0],
+        }[note.id];
+        if (wanted) expect([note.id, pairs]).toEqual([note.id, wanted]);
+        if (note.id === "sq1PairsTwice") {
+          expect(pairs.toSorted()).toEqual([0, 4]);
+        }
+        state = turnState(state, moves);
+        if (note.id === "sq1AcrossFirst") {
+          expect(countWhiteEdges(state.top)).toBe(1);
+        }
+      }
+      expect(state).toEqual(SOLVED_STATE);
+      // At most one algorithm more than what the lessons say.
+      const countOf = (stage) =>
+        parts.filter((part) => part.stage === stage).length;
+      expect(countOf("sq1Colours")).toBeLessThanOrEqual(2);
+      expect(countOf("sq1BothCorners")).toBeLessThanOrEqual(2);
+    }
+    expect(count.fast).toBeLessThan(0.85 * count.slow);
   });
 });
 

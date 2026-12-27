@@ -11,6 +11,7 @@ import {
 import { countStages, getStagesOf } from "../lessons/stages.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import { getBigStickers } from "./bigIcon.js";
 import { createStopwatch, formatTime } from "./stopwatch.js";
 import {
@@ -45,8 +46,8 @@ describe("trainer cases", () => {
   it("are the algorithms of the lessons, with their words", () => {
     const countCases = (size) =>
       TRAINER_CASES.filter(({ cubeSize }) => cubeSize === size).length;
-    expect(TRAINER_SIZES.map(countCases)).toEqual([12, 141, 5, 11, 5, 7]);
-    expect(IDS).toHaveLength(181);
+    expect(TRAINER_SIZES.map(countCases)).toEqual([12, 141, 5, 11, 5, 7, 9]);
+    expect(IDS).toHaveLength(190);
     expect(Object.keys(trainerTexts.cases).sort()).toEqual([...IDS].sort());
     expect(Object.keys(trainerTexts.goals)).toEqual(
       TRAINER_SETS.map(({ stageId }) => stageId)
@@ -86,13 +87,23 @@ describe("trainer cases", () => {
         expect(isGoalReached(stageId, makeCube(`${setup} ${solution}`))).toBe(
           true
         );
-        expect(solution).toContain(algorithm);
+        // On a Square-1, holding it right and the first turn are one turn.
+        expect(solution).toContain(
+          cubeSize === SQUARE1
+            ? algorithm.slice(
+                algorithm.indexOf("/"),
+                algorithm.lastIndexOf("/")
+              )
+            : algorithm
+        );
         for (const { note } of parts) {
           expect(explanations[note.id](note)).toBeTruthy();
         }
       }
       expect(setups.size).toBe(
-        { miniEnds: 32, hugeSides: 2, pyraEdges: 9 }[stageId] ?? 4
+        cubeSize === SQUARE1
+          ? 16
+          : ({ miniEnds: 32, hugeSides: 2, pyraEdges: 9 }[stageId] ?? 4)
       );
     }
   );
@@ -134,7 +145,7 @@ describe("trainer cases", () => {
     // Every case can be reached this way.
     const allSteps = STEPS.map(({ key }) => key);
     expect(
-      [3, 2, 4, 5, PYRAMID, SKEWB].flatMap((cubeSize) =>
+      [3, 2, 4, 5, PYRAMID, SKEWB, SQUARE1].flatMap((cubeSize) =>
         getDefaultCases(allSteps, cubeSize)
       )
     ).toEqual(IDS);

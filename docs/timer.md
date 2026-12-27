@@ -106,7 +106,7 @@ After five solves with a cube, the card on the **Practise** tab says what would 
 | 45 seconds or more    | The same from Level 2, as fewer moves count the most now                                   |
 | Less                  | The algorithms of Level 3 and Level 4, then the rest of Level 2, and the extra levels last |
 
-For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. It is the same for the Square-1 below 90 seconds, with the way to the star.
+For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. For the Square-1, it starts with the beginner lessons from 90 seconds, and with the faster way below that. Below 35 seconds it says to plan the whole way to the star.
 
 The limits are in `src/timer/advice.js`.
 

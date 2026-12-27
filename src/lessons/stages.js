@@ -58,7 +58,10 @@ import {
   isSquare1View,
   viewSquare1,
 } from "../square1/square1Moves.js";
-import { SQUARE1_STAGES } from "../square1/square1Stages.js";
+import {
+  FAST_SQUARE1_STAGES,
+  SQUARE1_STAGES,
+} from "../square1/square1Stages.js";
 
 const { areThreeWhiteEdgesDone, isWhiteCrossDone } = bigWhiteEdges;
 
@@ -848,6 +851,7 @@ const ALL_STAGES = [
   ...SKEWB_STAGES,
   ...FAST_SKEWB_STAGES.slice(2),
   ...SQUARE1_STAGES,
+  ...FAST_SQUARE1_STAGES.filter((stage) => !SQUARE1_STAGES.includes(stage)),
 ];
 
 export const getStage = (id) => ALL_STAGES.find((stage) => stage.id === id);
@@ -884,6 +888,7 @@ export const getStagesOf = (ids) =>
     SKEWB_STAGES,
     FAST_SKEWB_STAGES,
     SQUARE1_STAGES,
+    FAST_SQUARE1_STAGES,
   ].find((stages) =>
     ids.every((id) => stages.some((stage) => stage.id === id))
   );

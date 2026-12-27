@@ -44,6 +44,33 @@ export const CHANGE_ONE_EDGE = `${ONE_EDGE_THERE} ${ONE_EDGE_BACK}`;
 // Changes two opposite edges on top for two below.
 export const CHANGE_TWO_EDGES = "(1,0) / (-1,-1) / (0,1)";
 
+// The faster way, where both layers are looked at together. It is made of a few more
+// algorithms, found with a search for the ones with the fewest /.
+
+// The same for two neighbours: white ones on top in front and on the left, yellow ones below
+// in front and on the right.
+export const CHANGE_TWO_NEIGHBOURS = "(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)";
+
+// Both layers have one pair, which is at the back, and the two corners in front change places.
+export const SWAP_BOTH_CORNERS = "(1,0) / (-3,0) / (3,3) / (0,-3) / (-1,0)";
+
+// No layer has a pair: two corners across from each other change places on top and below.
+export const SWAP_ACROSS = "(1,0) / (3,-3) / (-3,3) / (-1,0)";
+
+// One layer has a pair, which is on the left, and the other one has none. Only the one
+// without a pair turns.
+export const SWAP_NONE_ON_TOP =
+  "(1,0) / (3,0) / (-3,0) / (3,0) / (-3,0) / (-1,0)";
+export const SWAP_NONE_BELOW =
+  "(1,0) / (0,3) / (0,-3) / (0,3) / (0,-3) / (-1,0)";
+
+// The edges in front and at the back change places, on top and below.
+export const SWAP_OPPOSITE_EDGES = "(1,0) / (5,-1) / (-5,1) / (5,0)";
+
+// Three edges change places, on top and below. The one on the left stays.
+export const MOVE_THREE_EDGES =
+  "(1,0) / (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)";
+
 // The two corners in front on top, or below, change places.
 export const SWAP_UPPER_CORNERS =
   "/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)";
@@ -188,8 +215,29 @@ const mixShape = () => {
   ];
 };
 
+// The algorithms of the faster way by the names of their cases, for the trainer.
+export const SAME_COLOURS = { neighbours: CHANGE_TWO_NEIGHBOURS };
+export const BOTH_CORNERS = {
+  pairs: SWAP_BOTH_CORNERS,
+  none: SWAP_ACROSS,
+  noneOnTop: SWAP_NONE_ON_TOP,
+  noneBelow: SWAP_NONE_BELOW,
+};
+export const BOTH_EDGES = {
+  swap: SWAP_EDGES,
+  opposite: SWAP_OPPOSITE_EDGES,
+  three: MOVE_THREE_EDGES,
+  last: SWAP_ONE_PAIR,
+};
+
+const finish = (stages) =>
+  stages.map((stage) => ({
+    ...stage,
+    makeMix: () => joinAll(stage.makeMix()),
+  }));
+
 // Each one starts with the stages before it done. makeMix: moves that keep those.
-export const SQUARE1_STAGES = [
+export const SQUARE1_STAGES = finish([
   {
     id: "sq1Star",
     shown: SHOWN_SHAPE,
@@ -249,4 +297,15 @@ export const SQUARE1_STAGES = [
     },
     makeMix: () => [FIX_MIDDLE],
   },
-].map((stage) => ({ ...stage, makeMix: () => joinAll(stage.makeMix()) }));
+]);
+
+// The same goals, reached in another way.
+const FAST_IDS = {
+  sq1Edges: "sq1Colours",
+  sq1Places: "sq1BothCorners",
+  sq1Sides: "sq1BothEdges",
+};
+
+export const FAST_SQUARE1_STAGES = SQUARE1_STAGES.map((stage) =>
+  FAST_IDS[stage.id] ? { ...stage, id: FAST_IDS[stage.id] } : stage
+);

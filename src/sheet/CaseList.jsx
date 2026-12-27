@@ -6,7 +6,9 @@ import { findFigure, hasFigure } from "../lessons/caseFigure";
 import { getLessonName } from "../lessons/realNames";
 import { trainer } from "../lessons/words";
 import { invertAlgorithm, makeCube } from "../logic/moves3x3";
+import { SQUARE1 } from "../square1/square1Moves";
 import CaseIcon from "../trainer/CaseIcon";
+import { isOwnShape } from "../trainer/useTrainerView";
 import { StyledGroup } from "./Sheet.styles";
 import { findColours } from "./caseColours";
 import { getShortName } from "./sheets";
@@ -16,12 +18,13 @@ import { getPlainTitle } from "./titles";
 const WITH_COLOURS = ["topCorners", "winterTop"];
 
 const Picture = ({ sheetCase }) => {
-  const { stageId, algorithm } = sheetCase;
+  const { stageId, algorithm, cubeSize } = sheetCase;
   const figure = useMemo(() => {
+    if (isOwnShape(cubeSize)) return null;
     const cube = makeCube(invertAlgorithm(algorithm));
     if (WITH_COLOURS.includes(stageId)) return findColours(cube, stageId);
     return hasFigure(stageId) ? findFigure(cube, stageId) : null;
-  }, [stageId, algorithm]);
+  }, [stageId, algorithm, cubeSize]);
   // With both layers, as the cases of a 2x2 need them.
   if (!figure) return <CaseIcon trainerCase={sheetCase} />;
   return <FlatFigure figure={figure} />;
@@ -29,7 +32,7 @@ const Picture = ({ sheetCase }) => {
 
 // The cases of one lesson, with a box to tick on paper.
 const CaseList = ({ group: { lessonId, cases } }) => (
-  <StyledGroup data-group>
+  <StyledGroup data-group data-is-wide={cases[0].cubeSize === SQUARE1}>
     <h2>
       {getPlainTitle(lessonId)} <RealName>{getLessonName(lessonId)}</RealName>
     </h2>

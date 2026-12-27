@@ -98,7 +98,7 @@ Level 2 begins in the same way, and takes about 33. White then stays below. `LAS
 
 ## How the Square-1 works
 
-The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). It is not in the trainer yet. It changes its shape, so more is different than with the other puzzles.
+The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It is on the Solve tab too, also [with the pieces of a real one](own-cube.md#a-square-1), in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2. It changes its shape, so more is different than with the other puzzles.
 
 - `square1Moves.js` has the 8 corners, the 8 edges and the two halves of the middle layer, with the names and colours of those of a cube. Each layer has 12 units: an edge is one wide, and a corner two. Inside, a position is two texts with 12 letters (`readState`), a capital one for a corner. The moves are those of competitions: `(1,0)` turns the upper layer by one unit, `(0,1)` the lower one, and `/` turns the right half over. The words call it a slash. It only works when no corner is in the way (`canSlash`).
 - A learner turns a layer to the next place where `/` works, and `resolveTurn` finds it. While somebody follows a solution or a hint, one press goes as far as that says. `followPlan` compares what was turned with the plan, as a layer can get there in several steps.
@@ -110,6 +110,14 @@ The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a
 - `square1Search.js` has [a short solution](solving.md#the-computer-solver). `square1Scramble.js` turns such a solution around for the scrambles of the timer: it picks one of the 3678 shapes in which `/` is possible, and fills it with the pieces. `square1Star.js` has the shortest way to the star, for the hint of the timer.
 
 The method first makes a star, with six corners on top. From there, five short sequences (`SHAPE_CASES`) lead to a cube. The rest keeps the shape: white corners down, white edges down, the corners and then the edges to their final places, and the middle layer. Only the case with two wrong edges, the parity, needs a long sequence.
+
+Level 2 is the same until the white corners are below. Then it looks at both layers at once, which takes about 77 moves in place of 100. A computer search for the fewest slashes found its algorithms, and only those that save much or are easy to remember are in it:
+
+- `SAME_COLOURS` (EO) brings two neighbours among the white edges down.
+- `BOTH_CORNERS` (CP) has four algorithms for the corners of both layers. Which one it is depends on how many pairs each layer has. They all begin with `(1,0)`, end with `(-1,0)`, and only have quarter turns in between.
+- `BOTH_EDGES` (EP) has the swap of Level 1, two new ones for edges that are across from each other and for three in each layer, and the long one for the parity.
+
+`FAST_SQUARE1_STAGES` has the same goals as `SQUARE1_STAGES`, but other names for these three, so that each has its own lesson. For the edges, the solver counts back from the end how many slashes every position needs, and takes the shortest way.
 
 `square1Lessons.test.js` checks that what the lessons say is true for the Square-1 beside them, and `square1Solver.test.js` solves many scrambled ones.
 
@@ -263,32 +271,33 @@ When you change an English text, change it in the other languages too. The tests
 
 **Cheat sheets to print**, in the card of a puzzle on the Learn tab, opens the sheets of that puzzle, starting with the one of the level where the learner is. The list at the top has the others, and the button beside it prints the sheet or saves it as a PDF. All pages fit on A4 and on letter paper, in all languages. On a phone, they adapt to the screen.
 
-| Sheet                             | Pages | What is on it                                       |
-| --------------------------------- | ----- | --------------------------------------------------- |
-| 3×3, Level 1                      | 2     | The whole beginner method                           |
-| 3×3, Level 2                      | 2     | Cross and pairs, then 2-look OLL and PLL            |
-| 3×3, Level 3                      | 2     | The 21 PLL cases                                    |
-| 3×3, Level 4                      | 3     | The 57 OLL cases                                    |
-| 3×3, extra: corners               | 2     | COLL                                                |
-| 3×3, extra: last pair             | 2     | Winter Variation                                    |
-| 2×2, Level 1                      | 1     | The whole beginner method                           |
-| 2×2, faster                       | 1     | Ortega                                              |
-| Pyramid (Pyraminx)                | 1     | The whole beginner method                           |
-| Pyramid, faster                   | 1     | The five cases of the last three edges (L3E)        |
-| Skewb                             | 2     | The whole beginner method                           |
-| Skewb, faster                     | 1     | The yellow corners, and the last five centres (L5C) |
-| Square-1                          | 2     | The whole beginner method                           |
-| 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has   |
-| 4×4, faster                       | 2     | Yau                                                 |
-| 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges     |
-| 5×5, faster                       | 2     | Yau                                                 |
-| 2×2 blindfolded                   | 1     | The plan, the letters, and the turns for each       |
-| 3×3 blindfolded                   | 1     | The same for corners and edges (Old Pochmann)       |
-| 3×3 blindfolded, M2               | 1     | The same with M2 for the edges                      |
-| 3×3 blindfolded, 3-style: corners | 2     | How it works, and all pairs of corners              |
-| 3×3 blindfolded, 3-style: edges   | 2     | The same for the edges                              |
-| 4×4 blindfolded                   | 2     | The same for centres, wings and corners             |
-| 5×5 blindfolded                   | 3     | The same for all five kinds of pieces               |
+| Sheet                             | Pages | What is on it                                             |
+| --------------------------------- | ----- | --------------------------------------------------------- |
+| 3×3, Level 1                      | 2     | The whole beginner method                                 |
+| 3×3, Level 2                      | 2     | Cross and pairs, then 2-look OLL and PLL                  |
+| 3×3, Level 3                      | 2     | The 21 PLL cases                                          |
+| 3×3, Level 4                      | 3     | The 57 OLL cases                                          |
+| 3×3, extra: corners               | 2     | COLL                                                      |
+| 3×3, extra: last pair             | 2     | Winter Variation                                          |
+| 2×2, Level 1                      | 1     | The whole beginner method                                 |
+| 2×2, faster                       | 1     | Ortega                                                    |
+| Pyramid (Pyraminx)                | 1     | The whole beginner method                                 |
+| Pyramid, faster                   | 1     | The five cases of the last three edges (L3E)              |
+| Skewb                             | 2     | The whole beginner method                                 |
+| Skewb, faster                     | 1     | The yellow corners, and the last five centres (L5C)       |
+| Square-1                          | 2     | The whole beginner method                                 |
+| Square-1, faster                  | 1     | The corners and edges of both layers at once (EO, CP, EP) |
+| 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has         |
+| 4×4, faster                       | 2     | Yau                                                       |
+| 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges           |
+| 5×5, faster                       | 2     | Yau                                                       |
+| 2×2 blindfolded                   | 1     | The plan, the letters, and the turns for each             |
+| 3×3 blindfolded                   | 1     | The same for corners and edges (Old Pochmann)             |
+| 3×3 blindfolded, M2               | 1     | The same with M2 for the edges                            |
+| 3×3 blindfolded, 3-style: corners | 2     | How it works, and all pairs of corners                    |
+| 3×3 blindfolded, 3-style: edges   | 2     | The same for the edges                                    |
+| 4×4 blindfolded                   | 2     | The same for centres, wings and corners                   |
+| 5×5 blindfolded                   | 3     | The same for all five kinds of pieces                     |
 
 The sheet of Level 1 shows the whole beginner method on two pages: the first two layers, and the last layer. It is made for somebody who sits alone with a real cube. The first page starts with what the letters mean, in pictures. Each stage shows how the cube looks when it is done, its cases, the main moves with the brackets and colours of the lessons, how often to make them, and a few points to remember. They always say whether to turn the whole cube or only the top, and a ✓ marks the pieces that are already correct. It is one sheet of paper with two sides, so a coach can hand it out.
 

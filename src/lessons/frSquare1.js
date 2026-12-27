@@ -69,6 +69,10 @@ export const square1Explanations = {
     "Les coins blancs ne sont pas encore 2 et 2 côte à côte. Un `/` change cela. Le petit tour de l'étage du haut reste jusqu'à ce qu'ils soient tous en bas.",
   sq1TwoEdges: () =>
     "2 arêtes blanches sont face à face en haut, et 2 arêtes jaunes en bas. Tiens-les devant et derrière. Alors `(1,0)`, `/`, `(-1,-1)`, `/` et `(0,1)` les échangent.",
+  sq1AcrossFirst: () =>
+    "Ce n'est pas encore deux et deux. Fais quand même `(1,0) / (-1,-1) / (0,1)` : ça change les arêtes de devant et de derrière des deux étages. Après, il ne reste qu'une arête blanche en haut.",
+  sq1TwoNeighbours: () =>
+    "Deux arêtes blanches sont côte à côte en haut, et deux arêtes jaunes en bas. Tiens les blanches devant et à gauche, et les jaunes devant et à droite. `(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)` les échange toutes.",
   sq1OneEdge: () =>
     "Tiens une arête blanche en haut à droite, et une arête jaune en bas devant. `(0,-1) / (1,-2) / (0,3)`, puis `/`, et la même chose à l'envers : elles ont changé de place.",
   sq1UpperCorners: ({ moves }) =>
@@ -77,6 +81,20 @@ export const square1Explanations = {
     `En bas, les 2 coins de derrière forment une paire : ils ont la même couleur derrière. Les 2 de devant changent de place avec \`${moves}\`.`,
   sq1NoPair: ({ moves }) =>
     `Dans cet étage, il n'y a pas 2 voisins qui forment une paire. Fais une fois \`${moves}\` de n'importe quel côté, et il y en a une.`,
+  sq1BothPairs: ({ moves }) =>
+    `Les deux étages ont une paire. Tiens les deux paires derrière. Alors \`${moves}\` échange les deux coins de devant, en haut et en bas.`,
+  sq1NoPairs: ({ moves }) =>
+    `Aucun étage n'a de paire. Peu importe donc comment tu le tiens : \`${moves}\` amène tous les coins à leur place finale.`,
+  sq1NoneOnTop: ({ moves }) =>
+    `Il n'y a aucune paire en haut, et une paire en bas. Tiens la paire à gauche. Puis \`${moves}\` : seul l'étage du haut tourne.`,
+  sq1NoneBelow: ({ moves }) =>
+    `Il y a une paire en haut, et aucune en bas. Tiens la paire à gauche. Puis \`${moves}\` : seul l'étage du bas tourne.`,
+  sq1PairsTwice: ({ moves }) =>
+    `Un étage est fini, et l'autre n'a aucune paire. Il faut deux algorithmes. Fais \`${moves}\` de n'importe quel côté. Ensuite, les deux étages ont une paire, et les mêmes mouvements les finissent.`,
+  sq1SwapOpposite: () =>
+    "Les arêtes de devant et de derrière changent de place, en haut et en bas : `(1,0) / (5,-1) / (-5,1) / (5,0)`.",
+  sq1ThreeEdges: () =>
+    "Trois arêtes changent de place, en haut et en bas. Celles de gauche restent où elles sont : `(1,0) / (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)`.",
   sq1SwapEdges: () =>
     "Les arêtes de devant et de droite changent de place, en haut et en bas : `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`.",
   sq1LastPair: () =>
@@ -742,6 +760,290 @@ export const square1Lessons = {
         text: [
           "L'étoile, la forme d'un cube, les coins et les arêtes blancs en bas, les coins et les arêtes à leur place finale, le milieu. Tu connais tout !",
           "Prends ton temps. La liste montre où tu en es.",
+        ],
+      },
+    },
+  },
+  sq1Colours: {
+    title: "Arêtes blanches : deux voisines à la fois",
+    steps: {
+      goal: {
+        title: "Moins de mouvements, pas à pas",
+        text: [
+          "Tu sais résoudre un Square-1. Maintenant, on va plus vite ! L'étoile, la forme et les coins blancs restent comme ils sont. Ensuite, tu apprends à regarder les deux étages à la fois.",
+          "D'abord les arêtes blanches. Jusqu'ici, deux voisines demandaient deux fois les longs mouvements. Avec un nouvel algorithme, les deux descendent ensemble.",
+          "Les cubeurs appellent cette partie EO, pour « edge orientation » (orientation des arêtes) : chaque arête va dans l'étage de sa couleur, blanc ou jaune.",
+        ],
+      },
+      neighbours: {
+        title: "Deux côte à côte",
+        text: [
+          "Deux arêtes blanches sont côte à côte en haut, et deux arêtes jaunes en bas. Tiens les blanches devant et à gauche, et les jaunes devant et à droite.",
+          "Puis fais `(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)`.",
+          "Tu en connais la plus grande partie : c'est `(1,0) / (-1,-1) / (0,1)`, avec `(3,0)` avant le milieu et `(-3,0)` après.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour, comme toujours.",
+          "`(3,0)` et `/` : un quart de tour en haut. C'est ça qui est nouveau.",
+          "`(-1,-1)` et `/` : les deux étages, un en arrière.",
+          "`(-3,0)` et `/` : le quart de tour revient.",
+          "`(0,1)` : bien droit de nouveau. Deux arêtes sont en bas !",
+        ],
+      },
+      others: {
+        title: "Tout le reste : d'abord face à face",
+        text: [
+          "Ici, trois arêtes blanches sont en haut. Ou bien il y en a deux, face à face dans un étage et voisines dans l'autre.",
+          "Alors tiens devant et derrière deux arêtes qui sont face à face, et fais d'abord `(1,0) / (-1,-1) / (0,1)`. Ensuite, il n'en reste qu'une pour les mouvements que tu connais.",
+          "Les quatre sont en haut ? Alors fais deux fois les mouvements courts.",
+        ],
+        notes: [
+          "`(1,0) / (-1,-1) / (0,1)` : deux des trois sont en bas.",
+          "`(0,3)` : la dernière blanche est à droite, et une jaune en bas devant.",
+          "`(0,-1) / (1,-2) / (0,3) / (0,-3) / (-1,2) / (0,1)` : la dernière est en bas aussi !",
+        ],
+      },
+      practice: {
+        title: "Entraînement : voisines ou non ?",
+        text: [
+          "Voisines dans les deux étages : les blanches devant et à gauche, les jaunes en bas devant et à droite. Puis `(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)`.",
+          "Face à face : `(1,0) / (-1,-1) / (0,1)`. Une seule : `(0,-1) / (1,-2) / (0,3) / (0,-3) / (-1,2) / (0,1)`.",
+        ],
+      },
+      mixed: {
+        title: "Entraînement : arêtes au hasard",
+        text: [
+          "Regarde les arêtes des deux étages avant de tourner quoi que ce soit. Un algorithme ou deux ?",
+        ],
+      },
+    },
+  },
+  sq1BothCorners: {
+    title: "Coins : les deux étages à la fois",
+    steps: {
+      goal: {
+        title: "Quatre algorithmes pour deux étages",
+        text: [
+          "Jusqu'ici, tu résolvais les coins du haut, puis ceux du bas. Il fallait deux longs algorithmes ou plus. Maintenant, un seul fait les deux, et en plus il est plus court.",
+          "Il y en a quatre nouveaux. Tous commencent par `(1,0)` et finissent par `(-1,0)`. Entre les deux, il n'y a que des quarts de tour : ils sont donc faciles à retenir.",
+          "Les cubeurs appellent cette partie CP, pour « corner permutation » (permutation des coins) : chaque coin va à sa place finale.",
+        ],
+      },
+      count: {
+        title: "Compte les paires des deux étages",
+        text: [
+          "Tu sais ce qu'est une paire : deux coins côte à côte, avec la même couleur sur le côté qu'ils partagent.",
+          "Un étage a quatre paires, ou une, ou aucune. Regarde les deux étages, et tu sais quel algorithme il faut.",
+          "Ici, il y a une paire en haut, à gauche : les deux coins y sont bleus. En bas, il n'y en a aucune.",
+        ],
+      },
+      pairs: {
+        title: "Une paire dans les deux étages",
+        text: [
+          "C'est le cas le plus fréquent. Tiens les deux paires derrière, en haut et en bas.",
+          "Puis fais `(1,0) / (-3,0) / (3,3) / (0,-3) / (-1,0)`. Les deux coins de devant changent de place, dans les deux étages.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour.",
+          "`(-3,0)` et `/` : seulement l'étage du haut.",
+          "`(3,3)` et `/` : les deux étages.",
+          "`(0,-3)` et `/` : seulement l'étage du bas.",
+          "`(-1,0)` : bien droit de nouveau. Tous les coins sont bons !",
+        ],
+      },
+      none: {
+        title: "Aucune paire dans les deux étages",
+        text: [
+          "C'est l'algorithme le plus court. Peu importe comment tu le tiens.",
+          "Fais `(1,0) / (3,-3) / (-3,3) / (-1,0)` : aller et retour.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour.",
+          "`(3,-3)` et `/` : les deux étages tournent, l'un contre l'autre.",
+          "`(-3,3)` et `/` : et les deux reviennent.",
+          "`(-1,0)` : bien droit de nouveau. Tous les coins sont bons !",
+        ],
+      },
+      noneOnTop: {
+        title: "Aucune paire en haut, une en bas",
+        text: [
+          "Tiens la paire du bas à gauche.",
+          "Seul l'étage sans paire doit travailler, donc ici celui du haut. Il fait l'aller et retour, deux fois : `(1,0) / (3,0) / (-3,0) / (3,0) / (-3,0) / (-1,0)`.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour.",
+          "`(3,0)` et `/` : l'étage du haut fait l'aller.",
+          "`(-3,0)` et `/` : et le retour.",
+          "`(3,0)` et `/` : encore une fois l'aller.",
+          "`(-3,0)` et `/` : et le retour.",
+          "`(-1,0)` : bien droit de nouveau. Tous les coins sont bons !",
+        ],
+      },
+      noneBelow: {
+        title: "Une paire en haut, aucune en bas",
+        text: [
+          "La même chose à l'envers. Tiens la paire du haut à gauche.",
+          "Cette fois, c'est l'étage du bas qui travaille : `(1,0) / (0,3) / (0,-3) / (0,3) / (0,-3) / (-1,0)`.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour reste en haut.",
+          "`(0,3)` et `/` : l'étage du bas fait l'aller.",
+          "`(0,-3)` et `/` : et le retour.",
+          "`(0,3)` et `/` : encore une fois l'aller.",
+          "`(0,-3)` et `/` : et le retour.",
+          "`(-1,0)` : bien droit de nouveau. Tous les coins sont bons !",
+        ],
+      },
+      rest: {
+        title: "Un étage est déjà fini",
+        text: [
+          "Un étage a quatre paires, et l'autre en a une ? Alors prends les longs mouvements que tu connais pour un seul étage.",
+          "Un étage a quatre paires, et l'autre n'en a aucune, comme ici ? Alors fais deux fois les mouvements pour une paire dans les deux étages : `(1,0) / (-3,0) / (3,3) / (0,-3) / (-1,0)`.",
+          "Entre les deux, ne tourne pas l'étage qui était fini.",
+        ],
+        notes: [
+          "`(1,0) / (-3,0) / (3,3) / (0,-3) / (-1,0)` : maintenant, les deux étages ont une paire. En bas, elle est derrière.",
+          "`(6,0)` : la paire du haut va derrière aussi.",
+          "`(1,0) / (-3,0) / (3,3) / (0,-3) / (-1,0)` : et encore une fois. Tous les coins sont bons !",
+        ],
+      },
+      practice: {
+        title: "Entraînement : lequel des quatre ?",
+        text: [
+          "Une paire dans les deux : derrière, et `(1,0) / (-3,0) / (3,3) / (0,-3) / (-1,0)`. Aucune dans les deux : `(1,0) / (3,-3) / (-3,3) / (-1,0)`.",
+          "Une paire dans un seul étage : tiens-la à gauche. Aucune en haut : `(1,0) / (3,0) / (-3,0) / (3,0) / (-3,0) / (-1,0)`. Aucune en bas : `(1,0) / (0,3) / (0,-3) / (0,3) / (0,-3) / (-1,0)`.",
+        ],
+      },
+      mixed: {
+        title: "Entraînement : coins au hasard",
+        text: [
+          "Compte d'abord les paires des deux étages. Puis tiens-les comme il faut, et fais un algorithme.",
+        ],
+      },
+    },
+  },
+  sq1BothEdges: {
+    title: "Arêtes : les deux étages à la fois",
+    steps: {
+      goal: {
+        title: "Deux nouveaux pour les arêtes",
+        text: [
+          "Jusqu'ici, ce sont les arêtes qui demandaient le plus de mouvements. Tu connais un algorithme pour elles, et il échange toujours deux voisines dans les deux étages. Deux autres économisent beaucoup de tours.",
+          "Les cubeurs appellent cette partie EP, pour « edge permutation » (permutation des arêtes) : chaque arête va à sa place finale.",
+        ],
+      },
+      count: {
+        title: "Compte les arêtes fausses",
+        text: [
+          "D'abord, tourne chaque étage dans ta tête, jusqu'à ce que ses coins aillent bien. Une arête est bonne quand elle est entre les deux coins qui ont sa couleur.",
+          "Compte maintenant combien d'arêtes sont fausses, en haut et en bas. Ici, il y en a deux dans les deux étages, et elles sont face à face : devant et derrière.",
+          "Deux et deux, ou trois et trois ? Alors un seul algorithme peut suffire.",
+        ],
+      },
+      swap: {
+        title: "Deux voisines dans les deux étages",
+        text: [
+          "Celui-là, tu le connais. Tiens les arêtes fausses devant et à droite, en haut et en bas.",
+          "Puis fais `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`. Essaie maintenant sans pause.",
+        ],
+        notes: [
+          "`(1,-3)` et `/` : le petit tour en haut, un quart de tour en bas.",
+          "`(0,3)` et `/` : l'étage du bas revient.",
+          "`(-1,-1)` et `/` : les deux étages, un en arrière.",
+          "`(1,-2)` et `/` : un en haut, deux en arrière en bas.",
+          "`(-1,3)` : bien droit de nouveau. Résolu !",
+        ],
+      },
+      opposite: {
+        title: "Deux face à face",
+        text: [
+          "Les arêtes fausses sont face à face, en haut et en bas. Tiens-les devant et derrière.",
+          "Puis fais `(1,0) / (5,-1) / (-5,1) / (5,0)`. C'est le plus court de tous.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour.",
+          "`(5,-1)` et `/` : presque un demi-tour en haut, un en arrière en bas.",
+          "`(-5,1)` et `/` : les deux reviennent.",
+          "`(5,0)` : l'étage du haut continue jusqu'à ce qu'il aille bien. Résolu !",
+        ],
+      },
+      three: {
+        title: "Trois dans les deux étages",
+        text: [
+          "Dans les deux étages, trois arêtes sont fausses, et une est bonne. Tiens la bonne à gauche, en haut et en bas.",
+          "Regarde maintenant les arêtes de devant. Celle du haut doit aller derrière, et celle du bas doit aller à droite. Alors fais `(1,0) / (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)`.",
+          "Il commence et finit comme le précédent. Si les arêtes de devant doivent aller ailleurs, commence par l'échange de deux voisines.",
+        ],
+        notes: [
+          "`(1,0)` et `/` : le petit tour.",
+          "`(5,-1)` et `/` : comme avant.",
+          "`(-3,0)` et `/` : un quart de tour en arrière en haut.",
+          "`(1,1)` et `/` : les deux étages, un plus loin.",
+          "`(-3,0)` et `/` : encore une fois le quart de tour.",
+          "`(5,0)` : l'étage du haut continue jusqu'à ce qu'il aille bien. Résolu !",
+        ],
+      },
+      others: {
+        title: "Tout le reste",
+        text: [
+          "Ici, les quatre arêtes du haut sont fausses, et deux en bas. Aucun algorithme ne fait ça en une fois.",
+          "Alors échange une fois des voisines, pour que plus d'arêtes soient bonnes qu'avant. Ensuite, recompte. Deux algorithmes suffisent presque toujours.",
+        ],
+        notes: [
+          "`(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` : maintenant, trois sont fausses en haut et trois en bas, et ça, tu connais.",
+          "`(4,0)` : un quart de tour amène la bonne à gauche, et le petit tour est déjà dedans.",
+          "`/ (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)` : résolu !",
+        ],
+      },
+      last: {
+        title: "Seulement deux en haut : apprends le long",
+        text: [
+          "La parité arrive environ une fois sur deux. Ça vaut donc la peine d'apprendre le long algorithme par cœur. Prends une partie par jour, et il reste dans ta tête.",
+          "La première et la dernière partie sont presque seulement des quarts de tour. Dans les deux parties du milieu, les étages tournent de deux et de quatre, et la forme disparaît.",
+        ],
+        notes: [
+          "`/ (-3,0) / (0,3) / (0,-3) / (0,3) /` : le haut une fois en arrière, puis trois fois l'étage du bas.",
+          "`(2,0) / (0,2) / (-2,0) /` : deux en haut, deux en bas, deux en arrière en haut.",
+          "`(4,0) / (0,-2) / (0,2) /` : quatre en haut, deux en arrière en bas, et deux de nouveau.",
+          "`(-1,4) / (0,-3) / (0,3)` : la forme est revenue, et l'étage du bas fait l'aller et retour. Les deux arêtes sont bonnes !",
+        ],
+      },
+      practice: {
+        title: "Entraînement : un algorithme",
+        text: [
+          "Chacun de ces cas ne demande qu'un algorithme. Voisines : `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`. Face à face : `(1,0) / (5,-1) / (-5,1) / (5,0)`.",
+          "Trois et trois : les bonnes à gauche, et `(1,0) / (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)`. Seulement deux en haut : le long.",
+        ],
+      },
+      mixed: {
+        title: "Entraînement : arêtes au hasard",
+        text: [
+          "Tous les coins sont bons. Finis les arêtes, puis tourne les étages jusqu'à ce qu'ils aillent avec celui du milieu. L'entraîneur d'algorithmes a ces cas avec un chronomètre.",
+        ],
+      },
+    },
+  },
+  sq1SolveFaster: {
+    title: "Ta résolution du Square-1, plus vite",
+    steps: {
+      start: {
+        title: "Deux tours n'en font qu'un",
+        text: [
+          "Tu peux regarder le Square-1 avant de commencer : en compétition, pendant 15 secondes. Cherche trois coins qui se suivent, et prévois les premiers tours vers l'étoile.",
+          "Autre chose fait gagner du temps partout. Un algorithme finit souvent par un tour d'un étage, et le suivant commence par un tour. Fais les deux à la fois, sans t'arrêter.",
+          "Ici, les arêtes blanches finissent par `(0,1)`, et les coins commencent par `(1,0)`. Ensemble, ça fait `(1,1)`.",
+        ],
+        notes: [
+          "`(1,0) / (3,0) / (-1,-1) / (-3,0) /` : deux voisines descendent. Regarde déjà les coins.",
+          "`(1,1)` : la fin du premier et le début du suivant, en un seul tour.",
+          "`/ (3,-3) / (-3,3) / (-1,0)` : aucune paire dans les deux étages. Résolu !",
+        ],
+      },
+      full: {
+        title: "Résous le Square-1 entier",
+        text: [
+          "L'étoile, la forme d'un cube et les coins blancs, comme avant. Puis les arêtes blanches, tous les coins, et toutes les arêtes, avec tes nouveaux algorithmes.",
+          "Tes mouvements et ta plus longue pause sont affichés en dessous.",
         ],
       },
     },

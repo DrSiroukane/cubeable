@@ -116,6 +116,7 @@ const Square1Picture = ({
   shown,
   lit,
   label,
+  width: shownWidth,
   hasCut = true,
   hasTurn = false,
   isWide = false,
@@ -136,6 +137,7 @@ const Square1Picture = ({
       {...(label
         ? { role: "img", "aria-label": label }
         : { "aria-hidden": true })}
+      width={shownWidth}
       strokeLinejoin="round"
     >
       {[...layers].map((layer) => {

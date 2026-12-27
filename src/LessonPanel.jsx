@@ -86,11 +86,12 @@ import { useQuestion } from "./useQuestion";
 import { useFrontLabel } from "./useFrontLabel";
 import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
 import { FAST_PYRAMID_STAGES, PYRAMID_STAGES } from "./pyramid/pyramidStages";
+import { getPlainTitle } from "./sheet/titles";
 import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./skewb/skewbLessons";
 import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "./skewb/skewbStages";
 import Square1Figure from "./square1/Square1Figure";
-import { SQUARE1_LEVEL } from "./square1/square1Lessons";
-import { SQUARE1_STAGES } from "./square1/square1Stages";
+import { SQUARE1_FAST_LEVEL, SQUARE1_LEVEL } from "./square1/square1Lessons";
+import { FAST_SQUARE1_STAGES, SQUARE1_STAGES } from "./square1/square1Stages";
 import { findBasicId } from "./trainer/basicCases";
 import { saveReviewed } from "./trainer/reviews";
 import { useWatched } from "./useWatched";
@@ -111,6 +112,7 @@ const STAGES_BY_LEVEL = {
   [SKEWB_LEVEL]: SKEWB_STAGES,
   [SKEWB_FAST_LEVEL]: FAST_SKEWB_STAGES,
   [SQUARE1_LEVEL]: SQUARE1_STAGES,
+  [SQUARE1_FAST_LEVEL]: FAST_SQUARE1_STAGES,
 };
 
 const LEVELS_WITH_HINTS = [1, PYRAMID_LEVEL, SKEWB_LEVEL, SQUARE1_LEVEL];
@@ -154,11 +156,15 @@ const makeView = (
 
 const StageList = ({ cube, stages }) => {
   const numDone = countStages(cube, stages);
+  const titles = stages.map(({ id }) => lessonTexts[id].title);
+  // The lessons of a faster way have no numbers, but it shares some with the first way.
+  const isNumbered = titles.every((title) => /^\d/.test(title));
   return (
     <StyledStages aria-label={ui.stages}>
       {stages.map(({ id }, index) => (
         <li key={id} data-done={index < numDone}>
-          {index < numDone ? "✓" : "○"} {lessonTexts[id].title}
+          {index < numDone ? "✓" : "○"}{" "}
+          {isNumbered ? titles[index] : getPlainTitle(id)}
         </li>
       ))}
     </StyledStages>

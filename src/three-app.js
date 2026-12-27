@@ -26,7 +26,7 @@ import { getColourOfSide } from "./square1/square1Colours";
 import * as square1Moves from "./square1/square1Moves";
 import { createSquare1Shape } from "./square1/square1Shape";
 import { findShortWay } from "./square1/square1Search";
-import { solveSquare1 } from "./square1/square1Solver";
+import { solveSquare1, solveSquare1Fast } from "./square1/square1Solver";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
 import { createMovePlayer } from "./logic/movePlayer";
@@ -234,7 +234,7 @@ const SOLVERS = {
   5: { beginner: solveHuge, fast: solveHugeYau },
   [pyramidMoves.PYRAMID]: { beginner: solvePyramid, fast: solvePyramidFast },
   [skewbMoves.SKEWB]: { beginner: solveSkewb, fast: solveSkewbFast },
-  [square1Moves.SQUARE1]: { beginner: solveSquare1 },
+  [square1Moves.SQUARE1]: { beginner: solveSquare1, fast: solveSquare1Fast },
 };
 
 const threeApp = ({

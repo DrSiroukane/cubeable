@@ -21,7 +21,7 @@ import {
 import { makeStickerFilter } from "./lessons/stages";
 import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
 import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./skewb/skewbLessons";
-import { SQUARE1_LEVEL } from "./square1/square1Lessons";
+import { SQUARE1_FAST_LEVEL, SQUARE1_LEVEL } from "./square1/square1Lessons";
 
 // Where beginners still have to get used to how the cube is held.
 export const FRONT_LEVELS = [
@@ -34,6 +34,7 @@ export const FRONT_LEVELS = [
     SKEWB_LEVEL,
     SKEWB_FAST_LEVEL,
     SQUARE1_LEVEL,
+    SQUARE1_FAST_LEVEL,
   ],
   ...BLIND_LEVELS,
 ];

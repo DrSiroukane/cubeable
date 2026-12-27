@@ -93,6 +93,7 @@ The Square-1, a cube that loses its shape:
 | Level | Goal             | What you learn                                                                                                                             |
 | ----- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **1** | Your first solve | First the shape, by way of a star with five short ways from there to a cube, and then the colours. A flat picture always shows both layers |
+| **2** | Solve faster     | Look at both layers at once: seven short algorithms for the white edges, all corners and all edges, about 77 moves instead of 100          |
 
 Blindfolded, for people who can already solve a cube, first with a 2×2:
 

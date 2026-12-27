@@ -405,6 +405,10 @@ export const StyledGroup = styled.section`
   [data-has-few="true"] > & li > svg {
     width: 7rem;
   }
+  /* Two layers beside each other. */
+  &&[data-is-wide="true"] li > svg {
+    width: 8.5rem;
+  }
   ${FIGURE_LINES}
   p {
     margin: 0;
@@ -464,6 +468,14 @@ export const StyledGroup = styled.section`
       }
       p {
         margin-bottom: 1.5mm;
+      }
+    }
+    &&[data-is-wide="true"] {
+      > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      li > svg {
+        width: 40mm;
       }
     }
     /* The box to tick. */

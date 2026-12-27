@@ -5,6 +5,7 @@ import {
   SOLVED_STATE,
   UNITS,
   findFreeTurns,
+  getCodeOfName,
   getNameOfCode,
   isCorner,
   joinMoves,
@@ -17,15 +18,23 @@ import {
 import {
   CHANGE_ONE_EDGE,
   CHANGE_TWO_EDGES,
+  CHANGE_TWO_NEIGHBOURS,
+  FAST_SQUARE1_STAGES,
   FIX_MIDDLE,
+  MOVE_THREE_EDGES,
   SHAPE_CASES,
   SMALL_TURN,
   SMALL_TURN_BACK,
   SQUARE1_CORNERS,
   SQUARE1_STAGES,
+  SWAP_ACROSS,
+  SWAP_BOTH_CORNERS,
   SWAP_EDGES,
   SWAP_LOWER_CORNERS,
+  SWAP_NONE_BELOW,
+  SWAP_NONE_ON_TOP,
   SWAP_ONE_PAIR,
+  SWAP_OPPOSITE_EDGES,
   SWAP_UPPER_CORNERS,
   getShape,
 } from "./square1Stages.js";
@@ -321,19 +330,32 @@ const EDGE_STEPS = [
   { id: "sq1OneEdge", moves: CHANGE_ONE_EDGE, cost: 5 },
 ];
 
-const solveEdges = (state) => {
+const FAST_EDGE_STEPS = [
+  ...EDGE_STEPS,
+  { id: "sq1TwoNeighbours", moves: CHANGE_TWO_NEIGHBOURS, cost: 4 },
+];
+
+const solveEdgesWith = (steps) => (state) => {
   const straight = straighten(state);
   const [{ id, moves, turns, before, after }] = findSteps(
     turn(state, turnBoth(...straight)),
-    EDGE_STEPS,
+    steps,
     ({ bottom }) => [...bottom].every(isWhite),
     ({ top, bottom }) =>
       [top, bottom]
         .map((layer) => getSmallest(readColours(layer, isEdge)))
         .join()
   );
+  const pieces = getChanged(before, after);
+  // The moves for two pairs also help when only one of the four edges has the wrong colour.
+  const isOnlyPart =
+    id === "sq1TwoEdges" &&
+    pieces.some(
+      (name) =>
+        name.startsWith("D") !== before.top.includes(getCodeOfName(name))
+    );
   return {
-    note: { id, pieces: getChanged(before, after) },
+    note: { id: isOnlyPart ? "sq1AcrossFirst" : id, pieces },
     moves: join(add(straight, turns), moves),
   };
 };
@@ -345,6 +367,17 @@ const { top: TOP, bottom: BOTTOM } = SOLVED_STATE;
 const readPieces = (layer, isOfKind) => [
   ...new Set([...layer].filter(isOfKind)),
 ];
+
+// The names of the pieces that some moves bring to another place.
+const getMoved = (before, after, isOfKind) =>
+  [...new Set(before.top + before.bottom)]
+    .filter(isOfKind)
+    .filter(
+      (code) =>
+        (before.top + before.bottom).indexOf(code) !==
+        (after.top + after.bottom).indexOf(code)
+    )
+    .map(getNameOfCode);
 
 // Whether the second piece belongs to the right of the first one.
 const isPair = (solved, one, other) => {
@@ -399,6 +432,51 @@ const solvePlaces = (state) => {
   };
 };
 
+// The faster way: both layers at once.
+
+const CORNER_STEPS = [
+  { id: "sq1BothPairs", moves: SWAP_BOTH_CORNERS, cost: 4 },
+  { id: "sq1NoPairs", moves: SWAP_ACROSS, cost: 3 },
+  { id: "sq1NoneOnTop", moves: SWAP_NONE_ON_TOP, cost: 5 },
+  { id: "sq1NoneBelow", moves: SWAP_NONE_BELOW, cost: 5 },
+  { id: UPPER.id, moves: SWAP_UPPER_CORNERS, cost: 6 },
+  { id: LOWER.id, moves: SWAP_LOWER_CORNERS, cost: 6 },
+];
+
+const countPairs = ({ solved, get }, state) => {
+  const corners = readPieces(get(state), isCorner);
+  return corners.filter((code, index) =>
+    isPair(solved, code, corners[(index + 1) % corners.length])
+  ).length;
+};
+
+// The order of the corners, wherever the layers are turned.
+const getKeyOfCorners = (state) =>
+  [UPPER, LOWER]
+    .map(({ get }) => getSmallest(readPieces(get(state), isCorner).join("")))
+    .join();
+
+const solveBothCorners = (state) => {
+  const straight = straighten(state);
+  const held = turn(state, turnBoth(...straight));
+  const [{ id, moves, turns }] = findSteps(
+    held,
+    CORNER_STEPS,
+    (one) => isInOrder(UPPER, one) && isInOrder(LOWER, one),
+    getKeyOfCorners
+  );
+  // With no pair in only one of the layers, the moves for both of them come twice.
+  const isTwice =
+    id === "sq1BothPairs" &&
+    [UPPER, LOWER].some((layer) => countPairs(layer, held) === 0);
+  const ready = turn(held, turnBoth(...turns));
+  const pieces = getMoved(ready, turn(ready, moves), isCorner);
+  return {
+    note: { id: isTwice ? "sq1PairsTwice" : id, moves, pieces },
+    moves: join(add(straight, turns), moves),
+  };
+};
+
 // 6. The edges to their final places.
 
 // For each corner, which edge is to the right of it: 0 for the one that belongs there, 1 for
@@ -429,84 +507,101 @@ const getOrders = ({ top, bottom }) => [
   readEdges(bottom, BOTTOM),
 ];
 
-const getKeyOfOrders = (state) =>
-  getOrders(state)
-    .map((order) => order.join(""))
-    .join();
+const getKeyOfOrders = (orders) => orders.map((order) => order.join("")).join();
 
-const SOLVED_KEY = getKeyOfOrders(SOLVED_STATE);
+const readKey = (state) => getKeyOfOrders(getOrders(state));
 
-// How many swaps are left, from each order of the edges. Counted once, back from the end.
-const countSwaps = (ends) => {
-  const counts = new Map(ends.map((state) => [getKeyOfOrders(state), 0]));
-  let states = ends;
-  for (let count = 1; states.length > 0; count++) {
-    states = states.flatMap((state) =>
-      QUARTER_TURNS.flatMap(([x, y]) => {
-        const next = turn(state, join(turnBoth(x, y), SWAP_EDGES));
-        const key = getKeyOfOrders(next);
-        if (counts.has(key)) return [];
-        counts.set(key, count);
-        return [next];
-      })
-    );
+const SOLVED_KEY = readKey(SOLVED_STATE);
+
+const SIDE_STEPS = [{ id: "sq1SwapEdges", moves: SWAP_EDGES, cost: 4 }];
+const FAST_SIDE_STEPS = [
+  ...SIDE_STEPS,
+  { id: "sq1SwapOpposite", moves: SWAP_OPPOSITE_EDGES, cost: 3 },
+  { id: "sq1ThreeEdges", moves: MOVE_THREE_EDGES, cost: 5 },
+];
+const COST_OF_LAST_PAIR = 13;
+
+const SOLVED_ORDERS = getOrders(SOLVED_STATE);
+
+// Where each edge goes that starts in a certain place.
+const findWays = (state) =>
+  getOrders(state).map((order, layer) =>
+    SOLVED_ORDERS[layer].map((edge) => order.indexOf(edge))
+  );
+
+// How many / are left, from each order of the edges. Counted back from the end.
+const countSlashes = (steps) => {
+  const ways = steps.flatMap(({ moves, cost }) =>
+    QUARTER_TURNS.map((turns) => ({
+      cost,
+      to: findWays(turn(SOLVED_STATE, join(turnBoth(...turns), moves))),
+    }))
+  );
+  const counts = new Map();
+  // At each number of / the orders that need so many. Two neighbours on top are left for the
+  // last algorithm.
+  const byCount = [[getOrders(SOLVED_STATE)]];
+  byCount[COST_OF_LAST_PAIR] = QUARTERS.map((units) =>
+    getOrders(turn(SOLVED_STATE, join(turnTop(units), SWAP_ONE_PAIR)))
+  );
+  for (let count = 0; count < byCount.length; count++) {
+    for (const orders of byCount[count] ?? []) {
+      const key = getKeyOfOrders(orders);
+      if (counts.has(key)) continue;
+      counts.set(key, count);
+      for (const { cost, to } of ways) {
+        const before = orders.map((order, layer) =>
+          to[layer].map((index) => order[index])
+        );
+        (byCount[count + cost] ??= []).push(before);
+      }
+    }
   }
   return counts;
 };
 
-let savedCounts = null;
-const getCounts = () =>
-  (savedCounts ??= {
-    even: countSwaps([SOLVED_STATE]),
-    // Two neighbours on top are left for the last algorithm.
-    odd: countSwaps(
-      QUARTERS.map((units) =>
-        turn(SOLVED_STATE, join(turnTop(units), SWAP_ONE_PAIR))
-      )
-    ),
-  });
-
-const getEdgeAt = (layer, side) => getNameOfCode(layer[side * 3]);
-
-const solveSides = (state) => {
-  const straight = straighten(state);
-  const held = turn(state, turnBoth(...straight));
-  if (getKeyOfOrders(held) === SOLVED_KEY) {
-    const upper = shortenTurn(held.top.indexOf(TOP[0]));
-    const lower = shortenTurn(-held.bottom.indexOf(BOTTOM[0]));
-    const turns = [straight[0] + upper, straight[1] + lower].map(shortenTurn);
-    return {
-      note: {
-        id: "sq1Match",
-        pieces: ["UF", "DF"].filter((_, index) => turns[index] !== 0),
-      },
-      moves: turnBoth(...turns),
-    };
-  }
-  const [upper, lower] = getOrders(held);
-  const isPairLeft = isEven(upper) !== isEven(lower);
-  const counts = getCounts()[isPairLeft ? "odd" : "even"];
-  const numLeft = counts.get(getKeyOfOrders(held));
-  const isLastPair = isPairLeft && numLeft === 0;
-  const moves = isLastPair ? SWAP_ONE_PAIR : SWAP_EDGES;
-  const turns = QUARTER_TURNS.find((one) => {
-    const next = getKeyOfOrders(turn(held, join(turnBoth(...one), moves)));
-    return isLastPair ? next === SOLVED_KEY : counts.get(next) === numLeft - 1;
-  });
-  const ready = turn(held, turnBoth(...turns));
-  const [front, right] = [0, 1];
+const getMatch = (straight, held) => {
+  const upper = shortenTurn(held.top.indexOf(TOP[0]));
+  const lower = shortenTurn(-held.bottom.indexOf(BOTTOM[0]));
+  const turns = [straight[0] + upper, straight[1] + lower].map(shortenTurn);
   return {
     note: {
-      id: isLastPair ? "sq1LastPair" : "sq1SwapEdges",
-      pieces: [
-        getEdgeAt(ready.top, front),
-        getEdgeAt(ready.top, right),
-        ...(isLastPair
-          ? []
-          : [getEdgeAt(ready.bottom, front), getEdgeAt(ready.bottom, right)]),
-      ],
+      id: "sq1Match",
+      pieces: ["UF", "DF"].filter((_, index) => turns[index] !== 0),
     },
-    moves: join(add(straight, turns), moves),
+    moves: turnBoth(...turns),
+  };
+};
+
+const solveSidesWith = (steps) => {
+  let counts = null;
+  return (state) => {
+    const straight = straighten(state);
+    const held = turn(state, turnBoth(...straight));
+    const key = readKey(held);
+    if (key === SOLVED_KEY) return getMatch(straight, held);
+    counts ??= countSlashes(steps);
+    const numLeft = counts.get(key);
+    const [upper, lower] = getOrders(held);
+    const isPairLeft = isEven(upper) !== isEven(lower);
+    const isLastPair = isPairLeft && numLeft === COST_OF_LAST_PAIR;
+    const { id, moves, turns } = (
+      isLastPair ? [{ id: "sq1LastPair", moves: SWAP_ONE_PAIR }] : steps
+    )
+      .flatMap((step) => QUARTER_TURNS.map((one) => ({ ...step, turns: one })))
+      .find((step) => {
+        const next = readKey(
+          turn(held, join(turnBoth(...step.turns), step.moves))
+        );
+        return isLastPair
+          ? next === SOLVED_KEY
+          : counts.get(next) === numLeft - step.cost;
+      });
+    const ready = turn(held, turnBoth(...turns));
+    return {
+      note: { id, pieces: getMoved(ready, turn(ready, moves), isEdge) },
+      moves: join(add(straight, turns), moves),
+    };
   };
 };
 
@@ -521,32 +616,34 @@ const PART_SOLVERS = {
   sq1Star: solveStar,
   sq1Shape: solveShape,
   sq1Corners: solveCorners,
-  sq1Edges: solveEdges,
+  sq1Edges: solveEdgesWith(EDGE_STEPS),
   sq1Places: solvePlaces,
-  sq1Sides: solveSides,
+  sq1Sides: solveSidesWith(SIDE_STEPS),
   sq1Middle: solveMiddle,
+  sq1Colours: solveEdgesWith(FAST_EDGE_STEPS),
+  sq1BothCorners: solveBothCorners,
+  sq1BothEdges: solveSidesWith(FAST_SIDE_STEPS),
 };
-
-const countDone = (state) =>
-  countStagesInView(wrapState(state), SQUARE1_STAGES);
 
 // No Square-1 needs nearly this many parts.
 const MAX_PARTS = 60;
 
 export const solveSquare1State = (
   scrambled,
-  lastStage = SQUARE1_STAGES.at(-1).id
+  lastStage,
+  stages = SQUARE1_STAGES
 ) => {
-  const numStages = SQUARE1_STAGES.findIndex(({ id }) => id === lastStage) + 1;
+  const last = lastStage ?? stages.at(-1).id;
+  const numStages = stages.findIndex(({ id }) => id === last) + 1;
   const parts = [];
   let state = scrambled;
   for (;;) {
-    const numDone = countDone(state);
+    const numDone = countStagesInView(wrapState(state), stages);
     if (numDone >= numStages) return parts;
     if (parts.length === MAX_PARTS) {
       throw new Error("Cannot solve this Square-1");
     }
-    const { id } = SQUARE1_STAGES[numDone];
+    const { id } = stages[numDone];
     const part = { stage: id, ...PART_SOLVERS[id](state) };
     parts.push(part);
     state = turn(state, part.moves);
@@ -555,3 +652,6 @@ export const solveSquare1State = (
 
 export const solveSquare1 = (pieces, lastStage) =>
   solveSquare1State(readState(pieces), lastStage);
+
+export const solveSquare1Fast = (pieces, lastStage) =>
+  solveSquare1State(readState(pieces), lastStage, FAST_SQUARE1_STAGES);

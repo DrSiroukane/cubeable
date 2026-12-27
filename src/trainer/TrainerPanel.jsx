@@ -33,6 +33,8 @@ import {
 import { countQuarterTurns } from "../lessons/solverTools";
 import { getStage, makeStickerFilter } from "../lessons/stages";
 import { usePieceFocus } from "../pieceFocus";
+import Square1Figure from "../square1/Square1Figure";
+import { SQUARE1, joinMoves } from "../square1/square1Moves";
 import { usePracticeKeys } from "../turnKeys";
 import { useFrontLabel } from "../useFrontLabel";
 import { usePauses } from "../usePauses";
@@ -82,7 +84,10 @@ const getTexts = ({ id, stageId, letters, letterKind, step }) => {
 const saveSolve = ({ trainerCase, cube, hadHelp }, notations, time) => {
   markPracticeDay();
   if (hadHelp) return { message: trainer.solvedAfterHelp };
-  const count = countQuarterTurns(notations.join(" "));
+  // A layer of a Square-1 often turns in several steps.
+  const moves =
+    trainerCase.cubeSize === SQUARE1 ? joinMoves(notations) : notations;
+  const count = countQuarterTurns(moves.join(" "));
   const needed = countQuarterTurns(cube.solution);
   if (count > needed + EXTRA_TURNS) {
     return { time, message: trainer.tooManyMoves(count, needed) };
@@ -163,7 +168,7 @@ const CasePanel = ({ view, setView, source, onBack }) => {
     };
   }, [threeAppActions, view, isShowingMoves, stageId, cubeSize, step]);
 
-  usePieceFocus({
+  const litIds = usePieceFocus({
     cubeSize,
     playerState,
     view,
@@ -213,6 +218,11 @@ const CasePanel = ({ view, setView, source, onBack }) => {
         view={view}
         viewKey={view.cube.setup}
         stageId={stageId}
+      />
+      <Square1Figure
+        pieces={playerState.cube}
+        shown={getStage(stageId).shown}
+        lit={litIds}
       />
       <StyledPanel>
         <StyledWords>

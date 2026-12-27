@@ -93,6 +93,7 @@ export const ui = {
     "Skewb: Your first solve",
     "Square-1: Your first solve",
     "Skewb: Solve faster",
+    "Square-1: Solve faster",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,
@@ -647,6 +648,10 @@ export const trainer = {
     pyraEdges: "Finish the last three edges with one algorithm.",
     skewbTwist: "Turn all the yellow corners the right way.",
     skewbFive: "Finish the last five centres with one algorithm.",
+    sq1Colours: "Bring the two white edges down.",
+    sq1BothCorners: "Bring all the corners to their final places.",
+    sq1BothEdges:
+      "Bring the edges to their final places, and match the layers.",
   },
   cases: {
     "fastYellowCross/line": "Line",
@@ -741,6 +746,15 @@ export const trainer = {
       "Three around the sides, the right one belongs in front",
     "skewbFive/swapFront": "One right in front, yellow on the left",
     "skewbFive/swapRight": "One right on the right, yellow at the back",
+    "sq1Colours/neighbours": "Two neighbours in both layers",
+    "sq1BothCorners/pairs": "One pair in both layers",
+    "sq1BothCorners/none": "No pair in both layers",
+    "sq1BothCorners/noneOnTop": "No pair on top, one below",
+    "sq1BothCorners/noneBelow": "One pair on top, none below",
+    "sq1BothEdges/swap": "Two neighbours wrong in both layers",
+    "sq1BothEdges/opposite": "Two across from each other, in both layers",
+    "sq1BothEdges/three": "Three wrong in both layers",
+    "sq1BothEdges/last": "Only two on top wrong (parity)",
   },
 };
 
@@ -1240,6 +1254,8 @@ export const timer = {
       "You know the moves. Now look for the next edge while your hands still turn. And before you start, plan the tips, the centres and the first edge.",
     lastFive:
       "Now the number of moves counts. Turning all the yellow corners with the same four moves, and then solving the five centres together, saves the most.",
+    bothAtOnce:
+      "Now the number of moves counts. Finishing the corners of both layers together, and then the edges of both layers, saves the most.",
     planWhiteSide:
       "You know the moves. Now plan the whole white side before you start. And while you put in its last corner, look where the yellow ones are.",
     planShape:

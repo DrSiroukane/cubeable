@@ -102,13 +102,14 @@ describe("the lists of cases", () => {
     ]);
     expect(getSheetsOf(SQUARE1).map(({ id }) => id)).toEqual([
       "square1Beginner",
+      "square1Fast",
     ]);
   });
 
-  it("have every case of the trainer for a 2x2, a 3x3, a pyramid and a Skewb", () => {
+  it("have every case of the trainer for all puzzles but the big cubes", () => {
     const listed = LISTS.flatMap(getCases).map(({ id }) => id);
     const wanted = TRAINER_CASES.filter(({ cubeSize }) =>
-      [2, 3, PYRAMID, SKEWB].includes(cubeSize)
+      [2, 3, PYRAMID, SKEWB, SQUARE1].includes(cubeSize)
     );
     expect(wanted.filter(({ id }) => !listed.includes(id))).toEqual([]);
   });

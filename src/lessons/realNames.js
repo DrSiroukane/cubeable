@@ -32,6 +32,7 @@ const LEVEL_NAMES = {
   28: "Layer by layer",
   29: "Vandenbergh",
   30: "L5C",
+  31: "Vandenbergh",
 };
 
 // Only where it says more than the name of the level.
@@ -52,6 +53,9 @@ const LESSON_NAMES = {
   bigFlip: "OLL parity",
   bigSwap: "PLL parity",
   blindOdd: "Parity",
+  sq1Colours: "EO",
+  sq1BothCorners: "CP",
+  sq1BothEdges: "EP",
 };
 
 export const getLevelName = (level) => LEVEL_NAMES[level];

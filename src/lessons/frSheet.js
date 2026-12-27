@@ -202,6 +202,11 @@ export const sheet = {
       "Tourne le Skewb entier jusqu'à ce qu'il ressemble à l'image. Un coin est pointé vers toi : tu vois donc le haut, la face avant à gauche, et le côté droit.",
       "Trois centres en ligne : tiens devant celui du milieu, et en haut celui qui doit aller devant. Tout ce qui n'est pas sur la feuille demande deux algorithmes : amène un centre à sa place finale, et regarde de nouveau.",
     ],
+    square1Fast: [
+      "La forme du cube est revenue, et les coins blancs sont en bas. À partir d'ici, regarde toujours les deux étages. Le chemin jusqu'au cube est sur la première feuille.",
+      "Chaque image montre à gauche l'étage du haut, vu d'en haut, avec le devant en bas. À droite, il y a l'étage du bas, comme tu le vois quand tu bascules le puzzle vers l'arrière, avec le devant en haut. Tourne chaque étage de 3 ou de 6 jusqu'à ce qu'il ressemble à l'image.",
+      "Une paire, ce sont deux coins côte à côte avec la même couleur sur leur côté. Rien ne va ? Pour les arêtes, échange une fois deux voisines et regarde de nouveau. Une seule arête blanche en haut, ou un seul étage avec des coins faux : c'est sur la première feuille.",
+    ],
   },
   legends: {
     firstLayers: [

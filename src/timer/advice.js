@@ -7,7 +7,10 @@ import {
 } from "../pyramid/pyramidLessons.js";
 import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
-import { SQUARE1_LEVEL } from "../square1/square1Lessons.js";
+import {
+  SQUARE1_FAST_LEVEL,
+  SQUARE1_LEVEL,
+} from "../square1/square1Lessons.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
 import { getAverage } from "./timerStats.js";
 
@@ -60,8 +63,17 @@ const ADVICE = {
     { id: "planWhiteSide", from: 0, levels: [SKEWB_FAST_LEVEL] },
   ],
   [SQUARE1]: [
-    { id: "knowTheMoves", from: 90_000, levels: [SQUARE1_LEVEL] },
-    { id: "planShape", from: 0, levels: [SQUARE1_LEVEL] },
+    {
+      id: "knowTheMoves",
+      from: 90_000,
+      levels: [SQUARE1_LEVEL, SQUARE1_FAST_LEVEL],
+    },
+    {
+      id: "bothAtOnce",
+      from: 35_000,
+      levels: [SQUARE1_FAST_LEVEL, SQUARE1_LEVEL],
+    },
+    { id: "planShape", from: 0, levels: [SQUARE1_FAST_LEVEL] },
   ],
 };
 

@@ -5,6 +5,8 @@ import PyramidPicture from "../pyramid/PyramidPicture";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
 import SkewbPicture from "../skewb/SkewbPicture";
+import Square1Picture from "../square1/Square1Picture";
+import { SQUARE1 } from "../square1/square1Moves";
 import { getBigStickers } from "./bigIcon";
 import { getCaseSetup } from "./trainerCases";
 
@@ -113,6 +115,17 @@ const CaseIcon = ({ trainerCase }) => {
         setup={getCaseSetup(trainerCase)}
         shown={getStage(trainerCase.stageId).shown}
         width={52}
+      />
+    );
+  }
+  // Both layers count, so they are beside each other.
+  if (trainerCase.cubeSize === SQUARE1) {
+    return (
+      <Square1Picture
+        setup={getCaseSetup(trainerCase)}
+        shown={getStage(trainerCase.stageId).shown}
+        isWide
+        width={96}
       />
     );
   }

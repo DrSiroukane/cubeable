@@ -205,6 +205,11 @@ export const sheet = {
       "Turn the whole Skewb until it looks like the picture. A corner points at you, so you see the top, the front on the left, and the right side.",
       "Three centres in a row: hold the middle one in front, and on top the one that belongs there. Anything else that is not on the sheet takes two algorithms: bring one centre to its final place, and look again.",
     ],
+    square1Fast: [
+      "The shape of a cube is back, and the white corners are below. From here on, always look at both layers. The way to the cube is on the first sheet.",
+      "Every picture shows the upper layer on the left, from above, with the front below. On the right is the lower one, as you see it when you tip the puzzle back, with the front above. Turn each layer by 3 or by 6 until it looks like the picture.",
+      "A pair is two corners next to each other with the same colour on their side. Does nothing fit? For the edges, swap two neighbours once and look again. Only one white edge on top, or only one layer with wrong corners: those are on the first sheet.",
+    ],
   },
   legends: {
     firstLayers: [

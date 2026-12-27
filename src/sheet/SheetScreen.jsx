@@ -318,13 +318,17 @@ const KEYS = {
 
 // The same in a few lines, for who has read them often.
 const Letters = ({ shown }) => {
-  const { letters, moves, otherLetters, pyramid, skewb } = sheet;
+  const { letters, moves, otherLetters, pyramid, skewb, square1 } = sheet;
   const own = {
     [PYRAMID]: { sides: Object.keys(CORNERS), letters, moves: pyramid.moves },
     [SKEWB]: {
       sides: Object.keys(skewb.allLetters),
       letters: skewb.allLetters,
       moves: skewb.allMoves,
+    },
+    [SQUARE1]: {
+      sides: [],
+      moves: [...Object.values(square1.moves), ...square1.signs],
     },
   }[shown.puzzle] ?? { sides: SIDES, letters, moves };
   return (

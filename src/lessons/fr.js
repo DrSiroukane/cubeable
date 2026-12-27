@@ -94,6 +94,7 @@ export const ui = {
     "Skewb : ta première résolution",
     "Square-1 : ta première résolution",
     "Skewb : résoudre plus vite",
+    "Square-1 : résoudre plus vite",
   ],
   language: "Langue",
   step: (number, total) => `Étape ${number} sur ${total}`,
@@ -660,6 +661,10 @@ export const trainer = {
     pyraEdges: "Termine les trois dernières arêtes avec un seul algorithme.",
     skewbTwist: "Oriente bien tous les coins jaunes.",
     skewbFive: "Finis les cinq derniers centres avec un seul algorithme.",
+    sq1Colours: "Fais descendre les deux arêtes blanches.",
+    sq1BothCorners: "Amène tous les coins à leur place finale.",
+    sq1BothEdges:
+      "Amène les arêtes à leur place finale, et tourne les étages comme il faut.",
   },
   cases: {
     "fastYellowCross/line": "Ligne",
@@ -753,6 +758,15 @@ export const trainer = {
     "skewbFive/aroundLeft": "Trois autour des côtés, celui de droite va devant",
     "skewbFive/swapFront": "Un bon devant, le jaune à gauche",
     "skewbFive/swapRight": "Un bon à droite, le jaune derrière",
+    "sq1Colours/neighbours": "Deux voisines dans les deux étages",
+    "sq1BothCorners/pairs": "Une paire dans les deux étages",
+    "sq1BothCorners/none": "Aucune paire dans les deux étages",
+    "sq1BothCorners/noneOnTop": "Aucune paire en haut, une en bas",
+    "sq1BothCorners/noneBelow": "Une paire en haut, aucune en bas",
+    "sq1BothEdges/swap": "Deux voisines fausses dans les deux étages",
+    "sq1BothEdges/opposite": "Deux face à face, dans les deux étages",
+    "sq1BothEdges/three": "Trois fausses dans les deux étages",
+    "sq1BothEdges/last": "Seulement deux fausses en haut (parité)",
   },
 };
 
@@ -1241,6 +1255,8 @@ export const timer = {
       "Tu connais les mouvements. Cherche maintenant l'arête suivante pendant que tes mains tournent encore. Et avant de partir, prévois les pointes, les centres et la première arête.",
     lastFive:
       "Maintenant, c'est le nombre de mouvements qui compte. Orienter tous les coins jaunes avec les mêmes quatre mouvements, puis finir les cinq centres ensemble, fait gagner le plus.",
+    bothAtOnce:
+      "Maintenant, c'est le nombre de mouvements qui compte. Finir ensemble les coins des deux étages, puis les arêtes des deux étages, fait gagner le plus.",
     planWhiteSide:
       "Tu connais les mouvements. Prévois maintenant toute la face blanche avant de partir. Et pendant que tu places son dernier coin, regarde où sont les coins jaunes.",
     planShape:

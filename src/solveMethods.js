@@ -12,7 +12,7 @@ export const METHODS = {
   5: ["beginner", "fast", "computer"],
   [PYRAMID]: ["beginner", "fast", "computer"],
   [SKEWB]: ["beginner", "fast", "computer"],
-  [SQUARE1]: ["beginner", "computer"],
+  [SQUARE1]: ["beginner", "fast", "computer"],
 };
 
 const DEFAULT = Object.fromEntries(

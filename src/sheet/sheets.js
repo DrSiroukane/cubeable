@@ -7,7 +7,10 @@ import {
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
-import { SQUARE1_LEVEL } from "../square1/square1Lessons.js";
+import {
+  SQUARE1_FAST_LEVEL,
+  SQUARE1_LEVEL,
+} from "../square1/square1Lessons.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
 import { TRAINER_GROUPS } from "../trainer/trainerCases.js";
 import { FAST_STAGES } from "./fastStages.js";
@@ -80,6 +83,12 @@ const LISTS = [
     puzzle: SKEWB,
     level: SKEWB_FAST_LEVEL,
     pages: [["skewbTwist", "skewbRow", "skewbFive"]],
+  },
+  {
+    id: "square1Fast",
+    puzzle: SQUARE1,
+    level: SQUARE1_FAST_LEVEL,
+    pages: [["sq1Colours", "sq1BothCorners", "sq1BothEdges"]],
   },
 ];
 
@@ -205,8 +214,8 @@ export const getShortName = (caseId) => SHORT_NAMES[caseId];
 const OTHER_LETTERS = ["r", "l", "f", "M", "x", "y"];
 
 export const findOtherLetters = ({ letters, pages, puzzle }) => {
-  // Those of a Skewb have their own words.
-  if (puzzle === SKEWB) return [];
+  // Those of a Skewb have their own words, and a Square-1 has numbers.
+  if ([SKEWB, SQUARE1].includes(puzzle)) return [];
   if (letters) return letters;
   const used = pages
     .flatMap(({ groups = [] }) => groups)

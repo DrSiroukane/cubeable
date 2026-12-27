@@ -89,9 +89,13 @@ import {
 } from "../skewb/skewbLessons.js";
 import * as skewbMoves from "../skewb/skewbMoves.js";
 import { solveSkewb, solveSkewbFast } from "../skewb/skewbSolver.js";
-import { SQUARE1_LESSONS, SQUARE1_LEVEL } from "../square1/square1Lessons.js";
+import {
+  SQUARE1_FAST_LEVEL,
+  SQUARE1_LESSONS,
+  SQUARE1_LEVEL,
+} from "../square1/square1Lessons.js";
 import * as square1Moves from "../square1/square1Moves.js";
-import { solveSquare1 } from "../square1/square1Solver.js";
+import { solveSquare1, solveSquare1Fast } from "../square1/square1Solver.js";
 import {
   ALL_STICKERS,
   CENTRES,
@@ -279,7 +283,7 @@ export const PUZZLE_LEVELS = {
   5: [8, 11],
   [pyramidMoves.PYRAMID]: [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
   [skewbMoves.SKEWB]: [SKEWB_LEVEL, SKEWB_FAST_LEVEL],
-  [square1Moves.SQUARE1]: [SQUARE1_LEVEL],
+  [square1Moves.SQUARE1]: [SQUARE1_LEVEL, SQUARE1_FAST_LEVEL],
   blind2: [13, 14],
   blind3: [15, 16, 17, 18, 19, 20],
   blind4: [21, 22, 23],
@@ -2427,6 +2431,7 @@ const SOLVERS = {
   [SKEWB_LEVEL]: solveSkewb,
   [SKEWB_FAST_LEVEL]: solveSkewbFast,
   [SQUARE1_LEVEL]: solveSquare1,
+  [SQUARE1_FAST_LEVEL]: solveSquare1Fast,
 };
 
 export const getMovesOfSize = (size) => {

@@ -1,4 +1,4 @@
-// The lessons for a Square-1. The words are in enSquare1.js, under the same ids. What a step
+// The lessons for a Square-1: the first way, and a faster one. The words are in enSquare1.js, under the same ids. What a step
 // can have is explained in lessons.js. hidesLayers: without the flat picture of both layers,
 // as long as nobody has explained it. pieces: what lights up, if it is not what changes.
 import { LEFT_MIDDLE, RIGHT_MIDDLE, invertAlgorithm } from "./square1Moves.js";
@@ -6,7 +6,10 @@ import {
   ALL_SQUARE1_STICKERS,
   CHANGE_ONE_EDGE,
   CHANGE_TWO_EDGES,
+  CHANGE_TWO_NEIGHBOURS,
+  FAST_SQUARE1_STAGES,
   FIX_MIDDLE,
+  MOVE_THREE_EDGES,
   ONE_EDGE_BACK,
   ONE_EDGE_THERE,
   SHAPE_CASES,
@@ -15,16 +18,24 @@ import {
   SQUARE1_CORNERS,
   SQUARE1_EDGES,
   SQUARE1_STAGES,
+  SWAP_ACROSS,
+  SWAP_BOTH_CORNERS,
   SWAP_EDGES,
   SWAP_LOWER_CORNERS,
+  SWAP_NONE_BELOW,
+  SWAP_NONE_ON_TOP,
   SWAP_ONE_PAIR,
+  SWAP_OPPOSITE_EDGES,
   SWAP_UPPER_CORNERS,
 } from "./square1Stages.js";
 
 export const SQUARE1_LEVEL = 29;
+export const SQUARE1_FAST_LEVEL = 31;
+
+const ALL_STAGES = [...SQUARE1_STAGES, ...FAST_SQUARE1_STAGES];
 
 const makeStageLesson = (id, steps, { hasMixed = true, ...goal } = {}) => {
-  const { shown } = SQUARE1_STAGES.find((stage) => stage.id === id);
+  const { shown } = ALL_STAGES.find((stage) => stage.id === id);
   return {
     id,
     steps: [
@@ -322,8 +333,139 @@ const LESSONS = [
   },
 ];
 
-export const SQUARE1_LESSONS = LESSONS.map((lesson) => ({
+// The steps with an algorithm have the names of the cases, so that the trainer finds them.
+const FAST_LESSONS = [
+  makeStageLesson("sq1Colours", [
+    {
+      id: "neighbours",
+      moves: ["(1,0) /", "(3,0) /", "(-1,-1) /", "(-3,0) /", "(0,1)"],
+    },
+    {
+      id: "others",
+      moves: [CHANGE_TWO_EDGES, "(0,3)", CHANGE_ONE_EDGE],
+    },
+    {
+      id: "practice",
+      cases: [
+        CHANGE_TWO_NEIGHBOURS,
+        `${QUARTER} ${CHANGE_TWO_NEIGHBOURS}`,
+        `(0,3) ${CHANGE_TWO_NEIGHBOURS}`,
+        `(-3,6) ${CHANGE_TWO_NEIGHBOURS}`,
+        `${HALF} ${CHANGE_TWO_NEIGHBOURS}`,
+        `${QUARTER} ${CHANGE_TWO_EDGES}`,
+        `(0,3) ${CHANGE_ONE_EDGE}`,
+      ],
+    },
+  ]),
+  makeStageLesson("sq1BothCorners", [
+    {
+      id: "count",
+      tour: "aside",
+      setup: invertAlgorithm(SWAP_NONE_BELOW),
+    },
+    {
+      id: "pairs",
+      moves: ["(1,0) /", "(-3,0) /", "(3,3) /", "(0,-3) /", "(-1,0)"],
+    },
+    { id: "none", moves: ["(1,0) /", "(3,-3) /", "(-3,3) /", "(-1,0)"] },
+    {
+      id: "noneOnTop",
+      moves: [
+        ...["(1,0) /", "(3,0) /", "(-3,0) /"],
+        ...["(3,0) /", "(-3,0) /", "(-1,0)"],
+      ],
+    },
+    {
+      id: "noneBelow",
+      moves: [
+        ...["(1,0) /", "(0,3) /", "(0,-3) /"],
+        ...["(0,3) /", "(0,-3) /", "(-1,0)"],
+      ],
+    },
+    { id: "rest", moves: [SWAP_BOTH_CORNERS, HALF, SWAP_BOTH_CORNERS] },
+    {
+      id: "practice",
+      cases: [
+        SWAP_BOTH_CORNERS,
+        `(3,-3) ${SWAP_BOTH_CORNERS}`,
+        `(0,6) ${SWAP_BOTH_CORNERS}`,
+        SWAP_ACROSS,
+        `(0,3) ${SWAP_NONE_ON_TOP}`,
+        `(0,6) ${SWAP_NONE_ON_TOP}`,
+        `${QUARTER} ${SWAP_NONE_BELOW}`,
+        `(-3,0) ${SWAP_NONE_BELOW}`,
+      ],
+    },
+  ]),
+  makeStageLesson("sq1BothEdges", [
+    { id: "count", tour: "aside", setup: invertAlgorithm(SWAP_OPPOSITE_EDGES) },
+    {
+      id: "swap",
+      moves: ["(1,-3) /", "(0,3) /", "(-1,-1) /", "(1,-2) /", "(-1,3)"],
+    },
+    { id: "opposite", moves: ["(1,0) /", "(5,-1) /", "(-5,1) /", "(5,0)"] },
+    {
+      id: "three",
+      moves: [
+        ...["(1,0) /", "(5,-1) /", "(-3,0) /"],
+        ...["(1,1) /", "(-3,0) /", "(5,0)"],
+      ],
+    },
+    { id: "others", moves: [SWAP_EDGES, "(4,0)", MOVE_THREE_EDGES.slice(6)] },
+    {
+      id: "last",
+      moves: [
+        "/ (-3,0) / (0,3) / (0,-3) / (0,3) /",
+        "(2,0) / (0,2) / (-2,0) /",
+        "(4,0) / (0,-2) / (0,2) /",
+        "(-1,4) / (0,-3) / (0,3)",
+      ],
+    },
+    {
+      id: "practice",
+      cases: [
+        SWAP_EDGES,
+        `(3,-3) ${SWAP_EDGES}`,
+        SWAP_OPPOSITE_EDGES,
+        `(3,0) ${SWAP_OPPOSITE_EDGES}`,
+        `(0,3) ${SWAP_OPPOSITE_EDGES}`,
+        MOVE_THREE_EDGES,
+        `(3,0) ${MOVE_THREE_EDGES}`,
+        `(0,-3) ${MOVE_THREE_EDGES}`,
+        SWAP_ONE_PAIR,
+      ],
+    },
+  ]),
+  {
+    id: "sq1SolveFaster",
+    steps: [
+      {
+        id: "start",
+        focus: [],
+        moves: [
+          "(1,0) / (3,0) / (-1,-1) / (-3,0) /",
+          "(1,1)",
+          "/ (3,-3) / (-3,3) / (-1,0)",
+        ],
+      },
+      {
+        id: "full",
+        goal: "sq1Middle",
+        mixedStage: "sq1Star",
+        showStages: true,
+        showPauses: true,
+      },
+    ],
+  },
+];
+
+const addLevel = (level) => (lesson) => ({
   ...lesson,
-  level: SQUARE1_LEVEL,
+  level,
   steps: lesson.steps.map((step) => ({ shown: ALL_SQUARE1_STICKERS, ...step })),
-}));
+});
+
+export const SQUARE1_LESSONS = [
+  ...LESSONS.map(addLevel(SQUARE1_LEVEL)),
+  ...FAST_LESSONS.map(addLevel(SQUARE1_FAST_LEVEL)),
+];
