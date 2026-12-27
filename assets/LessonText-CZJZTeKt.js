@@ -1,4 +1,4 @@
-import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi as l,wl as u}from"./index-DSjZh2vH.js";var d=t(u(),1),f=r.span`
+import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi as l,wl as u}from"./index-D7uMQ7ZQ.js";var d=t(u(),1),f=r.span`
   &[data-colour] {
     ${n}
     color: var(--part);
@@ -57,7 +57,7 @@ import{Ci as e,El as t,M as n,Qa as r,Si as i,W as a,Za as o,_t as s,nn as c,pi 
     color: #ff6b5e;
   }
 
-  /* The same as in src/signs/shapes.js. A screen reader already says the colour. */
+  /* The same as in src/ui/signs/shapes.js. A screen reader already says the colour. */
   [data-signs="true"] & {
     [data-colour="white"]::before {
       content: "○\\00a0" / "";
