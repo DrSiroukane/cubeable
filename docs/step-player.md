@@ -56,7 +56,7 @@ The cube is held with white below and yellow on top.
 | -------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **Previous move**                | `←`                                             | Undo the last move                                                                       |
 | **Next move**                    | `→`                                             | Make the next move                                                                       |
-| **Play / Pause**                 | `Space`                                         | Play the rest of the solution, or stop                                                   |
+| **Play / Pause**                 | `Space`                                         | Play the moves up to the end of the stage, or stop                                       |
 | **Restart**                      |                                                 | Go back to the scrambled cube                                                            |
 | A move in the list               |                                                 | Jump to just before that move                                                            |
 | **Slow** → **Normal** → **Fast** |                                                 | How fast the app turns: 1200, 400 or 150 ms per quarter turn                             |
@@ -65,6 +65,18 @@ The cube is held with white below and yellow on top.
 The app starts slowly, so that you can follow the pieces, and the browser remembers another speed. Your own turns never take longer than 400 ms.
 
 Each turn ends with a soft click, like a real cube. `src/turnSound.js` makes it, so there is no sound file. It is silent when the whole cube is turned, while a lesson repeats a few moves by itself, and if it is switched off in the settings.
+
+## Pauses
+
+A solution does not run to its end in one go, as nobody could follow that:
+
+- After each stage, such as the white cross, it stops. It says what is finished and what comes next, and waits for **Play**.
+- Before each smaller part of a stage, such as the next corner, it rests for a moment, so that you can read what the part is for. The parts of a lesson step have the same rest. How long it is depends on the speed: three seconds if it is slow. **Next move** does not wait.
+- The solution of the computer has no stages. It rests after every five moves.
+
+Somebody who only wants to watch can switch the pauses off in the menu of the light bulb, with **Stop after each part that is solved**. With a real cube, the app stops where it asks if both cubes still look the same, and that cannot be switched off.
+
+`src/lessons/pauses.js` finds where they are, and `src/usePauses.js` tells the player.
 
 ## Pieces that light up, and arrows
 

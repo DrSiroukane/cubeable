@@ -1,9 +1,10 @@
 // For somebody who makes the moves of a solution on a real cube. The app cannot see that
 // cube, so from time to time it asks if it still looks the same. If not, it finds out
 // what went wrong, and puts the way back into the solution.
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useThreeAppActions } from "../context";
 import { invertAlgorithm, parseAlgorithm } from "../logic/moves3x3";
+import { usePauses } from "../usePauses";
 import { findChecks } from "./checks";
 import { getSpots, isCentre, readStickers } from "./facelets";
 import { saveCube } from "./ownCube";
@@ -37,10 +38,7 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
       : -1;
 
   const checks = isActive ? findChecks({ solutionParts, notations }) : [];
-  const stops = checks.join();
-  useEffect(() => {
-    threeAppActions.setStops(stops ? stops.split(",").map(Number) : []);
-  }, [threeAppActions, stops]);
+  usePauses({ playerState, checks: isOn ? checks : undefined });
 
   const isAtCheck =
     isActive &&

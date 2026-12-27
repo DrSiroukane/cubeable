@@ -1,5 +1,6 @@
 import { Button, Typography } from "@mui/material";
 import { StyledLessonText } from "../LessonPanel.styles";
+import FinishedStage from "../FinishedStage";
 import LessonText from "../LessonText";
 import {
   StyledButtonRows,
@@ -9,6 +10,7 @@ import {
   StyledWords,
 } from "../Screen.styles";
 import { getGroupIndex } from "../lessons/moveGroups";
+import { findFinishedStage } from "../lessons/pauses";
 import { own } from "../lessons/words";
 import { getOwnWords } from "./ownWords";
 import { ColourButtons, SideEditor } from "./SideEditor";
@@ -153,9 +155,11 @@ const RealCubeCheck = ({
   };
 
   const { title, texts } = describe();
+  const finished = mode === "ask" && findFinishedStage(playerState);
   return (
     <StyledPanel data-real-cube={mode}>
       <StyledWords aria-live="polite">
+        {finished && <FinishedStage stage={finished} />}
         <Typography variant="h6" component="h1">
           {title}
         </Typography>

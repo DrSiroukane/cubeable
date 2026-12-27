@@ -31,6 +31,7 @@ import { canFocus, useHint, usePieceFocus } from "../pieceFocus";
 import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "../useCaseOnCube";
 import { useFrontLabel } from "../useFrontLabel";
 import Square1Figure from "../square1/Square1Figure";
+import { usePauses } from "../usePauses";
 import { usePlayer } from "../usePlayer";
 import { useQuestion } from "../useQuestion";
 import { useWakeLock } from "../useWakeLock";
@@ -151,6 +152,8 @@ const CoachPanel = ({ puzzle, session, startRound = 0, onBack }) => {
     hint,
     startSide: question?.hasClock ? question.move[0] : undefined,
   });
+
+  usePauses({ playerState, groups: step.moves ?? [currentCase.solution] });
 
   const names = useMemo(() => {
     const known = getPuzzleSteps(puzzle);

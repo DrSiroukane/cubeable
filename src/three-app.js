@@ -131,6 +131,10 @@ const MAX_HURRY = 4;
 // This is a part of the time of a quarter turn.
 const ARROW_TIME = 0.4;
 
+// While playing, this is how long it rests before the next part, so that there is time to
+// see what is done and to read what comes. Also a part of the time of a quarter turn.
+const PART_REST_TIME = 2.5;
+
 // With a clock, the hand stays at its new place for a moment after the turn.
 const CLOCK_TIME = 1.2;
 
@@ -283,6 +287,10 @@ const threeApp = ({
     solutionParts: [],
     // Where play stops, until the user goes on.
     stops: [],
+    // Where it only waits a little, and how many seconds are left of that.
+    rests: [],
+    restTime: 0,
+    playedFrom: 0,
     // The moves before those of the player.
     setup: "",
     shownCase: undefined,
@@ -862,7 +870,11 @@ const threeApp = ({
           }
         );
       if (direction > 0) lookRoundAt(index);
-      return isLookingRound() ? waitForLook(start) : start();
+      globals.restTime = needsRest(index, direction)
+        ? (PART_REST_TIME * getAnimationSpeed()) / 1000
+        : 0;
+      const mustWait = isLookingRound() || globals.restTime > 0;
+      return mustWait ? waitForLook(start) : start();
     },
     showPosition: (position) => {
       globals.cube = L.makeMoves(
@@ -1192,12 +1204,22 @@ const threeApp = ({
     player.seek(position);
   };
 
-  const setStops = (positions) => {
-    globals.stops = positions;
+  const setPauses = ({ stops, rests }) => {
+    globals.stops = stops;
+    globals.rests = rests;
   };
+
+  // Not where the user has just started it, nor after a look around the cube.
+  const needsRest = (position, direction) =>
+    direction > 0 &&
+    player.getState().isPlaying &&
+    position !== globals.playedFrom &&
+    globals.rests.includes(position) &&
+    !isLookingRound();
 
   const play = () => {
     const position = player.getRestingPosition();
+    globals.playedFrom = position;
     player.play(globals.stops.find((stop) => stop > position));
   };
 
@@ -1404,8 +1426,8 @@ const threeApp = ({
 
   // The user does not want to wait.
   const endLook = () => {
-    if (!isLookingRound()) return;
     if (globals.waitingMove) player.seek(player.getState().position);
+    if (!isLookingRound()) return;
     globals.tour = null;
     setSide(globals.side, { isAgain: true });
   };
@@ -1432,7 +1454,9 @@ const threeApp = ({
       globals.isLookShown = isLookingRound();
       updateArrows();
     }
-    if (!isLookingRound()) globals.waitingMove?.();
+    if (isLookingRound()) return;
+    globals.restTime = Math.max(0, globals.restTime - step);
+    if (globals.restTime === 0) globals.waitingMove?.();
   };
 
   // Shows the cube from another side. Only the camera moves, so every layer keeps
@@ -1833,7 +1857,7 @@ const threeApp = ({
     showSetup,
     getSetup,
     replaceSolution,
-    setStops,
+    setPauses,
     setTurnMode,
     play: watch(play),
     pause,

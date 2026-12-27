@@ -11,10 +11,12 @@ export const SPEEDS = [
 export const LIGHTS = ["all", "pieces", "arrows", "off"];
 
 // Slow enough to follow the pieces.
+// hasPauses: the moves stop after each stage, and rest before each smaller part.
 // hasDimColours: what does not matter yet is dim instead of grey, also in the lessons.
 const DEFAULT = {
   speed: "slow",
   light: "all",
+  hasPauses: true,
   hasDimColours: false,
 };
 
@@ -33,6 +35,7 @@ const { get, save, subscribe } = createSavedState(
   (saved) => ({
     speed: isSpeed(saved.speed) ? saved.speed : DEFAULT.speed,
     light: parseLight(saved),
+    hasPauses: saved.hasPauses !== false,
     hasDimColours: saved.hasDimColours === true,
   })
 );
@@ -46,6 +49,8 @@ export const saveWatchingSpeed = (value) =>
 export const getWatching = get;
 
 export const chooseLight = (light) => save({ ...get(), light });
+
+export const choosePauses = (hasPauses) => save({ ...get(), hasPauses });
 
 export const chooseDimColours = (hasDimColours) =>
   save({ ...get(), hasDimColours });

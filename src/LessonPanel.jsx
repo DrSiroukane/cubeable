@@ -80,6 +80,7 @@ import { canFocus, useHint, usePieceFocus } from "./pieceFocus";
 import { usePracticeKeys } from "./turnKeys";
 import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "./useCaseOnCube";
 import { useDemo } from "./useDemo";
+import { usePauses } from "./usePauses";
 import { usePlayer } from "./usePlayer";
 import { useQuestion } from "./useQuestion";
 import { useFrontLabel } from "./useFrontLabel";
@@ -392,6 +393,8 @@ const LessonPanel = ({ puzzle, onBack, onOpenOwnCube }) => {
     note,
     playerState,
   });
+
+  usePauses({ playerState, groups: step.moves ?? [currentCase.solution] });
 
   const [readKey, setReadKey] = useState(null);
 

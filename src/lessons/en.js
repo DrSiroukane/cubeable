@@ -135,6 +135,7 @@ export const ui = {
       arrows: "Only the arrows",
       off: "Nothing",
     },
+    pauses: "Stop after each part that is solved",
   },
   hint: {
     label: "Hint: which pieces?",
@@ -185,6 +186,7 @@ export const ui = {
   showMoves: "Show me",
   tryMyself: "Let me try",
   stages: "Stages",
+  finishedStage: (title) => `Finished: ${title}`,
   goToStage: (title) => `Go to stage ${title}`,
   method: "Method",
   speed: (name) => `Speed: ${name}`,

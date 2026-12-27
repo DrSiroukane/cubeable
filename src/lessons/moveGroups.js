@@ -28,6 +28,19 @@ const getPositionAfter = (notations, numQuarterTurns) => {
   return index < 0 ? notations.length : index;
 };
 
+// The positions in the list of moves where the groups end, for all of them at once.
+export const findGroupEnds = (groups, notations) => {
+  let position = 0;
+  let count = 0;
+  return getGroupEnds(groups).map((end) => {
+    while (position < notations.length && count < end) {
+      count += countOne(notations[position]);
+      position++;
+    }
+    return position;
+  });
+};
+
 // Which group the current move belongs to.
 export const getGroupIndex = (groups, { notations, currentIndex }) => {
   const numDone = countQuarterTurns(notations.slice(0, currentIndex));

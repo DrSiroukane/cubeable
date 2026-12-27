@@ -7,6 +7,7 @@ import {
 } from "@mui/icons-material";
 import { Button, IconButton } from "@mui/material";
 import { useThreeAppActions } from "./context";
+import { findFinishedStage } from "./lessons/pauses";
 import { ui } from "./lessons/words";
 import { SPEEDS, saveWatchingSpeed } from "./watching";
 
@@ -31,7 +32,7 @@ const SpeedButton = ({ animationSpeed, onChange }) => {
   );
 };
 
-// Hard to miss as long as nothing has been played.
+// Hard to miss as long as nothing has been played, and when it waits after a stage.
 const START_STYLE = {
   color: "primary.contrastText",
   bgcolor: "primary.main",
@@ -40,7 +41,7 @@ const START_STYLE = {
 
 // isDemo: the moves are played by something else, until the user takes over.
 const PlayerControls = ({
-  playerState: { isPlaying, canStepBack, canStepForward },
+  playerState,
   animationSpeed,
   onRestart,
   isYourTurn = false,
@@ -49,8 +50,10 @@ const PlayerControls = ({
   children,
 }) => {
   const threeAppActions = useThreeAppActions();
+  const { isPlaying, canStepBack, canStepForward } = playerState;
   const isRunning = isPlaying || isDemo;
   const isAtStart = !isRunning && !canStepBack && canStepForward;
+  const isAfterStage = !isRunning && Boolean(findFinishedStage(playerState));
 
   return (
     <>
@@ -73,7 +76,7 @@ const PlayerControls = ({
           <IconButton
             aria-label={isRunning ? ui.pause : ui.play}
             disabled={!isRunning && !canStepForward}
-            sx={isAtStart ? START_STYLE : undefined}
+            sx={isAtStart || isAfterStage ? START_STYLE : undefined}
             onClick={isRunning ? threeAppActions.pause : threeAppActions.play}
           >
             {isRunning ? <PauseIcon /> : <PlayArrowIcon />}

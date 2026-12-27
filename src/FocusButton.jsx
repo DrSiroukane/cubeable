@@ -3,12 +3,20 @@ import {
   Lightbulb as OnIcon,
   LightbulbOutlined as OffIcon,
 } from "@mui/icons-material";
-import { IconButton, ListSubheader, Menu, MenuItem } from "@mui/material";
+import {
+  Checkbox,
+  Divider,
+  IconButton,
+  ListSubheader,
+  Menu,
+  MenuItem,
+} from "@mui/material";
 import CubeMessage from "./CubeMessage";
 import { ui } from "./lessons/words";
 import {
   LIGHTS,
   chooseLight,
+  choosePauses,
   getWatching,
   subscribeToWatching,
 } from "./watching";
@@ -50,9 +58,12 @@ const LightButton = ({ isOn, disabled, label, message, onClick }) => {
 };
 
 // While the app makes the moves: the pieces, the arrows, both or nothing. The browser
-// remembers what the user chose.
+// remembers what the user chose, and also whether the moves stop after each stage.
 export const FocusButton = () => {
-  const { light } = useSyncExternalStore(subscribeToWatching, getWatching);
+  const { light, hasPauses } = useSyncExternalStore(
+    subscribeToWatching,
+    getWatching
+  );
   const [button, setButton] = useState(null);
   const isOn = light !== "off";
   const { title, lights } = ui.focus;
@@ -98,6 +109,25 @@ export const FocusButton = () => {
             {lights[choice]}
           </MenuItem>
         ))}
+        <Divider />
+        <MenuItem
+          role="menuitemcheckbox"
+          aria-checked={hasPauses}
+          sx={{ minHeight: 48, maxWidth: "16rem", whiteSpace: "normal" }}
+          onClick={() => {
+            choosePauses(!hasPauses);
+            setButton(null);
+          }}
+        >
+          <Checkbox
+            checked={hasPauses}
+            tabIndex={-1}
+            disableRipple
+            sx={{ p: 0, marginInlineEnd: 1.5 }}
+            slotProps={{ input: { "aria-hidden": true } }}
+          />
+          {ui.focus.pauses}
+        </MenuItem>
       </Menu>
     </>
   );

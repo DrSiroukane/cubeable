@@ -36,6 +36,7 @@ import { usePieceFocus } from "../pieceFocus";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { usePracticeKeys } from "../turnKeys";
 import { useFrontLabel } from "../useFrontLabel";
+import { usePauses } from "../usePauses";
 import { usePlayer } from "../usePlayer";
 import { getWatchingSpeed } from "../watching";
 import ReviewDone from "./ReviewDone";
@@ -169,6 +170,8 @@ const CasePanel = ({ view, setView, source, onBack }) => {
     view,
     isTimed: !isShowingMoves,
   });
+
+  usePauses({ playerState, groups: [view.cube.solution] });
 
   const isDone = result?.view === view;
   const time = isDone ? result.time : clock.view === view ? clock.time : 0;

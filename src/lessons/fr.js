@@ -136,6 +136,7 @@ export const ui = {
       arrows: "Flèches seulement",
       off: "Rien",
     },
+    pauses: "S'arrêter après chaque étape résolue",
   },
   hint: {
     label: "Indice : quelles pièces ?",
@@ -185,6 +186,7 @@ export const ui = {
   showMoves: "Montre-moi",
   tryMyself: "À moi d'essayer",
   stages: "Étapes",
+  finishedStage: (title) => `Terminé : ${title}`,
   goToStage: (title) => `Aller à l'étape ${title}`,
   method: "Méthode",
   speed: (name) => `Vitesse : ${name}`,

@@ -136,6 +136,7 @@ export const ui = {
       arrows: "الأسهم فقط",
       off: "لا شيء",
     },
+    pauses: "توقّف بعد كل مرحلة محلولة",
   },
   hint: {
     label: "تلميح: أي القطع؟",
@@ -184,6 +185,7 @@ export const ui = {
   showMoves: "أرني",
   tryMyself: "دعني أحاول",
   stages: "المراحل",
+  finishedStage: (title) => `انتهينا من: ${title}`,
   goToStage: (title) => `اذهب إلى المرحلة ${title}`,
   method: "الطريقة",
   speed: (name) => `السرعة: ${name}`,
