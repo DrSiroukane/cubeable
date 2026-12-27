@@ -1,4 +1,4 @@
-import{$a as e,$s as t,Bs as n,Dc as r,Ds as i,H as a,Jc as o,Jr as s,Ks as c,La as l,Ms as u,Ns as d,Ot as f,Ps as p,Qa as m,S as h,Tc as g,Vs as _,Xa as ee,Xc as v,Za as y,Zi as te,_o as ne,at as re,bc as ie,ct as ae,d as b,di as x,dt as oe,fo as se,ft as ce,g as S,gi as C,gl as le,gt as w,js as ue,ll as de,lt as et,ml as tt,nt as T,oc as nt,oo as rt,ot as it,pt as at,si as ot,st,u as ct,uc as lt,ut as E,v as D,vi as ut,w as O,yi as k,zc as dt}from"./index-CvVE4VlX.js";import{t as en}from"./TextField-BsQHVwJc.js";import{a as tn,i as nn,o as A,s as rn,t as an}from"./useTrainerView-CYo05zrI.js";import{n as j,r as on}from"./LessonText-BvuAH-Iq.js";import{t as sn}from"./TopBar-CT3k0vmT.js";var M=ee(),cn=l(M.jsx(`path`,{d:`M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3m-3 11H8v-5h8zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-1-9H6v4h12z`}),`Print`),N=le(tt(),1),ln=y.div`
+import{$a as e,$s as t,Bs as n,Dc as r,Ds as i,H as a,Jc as o,Jr as s,Ks as c,La as l,Ms as u,Ns as d,Ot as f,Ps as p,Qa as m,S as h,Tc as g,Vs as _,Xa as ee,Xc as v,Za as y,Zi as te,_o as ne,at as re,bc as ie,ct as ae,d as b,di as x,dt as oe,fo as se,ft as ce,g as S,gi as C,gl as le,gt as w,js as ue,ll as de,lt as et,ml as tt,nt as T,oc as nt,oo as rt,ot as it,pt as at,si as ot,st,u as ct,uc as lt,ut as E,v as D,vi as ut,w as O,yi as k,zc as dt}from"./index-CCI-diYD.js";import{t as en}from"./TextField-9e6OnM-9.js";import{a as tn,i as nn,o as A,s as rn,t as an}from"./useTrainerView-_rpuIhwN.js";import{n as j,r as on}from"./LessonText-C4Vxosgi.js";import{t as sn}from"./TopBar-Ciic9apP.js";var M=ee(),cn=l(M.jsx(`path`,{d:`M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3m-3 11H8v-5h8zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-1-9H6v4h12z`}),`Print`),N=le(tt(),1),ln=y.div`
   position: fixed;
   inset: 0;
   overflow-y: auto;
@@ -18,8 +18,8 @@ import{$a as e,$s as t,Bs as n,Dc as r,Ds as i,H as a,Jc as o,Jr as s,Ks as c,La
     background: none;
     padding: 0;
 
-    > header,
-    > header + div {
+    /* Only the pages, whatever else is on the screen. */
+    > :not(main) {
       display: none;
     }
   }
