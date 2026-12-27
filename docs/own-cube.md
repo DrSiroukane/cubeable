@@ -104,11 +104,13 @@ For a 2×2, the corner at the back, on the left and at the bottom tells which co
 
 The app cannot see the real cube. So it stops after every eight turns or more, always at the end of a part, and asks "Does yours look like this?". There, all the colours can be seen. The computer method stops after every five turns.
 
-If yours looks different, the app first says how to hold it, and offers to play the last moves again. If that does not help, the user taps in the side in front. `findSlips` then tries every way to make one mistake since the last check: a move that was left out, made twice, or made in another way, and also a few moves together. It keeps those that give the colours that the user sees. One side is enough in about two of three cases, and two sides nearly always. Then it shows that cube and says what probably happened, such as "It seems that you made `R2` instead of `R`". The way back becomes a part of the solution.
+If yours looks different, the app first says how to hold it, and offers to play the last moves again. If that does not help, the user taps in the side in front, but only until the app has seen enough. On a 5×5, about 15 of its 25 stickers often tell it all. `findSlips` then tries every way to make one mistake since the last check: a move that was left out, made twice, or made in another way, and also a few moves together. It keeps those that give the colours that the user sees. One side is enough in about two of three cases, and two sides nearly always. Then it shows that cube and says what probably happened, such as "It seems that you made `R2` instead of `R`". The way back becomes a part of the solution.
 
 It works in the same way for a pyramid. There, a tip often turns alone, or by accident, so the tips are tried too. Any of its three upright sides can be the front, so the app looks for the colours in all three ways to hold it.
 
-`src/features/own/slipRules.js` says what is different for these two. For more than one mistake, and for every other puzzle, the user shows all sides to the camera or types in the colours again. As soon as the centres of a 4×4 are done, each check says which colours belong in front and on top. On a 5×5 it always does.
+It works for a 4×4 and a 5×5 as well. There it is easy to take too few or too many layers, so `R`, `2R`, `r` and, on a 5×5, `3r` are tried instead of each other. Nothing says for sure how a 4×4 is held. So after a forgotten turn of the whole cube, the app looks for it as it was, and as the one on the screen is held.
+
+`src/features/own/slipRules.js` says what is different for each of these puzzles. For more than one mistake, and for a 2×2, a Skewb or a Square-1, the user shows all sides to the camera or types in the colours again. As soon as the centres of a 4×4 are done, each check says which colours belong in front and on top. On a 5×5 it always does.
 
 At every check, the browser saves how far the cube is. After a phone call, the solution goes on from there.
 
@@ -129,7 +131,7 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 | `src/features/own/cameraColours.js`      | Names the colours that the camera sees                           |
 | `src/cube/checks.js`                     | Where to stop and compare                                        |
 | `src/features/own/slips.js`              | Finds the mistake, and the way back                              |
-| `src/features/own/slipRules.js`          | What it has to know about a 3×3 and a pyramid                    |
+| `src/features/own/slipRules.js`          | What it has to know about each puzzle                            |
 | `src/features/own/useRealCube.js`        | What is asked, and what the answers do                           |
 | `src/features/own/RealCubeCheck.jsx`     | The questions                                                    |
 | `src/features/own/OwnBySides.jsx`        | The screen for the colours of a pyramid or a Skewb               |

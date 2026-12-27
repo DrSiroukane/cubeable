@@ -923,6 +923,12 @@ export const own = {
     },
     back: "Back",
     findIt: "Find it",
+    enough: "That is enough. Tap “Find it”.",
+    layers: {
+      two: (move) => `\`${move}\` turns two layers together.`,
+      inner: (move) => `\`${move}\` turns only the second layer.`,
+      three: (move) => `\`${move}\` turns three layers together.`,
+    },
     foundTitle: "Found it!",
     found: "This is how your cube must look now. Is it the same?",
     slips: {
@@ -936,11 +942,11 @@ export const own = {
     mine: "Yes, help me go on",
     notMine: "No",
     lostTitle: "Then we start from your cube",
-    lost: "It is not a single wrong move. That does not matter: type in all the colours again, and the app finds the way from there.",
+    lost: "It is not a single wrong move. That does not matter: show all the sides to the camera again, or type them in, and the app finds the way from there.",
     lostWithoutCentres:
       "That does not matter. Show all the sides to the camera again, or type them in, and the app finds the way from there.",
     tryAgain: "Try again",
-    typeAll: "Type in the colours",
+    typeAll: "Enter the colours",
   },
   // The colours of a real cube, from the camera.
   camera: {

@@ -8,7 +8,9 @@ import { solveLikeBeginner } from "../../solvers/beginnerSolver.js";
 import { solveFast } from "../../solvers/fastSolver.js";
 import { solveMini } from "../../solvers/miniSolver.js";
 import { solveBig } from "../../solvers/bigSolver.js";
+import { solveHuge } from "../../solvers/hugeSolver.js";
 import { solveHugeYau } from "../../solvers/hugeYauSolver.js";
+import { solveYau } from "../../solvers/yauSolver.js";
 import { getBigMoves } from "../../logic/bigMoves.js";
 import { findChecks } from "../../cube/checks.js";
 import { viewStickers } from "../../solvers/stages.js";
@@ -59,7 +61,8 @@ import {
 } from "../../puzzles/square1/square1Moves.js";
 import { putTogether, swapSides } from "./arrange.js";
 import { straighten, turnFace } from "./straighten.js";
-import { addWayBack, findSlips, matchSlips } from "./slips.js";
+import { SLIP_RULES } from "./slipRules.js";
+import { addWayBack, findSlips, isEnough, matchSlips } from "./slips.js";
 
 const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -445,6 +448,132 @@ describe("a slip on the way", () => {
       });
       expect(checks).toContain(position);
       expect(checks).toContain(position + slip.back.length);
+    }
+  });
+});
+
+describe("a slip on the way with a 4x4 and a 5x5", () => {
+  const read = (moves, cubeSize) =>
+    readStickers(getBigMoves(cubeSize).makeCube(moves), cubeSize);
+
+  // The user shows one side after the other, but only as much as the app needs.
+  const findSlip = ({ cubeSize, before, moves, real }) => {
+    const { isKnown } = SLIP_RULES[cubeSize];
+    const slips = findSlips(
+      getBigMoves(cubeSize).makeCube(before),
+      moves,
+      cubeSize
+    );
+    const typed = real.map((colour, spot) => (isKnown(spot) ? colour : null));
+    let matches = matchSlips(slips, typed, cubeSize);
+    let numTyped = 0;
+    for (const side of "FRBL") {
+      const spots = getSpots(cubeSize, side);
+      for (const spot of spots) {
+        if (isEnough(matches, typed, spots, cubeSize)) break;
+        if (typed[spot]) continue;
+        typed[spot] = real[spot];
+        numTyped++;
+        matches = matchSlips(slips, typed, cubeSize);
+      }
+    }
+    return { matches, numTyped };
+  };
+
+  it.each([
+    [4, solveBig, 24],
+    [4, solveYau, 24],
+    [5, solveHuge, 8],
+    [5, solveHugeYau, 8],
+  ])(
+    "is found on a %ix%i",
+    (cubeSize, solve, count) => {
+      const { makeCube: makeBig, isSolvedHoweverHeld: isSolved } =
+        getBigMoves(cubeSize);
+      const { turns, readHold, rotations } = SLIP_RULES[cubeSize];
+      const scramble = Array.from(
+        { length: 40 },
+        () => pickRandom([..."UDLRFBudlrfb"]) + pickRandom(["", "'", "2"])
+      ).join(" ");
+      const solutionParts = solve(makeBig(scramble));
+      const notations = solutionParts.flatMap(({ moves }) => split(moves));
+      const checks = findChecks({ solutionParts, notations });
+      let numUnsure = 0;
+      const all = [];
+      for (let i = 0; i < count; i++) {
+        const index = Math.floor(Math.random() * checks.length);
+        const start = checks[index - 1] ?? 0;
+        const moves = notations.slice(start, checks[index]);
+        const before = [scramble, ...notations.slice(0, start)].join(" ");
+        const made = [...moves];
+        made.splice(
+          Math.floor(Math.random() * moves.length),
+          i % 3 === 1 ? 0 : 1,
+          ...(i % 3 ? [pickRandom(turns)] : [])
+        );
+        // The middles of a 5x5 say how to hold it.
+        const wanted = read([before, ...moves].join(" "), cubeSize);
+        const real = (readHold ? rotations : [""])
+          .map((turn) => read([before, ...made, turn].join(" "), cubeSize))
+          .find((one) => !readHold || readHold(one) === readHold(wanted));
+        const found = findSlip({ cubeSize, before, moves, real });
+        all.push(found.numTyped);
+        // A few can only be seen on the top or the bottom. The app then asks.
+        if (found.matches.length > 1) numUnsure++;
+        const slip = found.matches.find(
+          ({ stickers }) => stickers.join() === real.join()
+        );
+        expect(slip).toBeDefined();
+        const parts = addWayBack({ solutionParts, notations, start, slip });
+        if (slip.back.length === 0) continue;
+        const allMoves = parts.map((part) => part.moves).join(" ");
+        expect(isSolved(makeBig(`${scramble} ${allMoves}`))).toBe(true);
+      }
+      expect(numUnsure).toBeLessThan(count / 4);
+      // Far fewer than all the stickers of the four sides.
+      const average = all.reduce((sum, one) => sum + one, 0) / all.length;
+      expect(average).toBeLessThan(cubeSize * cubeSize * 1.5);
+    },
+    60_000
+  );
+
+  it("is told in the way that it happened", () => {
+    const find = (moves, made, cubeSize, turn = "") => {
+      const before = "R u F2 l D b'";
+      const real = read(`${before} ${made} ${turn}`, cubeSize);
+      const { matches } = findSlip({
+        cubeSize,
+        before,
+        moves: split(moves),
+        real,
+      });
+      return matches[0];
+    };
+    for (const cubeSize of [4, 5]) {
+      const moves = "r U R' F r'";
+      expect(find(moves, moves, cubeSize)).toMatchObject({ id: "same" });
+      // Too few layers, or too many.
+      expect(find(moves, "R U R' F r'", cubeSize)).toMatchObject({
+        id: "instead",
+        moves: "R",
+        needed: "r",
+      });
+      expect(find(moves, "r U r' F r'", cubeSize)).toMatchObject({
+        id: "instead",
+        moves: "r'",
+        needed: "R'",
+      });
+      expect(find(moves, "r U", cubeSize)).toMatchObject({
+        id: "stopped",
+        moves: "R' F r'",
+      });
+    }
+    // After a forgotten y, the user may have seen that it must be held differently.
+    for (const turn of ["", "y"]) {
+      expect(find("U r y F r'", "U r F r'", 4, turn)).toMatchObject({
+        id: "leftOut",
+        moves: "y",
+      });
     }
   });
 });

@@ -99,15 +99,54 @@ const countSame = (moves, others) => {
   return index < 0 ? moves.length : index;
 };
 
-// The user holds the cube like the one on the screen, also after a forgotten y.
-const holdLike = (rules, stickers, hold) => {
-  if (rules.readHold(stickers) === hold) return { stickers, rotation: [] };
-  return rules.rotations
-    .map((rotation) => ({
-      stickers: applyMoves(rules, stickers, split(rotation)),
-      rotation: split(rotation),
-    }))
-    .find((held) => rules.readHold(held.stickers) === hold);
+const isTurnOfAll = (move) => /^[xyz]/.test(move);
+
+// How a cube is held after some turns of the whole cube, and the turn that leads from
+// one way to another. Only a few of them come again and again.
+const makeHoldFinder = (rules) => {
+  const solved = rules.readStickers(rules.moves.makeCube(""));
+  const known = new Map();
+  const remember = (key, find) => {
+    if (!known.has(key)) known.set(key, find());
+    return known.get(key);
+  };
+  const getHold = (turns) =>
+    remember(turns.join(" "), () => applyMoves(rules, solved, turns).join(""));
+  return (from, to) =>
+    remember(`${from.join(" ")} > ${to.join(" ")}`, () =>
+      rules.rotations
+        .map(split)
+        .find((rotation) => getHold([...from, ...rotation]) === getHold(to))
+    );
+};
+
+// The user holds the cube like the one on the screen, also after a forgotten y. Nothing
+// says for sure how a 4x4 is held. So after a forgotten y, the user may still hold it as
+// it was, or like the one on the screen.
+const findHolds = (
+  rules,
+  { stickers, expected, made, moves, findRotation }
+) => {
+  const asItWas = { stickers, rotation: [] };
+  const { readHold } = rules;
+  if (readHold) {
+    const hold = readHold(expected);
+    if (readHold(stickers) === hold) return [asItWas];
+    for (const turn of rules.rotations) {
+      const rotation = split(turn);
+      const held = applyMoves(rules, stickers, rotation);
+      if (readHold(held) === hold) return [{ stickers: held, rotation }];
+    }
+  }
+  const rotation = findRotation(
+    made.filter(isTurnOfAll),
+    moves.filter(isTurnOfAll)
+  );
+  if (rotation.length === 0) return [asItWas];
+  return [
+    asItWas,
+    { stickers: applyMoves(rules, stickers, rotation), rotation },
+  ];
 };
 
 // cube: before the moves. notations: the moves that should have been made. Gives all the
@@ -120,22 +159,26 @@ export const findSlips = (cube, notations, puzzle = 3) => {
   const { formatMove, invertAlgorithm, parseMove } = rules.moves;
   const moves = notations.map((notation) => formatMove(parseMove(notation)));
   const start = rules.readStickers(cube);
-  const hold = rules.readHold(applyMoves(rules, start, moves));
+  const expected = applyMoves(rules, start, moves);
+  const findRotation = makeHoldFinder(rules);
   const byCube = new Map();
   listSlips(rules, moves).forEach((slip) => {
-    const { stickers, rotation } = holdLike(
-      rules,
-      applyMoves(rules, start, slip.made),
-      hold
-    );
     const numRight = countSame(slip.made, moves);
-    const made = [...slip.made, ...rotation];
-    const back = split(invertAlgorithm(made.slice(numRight).join(" ")));
-    const key = stickers.join("");
-    const found = { ...slip, stickers, made, back, numRight };
-    const known = byCube.get(key);
-    if (known && getCost(known) <= getCost(found)) return;
-    byCube.set(key, found);
+    findHolds(rules, {
+      stickers: applyMoves(rules, start, slip.made),
+      expected,
+      made: slip.made,
+      moves,
+      findRotation,
+    }).forEach(({ stickers, rotation }) => {
+      const made = [...slip.made, ...rotation];
+      const back = split(invertAlgorithm(made.slice(numRight).join(" ")));
+      const key = stickers.join("");
+      const found = { ...slip, stickers, made, back, numRight };
+      const known = byCube.get(key);
+      if (known && getCost(known) <= getCost(found)) return;
+      byCube.set(key, found);
+    });
   });
   return [...byCube.values()];
 };
@@ -148,6 +191,18 @@ export const matchSlips = (slips, typed, puzzle = 3) => {
     ways.some((way) =>
       way.every((colour, index) => !colour || colour === stickers[index])
     )
+  );
+};
+
+// Whether the other stickers of this side would tell nothing more about these slips.
+export const isEnough = (matches, typed, spots, puzzle = 3) => {
+  if (matches.length <= 1) return true;
+  if (SLIP_RULES[puzzle].holds.length > 1) return false;
+  const [first] = matches;
+  return spots.every(
+    (spot) =>
+      typed[spot] ||
+      matches.every(({ stickers }) => stickers[spot] === first.stickers[spot])
   );
 };
 

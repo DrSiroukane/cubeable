@@ -22,6 +22,8 @@ import {
 import App from "./App";
 import { installFakeDrive } from "./features/backup/fakeDrive";
 import { solveLikeBeginner } from "./solvers/beginnerSolver";
+import { solveBig } from "./solvers/bigSolver";
+import { solveHuge } from "./solvers/hugeSolver";
 import { viewStickers } from "./solvers/stages";
 import { BLIND_WAYS, getMovesOfLetters } from "./solvers/blindSolver";
 import { getBigMoves } from "./logic/bigMoves";
@@ -4605,6 +4607,87 @@ describe("main menu", () => {
     click("Yes, go on");
     expect(document.body).toHaveTextContent("1. White cross");
   }, 60_000);
+
+  it.each([
+    [4, solveBig],
+    [5, solveHuge],
+  ])(
+    "finds out what went wrong with a real %ix%i",
+    async (cubeSize, solve) => {
+      const click = (text) => fireEvent.click(screen.getByText(text));
+      const see = (text) => screen.findByText(text, {}, { timeout: 15_000 });
+      const { makeCube: makeBig } = getBigMoves(cubeSize);
+      const stickers = readStickers(makeBig("R u F' l D b2 R'"), cubeSize);
+      window.localStorage.setItem(
+        "rubiks-cube-own",
+        JSON.stringify({ cubeSize, stickers: { [cubeSize]: stickers } })
+      );
+      await openScreen("My own cube", "?animationSpeed=10");
+      click("Solve it");
+      await see("Does yours look like this?");
+      click("Yes, go on");
+      fireEvent.click(screen.getByLabelText("Play"));
+      await see("Does yours look like this?");
+
+      const { setups } = JSON.parse(
+        window.localStorage.getItem("rubiks-cube-own")
+      );
+      const setup = setups[cubeSize];
+      const solutionParts = solve(makeBig(setup));
+      const notations = solutionParts.flatMap(({ moves }) => moves.split(" "));
+      const [end] = findChecks({ solutionParts, notations });
+      const made = notations.slice(0, end);
+      // One layer too few.
+      const at = made.findIndex((move) => /^[udlrfb]/.test(move));
+      made[at] = made[at][0].toUpperCase() + made[at].slice(1);
+      const real = readStickers(
+        makeBig(`${setup} ${made.join(" ")}`),
+        cubeSize
+      );
+
+      click("It looks different");
+      click("Still different");
+      const names = {
+        F: "Green",
+        R: "Orange",
+        B: "Blue",
+        L: "Red",
+        U: "Yellow",
+        D: "White",
+      };
+      let numTyped = 0;
+      for (const side of "FRBL") {
+        for (const spot of getSpots(cubeSize, side)) {
+          if (!screen.getByText("Find it").disabled) break;
+          // Only the middle of a 5x5 is there already.
+          if (
+            within(
+              screen.getByRole("group", {
+                name: { F: "Front", R: "Right", B: "Back", L: "Left" }[side],
+              })
+            ).getAllByRole("button")[spot % cubeSize ** 2].disabled
+          )
+            continue;
+          fireEvent.click(
+            within(
+              screen.getByRole("group", { name: "Colours" })
+            ).getByLabelText(names[real[spot]])
+          );
+          numTyped++;
+        }
+        click("Find it");
+        if (screen.queryByText("Found it!")) break;
+      }
+      expect(screen.getByText("Found it!")).toBeInTheDocument();
+      expect(numTyped).toBeLessThan(2 * cubeSize ** 2);
+      expect(document.body).toHaveTextContent(/turns two layers together\./);
+      click("Yes, help me go on");
+      expect(document.body).toHaveTextContent(/These moves lead back/);
+      fireEvent.click(screen.getByLabelText("Play"));
+      await see("Does yours look like this?");
+    },
+    60_000
+  );
 
   it("finds out what went wrong with the real pyramid", async () => {
     const click = (text) => fireEvent.click(screen.getByText(text));

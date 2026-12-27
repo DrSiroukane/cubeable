@@ -246,6 +246,28 @@ export const StyledSide = styled.div`
       width: 7.75vh;
     }
   }
+  &[data-small="true"][data-size="4"] button {
+    width: clamp(1.75rem, 4vh, 2.25rem);
+    border-radius: 0.4rem;
+
+    ${BESIDE} {
+      width: clamp(2.25rem, 7vh, 4rem);
+    }
+    ${LOW} {
+      width: 5.5vh;
+    }
+  }
+  &[data-small="true"][data-size="5"] button {
+    width: clamp(1.4rem, 3.1vh, 1.75rem);
+    border-radius: 0.35rem;
+
+    ${BESIDE} {
+      width: clamp(1.875rem, 5.5vh, 3.25rem);
+    }
+    ${LOW} {
+      width: 4.2vh;
+    }
+  }
   button:disabled {
     cursor: default;
   }

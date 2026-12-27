@@ -1,13 +1,13 @@
 // For somebody who makes the moves of a solution on a real cube. The app cannot see that
 // cube, so from time to time it asks if it still looks the same. If not, it finds out
 // what went wrong, and puts the way back into the solution.
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useThreeAppActions } from "../../context";
 import { usePauses } from "../../cube/usePauses";
 import { findChecks } from "../../cube/checks";
 import { saveCube } from "./ownCube";
 import { SLIP_RULES } from "./slipRules";
-import { addWayBack, findSlips, matchSlips } from "./slips";
+import { addWayBack, findSlips, isEnough, matchSlips } from "./slips";
 
 // Stands for the next solution, which begins with a cube that was looked at.
 const NEXT = "next";
@@ -76,8 +76,26 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
     });
   };
 
+  const side = rules?.sides[currentTalk?.sideIndex];
+  const spots = side && rules.getSpots(side);
+  const isFull = Boolean(spots?.every((spot) => currentTalk.typed[spot]));
+  const matches = useMemo(
+    () =>
+      currentTalk?.mode === "type"
+        ? matchSlips(currentTalk.slips, currentTalk.typed, cubeSize)
+        : [],
+    [currentTalk, cubeSize]
+  );
+
+  // A side of a 5x5 has 25 stickers, but a few of them often tell it all.
+  const canCheck =
+    isFull ||
+    Boolean(
+      spots?.some((spot) => currentTalk.typed[spot] && !rules.isKnown(spot)) &&
+      isEnough(matches, currentTalk.typed, spots, cubeSize)
+    );
+
   const paint = (colour) => {
-    const spots = rules.getSpots(rules.sides[talk.sideIndex]);
     const spot = talk.spot ?? spots.find((one) => !talk.typed[one]);
     if (spot === undefined) return;
     const typed = talk.typed.map((old, i) => (i === spot ? colour : old));
@@ -106,7 +124,6 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
   };
 
   const checkSide = () => {
-    const matches = matchSlips(talk.slips, talk.typed, cubeSize);
     if (matches.length === 0) return say("lost", { slips: talk.slips });
     const isLastSide = talk.sideIndex === rules.sides.length - 1;
     if (matches.length > 1 && !isLastSide) {
@@ -140,7 +157,6 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
     setTalk({ position: original.position, mode: "lost" });
   };
 
-  const side = rules?.sides[currentTalk?.sideIndex];
   return {
     isAsking: isAtCheck || Boolean(currentTalk),
     isAtStart: position === 0,
@@ -148,7 +164,9 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
     mode: currentTalk?.mode ?? "ask",
     talk: currentTalk,
     side,
-    spots: side && rules.getSpots(side),
+    spots,
+    isFull,
+    canCheck,
     colours: rules?.colours,
     canFindSlip: Boolean(rules),
     confirm: () => confirm(),

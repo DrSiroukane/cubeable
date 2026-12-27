@@ -934,6 +934,12 @@ export const own = {
     },
     back: "Retour",
     findIt: "Chercher",
+    enough: "Ça suffit. Touche « Chercher ».",
+    layers: {
+      two: (move) => `\`${move}\` tourne deux couches ensemble.`,
+      inner: (move) => `\`${move}\` ne tourne que la deuxième couche.`,
+      three: (move) => `\`${move}\` tourne trois couches ensemble.`,
+    },
     foundTitle: "Trouvé !",
     found: "Voici comment ton cube doit être maintenant. Est-il pareil ?",
     slips: {
@@ -948,7 +954,7 @@ export const own = {
     mine: "Oui, aide-moi à continuer",
     notMine: "Non",
     lostTitle: "Alors on repart de ton cube",
-    lost: "Ce n'est pas un seul mouvement faux. Ce n'est pas grave : entre encore toutes les couleurs, et l'application trouve le chemin à partir de là.",
+    lost: "Ce n'est pas un seul mouvement faux. Ce n'est pas grave : montre encore toutes les faces à la caméra, ou entre leurs couleurs, et l'application trouve le chemin à partir de là.",
     lostWithoutCentres:
       "Ce n'est pas grave. Montre encore toutes les faces à la caméra, ou entre leurs couleurs, et l'application trouve le chemin à partir de là.",
     tryAgain: "Réessayer",
