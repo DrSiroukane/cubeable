@@ -12,10 +12,13 @@ import {
 import { getGroupIndex } from "../../solvers/moveGroups";
 import { findFinishedStage } from "../../solvers/pauses";
 import { own } from "../../localization/words";
+import BigSide from "./BigSide";
 import { ColourButtons, SideEditor } from "./SideEditor";
 import { looksBroken } from "../../cube/checks";
 import { getSpots, hasFixedCentres, readStickers } from "./facelets";
+import { PYRAMID_TO_TYPE } from "./pyramidSides";
 import { getWordsOf } from "../../puzzles/puzzles";
+import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 
 const CENTRES = { 2: [], 3: [4], 4: [5, 6, 9, 10], 5: [12] };
 
@@ -44,8 +47,34 @@ const isBroken = ({ solutionParts, notations, position }) => {
   return looksBroken(solutionParts[index]);
 };
 
-const describeSlip = ({ id, moves, needed }) =>
-  own.check.slips[id](moves, needed);
+const describeSlip = ({ id, moves, needed }, { slips }) =>
+  (slips[id] ?? own.check.slips[id])(moves, needed);
+
+const hasSmallLetter = ({ moves = "", needed = "" }) =>
+  /[ulrb]/.test(`${moves} ${needed}`);
+
+const TypedSide = ({ cubeSize, talk, side, spots, onChoose }) => {
+  const spot = talk.spot ?? spots.find((one) => !talk.typed[one]);
+  return cubeSize === PYRAMID ? (
+    <BigSide
+      puzzle={PYRAMID_TO_TYPE}
+      stickers={talk.typed}
+      side={side}
+      chosenSpot={spot}
+      isSmall
+      onChoose={onChoose}
+    />
+  ) : (
+    <SideEditor
+      stickers={talk.typed}
+      cubeSize={cubeSize}
+      side={side}
+      spots={spots}
+      spot={spot}
+      onChoose={onChoose}
+    />
+  );
+};
 
 // The questions and the help while somebody solves a real cube. realCube comes from
 // useRealCube.
@@ -55,7 +84,7 @@ const RealCubeCheck = ({
   cubeSize,
   onChangeColours,
 }) => {
-  const { mode, talk, isAtStart, isAtEnd, side, spots } = realCube;
+  const { mode, talk, isAtStart, isAtEnd, side, spots, canFindSlip } = realCube;
   const { changeColours, check: checkOfPuzzle } = {
     ...own,
     ...getWordsOf(own, cubeSize),
@@ -72,12 +101,17 @@ const RealCubeCheck = ({
       case "found":
         return {
           title: check.foundTitle,
-          texts: [describeSlip(talk.slip), check.found],
+          texts: [
+            describeSlip(talk.slip, check),
+            // Only a pyramid has small letters that need words.
+            check.smallLetter && hasSmallLetter(talk.slip) && check.smallLetter,
+            check.found,
+          ].filter(Boolean),
         };
       case "lost":
         return {
           title: check.lostTitle,
-          texts: [cubeSize === 3 ? check.lost : check.lostWithoutCentres],
+          texts: [canFindSlip ? check.lost : check.lostWithoutCentres],
         };
       default:
         if (isAtEnd) return { title: check.endTitle, texts: [check.look] };
@@ -132,11 +166,11 @@ const RealCubeCheck = ({
       case "lost":
         return (
           <>
-            {cubeSize === 3 && (
+            {canFindSlip && (
               <Button onClick={realCube.askForSide}>{check.tryAgain}</Button>
             )}
             <Button variant="contained" onClick={onChangeColours}>
-              {cubeSize === 3 ? check.typeAll : changeColours}
+              {canFindSlip ? check.typeAll : changeColours}
             </Button>
           </>
         );
@@ -174,15 +208,17 @@ const RealCubeCheck = ({
       <StyledControls>
         {mode === "type" && (
           <>
-            <SideEditor
-              stickers={talk.typed}
-              cubeSize={3}
+            <TypedSide
+              cubeSize={cubeSize}
+              talk={talk}
               side={side}
               spots={spots}
-              spot={talk.spot ?? spots.find((spot) => !talk.typed[spot])}
               onChoose={realCube.chooseSpot}
             />
-            <ColourButtons onPaint={realCube.paint} />
+            <ColourButtons
+              colours={realCube.colours}
+              onPaint={realCube.paint}
+            />
           </>
         )}
         <StyledButtonRows>

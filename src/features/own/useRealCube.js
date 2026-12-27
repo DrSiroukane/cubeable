@@ -3,25 +3,19 @@
 // what went wrong, and puts the way back into the solution.
 import { useState } from "react";
 import { useThreeAppActions } from "../../context";
-import { invertAlgorithm, parseAlgorithm } from "../../logic/moves3x3";
 import { usePauses } from "../../cube/usePauses";
 import { findChecks } from "../../cube/checks";
-import { getSpots, isCentre, readStickers } from "./facelets";
 import { saveCube } from "./ownCube";
+import { SLIP_RULES } from "./slipRules";
 import { addWayBack, findSlips, matchSlips } from "./slips";
-
-// Always turning the cube to the left. The top is not needed, as every slip can be seen
-// on the sides.
-const SIDES = [..."FRBL"];
 
 // Stands for the next solution, which begins with a cube that was looked at.
 const NEXT = "next";
 
-const undoMoves = (cube, notations) =>
-  parseAlgorithm(invertAlgorithm(notations.join(" "))).reduce(
-    (turned, move) => move.makeMove(turned),
-    cube
-  );
+const undoMoves = ({ moves }, cube, notations) =>
+  moves
+    .parseAlgorithm(moves.invertAlgorithm(notations.join(" ")))
+    .reduce((turned, move) => move.makeMove(turned), cube);
 
 export const useRealCube = ({ isOn, cubeSize, playerState }) => {
   const threeAppActions = useThreeAppActions();
@@ -30,6 +24,8 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
   const { solutionParts, notations, position, total, direction, cube } =
     playerState;
   const isActive = isOn && playerState.hasSolution;
+  // Only for the puzzles where it can find out what went wrong.
+  const rules = SLIP_RULES[cubeSize];
 
   // The position up to which the real cube was the same, or -1 at the beginning.
   const confirmedAt =
@@ -68,21 +64,20 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
     threeAppActions.seek(start);
   };
 
-  const showSide = (more) => {
-    const expected = readStickers(cube);
-    const typed = expected.map((colour, i) => (isCentre(i) ? colour : null));
-    say("type", { typed, sideIndex: 0, spot: null, ...more });
-  };
-
   const askForSide = () => {
-    // The others have no fixed centres, which say how it is held, or too many pieces.
-    if (cubeSize !== 3) return say("lost");
+    if (!rules) return say("lost");
     const moves = notations.slice(start, position);
-    showSide({ slips: findSlips(undoMoves(cube, moves), moves) });
+    const expected = rules.readStickers(cube);
+    say("type", {
+      typed: expected.map((colour, i) => (rules.isKnown(i) ? colour : null)),
+      sideIndex: 0,
+      spot: null,
+      slips: findSlips(undoMoves(rules, cube, moves), moves, cubeSize),
+    });
   };
 
   const paint = (colour) => {
-    const spots = getSpots(3, SIDES[talk.sideIndex]);
+    const spots = rules.getSpots(rules.sides[talk.sideIndex]);
     const spot = talk.spot ?? spots.find((one) => !talk.typed[one]);
     if (spot === undefined) return;
     const typed = talk.typed.map((old, i) => (i === spot ? colour : old));
@@ -111,9 +106,9 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
   };
 
   const checkSide = () => {
-    const matches = matchSlips(talk.slips, talk.typed);
+    const matches = matchSlips(talk.slips, talk.typed, cubeSize);
     if (matches.length === 0) return say("lost", { slips: talk.slips });
-    const isLastSide = talk.sideIndex === SIDES.length - 1;
+    const isLastSide = talk.sideIndex === rules.sides.length - 1;
     if (matches.length > 1 && !isLastSide) {
       return setTalk({ ...talk, sideIndex: talk.sideIndex + 1, spot: null });
     }
@@ -145,7 +140,7 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
     setTalk({ position: original.position, mode: "lost" });
   };
 
-  const side = SIDES[currentTalk?.sideIndex];
+  const side = rules?.sides[currentTalk?.sideIndex];
   return {
     isAsking: isAtCheck || Boolean(currentTalk),
     isAtStart: position === 0,
@@ -153,7 +148,9 @@ export const useRealCube = ({ isOn, cubeSize, playerState }) => {
     mode: currentTalk?.mode ?? "ask",
     talk: currentTalk,
     side,
-    spots: side && getSpots(3, side),
+    spots: side && rules.getSpots(side),
+    colours: rules?.colours,
+    canFindSlip: Boolean(rules),
     confirm: () => confirm(),
     keepConfirmed,
     askForHelp: () => say("help"),

@@ -22,6 +22,7 @@ import {
 import App from "./App";
 import { installFakeDrive } from "./features/backup/fakeDrive";
 import { solveLikeBeginner } from "./solvers/beginnerSolver";
+import { viewStickers } from "./solvers/stages";
 import { BLIND_WAYS, getMovesOfLetters } from "./solvers/blindSolver";
 import { getBigMoves } from "./logic/bigMoves";
 import { invertAlgorithm, makeCube } from "./logic/moves3x3";
@@ -33,6 +34,7 @@ import {
   readPyramidStickers,
 } from "./puzzles/pyramid/pyramidFacelets";
 import { makeCube as makePyramid } from "./puzzles/pyramid/pyramidMoves";
+import { solvePyramidView } from "./puzzles/pyramid/pyramidSolver";
 import {
   SKEWB_SIDES,
   getSkewbSpots,
@@ -4602,6 +4604,59 @@ describe("main menu", () => {
     await see("Does yours look like this?");
     click("Yes, go on");
     expect(document.body).toHaveTextContent("1. White cross");
+  }, 60_000);
+
+  it("finds out what went wrong with the real pyramid", async () => {
+    const click = (text) => fireEvent.click(screen.getByText(text));
+    const see = (text) => screen.findByText(text, {}, { timeout: 15_000 });
+    const stickers = readPyramidStickers(
+      makePyramid("R U' L B R' U L' B' u r'")
+    );
+    window.localStorage.setItem(
+      "rubiks-cube-own",
+      JSON.stringify({ cubeSize: "pyraminx", stickers: { pyraminx: stickers } })
+    );
+    await openScreen("My own cube", "?animationSpeed=10");
+    click("Solve it");
+    await see("Does yours look like this?");
+    click("Yes, go on");
+    fireEvent.click(screen.getByLabelText("Play"));
+    await see("Does yours look like this?");
+
+    const { setups } = JSON.parse(
+      window.localStorage.getItem("rubiks-cube-own")
+    );
+    const setup = setups.pyraminx;
+    const solutionParts = solvePyramidView(viewStickers(makePyramid(setup)));
+    const notations = solutionParts.flatMap(({ moves }) => moves.split(" "));
+    const [end] = findChecks({ solutionParts, notations });
+    // The user made the second move twice.
+    const made = notations.slice(0, end);
+    made.splice(1, 0, made[1]);
+    const real = readPyramidStickers(makePyramid(`${setup} ${made.join(" ")}`));
+
+    click("It looks different");
+    click("Still different");
+    expect(document.body).toHaveTextContent("Keep the same corner on top.");
+    const names = { U: "Yellow", F: "Green", L: "Red", B: "Blue" };
+    const colours = within(screen.getByRole("group", { name: "Colours" }));
+    expect(colours.getAllByRole("button")).toHaveLength(4);
+    for (const side of "FRL") {
+      getPyramidSpots(side).forEach((spot) =>
+        fireEvent.click(colours.getByLabelText(names[real[spot]]))
+      );
+      click("Find it");
+      if (screen.queryByText("Found it!")) break;
+    }
+    expect(screen.getByText("Found it!")).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("your pyramid must look now");
+
+    click("Yes, help me go on");
+    expect(document.body).toHaveTextContent(/These moves lead back/);
+    fireEvent.click(screen.getByLabelText("Play"));
+    await see("Does yours look like this?");
+    click("Yes, go on");
+    expect(document.body).toHaveTextContent("1. Tips and centres");
   }, 60_000);
 
   it("shows the names that cubers use", async () => {

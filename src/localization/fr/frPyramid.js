@@ -650,7 +650,18 @@ export const ownPyramid = {
     help: "Regarde-la encore une fois comme ça. Est-elle pareille maintenant ? Si tu t'es arrêté au milieu, regarde encore les derniers mouvements.",
     nowSame: "Maintenant, elle est pareille",
     lostTitle: "Alors on repart de ta pyramide",
-    lostWithoutCentres:
-      "Ce n'est pas grave. Entre encore toutes les couleurs, et l'application trouve le chemin à partir de là.",
+    sides: {
+      F: "Garde le même coin en haut. Quelles couleurs vois-tu devant ? Entre-les.",
+      R: "Ça ne suffit pas encore. Tourne toute la pyramide vers la gauche, et entre la face qui arrive devant.",
+      L: "La dernière face. Tourne encore toute la pyramide vers la gauche.",
+    },
+    slips: {
+      same: () =>
+        "Ta pyramide est juste : elle a les mêmes couleurs que celle-ci.",
+    },
+    smallLetter: "Une petite lettre ne tourne que la pointe.",
+    found:
+      "Voici comment ta pyramide doit être maintenant. Tourne toute la pyramide jusqu'à ce que l'avant soit comme ici. Toutes les faces sont-elles pareilles ?",
+    lost: "Ce n'est pas un seul mouvement faux. Ce n'est pas grave : entre encore toutes les couleurs, et l'application trouve le chemin à partir de là.",
   },
 };

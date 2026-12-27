@@ -641,7 +641,17 @@ export const ownPyramid = {
     help: "Look at it again like this. Is it the same now? If you stopped in the middle, look at the last moves again.",
     nowSame: "Now it is the same",
     lostTitle: "Then we start from your pyramid",
-    lostWithoutCentres:
-      "That does not matter. Type in all the colours again, and the app finds the way from there.",
+    sides: {
+      F: "Keep the same corner on top. Which colours do you see in front? Tap them in.",
+      R: "That is not enough yet. Turn the whole pyramid to the left, and tap in the side that comes to the front.",
+      L: "The last side. Turn the whole pyramid to the left again.",
+    },
+    slips: {
+      same: () => "Your pyramid is right: it has the same colours as this one.",
+    },
+    smallLetter: "A small letter turns only the tip.",
+    found:
+      "This is how your pyramid must look now. Turn the whole pyramid until its front is like this one. Are all the sides the same?",
+    lost: "It is not a single wrong move. That does not matter: type in all the colours again, and the app finds the way from there.",
   },
 };

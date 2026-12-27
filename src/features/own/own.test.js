@@ -11,6 +11,7 @@ import { solveBig } from "../../solvers/bigSolver.js";
 import { solveHugeYau } from "../../solvers/hugeYauSolver.js";
 import { getBigMoves } from "../../logic/bigMoves.js";
 import { findChecks } from "../../cube/checks.js";
+import { viewStickers } from "../../solvers/stages.js";
 import {
   COLOURS,
   ROTATIONS,
@@ -33,11 +34,18 @@ import {
   setSticker,
   setStickers,
 } from "./ownCube.js";
-import { readPyramidStickers } from "../../puzzles/pyramid/pyramidFacelets.js";
+import {
+  getPyramidSpots,
+  makeEmptyPyramid,
+  readPyramidStickers,
+} from "../../puzzles/pyramid/pyramidFacelets.js";
 import {
   PYRAMID,
+  isSolvedHoweverHeld as isPyramidSolved,
   makeCube as makePyramid,
+  makeScramble as makePyramidScramble,
 } from "../../puzzles/pyramid/pyramidMoves.js";
+import { solvePyramidView } from "../../puzzles/pyramid/pyramidSolver.js";
 import { readSkewbStickers } from "../../puzzles/skewb/skewbFacelets.js";
 import {
   SKEWB,
@@ -438,6 +446,122 @@ describe("a slip on the way", () => {
       expect(checks).toContain(position);
       expect(checks).toContain(position + slip.back.length);
     }
+  });
+});
+
+describe("a slip on the way with a pyramid", () => {
+  beforeEach(() => window.localStorage.clear());
+
+  const HOLDS = ["", "y", "y'"];
+  const TURNS = [..."ULRBulrb"].flatMap((letter) => [letter, `${letter}'`]);
+
+  const read = (moves, isSwapped) =>
+    readPyramidStickers(makePyramid(moves), isSwapped);
+
+  const makeSection = () => {
+    const scramble = makePyramidScramble()
+      .map(({ id }) => id)
+      .join(" ");
+    const solutionParts = solvePyramidView(viewStickers(makePyramid(scramble)));
+    const notations = solutionParts.flatMap(({ moves }) => split(moves));
+    const checks = findChecks({ solutionParts, notations });
+    const index = Math.floor(Math.random() * checks.length);
+    const start = checks[index - 1] ?? 0;
+    const before = [scramble, ...notations.slice(0, start)].join(" ");
+    const moves = notations.slice(start, checks[index]);
+    return { scramble, solutionParts, notations, start, before, moves };
+  };
+
+  // The user shows one side after the other, with any side in front.
+  const findSlip = ({ before, moves, made, isSwapped }) => {
+    const slips = findSlips(makePyramid(before), moves, PYRAMID);
+    const real = read(
+      [before, ...made, pickRandom(HOLDS)].join(" "),
+      isSwapped
+    );
+    const typed = makeEmptyPyramid();
+    let matches = slips;
+    for (const side of "FRL") {
+      if (matches.length === 1) break;
+      getPyramidSpots(side).forEach((spot) => {
+        typed[spot] = real[spot];
+      });
+      matches = matchSlips(slips, typed, PYRAMID);
+    }
+    expect(matches).toHaveLength(1);
+    const [slip] = matches;
+    // It looks like the real one, however that is held.
+    expect(
+      HOLDS.map((hold) =>
+        read([before, ...slip.made, hold].join(" "), isSwapped).join()
+      )
+    ).toContain(real.join());
+    return slip;
+  };
+
+  it("is found, and its way back leads to the solution", () => {
+    for (let i = 0; i < 60; i++) {
+      const section = makeSection();
+      const { solutionParts, notations, start, before, moves } = section;
+      const made = [...moves];
+      // Another move, one too many, or none.
+      made.splice(
+        Math.floor(Math.random() * moves.length),
+        i % 3 === 1 ? 0 : 1,
+        ...(i % 3 ? [pickRandom(TURNS)] : [])
+      );
+      const slip = findSlip({ before, moves, made });
+      if (slip.back.length === 0) continue;
+      const parts = addWayBack({ solutionParts, notations, start, slip });
+      const all = parts.map((part) => part.moves).join(" ");
+      expect(isPyramidSolved(makePyramid(`${section.scramble} ${all}`))).toBe(
+        true
+      );
+    }
+  }, 60_000);
+
+  it("is told in the way that it happened", () => {
+    const find = (made, moves = split("U R' L B'")) =>
+      findSlip({ before: "R U' B L", moves, made: split(made) });
+    expect(find("U R' L B'")).toMatchObject({ id: "same", back: [] });
+    expect(find("U R'")).toMatchObject({ id: "stopped", moves: "L B'" });
+    expect(find("U R' L' B'")).toMatchObject({
+      id: "instead",
+      moves: "L'",
+      needed: "L",
+    });
+    // Only the tip, and not the whole corner.
+    expect(find("U R' l B'")).toMatchObject({
+      id: "instead",
+      moves: "l",
+      needed: "L",
+    });
+    // A tip that turned by itself on the way needs only one turn back.
+    expect(find("U u R' L B'")).toMatchObject({
+      id: "extra",
+      moves: "u",
+      back: ["u'"],
+    });
+    expect(find("U L B'", split("U y L B'"))).toMatchObject({
+      id: "leftOut",
+      moves: "y",
+    });
+  });
+
+  it("is found when red and blue are the other way round", () => {
+    const moves = split("U R' L B'");
+    const setup = "R U' B L u r'";
+    chooseOwnSize(PYRAMID);
+    setStickers(read(setup, true));
+    expect(isOwnPyramidSwapped()).toBe(true);
+    expect(
+      findSlip({
+        before: setup,
+        moves,
+        made: split("U R L B'"),
+        isSwapped: true,
+      })
+    ).toMatchObject({ id: "instead", moves: "R", needed: "R'" });
   });
 });
 

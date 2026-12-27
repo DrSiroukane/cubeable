@@ -7,7 +7,8 @@ import LessonText from "../../ui/LessonText";
 import { StyledRow } from "../../ui/Screen.styles";
 import { own } from "../../localization/words";
 import { Sign } from "../../ui/signs/Sign";
-import { StyledBigRow, StyledBigSide, StyledSides } from "./OwnBySides.styles";
+import BigSide from "./BigSide";
+import { StyledBigRow, StyledSides } from "./OwnBySides.styles";
 import { StyledHowTo, StyledOwnButtons } from "./OwnCubeScreen.styles";
 import { ColourButtons } from "./SideEditor";
 import { getPaint } from "../../ui/paint";
@@ -52,56 +53,6 @@ const AllSides = ({ puzzle, stickers, side, wrongSpots, onSelect }) => (
     </svg>
   </StyledSides>
 );
-
-const BigSide = ({
-  puzzle,
-  stickers,
-  side,
-  chosenSpot,
-  wrongSpots,
-  onChoose,
-}) => {
-  const drawing = puzzle.big.draw(side);
-  return (
-    <StyledBigSide dir="ltr" data-turns={Boolean(puzzle.turnSide)}>
-      <svg viewBox={puzzle.big.box} role="group" aria-label={own.sides[side]}>
-        <polygon data-body points={drawing.whole} />
-        {puzzle.getSpots(side).map((spot, index) => {
-          const { points, middle } = drawing.stickers[puzzle.getPlace(spot)];
-          const colour = stickers[spot];
-          return (
-            <g
-              key={spot}
-              role="button"
-              tabIndex={0}
-              aria-label={own.sticker(
-                index + 1,
-                own.colours[colour] ?? own.noColour
-              )}
-              aria-pressed={spot === chosenSpot}
-              data-empty={!colour}
-              data-wrong={wrongSpots.includes(spot)}
-              onClick={() => onChoose(spot)}
-              onKeyDown={(event) => {
-                if (![" ", "Enter"].includes(event.key)) return;
-                event.preventDefault();
-                onChoose(spot);
-              }}
-            >
-              <polygon points={points} fill={getPaint(colour).background} />
-              <Sign
-                letter={colour}
-                x={middle[0]}
-                y={middle[1]}
-                size={puzzle.signSize}
-              />
-            </g>
-          );
-        })}
-      </svg>
-    </StyledBigSide>
-  );
-};
 
 const describeProblem = ({ id, colour, count, needed }, { problems }) =>
   id === "tooMany"

@@ -105,6 +105,18 @@ export const StyledBigSide = styled.div`
     }
   }
 
+  /* Below the 3D puzzle and a question, where there is less room. */
+  &[data-small="true"] svg {
+    width: clamp(9.25rem, 21vh, 15.5rem);
+
+    ${BESIDE} {
+      width: min(100%, 40vh, 22rem);
+    }
+    ${LOW} {
+      width: 34vh;
+    }
+  }
+
   polygon {
     stroke-linejoin: round;
   }

@@ -98,6 +98,10 @@ export const StyledScreen = styled.main`
     &[data-layout="player"]:not(:has([data-note], [data-has-next])) {
       grid-template-rows: auto minmax(0, 1fr) 21rem;
     }
+    /* A side of a real cube to type in, and its colours. */
+    &[data-layout="player"]:has([data-real-cube="type"]) {
+      grid-template-rows: auto minmax(0, 1fr) 28rem;
+    }
     &[data-layout="lessons"] {
       grid-template-rows: auto minmax(0, 11fr) minmax(0, 9fr);
     }

@@ -24,7 +24,7 @@ Every centre stays at its corner. So the colour that a centre does not have belo
 
 If some sides were held in another way or came in another order, the app tries them all and puts them right, but only if there is a single way that fits. A tip or a centre can never be twisted wrongly, so only an edge can be flipped, or two edges swapped, on a pyramid that was put together wrongly.
 
-There is no camera for it yet, and no search for a single wrong move. If yours looks different, the app asks for the colours again.
+There is no camera for it yet.
 
 ## A Skewb
 
@@ -106,7 +106,9 @@ The app cannot see the real cube. So it stops after every eight turns or more, a
 
 If yours looks different, the app first says how to hold it, and offers to play the last moves again. If that does not help, the user taps in the side in front. `findSlips` then tries every way to make one mistake since the last check: a move that was left out, made twice, or made in another way, and also a few moves together. It keeps those that give the colours that the user sees. One side is enough in about two of three cases, and two sides nearly always. Then it shows that cube and says what probably happened, such as "It seems that you made `R2` instead of `R`". The way back becomes a part of the solution.
 
-For more than one mistake, and for every cube but the 3×3, the user shows all sides to the camera or types in the colours again. As soon as the centres of a 4×4 are done, each check says which colours belong in front and on top. On a 5×5 it always does.
+It works in the same way for a pyramid. There, a tip often turns alone, or by accident, so the tips are tried too. Any of its three upright sides can be the front, so the app looks for the colours in all three ways to hold it.
+
+`src/features/own/slipRules.js` says what is different for these two. For more than one mistake, and for every other puzzle, the user shows all sides to the camera or types in the colours again. As soon as the centres of a 4×4 are done, each check says which colours belong in front and on top. On a 5×5 it always does.
 
 At every check, the browser saves how far the cube is. After a phone call, the solution goes on from there.
 
@@ -127,12 +129,15 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 | `src/features/own/cameraColours.js`      | Names the colours that the camera sees                           |
 | `src/cube/checks.js`                     | Where to stop and compare                                        |
 | `src/features/own/slips.js`              | Finds the mistake, and the way back                              |
+| `src/features/own/slipRules.js`          | What it has to know about a 3×3 and a pyramid                    |
 | `src/features/own/useRealCube.js`        | What is asked, and what the answers do                           |
 | `src/features/own/RealCubeCheck.jsx`     | The questions                                                    |
 | `src/features/own/OwnBySides.jsx`        | The screen for the colours of a pyramid or a Skewb               |
+| `src/features/own/BigSide.jsx`           | One of its sides, to tap each sticker                            |
 | `src/features/own/OwnSkewb.jsx`          | What it needs to know about a Skewb                              |
 | `src/puzzles/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
 | `src/features/own/OwnSquare1.jsx`        | The screen for the pieces of a Square-1                          |
 | `src/puzzles/square1/square1Entry.js`    | Its pieces one by one, and the moves that scramble it            |
-| `src/features/own/OwnPyramid.jsx`        | What it needs to know about a pyramid                            |
+| `src/features/own/OwnPyramid.jsx`        | The same screen for a pyramid                                    |
+| `src/features/own/pyramidSides.js`       | What it needs to know about a pyramid                            |
 | `src/puzzles/pyramid/pyramidFacelets.js` | Its stickers, the checks, and the moves that scramble it         |

@@ -1,7 +1,12 @@
 // The colours of a real pyramid, as somebody typed them in. There are 36 stickers, side
 // after side. The colours have the same letters as on a cube, so that everything can
 // paint and name them: yellow is U, green F, red L and blue B.
-import { invertAlgorithm, makeCube, OPPOSITE_CORNERS } from "./pyramidMoves.js";
+import {
+  getSolvedPyramid,
+  invertAlgorithm,
+  makeCube,
+  OPPOSITE_CORNERS,
+} from "./pyramidMoves.js";
 import { solvePyramidView } from "./pyramidSolver.js";
 import { sortLetters, viewStickers } from "../../solvers/stages.js";
 
@@ -283,6 +288,35 @@ export const readPyramidStickers = (pyramid, isSwapped = false) => {
   });
   return stickers;
 };
+
+const listSpots = (pyramid) =>
+  Object.entries(viewStickers(pyramid))
+    .sort(([one], [other]) => (one < other ? -1 : 1))
+    .flatMap(([name, sides]) => {
+      const { spots } = getPlaceOfPiece(name, sides);
+      return [...name.replace("t", "")].map((letter) => spots[sides[letter]]);
+    });
+
+// Where each sticker comes from in a move.
+export const findPyramidSources = (notation) => {
+  const before = listSpots(getSolvedPyramid());
+  const sources = [];
+  listSpots(makeCube(notation)).forEach((spot, index) => {
+    sources[spot] = before[index];
+  });
+  return sources;
+};
+
+// The colours of the centre at each corner, which say how a pyramid is held.
+export const getPyramidCentres = (stickers) =>
+  getPlaces("centre")
+    .map(({ spots }) =>
+      Object.values(spots)
+        .map((spot) => stickers[spot])
+        .sort()
+        .join("")
+    )
+    .join();
 
 // Where the stickers of these pieces are, named like in pyramidStages.js.
 export const findPyramidSpots = (pyramid, pieces) => {

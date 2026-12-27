@@ -1,19 +1,8 @@
 // Finds out what went wrong when a real cube does not look like the one on the screen.
 // It tries every way to make one mistake in the last moves, and keeps the ones that
 // give the colours that the user sees.
-import {
-  formatMove,
-  invertAlgorithm,
-  makeCube,
-  parseMove,
-} from "../../logic/moves3x3.js";
 import { GO_BACK, SLIP } from "../../cube/checks.js";
-import { FACES, ROTATIONS, isCentre, readStickers } from "./facelets.js";
-
-const SUFFIXES = ["", "'", "2"];
-const FACE_TURNS = FACES.flatMap((face) =>
-  SUFFIXES.map((suffix) => `${face}${suffix}`)
-);
+import { SLIP_RULES } from "./slipRules.js";
 
 // Longer ones are not a slip any more. Four moves are often left out, or made once too
 // often.
@@ -23,53 +12,32 @@ const MAX_BLOCK = 8;
 // faster than turning the pieces, and there are many mistakes to try.
 const sources = new Map();
 
-const FIRST_LETTER = 0x100;
-
-const findSources = (notation) => {
-  // A solved cube on which every sticker has its own letter.
-  let code = FIRST_LETTER;
-  const marked = makeCube("").map((piece) => ({
-    ...piece,
-    faces: Object.fromEntries(
-      Object.entries(piece.faces).map(([face, colour]) => [
-        face,
-        colour === "-" ? colour : String.fromCharCode(code++),
-      ])
-    ),
-  }));
-  const before = readStickers(marked);
-  const after = readStickers(parseMove(notation).makeMove(marked));
-  return after.map((letter) => before.indexOf(letter));
+const getSources = (rules, notation) => {
+  if (!sources.has(rules)) sources.set(rules, new Map());
+  const known = sources.get(rules);
+  if (!known.has(notation)) known.set(notation, rules.findSources(notation));
+  return known.get(notation);
 };
 
-const getSources = (notation) => {
-  if (!sources.has(notation)) sources.set(notation, findSources(notation));
-  return sources.get(notation);
-};
-
-const applyMoves = (stickers, notations) =>
+const applyMoves = (rules, stickers, notations) =>
   notations.reduce(
-    (current, notation) => getSources(notation).map((index) => current[index]),
+    (current, notation) =>
+      getSources(rules, notation).map((index) => current[index]),
     stickers
   );
 
 const split = (algorithm) => algorithm.split(" ").filter(Boolean);
 
-const readCentres = (stickers) =>
-  stickers.filter((_, i) => isCentre(i)).join("");
-
 // What somebody can make instead of a move.
-const findOthers = (notation) => {
-  const letter = notation[0];
-  const others = SUFFIXES.map((suffix) => `${letter}${suffix}`);
-  if (FACES.includes(letter)) return FACE_TURNS;
+const findOthers = ({ turns, suffixes }, notation) => {
+  if (turns.includes(notation)) return turns;
   // Only the face instead of two layers, or of the whole cube.
-  return [...others, ...FACE_TURNS];
+  return [...suffixes.map((suffix) => `${notation[0]}${suffix}`), ...turns];
 };
 
 // All ways to make one mistake: { id, moves, needed, made }, where made is the whole list
 // of moves that somebody made then.
-const listSlips = (moves) => {
+const listSlips = (rules, moves) => {
   const slips = [{ id: "same", made: moves }];
   const { length } = moves;
   for (let end = length - 1; end >= 0; end--) {
@@ -82,7 +50,7 @@ const listSlips = (moves) => {
   moves.forEach((needed, index) => {
     const [before, after] = [moves.slice(0, index), moves.slice(index + 1)];
     slips.push({ id: "leftOut", moves: needed, made: [...before, ...after] });
-    findOthers(needed)
+    findOthers(rules, needed)
       .filter((other) => other !== needed)
       .forEach((other) =>
         slips.push({
@@ -111,7 +79,7 @@ const listSlips = (moves) => {
     }
   }
   for (let index = 0; index <= length; index++) {
-    FACE_TURNS.forEach((extra) =>
+    rules.turns.forEach((extra) =>
       slips.push({
         id: "extra",
         moves: extra,
@@ -132,12 +100,14 @@ const countSame = (moves, others) => {
 };
 
 // The user holds the cube like the one on the screen, also after a forgotten y.
-const holdLike = (stickers, centres) => {
-  if (readCentres(stickers) === centres) return { stickers, rotation: [] };
-  return ROTATIONS.map((rotation) => ({
-    stickers: applyMoves(stickers, split(rotation)),
-    rotation: split(rotation),
-  })).find((held) => readCentres(held.stickers) === centres);
+const holdLike = (rules, stickers, hold) => {
+  if (rules.readHold(stickers) === hold) return { stickers, rotation: [] };
+  return rules.rotations
+    .map((rotation) => ({
+      stickers: applyMoves(rules, stickers, split(rotation)),
+      rotation: split(rotation),
+    }))
+    .find((held) => rules.readHold(held.stickers) === hold);
 };
 
 // cube: before the moves. notations: the moves that should have been made. Gives all the
@@ -145,15 +115,18 @@ const holdLike = (stickers, centres) => {
 // - stickers: what that cube looks like, held like the one on the screen
 // - made: the moves that lead to it
 // - back: the moves that undo it, until the first numRight moves are left
-export const findSlips = (cube, notations) => {
+export const findSlips = (cube, notations, puzzle = 3) => {
+  const rules = SLIP_RULES[puzzle];
+  const { formatMove, invertAlgorithm, parseMove } = rules.moves;
   const moves = notations.map((notation) => formatMove(parseMove(notation)));
-  const start = readStickers(cube);
-  const centres = readCentres(applyMoves(start, moves));
+  const start = rules.readStickers(cube);
+  const hold = rules.readHold(applyMoves(rules, start, moves));
   const byCube = new Map();
-  listSlips(moves).forEach((slip) => {
+  listSlips(rules, moves).forEach((slip) => {
     const { stickers, rotation } = holdLike(
-      applyMoves(start, slip.made),
-      centres
+      rules,
+      applyMoves(rules, start, slip.made),
+      hold
     );
     const numRight = countSame(slip.made, moves);
     const made = [...slip.made, ...rotation];
@@ -168,10 +141,15 @@ export const findSlips = (cube, notations) => {
 };
 
 // typed: the stickers that the user has seen, and null for the others.
-export const matchSlips = (slips, typed) =>
-  slips.filter(({ stickers }) =>
-    typed.every((colour, index) => !colour || colour === stickers[index])
+export const matchSlips = (slips, typed, puzzle = 3) => {
+  const rules = SLIP_RULES[puzzle];
+  const ways = rules.holds.map((hold) => applyMoves(rules, typed, split(hold)));
+  return slips.filter(({ stickers }) =>
+    ways.some((way) =>
+      way.every((colour, index) => !colour || colour === stickers[index])
+    )
   );
+};
 
 // Puts the slip and the way back into the parts of a solution. start: the position
 // where the moves with the slip began.
