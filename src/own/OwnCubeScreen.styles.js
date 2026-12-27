@@ -10,7 +10,7 @@ export const StyledOwnCube = styled.div`
   max-width: 30rem;
   min-height: 0;
   margin: 0 auto;
-  padding: 0 1rem 0.75rem;
+  padding: 0.5rem 1rem 0.75rem;
   overflow-y: auto;
   display: grid;
   gap: 0.75rem;
@@ -123,13 +123,17 @@ export const StyledHowTo = styled.div`
   grid-area: words;
   text-align: center;
   display: flow-root;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
 
   /* So that nothing below it jumps from side to side. Not a min-height, as a row with
      that gets too low for a long text when the screen is full. */
   &::before {
     content: "";
     float: inline-start;
-    height: 4.75rem;
+    height: 4.25rem;
   }
   @media (max-height: 700px) {
     &::before {
@@ -138,12 +142,15 @@ export const StyledHowTo = styled.div`
   }
 
   &[data-wrong="true"] {
-    border-inline-start: 3px solid var(--bad);
-    padding-inline-start: 0.75rem;
+    border-color: var(--bad);
+    border-inline-start: 4px solid var(--bad);
+    background: var(--bad-soft);
     text-align: start;
   }
 
   ${LOW} {
+    padding: 0.375rem 0.625rem;
+
     &::before {
       height: 0;
     }
@@ -152,13 +159,16 @@ export const StyledHowTo = styled.div`
 
 const STICKER = `
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.55rem;
   font: inherit;
   cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 
   &:focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 `;
@@ -187,10 +197,12 @@ export const StyledSideRow = styled.div`
 export const StyledSide = styled.div`
   justify-self: center;
   display: grid;
-  gap: 0.25rem;
-  padding: 0.375rem;
-  border-radius: 0.75rem;
-  background: #282828;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  background: #1a1f28;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
 
   button {
     ${STICKER}
@@ -218,8 +230,9 @@ export const StyledSide = styled.div`
     border: 2px dashed #9aa0a8;
   }
   button[aria-pressed="true"] {
-    outline: 3px solid #00e5ff;
+    outline: 3px solid #38bdf8;
     outline-offset: 1px;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
   }
   button[data-wrong="true"] {
     box-shadow: 0 0 0 4px #ff3df2;
@@ -263,9 +276,17 @@ export const StyledColours = styled.div`
 
   button {
     ${STICKER}
-    min-height: 3rem;
+    min-height: 3.125rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+
+    &:hover:enabled {
+      transform: translateY(-1px);
+    }
+    &:active:enabled {
+      transform: translateY(1px);
+    }
   }
   ${LOW} {
     button {
@@ -282,6 +303,7 @@ export const StyledOwnButtons = styled.div`
   position: sticky;
   bottom: -0.75rem;
   z-index: 1;
-  padding: 0.25rem 0 0.75rem;
+  padding: 0.5rem 0 0.75rem;
   background: var(--screen);
+  border-top: 1px solid var(--border);
 `;

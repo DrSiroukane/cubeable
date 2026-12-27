@@ -40,7 +40,7 @@ const PuzzleRow = ({ children, ...props }) => (
     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
       <PuzzleTitle {...props} />
     </AccordionSummary>
-    <AccordionDetails sx={{ p: 0, borderTop: "1px solid var(--soft)" }}>
+    <AccordionDetails sx={{ p: 0, borderTop: "1px solid var(--border)" }}>
       {children}
     </AccordionDetails>
   </Accordion>

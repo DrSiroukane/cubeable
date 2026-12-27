@@ -5,7 +5,7 @@ import { BESIDE, WIDE } from "./wide";
 export const StyledMoveList = styled.ol`
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0.25rem;
   flex: none;
   max-height: 5.75rem;
   overflow-y: auto;
@@ -19,7 +19,7 @@ export const StyledMoveList = styled.ol`
     background: none;
   }
   button[aria-current] {
-    border-radius: 1.5rem;
+    border-radius: 999px;
     font-weight: 700;
   }
 
@@ -35,11 +35,12 @@ export const StyledMoveList = styled.ol`
     }
     button {
       min-width: 2.1rem;
-      padding-inline: 0.1rem;
+      padding-inline: 0.15rem;
     }
     button[data-name] {
       min-height: 2.25rem;
-      padding-inline: 0.35rem;
+      padding-inline: 0.5rem;
+      border-radius: var(--radius-sm);
       white-space: nowrap;
     }
   }
@@ -89,13 +90,19 @@ export const StyledMoveList = styled.ol`
 
 export const StyledMove = styled.button`
   color: inherit;
-  background: var(--soft);
+  background: var(--surface-subtle);
   border: 1px solid transparent;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
   min-width: 2.25rem;
-  padding: 0.25rem;
+  padding: 0.25rem 0.35rem;
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
 
   /* Like this it has a tail, and nobody takes it for an "I". */
   &[data-letter="l"] {
@@ -103,17 +110,29 @@ export const StyledMove = styled.button`
   }
 
   &[data-done="true"] {
-    opacity: 0.5;
+    opacity: 0.48;
   }
 
   &[aria-current] {
-    background: #1565c0;
-    border-color: var(--current-line);
+    background: var(--accent-strong);
+    border-color: var(--accent-border);
     color: #ffffff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
   }
 
   &:hover:enabled {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  &[aria-current]:hover:enabled {
+    background: var(--accent-strong);
     border-color: var(--current-line);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   &:disabled {
@@ -156,8 +175,9 @@ export const StyledPart = styled.span`
   &::after {
     content: "(";
     color: var(--part);
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     line-height: 1;
+    opacity: 0.85;
   }
   &::after {
     content: ")";
@@ -176,7 +196,7 @@ export const StyledPart = styled.span`
   }
 
   button {
-    border-bottom-color: var(--part);
+    border-bottom: 2px solid var(--part);
   }
 `;
 
@@ -185,16 +205,19 @@ export const StyledTimes = styled.span`
   display: inline-block;
   min-width: 2.75rem;
   margin-inline-start: 0.5rem;
-  padding: 0 0.4rem;
-  border-radius: 1rem;
-  background: var(--soft);
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   white-space: nowrap;
 
   &[data-started="true"] {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--accent-strong);
+    border-color: transparent;
+    color: #ffffff;
   }
 `;
 
@@ -210,7 +233,9 @@ export const StyledAlgorithm = styled.div`
     gap: 0.125rem;
   }
   > div:first-of-type {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
     line-height: 1.5;
   }
 
@@ -237,7 +262,7 @@ export const StyledMemory = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.125rem;
+    gap: 0.2rem;
 
     > span {
       min-width: 0;
@@ -263,18 +288,23 @@ export const StyledMemory = styled.div`
     min-width: 1.6rem;
     height: 2.25rem;
     border: 2px dashed var(--soft-strong);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-sm);
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
   }
   [data-place="filled"] {
-    background: var(--soft);
+    background: var(--good-soft);
     border: 2px solid var(--step-done);
     font-weight: 700;
   }
   [data-place="next"] {
     border-color: var(--accent);
+    background: var(--accent-soft);
   }
   [data-place="wrong"] {
-    border: 2px solid #d32f2f;
+    border: 2px solid var(--bad);
+    background: var(--bad-soft);
   }
 
   ${LOW} {
@@ -292,20 +322,30 @@ export const StyledMemory = styled.div`
 export const StyledTurnButtons = styled.div`
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 2.25rem);
+  grid-auto-columns: minmax(0, 2.35rem);
   gap: 0.375rem 0.25rem;
   box-sizing: border-box;
   max-width: 100%;
-  padding: 0.375rem 0.375rem 0.5rem;
-  border-radius: 0.75rem;
+  padding: 0.4rem 0.4rem 0.55rem;
+  border-radius: var(--radius-md);
   background: var(--tray);
+  border: 1px solid var(--border);
 
   button {
     min-width: 0;
     padding: 0.25rem 0;
     background: var(--key);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-sm);
     box-shadow: 0 2px 0 var(--key-lip);
+    font-weight: 600;
+    transition:
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+  button:hover:enabled {
+    background: var(--key);
+    border-color: var(--accent-border);
   }
   button:active:enabled {
     box-shadow: none;
@@ -325,8 +365,8 @@ export const StyledTurnButtons = styled.div`
     opacity: 0.4;
   }
   &[data-has-next="true"] button[data-next="true"] {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--accent-strong);
+    color: #ffffff;
     font-weight: 700;
     opacity: 1;
   }
@@ -397,7 +437,7 @@ export const StyledStageButtons = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.375rem;
 
   div {
     display: flex;
@@ -407,8 +447,8 @@ export const StyledStageButtons = styled.div`
   }
 
   button {
-    min-width: 1.75rem;
-    padding: 0;
+    min-width: 1.85rem;
+    padding: 0.125rem 0.25rem;
   }
 
   /* Smaller if there are too many for one row. */
@@ -428,6 +468,9 @@ export const StyledSteps = styled(StyledStageButtons)`
 
     span {
       white-space: nowrap;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
     div {
@@ -444,17 +487,22 @@ export const StyledSteps = styled(StyledStageButtons)`
       font-size: 0;
 
       &,
-      &[aria-current] {
+      &[aria-current],
+      &:hover:enabled {
         background: none;
         border-color: transparent;
+        box-shadow: none;
       }
 
       &::before {
         content: "";
         display: block;
-        height: 0.375rem;
-        border-radius: 0.25rem;
+        height: 0.35rem;
+        border-radius: 999px;
         background: var(--soft-strong);
+        transition:
+          background-color var(--transition-fast),
+          height var(--transition-fast);
       }
 
       &[data-state="done"]::before {
@@ -462,8 +510,8 @@ export const StyledSteps = styled(StyledStageButtons)`
       }
 
       &[aria-current]::before {
-        background: var(--accent);
-        height: 0.625rem;
+        background: var(--accent-strong);
+        height: 0.55rem;
       }
     }
   }

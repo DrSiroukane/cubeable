@@ -47,14 +47,14 @@ export const StyledScreen = styled.main`
       grid-template:
         "bar bar" auto
         "cube panel" minmax(0, 1fr)
-        / minmax(0, 1fr) min(29rem, 42vw);
+        / minmax(0, 1fr) min(29.5rem, 42vw);
     }
 
     &:has(> [data-contents]) {
       grid-template:
         "bar bar bar" auto
         "contents cube panel" minmax(0, 1fr)
-        / min(18rem, 21vw) minmax(0, 1fr) min(29rem, 36vw);
+        / min(18.5rem, 22vw) minmax(0, 1fr) min(29.5rem, 36vw);
     }
   }
 
@@ -120,6 +120,7 @@ export const StyledScreen = styled.main`
     grid-area: cube;
     position: relative;
     overflow: hidden;
+    background: var(--stage-bg);
 
     canvas {
       position: absolute;
@@ -133,9 +134,27 @@ export const StyledCorner = styled.div`
   align-self: end;
   justify-self: end;
   z-index: 1;
+  margin: 0.5rem;
 
   &[data-at="start"] {
     justify-self: start;
+  }
+
+  .MuiIconButton-root {
+    background: var(--surface-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+
+    &:hover {
+      background: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+  }
+
+  ${LOW} {
+    margin: 0.25rem;
   }
 `;
 
@@ -171,6 +190,7 @@ export const StyledFigure = styled.div`
   svg {
     display: block;
     width: 100%;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.14));
   }
   ${FIGURE_LINES}
 
@@ -188,7 +208,7 @@ export const StyledFigure = styled.div`
 
   ${NARROW} {
     width: 84px;
-    margin: 0 0.5rem;
+    margin: 0.375rem 0.5rem;
   }
 
   ${LOW} {
@@ -200,10 +220,13 @@ export const StyledFigure = styled.div`
 export const StyledTopBar = styled.header`
   grid-area: bar;
   min-width: 0;
-  padding: 0.25rem;
+  padding: 0.25rem 0.375rem;
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 2;
 
   > div {
     flex: 1;
@@ -212,11 +235,11 @@ export const StyledTopBar = styled.header`
 
   ${WIDE} {
     padding: 0.375rem 0.75rem;
-    border-bottom: 1px solid var(--soft);
   }
 
   ${LOW} {
     padding: 0 0.25rem;
+    border-inline-start: 1px solid var(--border);
 
     .MuiIconButton-root {
       padding: 0.5rem;
@@ -230,6 +253,7 @@ export const StyledTopBar = styled.header`
 export const StyledStepInBar = styled.div`
   display: flex;
   align-items: center;
+  gap: 0.375rem;
 
   ${WIDE} {
     max-width: 28rem;
@@ -241,6 +265,8 @@ export const StyledStepInBar = styled.div`
       flex-shrink: 0;
       padding: 0 0.5rem;
       font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
     }
   }
 
@@ -248,7 +274,13 @@ export const StyledStepInBar = styled.div`
     &::after {
       content: attr(data-short-step);
       flex-shrink: 0;
-      font-size: 0.875rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
   }
 `;
@@ -261,59 +293,72 @@ export const StyledPanel = styled.section`
   max-width: 54rem;
   min-height: 0;
   margin: 0 auto;
-  padding: 0 1rem 0.75rem;
+  padding: 0.625rem 1rem 0.75rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.625rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
   /* The row that stays at the bottom does not cover what has the focus. */
   scroll-padding-bottom: 4rem;
   /* The words were read before, and now their room is needed. */
   ${NARROW} {
-    &:has([data-instead-of-words]) > :first-child {
+    &:has([data-instead-of-words]) > :first-of-type {
       display: none;
     }
   }
   ${LOW} {
-    &:has([data-instead-of-words]) > :first-child {
+    border-top: 0;
+    border-inline-start: 1px solid var(--border);
+    &:has([data-instead-of-words]) > :first-of-type {
       display: none;
     }
   }
-  /* A glow above that row as long as there is more behind it, like for the words. */
-  background:
-    linear-gradient(var(--screen), var(--screen)) bottom / 100% 5.5rem no-repeat
-      local,
-    linear-gradient(transparent, var(--glow)) 0 calc(100% - 3rem) / 100% 1.25rem
-      no-repeat scroll;
+  /* A subtle fade above that row as long as there is more behind it. */
+  background-image:
+    linear-gradient(var(--surface), var(--surface)),
+    linear-gradient(transparent, var(--glow));
+  background-position:
+    bottom,
+    0 calc(100% - 3rem);
+  background-size:
+    100% 5.5rem,
+    100% 1rem;
+  background-repeat: no-repeat;
+  background-attachment: local, scroll;
 
   /* Larger words, as a tablet and a computer are further away than a phone. */
   ${WIDE} {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
 
     h1 {
-      font-size: 1.625rem;
+      font-size: 1.5rem;
       line-height: 1.25;
+      letter-spacing: -0.015em;
     }
   }
 
   ${UPRIGHT} {
-    max-width: 48rem;
-    padding: 0.5rem 1.5rem 1rem;
+    max-width: none;
+    padding: 0.875rem 2rem 1.25rem;
   }
 
   ${BESIDE} {
     max-width: none;
     padding: 1.25rem 1.5rem 1rem;
-    border-inline-start: 1px solid var(--soft);
+    border-top: 0;
+    border-inline-start: 1px solid var(--border);
   }
 
   ${SHORT} {
+    padding-top: 0.375rem;
     padding-bottom: 0.25rem;
-    gap: 0.25rem;
+    gap: 0.375rem;
   }
 
   ${LOW} {
-    padding: 0 0.5rem 0.25rem;
+    padding: 0.25rem 0.75rem 0.25rem;
     gap: 0.25rem;
   }
 `;
@@ -322,12 +367,11 @@ export const StyledWords = styled.div`
   flex: 1 1 0;
   min-height: 4.5rem;
   overflow-y: auto;
-  /* A blue glow at the bottom as long as there is more to read. The dark part
-     moves along with the words, and covers it at their end. */
+  /* A gentle fade at the bottom as long as there is more to read. */
   background:
-    linear-gradient(transparent, var(--screen) 60%) bottom / 100% 3rem no-repeat
-      local,
-    linear-gradient(transparent, var(--glow)) bottom / 100% 1.25rem no-repeat
+    linear-gradient(transparent, var(--surface) 65%) bottom / 100% 2.5rem
+      no-repeat local,
+    linear-gradient(transparent, var(--glow)) bottom / 100% 0.85rem no-repeat
       scroll;
   overscroll-behavior: contain;
   display: flex;
@@ -355,8 +399,8 @@ export const StyledWords = styled.div`
       order: 1;
     }
     > h1 {
-      font-size: 1.1rem;
-      line-height: 1.4;
+      font-size: 1.125rem;
+      line-height: 1.35;
     }
   }
 
@@ -368,14 +412,14 @@ export const StyledWords = styled.div`
       order: 1;
 
       /* The bar already says which step it is. */
-      > :first-child {
+      > span {
         display: none;
       }
     }
 
     > h1 {
       font-size: 1.1rem;
-      line-height: 1.4;
+      line-height: 1.35;
     }
   }
 `;
@@ -412,9 +456,9 @@ const AT_BOTTOM = `
   position: sticky;
   bottom: 0;
   z-index: 1;
-  background: var(--screen);
+  background: var(--surface);
   /* Also covers the edge of the panel below it. */
-  box-shadow: 0 1rem var(--screen);
+  box-shadow: 0 1rem var(--surface);
 `;
 
 // The rows at the bottom, next to each other if the screen is low and wide. The last
@@ -429,14 +473,16 @@ export const StyledButtonRows = styled.div`
 
   /* So that the buttons of an exercise fit in one row on a small phone. */
   ${NARROW} {
-    > :first-child {
+    > :first-of-type {
       column-gap: 0;
     }
   }
 
-  > :last-child {
+  > :last-of-type {
     ${AT_BOTTOM}
     flex-wrap: nowrap;
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--border);
 
     /* A long message takes two lines instead of pushing a button away. */
     > :not(button) {
@@ -451,10 +497,14 @@ export const StyledButtonRows = styled.div`
     display: flex;
     flex-flow: row wrap;
     gap: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--border);
 
     > div {
       flex: 1 1 auto;
       width: auto;
+      border-top: 0;
+      padding-top: 0;
     }
   }
 `;

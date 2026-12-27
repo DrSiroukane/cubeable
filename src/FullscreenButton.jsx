@@ -24,6 +24,7 @@ const FullscreenButton = () => {
     <StyledFullscreenIcon
       type="button"
       onClick={toggleFullscreen}
+      title={isFullscreen ? ui.exitFullscreen : ui.enterFullscreen}
       aria-label={isFullscreen ? ui.exitFullscreen : ui.enterFullscreen}
     >
       {isFullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}

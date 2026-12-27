@@ -68,7 +68,7 @@ const FIRST_FASTER_STEP = STEPS.find(({ lesson }) => lesson.level === 2);
 
 // For somebody who has never been here: what this is, and where to go.
 const FirstCard = ({ onOpenStep, onOpenOwnCube, onTeach }) => (
-  <Card>
+  <Card data-hero="true">
     <StyledContinue>
       <PuzzleIcon puzzle={3} />
       <CardContent>
@@ -105,7 +105,7 @@ const ContinueCard = ({ lastStep, onOpenStep }) => {
   const { lesson, id, number } = step ?? STEPS[0];
   const text = lessonTexts[lesson.id];
   return (
-    <Card>
+    <Card data-hero="true">
       <StyledContinue>
         <PuzzleIcon puzzle={getPuzzle(lesson)} />
         <CardContent>
@@ -272,9 +272,10 @@ const PuzzleCard = ({
     <Card
       ref={cardRef}
       data-wide={isOpen}
-      sx={{ display: "flex", flexDirection: "column", scrollMargin: "1.5rem" }}
+      data-puzzle-card="true"
+      sx={{ scrollMargin: "1.5rem" }}
     >
-      <StyledPuzzleHeader>
+      <StyledPuzzleHeader data-header="true">
         <PuzzleIcon puzzle={puzzle} />
         <div>
           <Typography
@@ -284,7 +285,11 @@ const PuzzleCard = ({
             {getPuzzleName(puzzle)}
           </Typography>
           {levelsBefore && !areLevelsDone(levelsBefore, doneSteps) && (
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ mt: 0.25 }}
+            >
               {app.puzzleBefore[puzzle]}
             </Typography>
           )}
@@ -294,10 +299,20 @@ const PuzzleCard = ({
             aria-label={getPuzzleName(puzzle)}
           />
         </div>
-        <Typography>{percentage}%</Typography>
+        <Typography
+          variant="body2"
+          data-percent="true"
+          sx={{
+            fontWeight: 700,
+            fontVariantNumeric: "tabular-nums",
+            color: percentage === 100 ? "success.main" : "text.secondary",
+          }}
+        >
+          {percentage}%
+        </Typography>
       </StyledPuzzleHeader>
       {!isOpen && current && (
-        <StyledCurrentLesson>
+        <StyledCurrentLesson data-lesson="true">
           <LevelTitle level={current.level} />
           <Path {...getPathOf(current.level)} shown={[current]} />
         </StyledCurrentLesson>
@@ -330,7 +345,7 @@ const PuzzleCard = ({
             {...getPathOf(level)}
           />
         ))}
-      <StyledCardButtons>
+      <StyledCardButtons data-actions="true">
         <ShowAllButton
           label={app.showAllLessons(lessons.length)}
           isOpen={isOpen}

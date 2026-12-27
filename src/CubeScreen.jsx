@@ -140,11 +140,40 @@ const CubeView = ({
       <Stack
         component="main"
         spacing={2}
-        sx={{ alignItems: "center", textAlign: "center", pt: 4, px: 2 }}
+        sx={{
+          minHeight: "100dvh",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          p: 3,
+          boxSizing: "border-box",
+        }}
       >
-        <Typography component="h1">{ui.cubeFailed}</Typography>
-        <Typography>{ui.cubeFailedHelp}</Typography>
-        <Button onClick={backToMainMenu}>{ui.backToMainMenu}</Button>
+        <Stack
+          spacing={1.5}
+          sx={{
+            maxWidth: "24rem",
+            p: 3,
+            borderRadius: "var(--radius-lg)",
+            backgroundColor: "var(--surface)",
+            border: "1px solid var(--border)",
+            boxShadow: "var(--shadow-card)",
+          }}
+        >
+          <Typography variant="h6" component="h1">
+            {ui.cubeFailed}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            {ui.cubeFailedHelp}
+          </Typography>
+          <Button
+            variant="contained"
+            sx={{ minHeight: 44 }}
+            onClick={backToMainMenu}
+          >
+            {ui.backToMainMenu}
+          </Button>
+        </Stack>
       </Stack>
     );
   }

@@ -17,12 +17,26 @@ const LoadingScreen = ({ hasFailed }) => (
     }}
   >
     {hasFailed ? (
-      <>
+      <Stack
+        spacing={2}
+        sx={{
+          maxWidth: "24rem",
+          p: 3,
+          borderRadius: "var(--radius-lg)",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          boxShadow: "var(--shadow-card)",
+        }}
+      >
         <Typography>{app.loading.failed}</Typography>
-        <Button variant="contained" onClick={() => window.location.reload()}>
+        <Button
+          variant="contained"
+          sx={{ minHeight: 44 }}
+          onClick={() => window.location.reload()}
+        >
           {app.loading.again}
         </Button>
-      </>
+      </Stack>
     ) : (
       <CircularProgress aria-label={app.loading.title} />
     )}

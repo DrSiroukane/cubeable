@@ -1,46 +1,72 @@
-/* The colours of the app. Everything that is not from MUI takes them from here. */
+/* The design system tokens of the app. Both MUI and custom components draw from here. */
 :root {
   color-scheme: dark;
-  --screen: #000000;
-  --text: #ffffff;
-  --soft: rgba(255, 255, 255, 0.12);
-  --soft-strong: rgba(255, 255, 255, 0.25);
-  --chosen: rgba(144, 202, 249, 0.18);
-  --line: #555555;
-  --accent: #90caf9;
-  --on-accent: #000000;
-  --glow: rgba(144, 202, 249, 0.45);
+  --screen: #0b0e14;
+  --surface: #131822;
+  --surface-raised: #1a2230;
+  --surface-subtle: rgba(255, 255, 255, 0.045);
+  --surface-glass: rgba(19, 24, 34, 0.8);
+  --stage-bg: radial-gradient(
+    circle at 50% 45%,
+    #182032 0%,
+    #0e131d 68%,
+    #0b0e14 100%
+  );
+  --text: #f3f6fb;
+  --text-muted: #9aa7bd;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --soft: rgba(255, 255, 255, 0.08);
+  --soft-strong: rgba(255, 255, 255, 0.22);
+  --chosen: rgba(96, 165, 250, 0.16);
+  --line: #495569;
+  --accent: #60a5fa;
+  --accent-strong: #2563eb;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.34);
+  --on-accent: #061121;
+  --glow: rgba(96, 165, 250, 0.24);
   --current-line: #ffffff;
-  --good: #30ff50;
-  --bad: #ff6b5e;
-  --step-done: #66bb6a;
+  --good: #34d399;
+  --good-soft: rgba(52, 211, 153, 0.14);
+  --good-strong: #0f8a5f;
+  --bad: #fb7185;
+  --bad-soft: rgba(251, 113, 133, 0.14);
+  --step-done: #34d399;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45), 0 14px 32px rgba(0, 0, 0, 0.34);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
 
   /* The parts of algorithms, in none of the colours of the cube. */
-  --part-plain: rgba(255, 255, 255, 0.6);
-  --part-right-hand: #ce93d8;
-  --part-left-hand: #80cbc4;
-  --part-hammer: #f48fb1;
-  --part-lift: #90caf9;
+  --part-plain: rgba(255, 255, 255, 0.58);
+  --part-right-hand: #d8a5e8;
+  --part-left-hand: #7dd3c8;
+  --part-hammer: #f69ab8;
+  --part-lift: #7cc0ff;
 
   /* The keys that turn the cube, and what they lie in. */
-  --tray: #1a2636;
-  --key: #38506e;
-  --key-lip: #0a1019;
+  --tray: #151e2c;
+  --key: #27374e;
+  --key-lip: #090e17;
 
   /* Around the stickers of a picture. */
   --sticker-line: transparent;
 
-  /* In a chart, a little darker than elsewhere on black. */
-  --chart-line: #3d8fe8;
-  --chart-record: #2fae4e;
+  /* In a chart, legible on dark surfaces. */
+  --chart-line: #60a5fa;
+  --chart-record: #34d399;
 
   /* How much of a phone the cube takes. */
   --cube-height: 34vh;
 
-  --path-open: #3a3f4a;
-  --path-open-lip: #262a32;
-  --path-open-text: #ffffff;
-  --path-line: #565c68;
+  --path-open: #2a3342;
+  --path-open-lip: #19202b;
+  --path-open-text: #f3f6fb;
+  --path-line: #3e4a5e;
 }
 
 /* Larger text needs some of the room of the cube. */
@@ -67,36 +93,65 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --screen: #f1f4f9;
-  --text: #16202c;
-  --soft: rgba(20, 40, 70, 0.1);
-  --soft-strong: rgba(20, 40, 70, 0.22);
-  --chosen: rgba(21, 101, 192, 0.12);
-  --line: #8b95a5;
-  --accent: #1565c0;
+  --screen: #f4f6fa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-subtle: #edf2f8;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --stage-bg: radial-gradient(
+    circle at 50% 45%,
+    #ffffff 0%,
+    #edf1f8 72%,
+    #e5ebf5 100%
+  );
+  --text: #0f172a;
+  --text-muted: #526075;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --soft: rgba(15, 23, 42, 0.065);
+  --soft-strong: rgba(15, 23, 42, 0.2);
+  --chosen: rgba(29, 78, 216, 0.1);
+  --line: #94a3b8;
+  --accent: #1d4ed8;
+  --accent-strong: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --accent-border: rgba(29, 78, 216, 0.26);
   --on-accent: #ffffff;
-  --glow: rgba(21, 101, 192, 0.3);
+  --glow: rgba(29, 78, 216, 0.18);
   --current-line: #0b2f5c;
-  --good: #1b8f3a;
-  --bad: #c62828;
-  --step-done: #2e9e4a;
-  --chart-line: #1565c0;
-  --chart-record: #1b8f3a;
+  --good: #0f8a4b;
+  --good-soft: rgba(15, 138, 75, 0.1);
+  --good-strong: #0d7a42;
+  --bad: #dc2626;
+  --bad-soft: rgba(220, 38, 38, 0.09);
+  --step-done: #16a34a;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-hover:
+    0 4px 10px rgba(15, 23, 42, 0.07), 0 12px 26px rgba(15, 23, 42, 0.08);
+  --chart-line: #1d4ed8;
+  --chart-record: #0f8a4b;
 
-  --part-plain: rgba(20, 40, 70, 0.65);
+  --part-plain: rgba(15, 23, 42, 0.58);
   --part-right-hand: #8e24aa;
   --part-left-hand: #00796b;
   --part-hammer: #c2185b;
-  --part-lift: #1565c0;
+  --part-lift: #1d4ed8;
 
-  --tray: #cbd7e6;
+  --tray: #d7e1ef;
   --key: #ffffff;
-  --key-lip: #92a5bf;
+  --key-lip: #9fb0c8;
 
-  --sticker-line: #6b7686;
+  --sticker-line: #64748b;
 
-  --path-open: #dde4ee;
-  --path-open-lip: #b9c4d3;
-  --path-open-text: #34404f;
-  --path-line: #a3afbf;
+  --path-open: #e2e8f0;
+  --path-open-lip: #cbd5e1;
+  --path-open-text: #1e293b;
+  --path-line: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+  }
 }

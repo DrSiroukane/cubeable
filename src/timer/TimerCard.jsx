@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from "react";
 import { Button, Card, CardContent, Stack, Typography } from "@mui/material";
 import CubeSizePicker from "../CubeSizePicker";
+import { getPuzzleName } from "../home/puzzleName";
 import { lessons as lessonTexts, timer } from "../lessons/words";
+import { WIDE } from "../wide";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import { TRAINER_SIZES } from "../trainer/trainerCases";
 import { getAdvice } from "./advice";
@@ -22,11 +24,20 @@ const Advice = ({ cubeSize, solves, onTrain, onOpenStep }) => {
   const { id, average, step } = advice;
   const hasTrainer = TRAINER_SIZES.includes(cubeSize);
   return (
-    <>
-      <Typography component="h3" sx={{ mt: 2, fontWeight: 500 }}>
+    <Stack
+      spacing={1}
+      sx={{
+        mt: 2,
+        p: 1.5,
+        borderRadius: "var(--radius-md)",
+        backgroundColor: "var(--surface-subtle)",
+        border: "1px solid var(--border)",
+      }}
+    >
+      <Typography component="h3" variant="subtitle2">
         {timer.advice.title}
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+      <Typography variant="body2" color="text.secondary">
         {Number.isFinite(average) &&
           `${timer.advice.average(formatResult(average))} `}
         {timer.advice[step || !hasTrainer ? id : "allDone"]}
@@ -43,7 +54,7 @@ const Advice = ({ cubeSize, solves, onTrain, onOpenStep }) => {
             : timer.advice.train}
         </Button>
       )}
-    </>
+    </Stack>
   );
 };
 
@@ -55,10 +66,39 @@ const TimerCard = ({ onStart, onOpenTimes, onTrain, onOpenStep }) => {
   return (
     <Card>
       <CardContent>
-        <Typography variant="h6" component="h2">
-          {timer.title}
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 1,
+            mb: 0.5,
+          }}
+        >
+          <Typography variant="h6" component="h2">
+            {timer.title}
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={{
+              px: 1,
+              py: 0.2,
+              borderRadius: "999px",
+              backgroundColor: "var(--accent-soft)",
+              border: "1px solid var(--accent-border)",
+              color: "var(--accent)",
+              fontWeight: 600,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {getPuzzleName(cubeSize)}
+          </Typography>
+        </Stack>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ mb: 1.5, [WIDE]: { minHeight: "2.85em" } }}
+        >
           {timer.intro}
         </Typography>
         <CubeSizePicker

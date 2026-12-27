@@ -64,10 +64,10 @@ const HomeScreen = ({ tabs, tab, onSelectTab, onOpenScreen, onOpenStep }) => {
       </main>
       <NewVersionNotice />
       <DriveNotice />
-      <Paper component="nav" aria-label={app.mainMenu} elevation={4} square>
+      <Paper component="nav" aria-label={app.mainMenu} elevation={0} square>
         <StyledBrand>
           <PuzzleIcon puzzle={3} />
-          {app.name}
+          <span>{app.name}</span>
         </StyledBrand>
         <BottomNavigation
           showLabels

@@ -6,7 +6,9 @@ export const StyledCoachPanel = styled.section`
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
-  padding: 1rem 1.5rem;
+  padding: 1.25rem 1.75rem;
+  background: var(--surface);
+  border-inline-start: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -133,7 +135,7 @@ export const StyledCountdown = styled.div`
     align-items: center;
     justify-content: center;
     gap: 0 1rem;
-    background: var(--screen);
+    background: var(--surface);
 
     [role="timer"] {
       font-size: clamp(2.5rem, 5.5vw, 7rem);

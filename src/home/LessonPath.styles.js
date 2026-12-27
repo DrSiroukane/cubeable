@@ -34,7 +34,7 @@ export const StyledPath = styled.ol`
     &:has(li + li) {
       max-width: none;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
       gap: 1.25rem 0;
       padding: 1rem 0.5rem 1.5rem;
       overflow: hidden;
@@ -52,7 +52,8 @@ export const StyledPath = styled.ol`
         box-sizing: border-box;
         flex-direction: column;
         gap: 0.75rem;
-        padding: 0.5rem 0.75rem;
+        padding: 0.625rem 0.75rem;
+        border-radius: var(--radius-md);
         text-align: center;
       }
 
@@ -61,9 +62,9 @@ export const StyledPath = styled.ol`
       li::after {
         content: "";
         position: absolute;
-        top: 2.375rem;
+        top: 2.5rem;
         width: 50%;
-        border-top: 4px dotted var(--path-line);
+        border-top: 3px dashed var(--path-line);
       }
       li::before {
         inset-inline-start: 0;
@@ -77,7 +78,7 @@ export const StyledPath = styled.ol`
       }
       li[data-done="true"]::after,
       li[data-done="true"] + li::before {
-        border-top: 4px solid var(--path-done);
+        border-top: 3px solid var(--path-done);
       }
     }
   }
@@ -89,26 +90,31 @@ export const StyledLessonButton = styled.button`
   align-items: center;
   gap: 1rem;
   width: 100%;
-  padding: 0;
+  padding: 0.25rem;
   border: 0;
-  border-radius: 2.25rem;
+  border-radius: var(--radius-lg);
   background: none;
   color: inherit;
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--transition-fast);
 
   > span:first-of-type {
     flex: 1;
     min-width: 0;
   }
 
+  &:hover {
+    background: var(--surface-subtle);
+  }
   &:hover > span:last-of-type {
-    filter: brightness(1.15);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
   }
   &:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline-offset: 2px;
   }
   /* It goes down like a real button. */
   &:active > span:last-of-type {
@@ -135,6 +141,10 @@ export const StyledNode = styled.span`
   color: var(--path-open-text);
   font-size: 1.35rem;
   font-weight: 700;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    filter var(--transition-fast);
 
   &[data-state="done"] {
     --face: var(--path-done);
@@ -147,7 +157,7 @@ export const StyledNode = styled.span`
     color: #ffffff;
   }
   > svg:first-of-type {
-    font-size: 2.25rem;
+    font-size: 2.15rem;
   }
 
   /* A soft light around the one to go on with. */
@@ -199,7 +209,7 @@ export const StyledRoad = styled.svg`
   path {
     fill: none;
     stroke: var(--path-line);
-    stroke-width: 4;
+    stroke-width: 3.5;
     stroke-linecap: round;
     stroke-dasharray: 2 10;
     vector-effect: non-scaling-stroke;

@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 
 export const StyledLevelList = styled.div`
-  border-top: 1px solid var(--soft);
+  border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: 19rem minmax(0, 1fr);
 
@@ -9,7 +9,7 @@ export const StyledLevelList = styled.div`
     list-style: none;
     margin: 0;
     padding: 0.75rem;
-    border-inline-end: 1px solid var(--soft);
+    border-inline-end: 1px solid var(--border);
     display: grid;
     align-content: start;
     gap: 0.25rem;
@@ -19,7 +19,7 @@ export const StyledLevelList = styled.div`
     position: sticky;
     top: 1rem;
     align-self: start;
-    padding: 0.5rem;
+    padding: 0.75rem;
   }
 `;
 
@@ -28,19 +28,23 @@ export const StyledLevelButton = styled.button`
   gap: 0.25rem;
   width: 100%;
   padding: 0.625rem 0.75rem;
-  border: 0;
-  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   background: none;
   color: inherit;
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 
   &:hover {
-    background: var(--soft);
+    background: var(--surface-subtle);
   }
   &[aria-pressed="true"] {
-    background: var(--chosen);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
   }
   &:focus-visible {
     outline: 2px solid var(--accent);

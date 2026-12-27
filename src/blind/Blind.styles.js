@@ -52,7 +52,7 @@ export const StyledWritten = styled.div`
     border-color: var(--step-done);
   }
   [data-letter="wrong"] {
-    border-color: #d32f2f;
+    border-color: var(--bad);
   }
   [data-letter="next"] {
     border: 2px dashed var(--accent);

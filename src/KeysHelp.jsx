@@ -19,13 +19,15 @@ const StyledKeys = styled.div`
   }
   kbd {
     display: inline-block;
-    min-width: 1.6rem;
+    min-width: 1.65rem;
     box-sizing: border-box;
-    padding: 0.125rem 0.375rem;
+    padding: 0.125rem 0.4rem;
+    border: 1px solid var(--border-strong);
     border-radius: 0.375rem;
     background: var(--key);
     box-shadow: 0 2px 0 var(--key-lip);
     font: inherit;
+    font-weight: 600;
     text-align: center;
   }
 `;

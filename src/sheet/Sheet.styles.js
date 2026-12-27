@@ -36,7 +36,10 @@ export const StyledPrintRow = styled.nav`
   justify-content: center;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 1rem 1rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 
   > div {
     max-width: 100%;
@@ -59,9 +62,10 @@ export const StyledPage = styled(StyledLessonText)`
   max-width: 54rem;
   margin: 0 auto 1.5rem;
   padding: 1.25rem;
+  border-radius: var(--radius-md);
   color: var(--text);
   background: #ffffff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
   font-size: 1rem;
   line-height: 1.4;
   /* Browsers leave out the backgrounds on paper otherwise. */
@@ -137,6 +141,7 @@ export const StyledPage = styled(StyledLessonText)`
     margin: 0;
     /* Arabic letters go higher than their line, and must not end up on the page before. */
     padding: 2mm 0 0;
+    border-radius: 0;
     box-shadow: none;
     font-size: 10pt;
     line-height: 1.3;

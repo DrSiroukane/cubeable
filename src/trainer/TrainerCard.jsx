@@ -14,10 +14,13 @@ import {
   ListItemIcon,
   ListItemText,
   ListSubheader,
+  Stack,
   Typography,
 } from "@mui/material";
 import CubeSizePicker from "../CubeSizePicker";
+import { getPuzzleName } from "../home/puzzleName";
 import { lessons as lessonTexts, trainer } from "../lessons/words";
+import { WIDE } from "../wide";
 import { getProgress, subscribeToProgress } from "../lessons/progress";
 import CaseIcon from "./CaseIcon";
 import { formatTime } from "./stopwatch";
@@ -112,10 +115,39 @@ const TrainerCard = ({ onStart }) => {
   return (
     <Card>
       <CardContent>
-        <Typography variant="h6" component="h2">
-          {trainer.title}
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 1,
+            mb: 0.5,
+          }}
+        >
+          <Typography variant="h6" component="h2">
+            {trainer.title}
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={{
+              px: 1,
+              py: 0.2,
+              borderRadius: "999px",
+              backgroundColor: "var(--accent-soft)",
+              border: "1px solid var(--accent-border)",
+              color: "var(--accent)",
+              fontWeight: 600,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {getPuzzleName(cubeSize)}
+          </Typography>
+        </Stack>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ mb: 1.5, [WIDE]: { minHeight: "2.85em" } }}
+        >
           {trainer.intro}
         </Typography>
         <CubeSizePicker

@@ -22,7 +22,15 @@ export const LessonPicker = ({ levels, lessonId, doneSteps, onSelect }) => (
       select: { native: true },
       input: {
         disableUnderline: true,
-        sx: { fontSize: "1.1rem", "& select": { minHeight: "2.75rem" } },
+        sx: {
+          fontSize: "1.05rem",
+          fontWeight: 600,
+          borderRadius: "var(--radius-md)",
+          paddingInlineStart: "0.625rem",
+          transition: "background-color var(--transition-fast)",
+          "&:hover": { backgroundColor: "var(--surface-subtle)" },
+          "& select": { minHeight: "2.75rem" },
+        },
       },
       htmlInput: { "aria-label": ui.lesson },
     }}

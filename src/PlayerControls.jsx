@@ -24,7 +24,17 @@ const SpeedButton = ({ animationSpeed, onChange }) => {
       size="small"
       aria-label={ui.speed(label)}
       title={ui.speed(label)}
-      sx={{ width: "4.5rem" }}
+      sx={{
+        minWidth: "4.75rem",
+        borderRadius: "999px",
+        backgroundColor: "var(--surface-subtle)",
+        border: "1px solid var(--border)",
+        px: 1.25,
+        "&:hover": {
+          backgroundColor: "var(--accent-soft)",
+          borderColor: "var(--accent-border)",
+        },
+      }}
       onClick={() => onChange(SPEEDS[(index + 1) % SPEEDS.length].value)}
     >
       {label}
@@ -34,8 +44,9 @@ const SpeedButton = ({ animationSpeed, onChange }) => {
 
 // Hard to miss as long as nothing has been played, and when it waits after a stage.
 const START_STYLE = {
-  color: "primary.contrastText",
-  bgcolor: "primary.main",
+  color: "#ffffff",
+  bgcolor: "var(--accent-strong)",
+  boxShadow: "0 2px 10px rgba(37, 99, 235, 0.35)",
   "&:hover": { bgcolor: "primary.dark" },
 };
 

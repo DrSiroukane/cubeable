@@ -6,6 +6,7 @@ import {
   FormControl,
   FormControlLabel,
   FormLabel,
+  IconButton,
   Radio,
   RadioGroup,
   Slider,
@@ -291,10 +292,12 @@ const SettingsPanel = ({ onClose, showSettings, backToMainMenu }) => {
   return (
     <StyledSettingsPanel>
       <StyledSettingsPanelHeader>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="h6" component="h2">
           Settings
         </Typography>
-        <CloseIcon onClick={onClose} />
+        <IconButton color="inherit" aria-label="Close" onClick={onClose}>
+          <CloseIcon />
+        </IconButton>
       </StyledSettingsPanelHeader>
       <Divider />
       <StyledSettingsPanelBody>
