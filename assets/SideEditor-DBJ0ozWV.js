@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-v4KVb3DB.js","assets/index-BGwuODA0.js","assets/index-BZHbh_uw.css","assets/bigShortest-riCPe848.js"])))=>i.map(i=>d[i]);
-import{Ci as e,Gr as t,Kr as n,U as r,Xa as i,Yn as a,Za as o,bi as s,jt as c,kt as l,lr as u,pi as d,wi as f}from"./index-BGwuODA0.js";var p=n(()=>new Worker(new URL(`/rubiks-cube-siroukane/assets/hugeWorker--oKhGxNb.js`,``+import.meta.url),{type:`module`})),m=!1,h=()=>{!m&&t()&&(m=!0,p(null).catch(e=>{m=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},g=async e=>{if(t())try{return await p(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:n}=await s(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-v4KVb3DB.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return n(e)},_=o.div`
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-DFyemsN_.js","assets/index-CvVE4VlX.js","assets/index-BZHbh_uw.css","assets/bigShortest-BnpBzx6C.js"])))=>i.map(i=>d[i]);
+import{Ci as e,Gr as t,Kr as n,U as r,Xa as i,Yn as a,Za as o,bi as s,jt as c,kt as l,lr as u,pi as d,wi as f}from"./index-CvVE4VlX.js";var p=n(()=>new Worker(new URL(`/rubiks-cube-siroukane/assets/hugeWorker--oKhGxNb.js`,``+import.meta.url),{type:`module`})),m=!1,h=()=>{!m&&t()&&(m=!0,p(null).catch(e=>{m=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},g=async e=>{if(t())try{return await p(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:n}=await s(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-DFyemsN_.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return n(e)},_=o.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -11,14 +11,15 @@ import{Ci as e,Gr as t,Kr as n,U as r,Xa as i,Yn as a,Za as o,bi as s,jt as c,kt
   display: grid;
   gap: 0.75rem;
   align-content: safe space-between;
+  /* The camera is beside the net, as the puzzles need the whole row above it. */
   grid-template:
-    "size camera" auto
-    "net net" auto
-    "words words" auto
-    "side side" auto
-    "colours colours" auto
-    "buttons buttons" auto
-    / minmax(0, 1fr) auto;
+    "size size size" auto
+    ". net camera" auto
+    "words words words" auto
+    "side side side" auto
+    "colours colours colours" auto
+    "buttons buttons buttons" auto
+    / minmax(0, 1fr) auto minmax(0, 1fr);
 
   @media (max-height: 700px) {
     gap: 0.375rem;
@@ -63,7 +64,8 @@ import{Ci as e,Gr as t,Kr as n,U as r,Xa as i,Yn as a,Za as o,bi as s,jt as c,kt
   }
 `,y=o.div`
   grid-area: camera;
-  margin-inline-start: 0.75rem;
+  align-self: center;
+  justify-self: end;
 
   button {
     min-height: 2.75rem;
