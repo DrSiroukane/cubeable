@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isNeeded, writeServiceWorker } from "../../scripts/offlinePlugin";
 
 const SITE = "https://app.test/cube/";
-const PREFIX = "rubiks-cube-siroukane-";
+const PREFIX = "cubeable-";
 
 let folder;
 let stores;

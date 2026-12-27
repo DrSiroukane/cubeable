@@ -6,9 +6,9 @@
 
 From your first look at a 3×3 cube to a fast solve, then the 2×2, 4×4 and 5×5, and even with your eyes closed, one step at a time, on a 3D cube that you can turn.
 
-**[▶ Open the live demo](https://drsiroukane.github.io/rubiks-cube-siroukane/)**
+**[▶ Open the live demo](https://drsiroukane.github.io/cubeable/)**
 
-[![CI/CD](https://github.com/DrSiroukane/rubiks-cube-siroukane/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/DrSiroukane/rubiks-cube-siroukane/actions/workflows/ci-cd.yml)
+[![CI/CD](https://github.com/DrSiroukane/cubeable/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/DrSiroukane/cubeable/actions/workflows/ci-cd.yml)
 
 <img src="docs/images/learn.png" width="200" alt="The Learn tab, with the place where you stopped and a card for each cube" />
 <img src="docs/images/lesson.png" width="200" alt="A lesson that plays the moves of an algorithm and lights up the pieces that they are about, with an arrow for the next turn" />
@@ -133,8 +133,8 @@ And with a 5×5:
 You need [Node.js](https://nodejs.org/) 24.
 
 ```sh
-git clone https://github.com/DrSiroukane/rubiks-cube-siroukane.git
-cd rubiks-cube-siroukane
+git clone https://github.com/DrSiroukane/cubeable.git
+cd cubeable
 npm ci
 npm run dev
 ```

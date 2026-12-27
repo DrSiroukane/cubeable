@@ -155,4 +155,4 @@ An installed app on an iPhone or iPad does not share its data with Safari, so th
 
 ## Deployment
 
-Every push to `main` runs the checks in `.github/workflows/ci-cd.yml`. If they pass, the app is built and published to the [live demo](https://drsiroukane.github.io/rubiks-cube-siroukane/) with GitHub Pages.
+Every push to `main` runs the checks in `.github/workflows/ci-cd.yml`. If they pass, the app is built and published to the [live demo](https://drsiroukane.github.io/cubeable/) with GitHub Pages.

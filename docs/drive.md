@@ -52,6 +52,6 @@ With a free project in the [Google Cloud console](https://console.cloud.google.c
 5. Under **Clients**, choose **Create client** and **Web application**. Under **Authorized JavaScript origins**, add `https://drsiroukane.github.io`, without a path and without a slash at the end.
 6. Put the client ID in `src/features/backup/clientId.js`. It is not a secret. If Google also shows a **client secret**, this app does not need it: never put it in the code.
 
-While the project is in **Testing**, only the test users can connect, and Google asks them again after seven days. **Publish app** opens it to everyone. The privacy page is at `https://drsiroukane.github.io/rubiks-cube-siroukane/privacy.html`.
+While the project is in **Testing**, only the test users can connect, and Google asks them again after seven days. **Publish app** opens it to everyone. The privacy page is at `https://drsiroukane.github.io/cubeable/privacy.html`.
 
 To try it on this computer, add `http://localhost` and `http://localhost:5173` to the origins too. `VITE_GOOGLE_CLIENT_ID` in the environment replaces the client ID.

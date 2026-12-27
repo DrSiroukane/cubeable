@@ -4,7 +4,7 @@
 // page itself and a version that is different whenever one of them is. The page is in
 // here, so that it can never belong to another version than its files.
 /* global OFFLINE */
-const PREFIX = "rubiks-cube-siroukane-";
+const PREFIX = "cubeable-";
 const CACHE = PREFIX + OFFLINE.version;
 
 // With a very bad connection, nobody should have to wait longer than this.
