@@ -3,6 +3,7 @@
 import createCache from "@emotion/cache";
 import rtlPlugin from "@mui/stylis-plugin-rtl";
 import { prefixer } from "stylis";
+import "./arabicFont.css";
 
 export const rightToLeftStyles = createCache({
   key: "rtl",

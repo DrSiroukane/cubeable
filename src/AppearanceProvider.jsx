@@ -27,9 +27,9 @@ const makeTheme = (palette) =>
     palette,
     shape: { borderRadius: 12 },
     typography: {
-      // Roboto has no Arabic letters. These are on phones and computers already.
+      // Roboto has no Arabic letters. The next one has them: src/arabicFont.css
       fontFamily:
-        "Roboto, 'Noto Sans Arabic', 'Segoe UI', Helvetica, Arial, sans-serif",
+        "Roboto, 'Noto Naskh Arabic Variable', 'Segoe UI', Helvetica, Arial, sans-serif",
       button: { textTransform: "none" },
     },
   });
