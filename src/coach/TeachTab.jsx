@@ -89,7 +89,11 @@ const TeachTab = ({ onOpenScreen }) => {
     <>
       <Typography color="text.secondary">{coach.intro}</Typography>
       <StyledCards data-kind="tools">
-        {showSessions(3)}
+        <StyledCardColumn>
+          {showSessions(3)}
+          {showSessions(2)}
+          {showSessions(PYRAMID)}
+        </StyledCardColumn>
         <StyledCardColumn>
           <StyledTips>
             <Accordion
@@ -111,8 +115,6 @@ const TeachTab = ({ onOpenScreen }) => {
               </AccordionDetails>
             </Accordion>
           </StyledTips>
-          {showSessions(2)}
-          {showSessions(PYRAMID)}
           {showSessions(SKEWB)}
           {showSessions(SQUARE1)}
           <Card sx={AFTER_TIPS}>
