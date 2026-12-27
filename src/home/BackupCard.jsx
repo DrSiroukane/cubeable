@@ -11,6 +11,7 @@ import { getDriveState, subscribeToDrive } from "../drive/driveBackup";
 import { hasUnsaved, subscribeToUnsaved } from "../lessons/savedState";
 import { app } from "../lessons/words";
 import { downloadBackup, readBackup } from "./backup";
+import { protectProgress } from "./protect";
 
 // isEmpty: there is no progress to save yet.
 const BackupCard = ({ isEmpty }) => {
@@ -23,6 +24,8 @@ const BackupCard = ({ isEmpty }) => {
   const save = () => {
     downloadBackup();
     setMessage({ severity: "success", text: words.saved });
+    // Now nobody wonders about a question of the browser.
+    protectProgress();
   };
 
   const bringBack = async (event) => {

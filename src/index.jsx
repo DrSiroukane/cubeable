@@ -9,6 +9,7 @@ import App from "./App";
 import AppearanceProvider from "./AppearanceProvider";
 import LanguageProvider from "./LanguageProvider";
 import { listenForInstall } from "./home/install";
+import { protectFirstProgress } from "./home/protect";
 import { keepForOffline } from "./offline/offline";
 import { preloadScreens } from "./screens";
 import { acceptChallengeOfLink } from "./timer/challenge";
@@ -29,6 +30,7 @@ root.render(
 
 // Later, so that the first visit is not slower.
 const loadTheRest = async () => {
+  protectFirstProgress();
   await preloadScreens();
   if (import.meta.env.PROD) await keepForOffline();
 };

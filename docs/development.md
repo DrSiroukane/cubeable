@@ -88,6 +88,12 @@ After the first visit, the app also opens without internet. `npm run build` writ
 - `npm run dev` does not use it. To try it, use `npm run build` and `npm run preview`, open the app, stop the preview and reload.
 - Never just delete it: the devices of learners would keep the old one. To switch it off, publish a `sw.js` that deletes its caches and calls `self.registration.unregister()`.
 
+## Saved progress
+
+Everything that a learner has done is only in their browser, in `localStorage`. `src/lessons/savedState.js` is the only file that reads and writes it, apart from the backup in `src/home/backup.js`, and it checks each value, as it can be anything.
+
+A browser may delete that when the device runs out of room. `src/home/protect.js` asks it not to, as soon as there is some progress. Most browsers decide without a word. Firefox shows a question, so there it only comes after a tap on "Save my progress".
+
 ## Installing
 
 `public/manifest.webmanifest` lets browsers install the site, with its own icon and window. It is still the same website. `src/home/install.js` knows if the browser can do it: Chrome and Edge can show their question after a tap on our button, and on an iPhone or iPad the card explains how to do it by hand. `scripts/generate-favicons.py` makes the icons.
