@@ -13,6 +13,7 @@ export const SideEditor = ({
   spots,
   spot,
   wrongSpots = [],
+  isSmall = false,
   onChoose,
 }) => (
   <StyledSide
@@ -20,6 +21,7 @@ export const SideEditor = ({
     role="group"
     aria-label={own.sides[side]}
     data-size={cubeSize}
+    data-small={isSmall}
     style={{ gridTemplateColumns: `repeat(${cubeSize}, auto)` }}
   >
     {spots.map((one, index) => (

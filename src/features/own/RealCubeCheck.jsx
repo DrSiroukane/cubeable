@@ -71,6 +71,7 @@ const TypedSide = ({ cubeSize, talk, side, spots, onChoose }) => {
       side={side}
       spots={spots}
       spot={spot}
+      isSmall
       onChoose={onChoose}
     />
   );

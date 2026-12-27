@@ -235,6 +235,17 @@ export const StyledSide = styled.div`
   &[data-size="5"] button {
     width: clamp(2rem, 5vh, 3rem);
   }
+  /* Below the 3D cube and a question, where there is less room. */
+  &[data-small="true"] button {
+    width: clamp(2.375rem, 5.5vh, 3.125rem);
+
+    ${BESIDE} {
+      width: clamp(3rem, 9vh, 5rem);
+    }
+    ${LOW} {
+      width: 7.75vh;
+    }
+  }
   button:disabled {
     cursor: default;
   }
