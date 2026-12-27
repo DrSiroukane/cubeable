@@ -39,6 +39,13 @@ import {
   readSkewbStickers,
 } from "./skewb/skewbFacelets";
 import { makeCube as makeSkewb } from "./skewb/skewbMoves";
+import {
+  makeCube as makeSquare1,
+  parseMove as parseSquare1Move,
+  readLayerMove,
+  readState,
+  resolveTurn,
+} from "./square1/square1Moves";
 import AppearanceProvider from "./AppearanceProvider";
 import LanguageProvider from "./LanguageProvider";
 import {
@@ -2230,6 +2237,72 @@ describe("lessons", () => {
       await wait(100);
       expect(screen.getByText("My own Skewb")).toBeInTheDocument();
       expect(screen.getByText("Side 1 of 6: Front")).toBeInTheDocument();
+    });
+  });
+
+  describe("on a Square-1", () => {
+    const openSquare1 = async (lastStep) => {
+      window.localStorage.setItem(
+        "rubiks-cube-lessons",
+        JSON.stringify({ lastStep })
+      );
+      await openLessons("?animationSpeed=60");
+    };
+    const findLayers = () => screen.queryByRole("img", { name: /^The upper/ });
+
+    it("solves an exercise with the keys, and shows both layers", async () => {
+      fake.cases = [];
+      await openSquare1("sq1Star/practice");
+      expect(countPieces()).toBe(18);
+      expect(findLayers()).toBeInTheDocument();
+      const drawn = findLayers().innerHTML;
+      const step = STEPS.find(({ key }) => key === "sq1Star/practice");
+      const { solution } = solveFrom(step, fake.cases[0], []);
+      const { ui } = await import("./lessons/words");
+      const press = (title) => fireEvent.click(screen.getByTitle(title));
+      let cube = makeSquare1(fake.cases[0].setup);
+      for (const notation of solution.split(" ")) {
+        const [, lower] = readLayerMove(notation) ?? [];
+        // One press goes to the next place where / goes, so it can take some of them.
+        const wanted = readState(parseSquare1Move(notation).makeMove(cube));
+        while (readState(cube).bottom !== wanted.bottom || notation === "/") {
+          const key = lower < 0 ? "D'" : "D";
+          const way = lower < 0 ? "counter-clockwise" : "clockwise";
+          press(
+            notation === "/"
+              ? ui.square1Layers["/"]
+              : `${ui.square1Layers.D}, ${way}`
+          );
+          cube = parseSquare1Move(
+            resolveTurn(notation === "/" ? "/" : key, cube)
+          ).makeMove(cube);
+          if (notation === "/") break;
+        }
+      }
+      await waitFor(
+        () => expect(getDoneSteps()).toEqual(["sq1Star/practice"]),
+        { timeout: 15_000 }
+      );
+      expect(findLayers().innerHTML).not.toBe(drawn);
+    }, 20_000);
+
+    it("shows the layers only after they are explained", async () => {
+      await openSquare1("sq1Meet/shape");
+      expect(findLayers()).toBeNull();
+      await openSquare1("sq1Meet/picture");
+      expect(findLayers()).toBeInTheDocument();
+    });
+
+    it("shows how to finish", async () => {
+      fake.cases = [];
+      await openSquare1("sq1Solve/full");
+      expect(screen.getByText("1. The star")).toBeInTheDocument();
+      click("Show me");
+      await wait(100);
+      expect(screen.getByLabelText("Moves")).toBeInTheDocument();
+      expect(document.querySelector("[data-note]").textContent).toMatch(
+        /corner|edge/
+      );
     });
   });
 

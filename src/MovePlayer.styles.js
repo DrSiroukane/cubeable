@@ -165,6 +165,15 @@ export const StyledPart = styled.span`
   &[data-open]::after {
     content: none;
   }
+  /* The moves of a Square-1 have brackets themselves. */
+  &[data-plain="true"] {
+    margin-inline: 0.375rem;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
 
   button {
     border-bottom-color: var(--part);
@@ -342,6 +351,12 @@ export const StyledTurnButtons = styled.div`
     width: auto;
     max-width: 100%;
     margin-inline: auto;
+  }
+
+  /* The five keys of a Square-1, with more on them. */
+  &[data-wide="true"] {
+    grid-template-rows: auto;
+    grid-auto-columns: minmax(0, 3.75rem);
   }
 
   &[data-many="true"] {

@@ -29,6 +29,8 @@ import { getOwnWords } from "./own/ownWords";
 import { getPuzzleWords } from "./timer/puzzleWords";
 import { useRealCube } from "./own/useRealCube";
 import { SKEWB } from "./skewb/skewbMoves";
+import Square1Figure from "./square1/Square1Figure";
+import { SQUARE1 } from "./square1/square1Moves";
 
 const MethodPicker = ({ cubeSize, value, disabled, onChange }) => (
   <TextField
@@ -67,10 +69,11 @@ const MovePlayer = ({
   const isPyramid = cubeSize === PYRAMID;
   // It turns around its corners, so nobody would know what is in front.
   const hasCornerTurns = isPyramid || cubeSize === SKEWB;
+  const isSquare1 = cubeSize === SQUARE1;
   const { hasSolution, notations, currentIndex } = playerState;
   const keys = useSolvingKeys(hasSolution);
   const realCube = useRealCube({ isOn: isOwnCube, cubeSize, playerState });
-  usePieceFocus({
+  const litIds = usePieceFocus({
     cubeSize,
     playerState,
     isPlain: realCube.isAsking,
@@ -86,21 +89,25 @@ const MovePlayer = ({
     isOwnCube ||
       isReplay ||
       hasCornerTurns ||
+      isSquare1 ||
       settings.solveMethod === "beginner"
   );
 
   if (realCube.isAsking) {
     return (
-      <RealCubeCheck
-        realCube={realCube}
-        playerState={playerState}
-        cubeSize={cubeSize}
-        onChangeColours={onChangeColours}
-      />
+      <>
+        <Square1Figure pieces={playerState.cube} />
+        <RealCubeCheck
+          realCube={realCube}
+          playerState={playerState}
+          cubeSize={cubeSize}
+          onChangeColours={onChangeColours}
+        />
+      </>
     );
   }
 
-  return (
+  const panel = (
     <StyledPanel>
       <StyledWords>
         <Typography
@@ -128,7 +135,13 @@ const MovePlayer = ({
         {playerState.solutionParts.length > 0 && (
           <SolutionGuide playerState={playerState} />
         )}
-        {!hasSolution && <KeysHelp hasTurns hasCornerTurns={hasCornerTurns} />}
+        {!hasSolution && (
+          <KeysHelp
+            hasTurns
+            hasCornerTurns={hasCornerTurns}
+            isSquare1={isSquare1}
+          />
+        )}
       </StyledWords>
       <StyledControls>
         <MoveList playerState={playerState} isTall={!keys.isOpen} />
@@ -188,6 +201,12 @@ const MovePlayer = ({
         </StyledRow>
       </StyledControls>
     </StyledPanel>
+  );
+  return (
+    <>
+      <Square1Figure pieces={playerState.cube} lit={litIds} />
+      {panel}
+    </>
   );
 };
 

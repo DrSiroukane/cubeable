@@ -3,6 +3,7 @@
 import { createSavedState } from "./lessons/savedState.js";
 import { PYRAMID } from "./pyramid/pyramidMoves.js";
 import { SKEWB } from "./skewb/skewbMoves.js";
+import { SQUARE1 } from "./square1/square1Moves.js";
 
 export const METHODS = {
   2: ["beginner", "fast", "computer"],
@@ -11,6 +12,7 @@ export const METHODS = {
   5: ["beginner", "fast", "computer"],
   [PYRAMID]: ["beginner", "fast", "computer"],
   [SKEWB]: ["beginner", "computer"],
+  [SQUARE1]: ["beginner", "computer"],
 };
 
 const DEFAULT = Object.fromEntries(

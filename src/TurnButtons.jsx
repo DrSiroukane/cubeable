@@ -5,6 +5,7 @@ import { useThreeAppActions } from "./context";
 import { ui } from "./lessons/words";
 import { PYRAMID } from "./pyramid/pyramidMoves";
 import { SKEWB } from "./skewb/skewbMoves";
+import { SQUARE1, getKeyOfMove } from "./square1/square1Moves";
 import { widenTurn } from "./turnModes";
 import { writeMoves } from "./wideLetters";
 
@@ -15,6 +16,15 @@ const BIG_LAYERS = "UDLRFBrxyz";
 const COMPUTER_LAYERS = { 4: "UDLRFBruf", 5: "UDLRFBudlrfb" };
 const PYRAMID_LAYERS = "ULRBulrby";
 const SKEWB_LAYERS = "ULRBxyz";
+// How the keys of a Square-1 are written, like in its moves: the upper and the lower layer,
+// with a plus for clockwise.
+const SQUARE1_KEYS = {
+  U: "(+,0)",
+  "U'": "(−,0)",
+  D: "(0,+)",
+  "D'": "(0,−)",
+  "/": "/",
+};
 // More than these do not fit beside each other on a phone.
 const MAX_IN_ROW = 10;
 // More than these need narrower keys there, to have only three rows.
@@ -29,10 +39,12 @@ const getLayers = (cubeSize, hasFastLayers, isComputer) => {
 
 const getNames = (cubeSize) => {
   if (cubeSize === PYRAMID) return ui.pyramidLayers;
+  if (cubeSize === SQUARE1) return ui.square1Layers;
   return cubeSize === SKEWB ? ui.skewbLayers : ui.layers;
 };
 
 const describeTurn = (notation, cubeSize) => {
+  if (notation === "/") return ui.square1Layers[notation];
   const describe = notation.endsWith("'") ? ui.counterClockwise : ui.clockwise;
   return describe(getNames(cubeSize)[notation.replace("'", "")]);
 };
@@ -55,9 +67,17 @@ const TurnButtons = ({
     [...chosenLayers].map((layer) => widenTurn(layer, turnMode))
   );
   const [isWarning, setIsWarning] = useState(false);
-  const notations = [...layers].flatMap((layer) => [layer, `${layer}'`]);
+  const isSquare1 = cubeSize === SQUARE1;
+  const notations = isSquare1
+    ? Object.keys(SQUARE1_KEYS)
+    : [...layers].flatMap((layer) => [layer, `${layer}'`]);
+  const write = (notation) =>
+    isSquare1 ? SQUARE1_KEYS[notation] : writeMoves(notation);
 
-  const nextKey = nextMove?.replace(/2$/, "");
+  const nextKey =
+    nextMove && isSquare1
+      ? getKeyOfMove(nextMove)
+      : nextMove?.replace(/2$/, "");
   const hasNext = notations.includes(nextKey);
 
   const press = (notation) => {
@@ -74,6 +94,7 @@ const TurnButtons = ({
         aria-label={ui.turnTheCube}
         data-has-next={hasNext}
         data-narrow={isNarrow}
+        data-wide={isSquare1}
         data-many={layers.size > MAX_IN_ROW}
         data-most={layers.size > MAX_IN_THREE_ROWS}
       >
@@ -81,14 +102,14 @@ const TurnButtons = ({
           <StyledMove
             key={notation}
             type="button"
-            aria-label={ui.turn(writeMoves(notation))}
+            aria-label={ui.turn(write(notation))}
             title={describeTurn(notation, cubeSize)}
             data-next={notation === nextKey}
-            data-letter={writeMoves(notation)[0]}
+            data-letter={write(notation)[0]}
             disabled={disabled}
             onClick={() => press(notation)}
           >
-            {writeMoves(notation)}
+            {write(notation)}
           </StyledMove>
         ))}
       </StyledTurnButtons>

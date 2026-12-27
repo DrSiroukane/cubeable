@@ -24,6 +24,7 @@ import { getStage, getStagesOf } from "./lessons/stages";
 import { findBestSide, findTurnedSide } from "./lessons/viewSide";
 import { GO_BACK, SLIP } from "./own/checks";
 import { isSkewb } from "./skewb/skewbMoves";
+import { isSquare1 } from "./square1/square1Moves";
 import { getWatching, subscribeToWatching } from "./watching";
 
 const makeMoves = (cubeSize, cube, algorithm) =>
@@ -66,6 +67,9 @@ const findFocusOfGroups = (cubeSize, cube, groups, step) => {
       const { letterKind } = step.lesson;
       const ids = findPartsAt(drawn[0], letterKind, step.places);
       return Array(groups.length).fill(ids);
+    }
+    if (step.pieces) {
+      return Array(groups.length).fill(findShown(drawn[0], step.pieces));
     }
     return findGroupFocus(groups, drawn, step.focus ?? step.shown);
   };
@@ -158,7 +162,8 @@ const findSideOfUser = (playerState, startSide) => {
   const { hasSolution, notations, position, direction } = playerState;
   if (position === 0 && direction === 0) return startSide;
   if (hasSolution) return null;
-  if (isSkewb(playerState.cube)) return "right";
+  const { cube } = playerState;
+  if (isSkewb(cube) || isSquare1(cube)) return "right";
   return findTurnedSide(notations.slice(0, position + Math.max(0, direction)));
 };
 
@@ -235,6 +240,9 @@ export const usePieceFocus = ({
   useEffect(() => {
     threeAppActions.setHintedMove(hintedMove);
   }, [threeAppActions, hintedMove, shownCase]);
+
+  // The pieces that light up, also for a flat picture beside the cube.
+  return focus?.ids;
 };
 
 // The next part of a random cube that has something to solve.
@@ -329,8 +337,16 @@ const addNextMove = (hint, step, currentCase, movesMade) => {
     newPart = findNextPart(step, currentCase, movesMade);
     return newPart?.plan;
   };
-  const { countTurnsAround } = getMovesOfSize(getCubeSize(step.lesson));
-  const next = findNextMove(hint.plan, movesMade, findPlan, countTurnsAround);
+  const { countTurnsAround, followPlan } = getMovesOfSize(
+    getCubeSize(step.lesson)
+  );
+  const next = findNextMove(
+    hint.plan,
+    movesMade,
+    findPlan,
+    countTurnsAround,
+    followPlan
+  );
   if (!next) return hint;
   const { plan, notation, isBack } = next;
   const isNew = plan !== hint.plan;

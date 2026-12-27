@@ -1,6 +1,7 @@
 import { BLIND_PUZZLES, getSizeOfPuzzle } from "../lessons/lessons";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
+import { SQUARE1 } from "../square1/square1Moves";
 import { StyledPuzzleIcon } from "./Home.styles";
 
 const COLOURS = ["#ffff00", "#ff8c00", "#008000", "#ff0000", "#0060ff"];
@@ -66,10 +67,36 @@ const SkewbIcon = () => (
   </StyledPuzzleIcon>
 );
 
+// One layer of a Square-1 from above: corners like kites, and triangles between them.
+const SQUARE1_COLOURS = ["#ffff00", "#ff8c00", "#ff0000", "#0060ff"];
+const SQUARE1_QUARTER = [
+  { points: "0,-0.12 0.36,-1.47 -0.36,-1.47", colour: 0 },
+  { points: "0.09,-0.09 0.46,-1.47 1.47,-1.47 1.47,-0.46", colour: 1 },
+];
+
+const Square1Icon = () => (
+  <StyledPuzzleIcon viewBox="-1.6 -1.6 3.2 3.2" aria-hidden="true">
+    {[0, 1, 2, 3].flatMap((turn) =>
+      SQUARE1_QUARTER.map(({ points, colour }) => (
+        <polygon
+          key={`${turn}${points}`}
+          points={points}
+          transform={`rotate(${turn * 90})`}
+          fill={colour ? SQUARE1_COLOURS[(turn % 3) + 1] : SQUARE1_COLOURS[0]}
+          stroke="var(--sticker-line)"
+          strokeWidth={0.04}
+          strokeLinejoin="round"
+        />
+      ))
+    )}
+  </StyledPuzzleIcon>
+);
+
 // One face of a cube with this many stickers on each side. Blindfolded, they are dark.
 const PuzzleIcon = ({ puzzle }) => {
   if (puzzle === PYRAMID) return <PyramidIcon />;
   if (puzzle === SKEWB) return <SkewbIcon />;
+  if (puzzle === SQUARE1) return <Square1Icon />;
   const size = getSizeOfPuzzle(puzzle);
   const colours = BLIND_PUZZLES.includes(puzzle) ? BLIND_COLOURS : COLOURS;
   return (

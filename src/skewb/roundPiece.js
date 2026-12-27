@@ -1,5 +1,5 @@
-// Makes the pieces of a Skewb: blocks with flat sides and round edges, and stickers with
-// round corners, as triangles. The gaps are as wide as those of a cube and of a pyramid.
+// Makes the pieces of a Skewb or a Square-1: blocks with flat sides and round edges, and
+// stickers with round corners, as triangles. The gaps are as wide as those of a cube and of a pyramid.
 import * as THREE from "three";
 
 // How far the flat part of each side is from its edges, where two sides meet at a right
@@ -124,8 +124,9 @@ export const makeBody = (points, sides) => {
     })
   );
   const corners = points.flatMap((point) => {
-    const outwards = point.clone().sub(middle).normalize();
-    const around = orderFromOutside(getNormalsAt(point), outwards);
+    const normals = getNormalsAt(point);
+    const outwards = getMiddle(normals).normalize();
+    const around = orderFromOutside(normals, outwards);
     return around.flatMap((normal, index) => {
       const outline = makeArc(normal, around[(index + 1) % around.length]);
       const rays = outline.map((end) => makeArc(outwards, end));
@@ -175,4 +176,27 @@ export const makeSticker = (shape, normal) => {
     point,
     outline[(index + 1) % outline.length],
   ]);
+};
+
+// A whole piece in its colours. getColor: of a sticker by its letter, or of the body for "-".
+export const makeGeometry = ({ body, stickers }, faces, getColor) => {
+  const positions = [];
+  const colors = [];
+  const add = ({ x, y, z }, { r, g, b }, brightness = 1) => {
+    positions.push(x, y, z);
+    colors.push(r * brightness, g * brightness, b * brightness);
+  };
+  const bodyColor = getColor("-");
+  body.forEach(({ point, brightness }) => add(point, bodyColor, brightness));
+  stickers.forEach(({ name, points }) => {
+    const color = getColor(faces[name]);
+    points.forEach((point) => add(point, color));
+  });
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3)
+  );
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  return geometry;
 };

@@ -29,6 +29,11 @@ import {
   skewbLessons,
   skewbQuestions,
 } from "./frSkewb.js";
+import {
+  square1Explanations,
+  square1Lessons,
+  square1Questions,
+} from "./frSquare1.js";
 import { makeYauExplanations, yauLessons } from "./frYau.js";
 
 const plural = (count, one, many) => `${count} ${count > 1 ? many : one}`;
@@ -44,6 +49,8 @@ export const ui = {
     title: "Avec le clavier",
     turn: "tourner un côté",
     turnCorner: "tourner un coin",
+    turnLayer: "tourner un étage, jusqu'au prochain endroit où / marche",
+    slash: "retourner la moitié droite",
     otherWay: "dans l’autre sens",
     oneMove: "un mouvement en arrière ou en avant",
     space: "Espace",
@@ -84,6 +91,7 @@ export const ui = {
     "Pyraminx : ta première résolution",
     "Pyraminx : résoudre plus vite",
     "Skewb : ta première résolution",
+    "Square-1 : ta première résolution",
   ],
   language: "Langue",
   step: (number, total) => `Étape ${number} sur ${total}`,
@@ -230,6 +238,13 @@ export const ui = {
       `Le prochain mouvement est ${notation}. Pour faire autrement, glisse avec le doigt ou la souris.`,
   },
   turn: (notation) => `Tourner ${notation}`,
+  square1Layers: {
+    U: "Étage du haut",
+    D: "Étage du bas",
+    "/": "Moitié droite, retournée",
+  },
+  bothLayers:
+    "L'étage du haut vu d'en haut, celui du milieu vu de face, et celui du bas vu d'en dessous",
   // The corners around which half of a Skewb turns, and the whole of it.
   skewbLayers: {
     U: "Coin en haut derrière",
@@ -472,6 +487,7 @@ export const app = {
   blindPuzzle: (size) => `${size}x${size} à l'aveugle`,
   pyramid: "Pyramide (Pyraminx)",
   skewb: "Skewb",
+  square1: "Square-1",
   puzzleBefore: {
     blind3:
       "Commence par le 2x2 à l'aveugle. Il t'apprend les lettres et les coins.",
@@ -1228,6 +1244,7 @@ export const questions = {
   ...makeBlindQuestions(nameColours),
   ...pyramidQuestions,
   ...skewbQuestions,
+  ...square1Questions,
 };
 
 export const explanations = {
@@ -1411,6 +1428,7 @@ export const explanations = {
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
   ...skewbExplanations,
+  ...square1Explanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -3110,6 +3128,7 @@ export const lessons = {
   ...miniLessons,
   ...pyramidLessons,
   ...skewbLessons,
+  ...square1Lessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useThreeAppActions } from "./context";
 import { LAYERS } from "./layers";
+import { SQUARE1 } from "./square1/square1Moves";
 import { widenTurn } from "./turnModes";
 
 const LAYERS_BY_KEY = Object.fromEntries(
@@ -33,6 +34,11 @@ export const usePlayer = () => {
         const notation = `${layer}${e.shiftKey ? "'" : ""}`;
         const { turnMode } = threeAppActions.getSettings();
         return threeAppActions.turn(widenTurn(notation, turnMode));
+      }
+      // On some keyboards, / needs the shift key.
+      if (e.key === "/" && threeAppActions.getSettings().cubeSize === SQUARE1) {
+        e.preventDefault();
+        return threeAppActions.turn(e.key);
       }
       if (e.shiftKey) return;
       switch (e.key) {

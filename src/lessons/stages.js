@@ -51,6 +51,14 @@ import {
   nameAfterCorners,
 } from "../skewb/skewbMoves.js";
 import { SKEWB_STAGES } from "../skewb/skewbStages.js";
+import {
+  getPlaces,
+  isSquare1,
+  isSquare1Piece,
+  isSquare1View,
+  viewSquare1,
+} from "../square1/square1Moves.js";
+import { SQUARE1_STAGES } from "../square1/square1Stages.js";
 
 const { areThreeWhiteEdgesDone, isWhiteCrossDone } = bigWhiteEdges;
 
@@ -100,18 +108,22 @@ const getFace = (piece, localFace) => {
 const NUM_PIECES_3X3 = 26;
 const NUM_PIECES_4X4 = 56;
 
-// Which face each sticker of a piece is on, e.g. { D: "U", F: "F" }.
+// Which face each sticker of a piece is on, e.g. { D: "U", F: "F" }. On a Square-1 it is
+// the place of the piece.
 export const getStickerFaces = (piece) =>
-  Object.fromEntries(
-    Object.entries(piece.faces)
-      .filter(([, letter]) => letter !== "-")
-      .map(([localFace, letter]) => [letter, getFace(piece, localFace)])
-  );
+  isSquare1Piece(piece)
+    ? getPlaces(piece)
+    : Object.fromEntries(
+        Object.entries(piece.faces)
+          .filter(([, letter]) => letter !== "-")
+          .map(([localFace, letter]) => [letter, getFace(piece, localFace)])
+      );
 
 // Says which face each sticker is on as the cube is held now,
 // e.g. { DF: { D: "U", F: "F" }, ... }. On a big cube several pieces have the
 // same name, so there it gives the colours of all the places instead.
 export const viewStickers = (cube) => {
+  if (isSquare1(cube)) return viewSquare1(cube);
   if (cube.length > NUM_PIECES_3X3) {
     const { readColours } = cube.length > NUM_PIECES_4X4 ? huge : big;
     return { colours: readColours(cube) };
@@ -125,7 +137,7 @@ export const viewStickers = (cube) => {
 // The same, but faces are named after their centres. So it does not matter how
 // the cube is held.
 const nameAfterCentres = (view) => {
-  if (view.colours) return view;
+  if (view.colours || isSquare1View(view)) return view;
   if (isPyramidView(view)) return nameAfterColours(view);
   if (isSkewbView(view)) return nameAfterCorners(view);
   const centres = Object.fromEntries(
@@ -834,6 +846,7 @@ const ALL_STAGES = [
   ...PYRAMID_STAGES,
   FAST_PYRAMID_STAGES.at(-1),
   ...SKEWB_STAGES,
+  ...SQUARE1_STAGES,
 ];
 
 export const getStage = (id) => ALL_STAGES.find((stage) => stage.id === id);
@@ -868,6 +881,7 @@ export const getStagesOf = (ids) =>
     PYRAMID_STAGES,
     FAST_PYRAMID_STAGES,
     SKEWB_STAGES,
+    SQUARE1_STAGES,
   ].find((stages) =>
     ids.every((id) => stages.some((stage) => stage.id === id))
   );

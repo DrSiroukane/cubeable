@@ -4,6 +4,12 @@
 import { LETTER_SETS, describePart } from "./blindLetters.js";
 import { isPyramidView } from "../pyramid/pyramidMoves.js";
 import { isSkewb, isSkewbView, markAsSkewb } from "../skewb/skewbMoves.js";
+import {
+  isSquare1,
+  isSquare1View,
+  readState,
+  wrapState,
+} from "../square1/square1Moves.js";
 import { turnStickers } from "./stickerMoves.js";
 import {
   YELLOW_CORNERS,
@@ -51,6 +57,7 @@ const viewPieces = (cube) => {
   const view = Object.fromEntries(
     cube.map((piece) => [piece.id, getStickerFaces(piece)])
   );
+  if (isSquare1(cube)) return { ...view, ...wrapState(readState(cube)) };
   return isSkewb(cube) ? markAsSkewb(view) : view;
 };
 
@@ -89,6 +96,8 @@ const pickRotations = (moves) =>
 // also turn the whole cube with wide moves. Then nearly everything is somewhere
 // else, unless the cube is held in another way.
 const holdLike = (other, view, rotations) => {
+  // It is always held in the same way.
+  if (isSquare1View(view)) return view;
   const held = turnStickers(view, rotations);
   const holds = isPyramidView(view) ? PYRAMID_HOLDS : HOLDS;
   const best = pickSmallest(
@@ -109,18 +118,33 @@ const getLetters = (cube, shown) => {
   });
 };
 
-const findDifferent = (before, after, letters) =>
-  letters
+const findDifferent = (before, after, letters) => {
+  if (isSquare1View(after)) return findDifferentPieces(before, after, letters);
+  return letters
     .filter(([id, letters]) => !areSame(before[id], after[id], letters))
     .map(([id]) => id);
+};
+
+// On a Square-1, pieces with only the colour above or below are right anywhere in their layer.
+// The middle turns with every /, so it only counts if nothing else is different.
+const findDifferentPieces = (before, after, letters) => {
+  const different = letters.filter(([id, [letter, ...others]]) => {
+    const [place, nextPlace] = [before[id][letter], after[id][letter]];
+    return others.length === 0
+      ? place[0] !== nextPlace[0]
+      : place !== nextPlace;
+  });
+  const inLayers = different.filter(([, letters]) => /[UD]/.test(letters));
+  return (inLayers.length > 0 ? inLayers : different).map(([id]) => id);
+};
 
 // An algorithm often leaves the top turned, and that says nothing about what it
 // did. So this takes the turn of the top with the fewest differences, unless the
 // moves only turned the top.
 const findChanged = (before, after, letters) => {
   const changed = findDifferent(before, after, letters);
-  // No layer of a Skewb is only the top.
-  if (isSkewbView(after)) return changed;
+  // No layer of a Skewb is only the top. On a Square-1, the turn is a part of the move.
+  if (isSkewbView(after) || isSquare1View(after)) return changed;
   const topTurns = isPyramidView(after) ? PYRAMID_TOP_TURNS : TOP_TURNS;
   return topTurns
     .map((turn) => findDifferent(before, turnStickers(after, turn), letters))

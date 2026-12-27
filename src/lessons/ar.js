@@ -29,6 +29,11 @@ import {
   skewbLessons,
   skewbQuestions,
 } from "./arSkewb.js";
+import {
+  square1Explanations,
+  square1Lessons,
+  square1Questions,
+} from "./arSquare1.js";
 import { makeYauExplanations, yauLessons } from "./arYau.js";
 
 // Two signs that nobody sees. Without them, the ' of R' is on the wrong side.
@@ -45,6 +50,8 @@ export const ui = {
     title: "بلوحة المفاتيح",
     turn: "تدوير جانب",
     turnCorner: "تدوير زاوية",
+    turnLayer: "تدوير طبقة، إلى المكان التالي الذي تعمل فيه /",
+    slash: "قلب النصف الأيمن",
     otherWay: "في الاتجاه الآخر",
     oneMove: "حركة واحدة إلى الخلف أو إلى الأمام",
     space: "المسافة",
@@ -85,6 +92,7 @@ export const ui = {
     "Pyraminx: أول حلّ لك",
     "Pyraminx: حلّ أسرع",
     "Skewb: أول حلّ لك",
+    "Square-1: أول حلّ لك",
   ],
   language: "اللغة",
   step: (number, total) => `الخطوة ${number} من ${total}`,
@@ -229,6 +237,12 @@ export const ui = {
       `الحركة التالية هي ${keepLeftToRight(notation)}. ولتسلك طريقًا آخر، اسحب بإصبعك أو بالفأرة.`,
   },
   turn: (notation) => `أدر ${keepLeftToRight(notation)}`,
+  square1Layers: {
+    U: "الطبقة العليا",
+    D: "الطبقة السفلى",
+    "/": "النصف الأيمن، مقلوبًا",
+  },
+  bothLayers: "الطبقة العليا من فوق، والوسطى من الأمام، والسفلى من تحت",
   // The corners around which half of a Skewb turns, and the whole of it.
   skewbLayers: {
     U: "الزاوية العلوية الخلفية",
@@ -459,6 +473,7 @@ export const app = {
   blindPuzzle: (size) => `${size}x${size} دون نظر`,
   pyramid: "الهرم (Pyraminx)",
   skewb: "مكعب Skewb",
+  square1: "لغز Square-1",
   puzzleBefore: {
     blind3: "ابدأ بمكعب 2x2 دون نظر، ففيه تتعلّم الأحرف والزوايا.",
     blind4: "ابدأ بمكعب 3x3 دون نظر، حتى M2. ستحتاج إليها هنا.",
@@ -1175,6 +1190,7 @@ export const questions = {
   ...makeBlindQuestions(nameColours),
   ...pyramidQuestions,
   ...skewbQuestions,
+  ...square1Questions,
 };
 
 export const explanations = {
@@ -1354,6 +1370,7 @@ export const explanations = {
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
   ...skewbExplanations,
+  ...square1Explanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -3016,6 +3033,7 @@ export const lessons = {
   ...miniLessons,
   ...pyramidLessons,
   ...skewbLessons,
+  ...square1Lessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

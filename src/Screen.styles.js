@@ -167,8 +167,16 @@ export const StyledFigure = styled.div`
   }
   ${FIGURE_LINES}
 
+  /* Both layers of a Square-1. */
+  &[data-is-wide="true"] {
+    width: 17rem;
+  }
+
   [data-layout="coach"] & {
     width: clamp(9rem, 14vw, 17rem);
+  }
+  [data-layout="coach"] &[data-is-wide="true"] {
+    width: clamp(16rem, 25vw, 30rem);
   }
 
   ${NARROW} {

@@ -101,7 +101,11 @@ const MoveList = ({
     const moves = item.notations.map((_, i) => renderMove(first + i));
     if (length === 1) return moves;
     return (
-      <StyledPart key={item.start} data-colour={item.colour}>
+      <StyledPart
+        key={item.start}
+        data-colour={item.colour}
+        data-plain={item.notations.some((notation) => notation.includes("("))}
+      >
         {moves}
       </StyledPart>
     );

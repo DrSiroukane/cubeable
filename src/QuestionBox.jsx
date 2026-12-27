@@ -24,6 +24,7 @@ const QuestionBox = ({ question, answer, numLeft, onNext, onStartAgain }) => {
     letter: letter ?? sticker ?? move?.[0],
     move,
     count: tapped?.name.length,
+    tapped: tapped?.name,
   };
   const isDone = isRight && !hadHelp && numLeft === 1;
 

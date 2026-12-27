@@ -30,6 +30,7 @@ import { coach, lessons as lessonTexts, ui } from "../lessons/words";
 import { canFocus, useHint, usePieceFocus } from "../pieceFocus";
 import { FRONT_LEVELS, findStartMode, useCaseOnCube } from "../useCaseOnCube";
 import { useFrontLabel } from "../useFrontLabel";
+import Square1Figure from "../square1/Square1Figure";
 import { usePlayer } from "../usePlayer";
 import { useQuestion } from "../useQuestion";
 import { useWakeLock } from "../useWakeLock";
@@ -142,7 +143,7 @@ const CoachPanel = ({ puzzle, session, startRound = 0, onBack }) => {
     currentCase,
     playerState,
   });
-  usePieceFocus({
+  const litIds = usePieceFocus({
     cubeSize: getCubeSize(lesson),
     playerState,
     view,
@@ -295,6 +296,13 @@ const CoachPanel = ({ puzzle, session, startRound = 0, onBack }) => {
           viewKey={`${step.key} ${currentCase.setup}`}
           stageId={step.goal}
           isOnlyRead={!hasMoves && !isYourTurn}
+        />
+      )}
+      {!question && !step.hidesLayers && (
+        <Square1Figure
+          pieces={playerState.cube}
+          shown={step.shown}
+          lit={litIds}
         />
       )}
       <StyledCoachPanel>

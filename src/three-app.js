@@ -22,6 +22,9 @@ import { createSkewbShape } from "./skewb/skewbShape";
 import { solveSkewbShortest } from "./skewb/skewbShortest";
 import { solveSkewb } from "./skewb/skewbSolver";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest";
+import * as square1Moves from "./square1/square1Moves";
+import { createSquare1Shape } from "./square1/square1Shape";
+import { solveSquare1 } from "./square1/square1Solver";
 import { findTouchedPoint, listenToSwipes } from "./swipe";
 import { listenToTaps } from "./taps";
 import { createMovePlayer } from "./logic/movePlayer";
@@ -221,6 +224,7 @@ const SOLVERS = {
   5: { beginner: solveHuge, fast: solveHugeYau },
   [pyramidMoves.PYRAMID]: { beginner: solvePyramid, fast: solvePyramidFast },
   [skewbMoves.SKEWB]: { beginner: solveSkewb },
+  [square1Moves.SQUARE1]: { beginner: solveSquare1 },
 };
 
 const threeApp = ({
@@ -234,14 +238,17 @@ const threeApp = ({
   axesEnabled = false,
   showMoveLabels = true,
 } = {}) => {
-  // What is not the same for a pyramid or a Skewb.
+  // What is not the same for a pyramid, a Skewb or a Square-1.
   const isPyramid = cubeSize === pyramidMoves.PYRAMID;
   const isSkewb = cubeSize === skewbMoves.SKEWB;
+  const isSquare1 = cubeSize === square1Moves.SQUARE1;
   const shape = isPyramid
     ? createPyramidShape()
     : isSkewb
       ? createSkewbShape()
-      : null;
+      : isSquare1
+        ? createSquare1Shape()
+        : null;
 
   // Not shiny, as a light that shines on a sticker makes it look white.
   const pieceMaterial =
@@ -301,6 +308,8 @@ const threeApp = ({
     // Where to look at all sides before the move, and the move that waits for it.
     lookPositions: new Set(),
     waitingMove: null,
+    // While a move turns two layers, one after the other.
+    turningPart: null,
     isLookShown: false,
     hasUserLook: false,
     turnMode: "layers",
@@ -318,7 +327,9 @@ const threeApp = ({
       ? pyramidMoves.getSolvedPyramid()
       : isSkewb
         ? skewbMoves.getSolvedSkewb()
-        : L.getSolvedCube(getLogicSize());
+        : isSquare1
+          ? square1Moves.getSolvedSquare1()
+          : L.getSolvedCube(getLogicSize());
 
   // For the distance of the camera.
   const getWidth = () => shape?.size ?? globals.cubeSize;
@@ -326,6 +337,7 @@ const threeApp = ({
   const pickMoves = () => {
     if (isPyramid) return pyramidMoves;
     if (isSkewb) return skewbMoves;
+    if (isSquare1) return square1Moves;
     return playerEnabled && globals.cubeSize > 3
       ? getBigMoves(globals.cubeSize)
       : moves3x3;
@@ -694,6 +706,7 @@ const threeApp = ({
   // way as a quarter turn with that letter.
   const getTurnQuaternion = (move) => {
     const quaternion = makeQuaternion(move);
+    if (move.isOtherWay) return quaternion.conjugate();
     if (!playerEnabled || move.numTurns !== 2) return quaternion;
     const letter = cubeMoves.formatMove(move).replace(/2$/, "");
     const quarterTurn = makeQuaternion(cubeMoves.parseMove(letter));
@@ -749,9 +762,39 @@ const threeApp = ({
     animateMove(move, () => animateMoves(moves, nextMoveIndex + 1, context));
   };
 
+  // Which pieces turn can also depend on where they are now.
+  const getMovedPieces = (move) =>
+    move.findPieces?.(globals.cube) ??
+    L.getPieces(globals.cube, move.coordsList);
+
   // Returns a function that cancels the animation.
-  const animateMove = (move, onDone) => {
-    const pieces = L.getPieces(globals.cube, move.coordsList);
+  const animateMove = (move, onDone) =>
+    move.parts ? animateParts(move.parts, onDone) : animateTurn(move, onDone);
+
+  // Some moves turn two layers, one after the other.
+  const animateParts = (parts, onDone) => {
+    const cubeBefore = globals.cube;
+    let cancelTurn = null;
+    const animatePart = (index) => {
+      globals.turningPart = parts[index] ?? null;
+      if (!parts[index]) {
+        onDone();
+        return;
+      }
+      updateArrows();
+      cancelTurn = animateTurn(parts[index], () => animatePart(index + 1));
+    };
+    animatePart(0);
+    return () => {
+      cancelTurn();
+      globals.turningPart = null;
+      globals.cube = cubeBefore;
+      resetUiPieces(cubeBefore);
+    };
+  };
+
+  const animateTurn = (move, onDone) => {
+    const pieces = getMovedPieces(move);
     const uiPieces = pieces.filter(isDrawn).map(findUiPiece);
     movePiecesBetweenGroups(
       uiPieces,
@@ -839,6 +882,7 @@ const threeApp = ({
     const { position, direction } = player.getState();
     if (direction === 0 && globals.hintedMove) return globals.hintedMove;
     if (!areArrowsShown() || direction < 0) return undefined;
+    if (globals.turningPart) return globals.turningPart;
     return globals.playerMoves[position];
   };
 
@@ -876,13 +920,13 @@ const threeApp = ({
       return;
     }
     turnArrows.show({
-      quaternion: getTurnQuaternion(move),
-      positions: L.getPieces(globals.cube, move.coordsList)
+      quaternion: move.rotationMatrix3 && getTurnQuaternion(move),
+      positions: getMovedPieces(move)
         .filter(isDrawn)
         .map((piece) => findUiPiece(piece).position),
       cubeSize: globals.cubeSize,
-      numTurns: move.numTurns,
-      places: shape?.placeArrows(move),
+      numTurns: move.numHeads ?? move.numTurns,
+      places: shape?.placeArrows(move, globals.cube),
     });
     globals.animationGroup.add(turnArrows.group);
   };
@@ -1064,6 +1108,16 @@ const threeApp = ({
     else eventEmitter.emit(LOCKED_SWIPE_EVENT_NAME);
   };
 
+  // On a Square-1, how far a layer turns depends on where the corners are.
+  const resolveTurn = (notation, position, planned) => {
+    if (!isSquare1) return notation;
+    const cube = L.makeMoves(
+      globals.playerMoves.slice(0, position),
+      globals.playerStartCube
+    );
+    return square1Moves.resolveTurn(notation, cube, planned);
+  };
+
   // Makes a move chosen by the user. It counts as a step of the solution if it is
   // the right one. If not, it replaces the moves that have not been made yet.
   const turn = (notation) => {
@@ -1075,10 +1129,14 @@ const threeApp = ({
     if (shape && !shape.isMove(notation)) return;
     endLook();
     globals.isUserTurning = true;
+    const { hintedMove } = globals;
     globals.hintedMove = null;
-    const move = cubeMoves.parseMove(notation);
     const position = player.getRestingPosition();
     const nextMove = globals.playerMoves[position];
+    const planned = globals.playerHasSolution ? nextMove : hintedMove;
+    const fullNotation = resolveTurn(notation, position, planned);
+    if (!fullNotation) return;
+    const move = cubeMoves.parseMove(fullNotation);
     if (nextMove?.id === move.id) {
       player.stepForward();
       return;

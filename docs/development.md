@@ -23,6 +23,7 @@ You need the Node.js version in `.nvmrc`.
 | `src/lessons/`                          | [Lessons](lessons.md), their words and the solvers with reasons           |
 | `src/pyramid/`                          | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons |
 | `src/skewb/`                            | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons     |
+| `src/square1/`                          | The [Square-1](lessons.md#how-the-square-1-works), in the same way        |
 | `src/trainer/`                          | The [algorithm trainer](trainer.md)                                       |
 | `src/own/`                              | [My own cube](own-cube.md): its colours, and if they can be right         |
 | `src/signs/`                            | The sign of each colour, on the cube and in the drawings                  |

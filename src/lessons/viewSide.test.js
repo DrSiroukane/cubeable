@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SQUARE1_LEVEL } from "../square1/square1Lessons";
 import { STEPS, makeCase } from "./lessons";
 import { getPieceName } from "./stages";
 import { findBestSide, findTurnedSide } from "./viewSide";
@@ -68,7 +69,11 @@ describe("findTurnedSide", () => {
 
 describe("the exercises", () => {
   it("only use names of layers that the sides know", () => {
-    STEPS.filter(({ moves, cases }) => moves || cases).forEach((step) => {
+    // A Square-1 is always seen from the right, and its moves are numbers.
+    STEPS.filter(
+      ({ moves, cases, lesson }) =>
+        (moves || cases) && lesson.level !== SQUARE1_LEVEL
+    ).forEach((step) => {
       const { solution } = makeCase(step);
       expect(solution).toMatch(/^[2UDLRFBMESudlrfbxyz' ]+$/);
     });

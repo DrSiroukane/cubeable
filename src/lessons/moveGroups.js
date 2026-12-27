@@ -1,8 +1,13 @@
+import { countUnits } from "../square1/square1Moves.js";
+
+// (x,y) is a move of a Square-1, which has units instead.
+const countOne = (notation) => {
+  if (notation.startsWith("(")) return countUnits(notation);
+  return notation.endsWith("2") ? 2 : 1;
+};
+
 const countQuarterTurns = (notations) =>
-  notations.reduce(
-    (count, notation) => count + (notation.endsWith("2") ? 2 : 1),
-    0
-  );
+  notations.reduce((count, notation) => count + countOne(notation), 0);
 
 // Everything here counts quarter turns instead of moves, as the user may make a
 // half turn in two steps.

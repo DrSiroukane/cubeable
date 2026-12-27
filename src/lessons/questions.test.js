@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import { makeCube } from "../logic/moves3x3.js";
 import { questions as words } from "./en.js";
 import {
@@ -45,7 +46,7 @@ describe("questions", () => {
       expect(lessonIds).toContain(lesson.id);
     }
     for (const { lesson } of QUIZZES) {
-      expect([3, PYRAMID, SKEWB, ...BLIND_PUZZLES]).toContain(
+      expect([3, PYRAMID, SKEWB, SQUARE1, ...BLIND_PUZZLES]).toContain(
         getPuzzle(lesson)
       );
     }

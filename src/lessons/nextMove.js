@@ -37,7 +37,7 @@ const isSame = (move, other) =>
   move?.layer === other?.layer && move?.turns === other?.turns;
 
 // Compares the plan with what was made. Gives the next move, and how many moves
-// are left with it.
+// are left with it. A Square-1 has its own function for this.
 const followPlan = (plan, movesMade, getAround) => {
   const planned = joinTurns(plan.moves.split(" ").filter(Boolean), getAround);
   const made = joinTurns(movesMade.slice(plan.start), getAround);
@@ -73,14 +73,15 @@ export const findNextMove = (
   plan,
   movesMade,
   findPlan,
-  getAround = () => 4
+  getAround = () => 4,
+  follow = followPlan
 ) => {
   const isValid = movesMade.length >= plan.start;
-  const way = isValid ? followPlan(plan, movesMade, getAround) : {};
+  const way = isValid ? follow(plan, movesMade, getAround) : {};
   if (way.notation && !way.isBack) return { ...way, plan };
 
   const newPlan = findPlan();
-  const newWay = newPlan ? followPlan(newPlan, movesMade, getAround) : {};
+  const newWay = newPlan ? follow(newPlan, movesMade, getAround) : {};
   if (way.notation && !(newWay.numLeft < way.numLeft)) return { ...way, plan };
   return newWay.notation ? { ...newWay, plan: newPlan } : null;
 };

@@ -2,6 +2,7 @@
 // whole cube, so the solvers can try many moves.
 import { isPyramidView, turnPyramid } from "../pyramid/pyramidMoves.js";
 import { isSkewbView, turnSkewb } from "../skewb/skewbMoves.js";
+import { isSquare1View, turnSquare1 } from "../square1/square1Moves.js";
 
 const CYCLES = {
   U: "FLBR",
@@ -69,5 +70,6 @@ const turn = (view, notation) => {
 export const turnStickers = (view, algorithm) => {
   if (isPyramidView(view)) return turnPyramid(view, algorithm);
   if (isSkewbView(view)) return turnSkewb(view, algorithm);
+  if (isSquare1View(view)) return turnSquare1(view, algorithm);
   return algorithm.split(" ").filter(Boolean).reduce(turn, view);
 };

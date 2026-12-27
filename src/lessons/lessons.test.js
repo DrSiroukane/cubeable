@@ -27,6 +27,7 @@ import {
 } from "./lessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
+import { SQUARE1 } from "../square1/square1Moves.js";
 import { getGroupIndex, getGroupRange } from "./moveGroups.js";
 import {
   STAGES,
@@ -42,7 +43,7 @@ import {
 const isBig = ({ lesson }) => getCubeSize(lesson) > 3;
 
 const isOtherShape = ({ lesson }) =>
-  [PYRAMID, SKEWB].includes(getCubeSize(lesson));
+  [PYRAMID, SKEWB, SQUARE1].includes(getCubeSize(lesson));
 
 const getMoves = ({ lesson }) => getMovesOfSize(getCubeSize(lesson));
 
@@ -169,8 +170,10 @@ describe("steps", () => {
     "%s has cases that need every earlier stage and reach the goal",
     (_name, step) => {
       const { invertAlgorithm, makeCube } = getMoves(step);
-      // The first turn of a pyramid or of a Skewb can be of anything.
-      const isFirstTurn = ["pyraMoves", "skewbMoves"].includes(step.lesson.id);
+      // The first turn of a pyramid, a Skewb or a Square-1 can be of anything.
+      const isFirstTurn = ["pyraMoves", "skewbMoves", "sq1Moves"].includes(
+        step.lesson.id
+      );
       for (const algorithm of step.cases) {
         const setup = `${step.end ?? ""} ${invertAlgorithm(algorithm)}`;
         const start = makeCube(setup);

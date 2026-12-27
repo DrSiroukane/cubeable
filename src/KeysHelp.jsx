@@ -46,7 +46,11 @@ const Row = ({ keys, children }) => (
 // The keys that nobody would find otherwise. An arrow key goes the way that it shows,
 // also in a language that is written from right to left.
 // hasTurns: whether the cube can be turned now.
-const Help = ({ hasTurns = false, hasCornerTurns = false }) => (
+const Help = ({
+  hasTurns = false,
+  hasCornerTurns = false,
+  isSquare1 = false,
+}) => (
   <StyledKeys data-keys-help>
     <Typography variant="body2" component="h2" sx={{ fontWeight: 700 }}>
       {ui.keysHelp.title}
@@ -54,10 +58,16 @@ const Help = ({ hasTurns = false, hasCornerTurns = false }) => (
     <dl>
       {hasTurns && (
         <>
-          <Row keys={["R", "U", hasCornerTurns ? "L" : "F"]}>
-            {hasCornerTurns ? ui.keysHelp.turnCorner : ui.keysHelp.turn}
+          {isSquare1 && <Row keys={["U", "D"]}>{ui.keysHelp.turnLayer}</Row>}
+          {!isSquare1 && (
+            <Row keys={["R", "U", hasCornerTurns ? "L" : "F"]}>
+              {hasCornerTurns ? ui.keysHelp.turnCorner : ui.keysHelp.turn}
+            </Row>
+          )}
+          <Row keys={["Shift", isSquare1 ? "U" : "R"]}>
+            {ui.keysHelp.otherWay}
           </Row>
-          <Row keys={["Shift", "R"]}>{ui.keysHelp.otherWay}</Row>
+          {isSquare1 && <Row keys={["/", "R"]}>{ui.keysHelp.slash}</Row>}
         </>
       )}
       <Row keys={["←", "→"]}>{ui.keysHelp.oneMove}</Row>

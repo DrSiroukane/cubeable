@@ -21,6 +21,7 @@
 import { CORNERS, OPPOSITE_CORNERS } from "../pyramid/pyramidMoves.js";
 import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages.js";
 import { ALL_SKEWB_STICKERS } from "../skewb/skewbStages.js";
+import { ALL_SQUARE1_STICKERS } from "../square1/square1Stages.js";
 import { DAISY } from "./algorithms.js";
 import { LETTER_SETS, describePart, findLetter } from "./blindLetters.js";
 import { getHour, getSideOfHour } from "./clock.js";
@@ -184,6 +185,20 @@ const makeSkewbQuestion = (numLetters) => ({
 
 // Where the corner is around which each letter turns. The one at the back cannot be seen.
 const SKEWB_PLACES = { R: "DRB", L: "DLF", U: "ULB" };
+
+// The pieces of the middle layer of a Square-1 are neither corners nor edges.
+const isInLayer = ({ name }) => /[UD]/.test(name);
+const makeSquare1Question = (isAnswer, more) => ({
+  shown: ALL_SQUARE1_STICKERS,
+  isAnswer: (piece) => isAnswer(piece),
+  ...more,
+});
+
+// The first six units are on the right of the cut, and the right half of the middle is too.
+const isTurnedBySlash = ({ name, faces }) =>
+  isInLayer({ name })
+    ? Number(Object.values(faces)[0].slice(1)) < 6
+    : name.includes("R");
 
 const FLIPPED_PETAL = `${DAISY} R' F'`;
 
@@ -358,6 +373,14 @@ export const QUESTIONS = {
     shown: ALL_SKEWB_STICKERS,
     isAnswer: ({ place }) => place === "URF",
   },
+
+  sq1Corner: makeSquare1Question(
+    (piece) => isInLayer(piece) && isCorner(piece),
+    { mixedStage: "sq1Corners" }
+  ),
+  sq1Edge: makeSquare1Question(isEdge, { mixedStage: "sq1Corners" }),
+  sq1Turns: makeSquare1Question(isTurnedBySlash),
+  sq1Stays: makeSquare1Question((piece) => !isTurnedBySlash(piece)),
 };
 
 // With all the pieces of a 3x3, every edge is only one.

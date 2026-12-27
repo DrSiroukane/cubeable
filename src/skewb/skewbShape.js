@@ -1,7 +1,12 @@
 // How a Skewb is drawn, touched and looked at. The 3D app asks this wherever a cube and a
 // Skewb are not the same.
 import * as THREE from "three";
-import { ABOVE_BODY, makeBody, makeSticker } from "./roundPiece.js";
+import {
+  ABOVE_BODY,
+  makeBody,
+  makeGeometry,
+  makeSticker,
+} from "./roundPiece.js";
 import { SKEWB_CORNERS, getSolvedSkewb, isMove } from "./skewbMoves.js";
 
 // For the distance of the camera, it is as big as a cube with this many layers.
@@ -112,29 +117,8 @@ const PIECES = new Map(
   })
 );
 
-// getColor: of a sticker by its letter, or of the body for "-".
-const makePieceGeometry = ({ id, faces }, getColor) => {
-  const { body, stickers } = PIECES.get(id);
-  const positions = [];
-  const colors = [];
-  const add = ({ x, y, z }, { r, g, b }, brightness = 1) => {
-    positions.push(x, y, z);
-    colors.push(r * brightness, g * brightness, b * brightness);
-  };
-  const bodyColor = getColor("-");
-  body.forEach(({ point, brightness }) => add(point, bodyColor, brightness));
-  stickers.forEach(({ name, points }) => {
-    const color = getColor(faces[name]);
-    points.forEach((point) => add(point, color));
-  });
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3)
-  );
-  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-  return geometry;
-};
+const makePieceGeometry = ({ id, faces }, getColor) =>
+  makeGeometry(PIECES.get(id), faces, getColor);
 
 const FRONT = new THREE.Vector3(0, 0, 1);
 const SIGN_SIZES = { corner: 0.26, centre: 0.45 };

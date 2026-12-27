@@ -94,6 +94,21 @@ The method needs little to remember: four ways to put in a white corner, which f
 
 `skewbLessons.test.js` checks that what the lessons say is true for the Skewb beside them, and `skewb.test.js` solves many scrambled ones, however they are held.
 
+## How the Square-1 works
+
+The Square-1 has its own files in `src/square1/`, and the name `SQUARE1` where a cube has its size. It changes its shape, so more is different than with the other puzzles.
+
+- `square1Moves.js` has the 8 corners, the 8 edges and the two halves of the middle layer, with the names and colours of those of a cube. Each layer has 12 units: an edge is one wide, and a corner two. Inside, a position is two texts with 12 letters (`readState`), a capital one for a corner. The moves are those of competitions: `(1,0)` turns the upper layer by one unit, `(0,1)` the lower one, and `/` turns the right half over. The words call it a slash. It only works when no corner is in the way (`canSlash`).
+- A learner turns a layer to the next place where `/` works, and `resolveTurn` finds it. While somebody follows a solution or a hint, one press goes as far as that says. `followPlan` compares what was turned with the plan, as a layer can get there in several steps.
+- The puzzle is always held in the same way: yellow on top, and the small part of the middle layer in front on the left. So there are no turns of the whole puzzle.
+- `square1Shape.js` is what `three-app.js` asks when it shows one, like `skewbShape.js`.
+- `Square1Figure.jsx` shows both layers as flat pictures beside the 3D view, because nobody can see them at the same time there. The upper one is from above, and the lower one as if the puzzle was tipped back, so clockwise is clockwise in both. `drawSquare1.js` finds the lines. A step with `hidesLayers` does not have the pictures, as nobody has explained them yet.
+- `square1Stages.js`, `square1Solver.js` and `square1Lessons.js` have the stages, a solution with a reason for each part, and the lessons. A step can have `pieces`, which light up all the time. The words are in `src/lessons/enSquare1.js`, `frSquare1.js` and `arSquare1.js`.
+
+The method first makes a star, with six corners on top. From there, five short sequences (`SHAPE_CASES`) lead to a cube. The rest keeps the shape: white corners down, white edges down, the corners and then the edges to their final places, and the middle layer. Only the case with two wrong edges, the parity, needs a long sequence.
+
+`square1Lessons.test.js` checks that what the lessons say is true for the Square-1 beside them, and `square1Solver.test.js` solves many scrambled ones.
+
 ## How the blindfolded course works
 
 In `lessons.js`, `blind2` and `blind3` are puzzles like the 2×2 and the 3×3, with levels of their own in `PUZZLE_LEVELS`. For another size, add it to `BLIND_SIZES`, give it levels, and add its screen to the words. If it needs another puzzle first, `LEVELS_BEFORE` in `LearnTab.jsx` says which levels.

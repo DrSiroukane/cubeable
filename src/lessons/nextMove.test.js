@@ -11,6 +11,12 @@ import {
 import { findNextMove, joinTurns } from "./nextMove";
 import { PYRAMID } from "../pyramid/pyramidMoves";
 import { SKEWB } from "../skewb/skewbMoves";
+import {
+  SQUARE1,
+  followPlan,
+  getKeyOfMove,
+  resolveTurn,
+} from "../square1/square1Moves";
 
 describe("findNextMove", () => {
   const plan = { start: 0, moves: "R U2 R' F" };
@@ -91,6 +97,31 @@ describe("the next move on a pyramid", () => {
   });
 });
 
+describe("the next move on a Square-1", () => {
+  const next = (...movesMade) =>
+    findNextMove(
+      { start: 0, moves: "(3,-2) / (1,0) /" },
+      movesMade,
+      () => undefined,
+      undefined,
+      followPlan
+    );
+
+  it("knows layers that turn one after the other, or in several steps", () => {
+    expect(next().notation).toBe("(3,-2)");
+    expect(next("(1,0)").notation).toBe("(2,-2)");
+    expect(next("(1,0)", "(0,-2)", "(2,0)").notation).toBe("/");
+    // One too far.
+    expect(next("(4,-2)").notation).toBe("(-1,0)");
+  });
+
+  it("goes back after a wrong turn", () => {
+    expect(next("/")).toMatchObject({ notation: "/", isBack: true });
+    expect(next("(3,-2)", "/", "/")).toMatchObject({ notation: "/" });
+    expect(next("(3,-2)", "/", "(0,3)").notation).toBe("(1,-3)");
+  });
+});
+
 describe("the arrow of a hint", () => {
   const steps = STEPS.filter(
     (step) =>
@@ -100,6 +131,7 @@ describe("the arrow of a hint", () => {
   const WRONG_MOVES_BY_PUZZLE = {
     [PYRAMID]: ["U", "R'", "b", "y", "l'", "L"],
     [SKEWB]: ["U", "R'", "B", "y", "L'", "x"],
+    [SQUARE1]: ["U", "/", "D'", "U'", "D", "/"],
   };
 
   // Always makes the move of the arrow, but sometimes another one.
@@ -117,8 +149,13 @@ describe("the arrow of a hint", () => {
     let plan = currentCase.solution
       ? { start: 0, moves: currentCase.solution }
       : findPlan();
-    const turn = (notation) => {
-      const move = cubeMoves.parseMove(notation);
+    // On a Square-1, a key turns as far as the arrow, or to the next place where / goes.
+    const turn = (notation, planned) => {
+      const move = cubeMoves.parseMove(
+        cubeSize === SQUARE1
+          ? resolveTurn(getKeyOfMove(notation), cube, planned)
+          : notation
+      );
       cube = move.makeMove(cube);
       made.push(cubeMoves.formatMove(move));
     };
@@ -132,13 +169,14 @@ describe("the arrow of a hint", () => {
         plan,
         made,
         findPlan,
-        cubeMoves.countTurnsAround
+        cubeMoves.countTurnsAround,
+        cubeMoves.followPlan
       );
       expect(next).not.toBe(null);
       ({ plan } = next);
       // The user has only quarter turns.
       const quarterTurn = next.notation.replace(/2$/, "");
-      turn(quarterTurn);
+      turn(quarterTurn, cubeMoves.parseMove(next.notation));
       if (quarterTurn !== next.notation) turn(quarterTurn);
     }
     throw new Error("The arrows never get there");

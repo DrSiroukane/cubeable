@@ -85,6 +85,9 @@ import { solvePyramid, solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import { SKEWB_LESSONS, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import * as skewbMoves from "../skewb/skewbMoves.js";
 import { solveSkewb } from "../skewb/skewbSolver.js";
+import { SQUARE1_LESSONS, SQUARE1_LEVEL } from "../square1/square1Lessons.js";
+import * as square1Moves from "../square1/square1Moves.js";
+import { solveSquare1 } from "../square1/square1Solver.js";
 import {
   ALL_STICKERS,
   CENTRES,
@@ -272,6 +275,7 @@ export const PUZZLE_LEVELS = {
   5: [8, 11],
   [pyramidMoves.PYRAMID]: [PYRAMID_LEVEL, PYRAMID_FAST_LEVEL],
   [skewbMoves.SKEWB]: [SKEWB_LEVEL],
+  [square1Moves.SQUARE1]: [SQUARE1_LEVEL],
   blind2: [13, 14],
   blind3: [15, 16, 17, 18, 19, 20],
   blind4: [21, 22, 23],
@@ -293,7 +297,8 @@ export const BLIND_LEVELS = BLIND_PUZZLES.flatMap(
 
 // In the order in which the lessons follow each other. Most are the size of a cube.
 export const NORMAL_PUZZLES = [
-  ...[3, 2, pyramidMoves.PYRAMID, skewbMoves.SKEWB, 4, 5],
+  ...[3, 2, pyramidMoves.PYRAMID, skewbMoves.SKEWB, square1Moves.SQUARE1],
+  ...[4, 5],
 ];
 
 export const PUZZLES = [...NORMAL_PUZZLES, ...BLIND_PUZZLES];
@@ -2233,6 +2238,7 @@ export const LESSONS = [
   ...MINI_LESSONS,
   ...PYRAMID_LESSONS,
   ...SKEWB_LESSONS,
+  ...SQUARE1_LESSONS,
   ...BIG_LESSONS,
   ...YAU_LESSONS,
   ...HUGE_LESSONS,
@@ -2389,14 +2395,16 @@ const BIG_MIXED_LENGTH = 60;
 // Up to here the earlier stages are done, but not this one.
 const makeMixedSetup = ({ mixedStage, mixers }, length, isAccepted) => {
   const stage = getStage(mixedStage);
-  let setup;
-  do {
-    setup = [
+  const makeMix = () =>
+    [
       ...Array.from({ length }, () => pickRandom(mixers ?? stage.mixers)),
       pickRandom(stage.mixEnds ?? [""]),
     ]
       .join(" ")
       .trim();
+  let setup;
+  do {
+    setup = stage.makeMix ? stage.makeMix() : makeMix();
   } while (!isAccepted(setup));
   return setup;
 };
@@ -2413,11 +2421,13 @@ const SOLVERS = {
   [PYRAMID_LEVEL]: solvePyramid,
   [PYRAMID_FAST_LEVEL]: solvePyramidFast,
   [SKEWB_LEVEL]: solveSkewb,
+  [SQUARE1_LEVEL]: solveSquare1,
 };
 
 export const getMovesOfSize = (size) => {
   if (size === pyramidMoves.PYRAMID) return pyramidMoves;
   if (size === skewbMoves.SKEWB) return skewbMoves;
+  if (size === square1Moves.SQUARE1) return square1Moves;
   return size > 3 ? getBigCube(size) : moves3x3;
 };
 
