@@ -1,4 +1,5 @@
 import { own } from "../../localization/words";
+import { asButton } from "../../ui/asButton";
 import { Sign } from "../../ui/signs/Sign";
 import { StyledCorners } from "./CornerPictures.styles";
 import { getCorners } from "./cornerSides";
@@ -93,13 +94,10 @@ const CornerPictures = ({
             {sides.map(({ face, place, spots }) => (
               <g
                 key={face}
-                role="button"
-                tabIndex={0}
                 aria-label={own.sides[face]}
                 data-chosen={face in numbers}
                 data-moved={hasSwapped && face in numbers}
-                onClick={() => onSelect(face)}
-                onKeyDown={({ key }) => key === "Enter" && onSelect(face)}
+                {...asButton(() => onSelect(face))}
               >
                 <Side
                   spots={spots}

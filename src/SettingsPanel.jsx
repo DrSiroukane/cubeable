@@ -20,6 +20,7 @@ import {
   StyledSettingsPanelFooter,
 } from "./SettingsPanel.styles";
 import { useThreeAppActions } from "./context";
+import { ui } from "./localization/words";
 
 const CubeSizeSetting = ({ value, setValue, disabled }) => {
   const handleChange = (event) => {
@@ -29,7 +30,7 @@ const CubeSizeSetting = ({ value, setValue, disabled }) => {
   return (
     <div>
       <FormControl sx={{ mt: "2rem" }} disabled={disabled}>
-        <FormLabel id="cube-size-label">Cube Size</FormLabel>
+        <FormLabel id="cube-size-label">{ui.playground.cubeSize}</FormLabel>
         <RadioGroup
           row
           aria-labelledby="cube-size-label"
@@ -71,7 +72,9 @@ const ScrambleMovesSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl sx={{ width: "100%" }}>
-        <FormLabel id="scramble-moves-label">Scramble Moves</FormLabel>
+        <FormLabel id="scramble-moves-label">
+          {ui.playground.scrambleMoves}
+        </FormLabel>
         <Slider
           aria-labelledby="scramble-moves-label"
           size="small"
@@ -95,7 +98,9 @@ const AnimationSpeedSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl sx={{ width: "100%" }}>
-        <FormLabel id="animation-speed-label">Animation Speed</FormLabel>
+        <FormLabel id="animation-speed-label">
+          {ui.playground.animationSpeed}
+        </FormLabel>
         <Slider
           aria-labelledby="animation-speed-label"
           size="small"
@@ -119,7 +124,7 @@ const AutoRotateSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl>
-        <FormLabel id="auto-rotate-label">Auto Rotate</FormLabel>
+        <FormLabel id="auto-rotate-label">{ui.playground.autoRotate}</FormLabel>
         <FormControlLabel
           sx={{ mt: ".25rem" }}
           control={
@@ -130,7 +135,7 @@ const AutoRotateSetting = ({ value, setValue }) => {
               onClick={handleChange}
             />
           }
-          label={value ? "On" : "Off"}
+          label={value ? ui.playground.on : ui.playground.off}
         />
       </FormControl>
     </div>
@@ -145,7 +150,9 @@ const AutoRotateSpeedSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl sx={{ width: "100%" }}>
-        <FormLabel id="auto-rotate-speed-label">Auto Rotate Speed</FormLabel>
+        <FormLabel id="auto-rotate-speed-label">
+          {ui.playground.autoRotateSpeed}
+        </FormLabel>
         <Slider
           aria-labelledby="auto-rotate-speed-label"
           size="small"
@@ -169,7 +176,7 @@ const AxesEnabledSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl>
-        <FormLabel id="axes-enabled-label">Show Axes</FormLabel>
+        <FormLabel id="axes-enabled-label">{ui.playground.axes}</FormLabel>
         <FormControlLabel
           sx={{ mt: ".25rem" }}
           control={
@@ -180,7 +187,7 @@ const AxesEnabledSetting = ({ value, setValue }) => {
               onClick={handleChange}
             />
           }
-          label={value ? "On" : "Off"}
+          label={value ? ui.playground.on : ui.playground.off}
         />
       </FormControl>
     </div>
@@ -195,7 +202,9 @@ const ShowMoveLabelsSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl>
-        <FormLabel id="show-move-labels-label">Show Move Labels</FormLabel>
+        <FormLabel id="show-move-labels-label">
+          {ui.playground.moveLabels}
+        </FormLabel>
         <FormControlLabel
           sx={{ mt: ".25rem" }}
           control={
@@ -206,7 +215,7 @@ const ShowMoveLabelsSetting = ({ value, setValue }) => {
               onClick={handleChange}
             />
           }
-          label={value ? "On" : "Off"}
+          label={value ? ui.playground.on : ui.playground.off}
         />
       </FormControl>
     </div>
@@ -221,7 +230,9 @@ const ScrambleEnabledSetting = ({ value, setValue }) => {
   return (
     <div>
       <FormControl>
-        <FormLabel id="scramble-enabled-label">Scramble & Solve</FormLabel>
+        <FormLabel id="scramble-enabled-label">
+          {ui.playground.scramble}
+        </FormLabel>
         <FormControlLabel
           sx={{ mt: ".25rem" }}
           control={
@@ -233,7 +244,7 @@ const ScrambleEnabledSetting = ({ value, setValue }) => {
               onClick={handleChange}
             />
           }
-          label={value ? "On" : "Off"}
+          label={value ? ui.playground.on : ui.playground.off}
         />
       </FormControl>
     </div>
@@ -293,9 +304,13 @@ const SettingsPanel = ({ onClose, showSettings, backToMainMenu }) => {
     <StyledSettingsPanel>
       <StyledSettingsPanelHeader>
         <Typography variant="h6" component="h2">
-          Settings
+          {ui.playground.settings}
         </Typography>
-        <IconButton color="inherit" aria-label="Close" onClick={onClose}>
+        <IconButton
+          color="inherit"
+          aria-label={ui.playground.close}
+          onClick={onClose}
+        >
           <CloseIcon />
         </IconButton>
       </StyledSettingsPanelHeader>
@@ -305,7 +320,7 @@ const SettingsPanel = ({ onClose, showSettings, backToMainMenu }) => {
         {showSettings && <CubeSettings />}
       </StyledSettingsPanelBody>
       <StyledSettingsPanelFooter>
-        <Button onClick={backToMainMenu}>Back To Main Menu</Button>
+        <Button onClick={backToMainMenu}>{ui.backToMainMenu}</Button>
       </StyledSettingsPanelFooter>
     </StyledSettingsPanel>
   );

@@ -1,46 +1,29 @@
-import { Button, CircularProgress, Stack, Typography } from "@mui/material";
+import { CircularProgress, Stack } from "@mui/material";
 import { app } from "../localization/words";
+import FailedCard from "./FailedCard";
 
 // While a screen is on its way. The browser may remember that a file did not come, so
 // only loading the page again helps then.
-const LoadingScreen = ({ hasFailed }) => (
-  <Stack
-    role="status"
-    spacing={2}
-    sx={{
-      minHeight: "100dvh",
-      p: 3,
-      boxSizing: "border-box",
-      alignItems: "center",
-      justifyContent: "center",
-      textAlign: "center",
-    }}
-  >
-    {hasFailed ? (
-      <Stack
-        spacing={2}
-        sx={{
-          maxWidth: "24rem",
-          p: 3,
-          borderRadius: "var(--radius-lg)",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          boxShadow: "var(--shadow-card)",
-        }}
-      >
-        <Typography>{app.loading.failed}</Typography>
-        <Button
-          variant="contained"
-          sx={{ minHeight: 44 }}
-          onClick={() => window.location.reload()}
-        >
-          {app.loading.again}
-        </Button>
-      </Stack>
-    ) : (
+const LoadingScreen = ({ hasFailed }) =>
+  hasFailed ? (
+    <FailedCard
+      text={app.loading.failed}
+      button={app.loading.again}
+      onGoOn={() => window.location.reload()}
+    />
+  ) : (
+    <Stack
+      role="status"
+      sx={{
+        minHeight: "100dvh",
+        p: 3,
+        boxSizing: "border-box",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       <CircularProgress aria-label={app.loading.title} />
-    )}
-  </Stack>
-);
+    </Stack>
+  );
 
 export default LoadingScreen;

@@ -6,7 +6,7 @@ import { ui } from "../localization/words";
 import { getOther, getWordsOf } from "../puzzles/puzzles";
 import { SQUARE1, getKeyOfMove } from "../puzzles/square1/square1Moves";
 import { widenTurn } from "./turnModes";
-import { writeMoves } from "../localization/wideLetters";
+import { useWriteMoves } from "../localization/useWriteMoves";
 
 const BASIC_LAYERS = "UDLRFBxyz";
 const FAST_LAYERS = "UDLRFByMrf";
@@ -55,6 +55,7 @@ const TurnButtons = ({
   turnMode,
   nextMove,
 }) => {
+  const writeMoves = useWriteMoves();
   const threeAppActions = useThreeAppActions();
   // A set, as some of the fast layers are wide already.
   const layers = new Set(

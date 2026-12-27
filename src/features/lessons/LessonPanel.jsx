@@ -119,7 +119,7 @@ import {
 import { findBasicId } from "../trainer/basicCases";
 import { saveReviewed } from "../trainer/reviews";
 import { useWatched } from "./useWatched";
-import { writeMoves } from "../../localization/wideLetters";
+import { useWriteMoves } from "../../localization/useWriteMoves";
 
 const STAGES_BY_LEVEL = {
   2: FAST_STAGES,
@@ -230,6 +230,7 @@ const BigTurnButtons = ({ playerState, step, ...props }) => {
 
 // puzzle: a size of cube, or another kind of lessons.
 const LessonPanel = ({ puzzle, onBack, onOpenOwnCube }) => {
+  const writeMoves = useWriteMoves();
   const threeAppActions = useThreeAppActions();
   const { settings, playerState } = usePlayer();
   const keys = usePracticeKeys();

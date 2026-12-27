@@ -39,6 +39,12 @@ export const StyledSides = styled.div`
   g[data-current="true"] polygon[data-frame] {
     stroke: var(--accent);
   }
+  g[role="button"] {
+    outline: none;
+  }
+  g[role="button"]:focus-visible polygon[data-frame] {
+    stroke: #00e5ff;
+  }
   polygon[data-wrong="true"] {
     stroke: #ff3df2;
     stroke-width: 0.2;

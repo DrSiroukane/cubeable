@@ -128,7 +128,7 @@ describe("mixes", () => {
   };
   const LENGTHS = { 2: [4, 11], 4: [40, 40], 5: [60, 60] };
 
-  it.each([2, 4, 5])("of a %dx%d are long enough", async (size) => {
+  it.each([2, 4, 5])("of a cube of size %d are long enough", async (size) => {
     const scrambles = new Set();
     for (let i = 0; i < 10; i++) {
       const scramble = await makeTimerScramble(size);

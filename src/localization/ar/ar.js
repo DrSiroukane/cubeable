@@ -312,6 +312,21 @@ export const ui = {
   cubeFailed: "عذرًا، تعذّر عرض المكعب.",
   cubeFailedHelp:
     "أغلق المتصفح وافتحه من جديد، أو جرّب متصفحًا آخر. تقدّمك ما زال محفوظًا.",
+  // The settings of the example that the app began with.
+  playground: {
+    settings: "الإعدادات",
+    close: "إغلاق",
+    cubeSize: "حجم المكعب",
+    scrambleMoves: "عدد حركات الخلطة",
+    animationSpeed: "سرعة الحركات",
+    autoRotate: "دوران تلقائي",
+    autoRotateSpeed: "سرعة الدوران التلقائي",
+    axes: "إظهار المحاور",
+    moveLabels: "إظهار أسماء الحركات",
+    scramble: "خلط ثم حلّ",
+    on: "نعم",
+    off: "لا",
+  },
   backToMainMenu: "العودة إلى القائمة الرئيسية",
   whichCube: "أي مكعب",
   cubeSize: (size) => `${size}x${size}`,

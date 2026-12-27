@@ -7,6 +7,7 @@ import "@fontsource/roboto/700.css";
 import "./ui/appearance.css";
 import App from "./App";
 import AppearanceProvider from "./ui/AppearanceProvider";
+import { CrashGuard, WordsFailed } from "./ui/AppFailed";
 import LanguageProvider from "./localization/LanguageProvider";
 import { listenForInstall } from "./features/home/install";
 import { protectFirstProgress } from "./features/backup/protect";
@@ -21,9 +22,11 @@ const root = createRoot(document.getElementById("react-container"));
 root.render(
   <React.StrictMode>
     <AppearanceProvider>
-      <LanguageProvider>
-        <App />
-      </LanguageProvider>
+      <CrashGuard>
+        <LanguageProvider whenFailed={<WordsFailed />}>
+          <App />
+        </LanguageProvider>
+      </CrashGuard>
     </AppearanceProvider>
   </React.StrictMode>
 );

@@ -18,6 +18,13 @@ describe("the letters of a turn of two layers", () => {
     expect(writeMoves("Rw")).toBe("Rw");
   });
 
+  it("are the tips on a pyramid, which have no other name", () => {
+    chooseWideLetters("w");
+    expect(writeMoves("R u' l", { hasTips: true })).toBe("R u' l");
+    // The number that map gives is not about tips.
+    expect(["r", "u"].map(writeMoves)).toEqual(["Rw", "Uw"]);
+  });
+
   it("ignore what is not valid", () => {
     window.localStorage.setItem("rubiks-cube-wide-letters", '{"wide":"big"}');
     expect(getWideLetters()).toBe("small");

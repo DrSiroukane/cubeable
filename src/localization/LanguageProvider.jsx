@@ -24,22 +24,26 @@ const load = async (language) => {
 };
 
 // Shows nothing until the words are there. When the language changes, everything
-// is made again with the new words.
-const LanguageProvider = ({ children }) => {
+// is made again with the new words. whenFailed: if the first words did not come.
+const LanguageProvider = ({ whenFailed = null, children }) => {
   const language = useSyncExternalStore(subscribeToLanguage, getLanguage);
   const [loaded, setLoaded] = useState(null);
+  const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
     let isCurrent = true;
     load(language)
       .then((result) => isCurrent && setLoaded(result))
-      .catch((error) => console.error("Failed to load the words:", error));
+      .catch((error) => {
+        console.error("Failed to load the words:", error);
+        if (isCurrent) setHasFailed(true);
+      });
     return () => {
       isCurrent = false;
     };
   }, [language]);
 
-  if (!loaded) return null;
+  if (!loaded) return hasFailed ? whenFailed : null;
   if (!loaded.cache) {
     return <Fragment key={loaded.language}>{children}</Fragment>;
   }

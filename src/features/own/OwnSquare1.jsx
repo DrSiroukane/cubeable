@@ -7,6 +7,7 @@ import LessonText from "../../ui/LessonText";
 import { StyledRow } from "../../ui/Screen.styles";
 import { FIGURE_COLOURS } from "../../ui/figureColours";
 import { own } from "../../localization/words";
+import { asButton } from "../../ui/asButton";
 import { StyledHowTo, StyledOwnButtons } from "./OwnCubeScreen.styles";
 import { Sign } from "../../ui/signs/Sign";
 import { StyledChoice, StyledLayers } from "./OwnSquare1.styles";
@@ -90,16 +91,9 @@ const Layer = ({ layer, placed, next, chosen, onChoose }) => {
         return (
           <g
             key={piece.code}
-            role="button"
-            tabIndex={0}
             aria-label={own.sticker(number + 1, describePiece(piece.code))}
             aria-pressed={chosen === number}
-            onClick={() => onChoose(number)}
-            onKeyDown={(event) => {
-              if (![" ", "Enter"].includes(event.key)) return;
-              event.preventDefault();
-              onChoose(number);
-            }}
+            {...asButton(() => onChoose(number))}
           >
             <Piece drawing={drawing} />
           </g>

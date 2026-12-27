@@ -16,14 +16,9 @@ export const chooseWideLetters = (wide) => save({ wide });
 
 export const subscribeToWideLetters = subscribe;
 
-// On a pyramid, a small letter is the tip of a corner. It has no other name.
-let hasTips = false;
-export const setHasTips = (value) => {
-  hasTips = value;
-};
-
-// Writes one or more moves the way that the user likes to read them.
-export const writeMoves = (moves) =>
+// Writes one or more moves the way that the user likes to read them. hasTips: on a
+// pyramid, a small letter is the tip of a corner. It has no other name.
+export const writeMoves = (moves, { hasTips = false } = {}) =>
   getWideLetters() === "w" && !hasTips
     ? moves.replace(
         /(^|[^A-Za-z])([udlrfb])(?![A-Za-z])/g,

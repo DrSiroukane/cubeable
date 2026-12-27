@@ -1,5 +1,6 @@
 // One side of a real pyramid or Skewb to type in, big enough to tap each sticker.
 import { own } from "../../localization/words";
+import { asButton } from "../../ui/asButton";
 import { Sign } from "../../ui/signs/Sign";
 import { getPaint } from "../../ui/paint";
 import { StyledBigSide } from "./OwnBySides.styles";
@@ -29,8 +30,6 @@ const BigSide = ({
           return (
             <g
               key={spot}
-              role="button"
-              tabIndex={0}
               aria-label={own.sticker(
                 index + 1,
                 own.colours[colour] ?? own.noColour
@@ -38,12 +37,7 @@ const BigSide = ({
               aria-pressed={spot === chosenSpot}
               data-empty={!colour}
               data-wrong={wrongSpots.includes(spot)}
-              onClick={() => onChoose(spot)}
-              onKeyDown={(event) => {
-                if (![" ", "Enter"].includes(event.key)) return;
-                event.preventDefault();
-                onChoose(spot);
-              }}
+              {...asButton(() => onChoose(spot))}
             >
               <polygon points={points} fill={getPaint(colour).background} />
               <Sign

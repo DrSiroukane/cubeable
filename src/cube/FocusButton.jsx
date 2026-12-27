@@ -20,7 +20,7 @@ import {
   getWatching,
   subscribeToWatching,
 } from "./watching";
-import { writeMoves } from "../localization/wideLetters";
+import { useWriteMoves } from "../localization/useWriteMoves";
 
 // Shows what matters now.
 const LightButton = ({ isOn, disabled, label, message, onClick }) => {
@@ -149,6 +149,7 @@ export const HintButton = ({
   onChange,
   onShowMove,
 }) => {
+  const writeMoves = useWriteMoves();
   const [message, setMessage] = useState("off");
   const { on, off, move, back } = ui.hint;
   const messages = {

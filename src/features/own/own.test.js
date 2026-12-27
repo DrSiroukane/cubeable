@@ -486,7 +486,7 @@ describe("a slip on the way with a 4x4 and a 5x5", () => {
     [5, solveHuge, 8],
     [5, solveHugeYau, 8],
   ])(
-    "is found on a %ix%i",
+    "is found on a cube of size %i",
     (cubeSize, solve, count) => {
       const { makeCube: makeBig, isSolvedHoweverHeld: isSolved } =
         getBigMoves(cubeSize);

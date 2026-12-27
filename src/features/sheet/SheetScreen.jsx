@@ -19,6 +19,7 @@ import {
   sheet,
   ui,
 } from "../../localization/words";
+import { TipsProvider } from "../../localization/useWriteMoves";
 import { makeCube } from "../../logic/moves3x3";
 import PyramidPicture from "../../puzzles/pyramid/PyramidPicture";
 import { CORNERS, PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
@@ -509,33 +510,35 @@ const SheetScreen = ({ puzzle, onBack }) => {
       : getTitle(shown)
   );
   return (
-    <StyledSheetScreen>
-      <Global styles={PAGE} />
-      <TopBar title={sheet.open} onBack={onBack} />
-      <StyledPrintRow aria-label={sheet.open}>
-        {sheets.length > 1 && (
-          <SheetPicker sheets={sheets} shown={shown} onChoose={setSheetId} />
-        )}
-        <Button
-          variant="contained"
-          startIcon={<PrintIcon />}
-          sx={{ minHeight: 48 }}
-          onClick={() => window.print()}
-        >
-          {sheet.print}
-        </Button>
-      </StyledPrintRow>
-      <main data-theme="light">
-        {shown.pages.map((page, index) => (
-          <Page
-            key={`${sheetId} ${page.id}`}
-            shown={shown}
-            page={page}
-            index={index}
-          />
-        ))}
-      </main>
-    </StyledSheetScreen>
+    <TipsProvider value={puzzle === PYRAMID}>
+      <StyledSheetScreen>
+        <Global styles={PAGE} />
+        <TopBar title={sheet.open} onBack={onBack} />
+        <StyledPrintRow aria-label={sheet.open}>
+          {sheets.length > 1 && (
+            <SheetPicker sheets={sheets} shown={shown} onChoose={setSheetId} />
+          )}
+          <Button
+            variant="contained"
+            startIcon={<PrintIcon />}
+            sx={{ minHeight: 48 }}
+            onClick={() => window.print()}
+          >
+            {sheet.print}
+          </Button>
+        </StyledPrintRow>
+        <main data-theme="light">
+          {shown.pages.map((page, index) => (
+            <Page
+              key={`${sheetId} ${page.id}`}
+              shown={shown}
+              page={page}
+              index={index}
+            />
+          ))}
+        </main>
+      </StyledSheetScreen>
+    </TipsProvider>
   );
 };
 

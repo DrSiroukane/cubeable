@@ -35,7 +35,7 @@ In a lesson you can swipe when it is your turn. While you watch the moves, dragg
 
 ### `r` or `Rw`
 
-A turn of two layers has two names. The app writes `r`, and in the settings you can choose `Rw` instead, which is harder to mix up with `R`. That changes the moves, the keys and the texts of the lessons. The scrambles of the timer always have `Rw`, like in competitions. The app itself works with `r`, and `writeMoves` in `src/localization/wideLetters.js` changes only what you read.
+A turn of two layers has two names. The app writes `r`, and in the settings you can choose `Rw` instead, which is harder to mix up with `R`. That changes the moves, the keys and the texts of the lessons. The scrambles of the timer always have `Rw`, like in competitions. The app itself works with `r`, and `writeMoves` in `src/localization/wideLetters.js` changes only what you read. On a pyramid a small letter is a tip, so a screen about one has a `TipsProvider`, and its parts write moves with `useWriteMoves`.
 
 ## Keys that turn the cube
 

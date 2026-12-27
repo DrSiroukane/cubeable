@@ -1,6 +1,6 @@
 import { ui } from "../../localization/words";
-import { writeMoves } from "../../localization/wideLetters";
 
+// writeMoves: from useWriteMoves.
 export const getPlayerStatus = (
   {
     total,
@@ -11,8 +11,7 @@ export const getPlayerStatus = (
     hasSolution,
     isSolved,
   },
-  isSolving,
-  hasMouse = false
+  { isSolving, hasMouse = false, writeMoves }
 ) => {
   const { status } = ui;
   if (isSolving) return status.solving;

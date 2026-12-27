@@ -120,6 +120,12 @@ export const StyledNet = styled.div`
   g[data-current="true"] rect[data-frame] {
     stroke: var(--accent);
   }
+  g[role="button"] {
+    outline: none;
+  }
+  g[role="button"]:focus-visible rect[data-frame] {
+    stroke: #00e5ff;
+  }
   rect[data-wrong="true"] {
     stroke: #ff3df2;
     stroke-width: 0.35;

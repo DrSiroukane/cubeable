@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Settings as SettingsIcon } from "@mui/icons-material";
 import { Drawer } from "@mui/material";
+import { ui } from "./localization/words";
 import SettingsPanel from "./SettingsPanel";
 import { StyledSettingsIcon } from "./SettingsButton.styles";
 
@@ -19,7 +20,7 @@ const SettingsButton = ({ showSettings, backToMainMenu }) => {
     <>
       <StyledSettingsIcon
         type="button"
-        aria-label="Settings"
+        aria-label={ui.playground.settings}
         onClick={openDrawer}
       >
         <SettingsIcon />

@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { Button, Stack, Typography } from "@mui/material";
 import { FocusButton } from "./cube/FocusButton";
 import LessonPanel from "./features/lessons/LessonPanel";
@@ -20,7 +26,7 @@ import threeApp from "./three-app";
 import TrainerPanel from "./features/trainer/TrainerPanel";
 import { useTrainerView } from "./features/trainer/useTrainerView";
 import { FreeTurnMode } from "./cube/TurnMode";
-import { setHasTips } from "./localization/wideLetters";
+import { TipsProvider } from "./localization/useWriteMoves";
 
 const getLayout = (playerEnabled, hasSidePanel, isCoach) => {
   if (isCoach) return "coach";
@@ -77,12 +83,15 @@ const CubeView = ({
   onOpenOwnCube,
   backToMainMenu,
 }) => {
-  // Before the first moves are written.
-  setHasTips(options.cubeSize === PYRAMID);
-  setSwappedColours(
+  const isSwapped =
     [`own${PYRAMID}`, `replay${PYRAMID}`].includes(screenId) &&
-      isOwnPyramidSwapped()
-  );
+    isOwnPyramidSwapped();
+  // Before the first words, and not for the screens after this one.
+  setSwappedColours(isSwapped);
+  useLayoutEffect(() => {
+    setSwappedColours(isSwapped);
+    return () => setSwappedColours(false);
+  }, [isSwapped]);
   const containerRef = useRef(null);
   const [initialOptions] = useState(options);
   const [initialSetup] = useState(givenSetup);
@@ -182,46 +191,48 @@ const CubeView = ({
   const title = app.screens[screenId]?.title;
 
   return (
-    <StyledScreen
-      data-layout={getLayout(options.playerEnabled, hasSidePanel, isCoach)}
-    >
-      <div id="visualisation-container" ref={containerRef} />
-      {threeAppActions ? (
-        <ThreeAppActionsProvider threeAppActions={threeAppActions}>
-          {options.playerEnabled && <SideButton />}
-          {showLessons && (
-            <LessonPanel
-              puzzle={puzzle}
-              onBack={backToMainMenu}
-              onOpenOwnCube={onOpenOwnCube}
-            />
-          )}
-          {isCoach && (
-            <CoachPanel
-              puzzle={puzzle}
-              session={session}
-              startRound={startRound}
-              onBack={backToMainMenu}
-            />
-          )}
-          {trainer && (
-            <TrainerPanel trainer={trainer} onBack={backToMainMenu} />
-          )}
-          {!hasSidePanel && (
-            <CubeControls
-              title={title}
-              options={options}
-              showSettings={showSettings}
-              isOwnCube={givenSetup !== undefined && !isReplay}
-              isReplay={isReplay}
-              backToMainMenu={backToMainMenu}
-            />
-          )}
-        </ThreeAppActionsProvider>
-      ) : (
-        <TopBar title={title} onBack={backToMainMenu} />
-      )}
-    </StyledScreen>
+    <TipsProvider value={options.cubeSize === PYRAMID}>
+      <StyledScreen
+        data-layout={getLayout(options.playerEnabled, hasSidePanel, isCoach)}
+      >
+        <div id="visualisation-container" ref={containerRef} />
+        {threeAppActions ? (
+          <ThreeAppActionsProvider threeAppActions={threeAppActions}>
+            {options.playerEnabled && <SideButton />}
+            {showLessons && (
+              <LessonPanel
+                puzzle={puzzle}
+                onBack={backToMainMenu}
+                onOpenOwnCube={onOpenOwnCube}
+              />
+            )}
+            {isCoach && (
+              <CoachPanel
+                puzzle={puzzle}
+                session={session}
+                startRound={startRound}
+                onBack={backToMainMenu}
+              />
+            )}
+            {trainer && (
+              <TrainerPanel trainer={trainer} onBack={backToMainMenu} />
+            )}
+            {!hasSidePanel && (
+              <CubeControls
+                title={title}
+                options={options}
+                showSettings={showSettings}
+                isOwnCube={givenSetup !== undefined && !isReplay}
+                isReplay={isReplay}
+                backToMainMenu={backToMainMenu}
+              />
+            )}
+          </ThreeAppActionsProvider>
+        ) : (
+          <TopBar title={title} onBack={backToMainMenu} />
+        )}
+      </StyledScreen>
+    </TipsProvider>
   );
 };
 

@@ -474,6 +474,29 @@ describe("example screen", () => {
     expect(getSlider("Scramble Moves")).toHaveValue("20");
   });
 
+  it("has its settings in the language of the user", async () => {
+    await loadWords("fr");
+    try {
+      window.history.replaceState({ tab: "solve", screenId: "example" }, "");
+      render(<App />);
+      await wait(100);
+      openPanel();
+      expect(getSlider("Vitesse des mouvements")).toBeInTheDocument();
+      expect(screen.getByText("Retour au menu principal")).toBeVisible();
+      expect(screen.queryByText("Settings")).not.toBeInTheDocument();
+    } finally {
+      await loadWords("en");
+    }
+  });
+
+  // On a French keyboard, the numbers need the shift key.
+  it("changes the size with a key, also with shift", async () => {
+    await openScreen("Playground");
+    fireEvent.keyDown(document, { key: "5", shiftKey: true });
+    await wait(50);
+    expect(countPieces()).toBe(NUM_PIECES[5]);
+  });
+
   it("falls back to valid values for invalid query params", async () => {
     await openScreen("Playground", "?cubeSize=99&animationSpeed=abc");
     expect(countPieces()).toBe(NUM_PIECES[5]);
@@ -3854,6 +3877,13 @@ describe("main menu", () => {
     }
     expect(screen.getByLabelText("Yellow, 0 left")).toBeInTheDocument();
 
+    // The small pictures work with the keys too.
+    const pictures = within(screen.getByRole("group", { name: "All sides" }));
+    fireEvent.keyDown(pictures.getByLabelText("Right"), { key: "Enter" });
+    expect(screen.getByText("Side 2 of 4: Right")).toBeInTheDocument();
+    fireEvent.keyDown(pictures.getByLabelText("Bottom"), { key: " " });
+    expect(screen.getByText("Side 4 of 4: Bottom")).toBeInTheDocument();
+
     // A mistake with one sticker, and then it is put right.
     const first = names[stickers[getPyramidSpots("D")[0]]];
     const other = first === "Green" ? "B" : "F";
@@ -4620,7 +4650,7 @@ describe("main menu", () => {
     [4, solveBig],
     [5, solveHuge],
   ])(
-    "finds out what went wrong with a real %ix%i",
+    "finds out what went wrong with a real cube of size %i",
     async (cubeSize, solve) => {
       const click = (text) => fireEvent.click(screen.getByText(text));
       const see = (text) => screen.findByText(text, {}, { timeout: 15_000 });
@@ -5688,6 +5718,32 @@ describe("cheat sheet", () => {
     screen
       .getAllByRole("heading", { level: 2 })
       .map(({ firstChild }) => firstChild.textContent);
+
+  it("writes turns of two layers as chosen, but not the tips", async () => {
+    window.localStorage.setItem(
+      "rubiks-cube-wide-letters",
+      JSON.stringify({ wide: "w" })
+    );
+    openApp();
+    const openById = async (screenId) => {
+      window.history.pushState({ tab: "learn", screenId }, "");
+      act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+      await wait(100);
+      return [...document.querySelectorAll("code")]
+        .map(({ textContent }) => textContent)
+        .join(" ");
+    };
+    const wide = /\b[UDLRFB]w/;
+    const small = /(^|[^A-Za-z])[udlrfb](?![A-Za-z])/;
+    expect(await openById("sheetpyraminx")).not.toMatch(wide);
+    // Whatever was open before.
+    await openById("cubepyraminx");
+    const big = await openById("sheet4");
+    expect(big).toMatch(wide);
+    expect(big).not.toMatch(small);
+    // Also at once from one sheet to another, with the history of the browser.
+    expect(await openById("sheetpyraminx")).toMatch(small);
+  });
 
   it("opens from the Learn tab, can be printed, and goes back", async () => {
     const print = vi.fn();

@@ -316,6 +316,21 @@ export const ui = {
   cubeFailed: "Sorry, the cube could not be displayed.",
   cubeFailedHelp:
     "Close the browser and open it again, or try another browser. Your progress is still there.",
+  // The settings of the example that the app began with.
+  playground: {
+    settings: "Settings",
+    close: "Close",
+    cubeSize: "Cube Size",
+    scrambleMoves: "Scramble Moves",
+    animationSpeed: "Animation Speed",
+    autoRotate: "Auto Rotate",
+    autoRotateSpeed: "Auto Rotate Speed",
+    axes: "Show Axes",
+    moveLabels: "Show Move Labels",
+    scramble: "Scramble & Solve",
+    on: "On",
+    off: "Off",
+  },
   backToMainMenu: "Back To Main Menu",
   whichCube: "Which cube",
   cubeSize: (size) => `${size}x${size}`,

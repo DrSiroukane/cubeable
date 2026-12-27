@@ -15,7 +15,7 @@ import {
 } from "../lessons/algorithmParts";
 import { getGroupIndex, getGroupRange } from "../solvers/moveGroups";
 import { ui } from "../localization/words";
-import { writeMoves } from "../localization/wideLetters";
+import { useWriteMoves } from "../localization/useWriteMoves";
 
 // Only the current part, as a beginner solution has too many moves to show.
 const getShown = (playerState, groups) => {
@@ -51,6 +51,7 @@ const MoveList = ({
   isTall = false,
   onUse,
 }) => {
+  const writeMoves = useWriteMoves();
   const { notations, currentIndex } = playerState;
   const threeAppActions = useThreeAppActions();
   const currentMoveRef = useRef(null);

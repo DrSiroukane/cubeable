@@ -1306,9 +1306,6 @@ const threeApp = ({
       .map((move) => move.oppositeMoveId)
       .map((id) => L.lookupMoveId(globals.cubeSize, id))
       .reverse();
-    console.log(
-      `solution moves: ${solutionMoves.map((move) => move.id).join(" ")}`
-    );
     animateSolution(solutionMoves, scrambleMoves);
   };
 
@@ -1320,9 +1317,6 @@ const threeApp = ({
           : await solve3x3(scrambleMoves);
         // The user may have left the screen while the solver was loading.
         if (globals.disposed) return;
-        console.log(
-          `solution moves: ${solutionMoves.map(cubeMoves.formatMove).join(" ")}`
-        );
         animateSolution(solutionMoves, scrambleMoves);
         return;
       } catch (error) {
@@ -1343,9 +1337,6 @@ const threeApp = ({
   const scramble = () => {
     if (playerEnabled) loadPlayer([]);
     const scrambleMoves = makeScramble();
-    console.log(
-      `random moves: ${getLogicSize() === 3 ? N.formatSingmaster(scrambleMoves) : scrambleMoves.map((move) => move.id).join(" ")}`
-    );
     globals.cube = L.makeMoves(scrambleMoves, getSolvedPieces());
     resetUiPieces(globals.cube);
     globals.solutionTimeoutId = setTimeout(
@@ -1571,7 +1562,7 @@ const threeApp = ({
   };
 
   const onDocumentKeyDown = (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.ShiftKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     // The player uses most letters to turn the cube.
     if (playerEnabled && e.key !== "a") return;
     switch (e.key) {

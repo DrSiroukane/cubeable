@@ -160,7 +160,13 @@ const Screens = () => {
     );
   }
   if (screen?.isSheet) {
-    return <SheetScreen puzzle={screen.puzzle} onBack={closeScreen} />;
+    return (
+      <SheetScreen
+        key={screen.id}
+        puzzle={screen.puzzle}
+        onBack={closeScreen}
+      />
+    );
   }
 
   if (screen?.isPlan) {

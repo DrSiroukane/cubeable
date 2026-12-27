@@ -2,11 +2,12 @@ import { Typography } from "@mui/material";
 import { StyledMemory, StyledPart, StyledTimes } from "../ui/MovePlayer.styles";
 import { getMemoryTask, recall } from "../lessons/memory";
 import { ui } from "../localization/words";
-import { writeMoves } from "../localization/wideLetters";
+import { useWriteMoves } from "../localization/useWriteMoves";
 
 // The places of the moves of an algorithm, which fill in as the learner makes them.
 // solution: all its moves. isInTitle: the title of the step already has its name.
 const MemoryRow = ({ solution, playerState, isDone, isInTitle }) => {
+  const writeMoves = useWriteMoves();
   const { notations, position } = playerState;
   const { id, times, parts } = getMemoryTask(solution);
   const { numRight, isWrong } = recall(solution, notations.slice(0, position));

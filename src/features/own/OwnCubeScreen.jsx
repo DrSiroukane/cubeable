@@ -19,6 +19,7 @@ import { SKEWB } from "../../puzzles/skewb/skewbMoves";
 import OwnSquare1 from "./OwnSquare1";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import { app, own } from "../../localization/words";
+import { asButton } from "../../ui/asButton";
 import CameraScan from "./CameraScan";
 import { putTogether, swapSides } from "./arrange";
 import CornerPictures from "./CornerPictures";
@@ -82,10 +83,9 @@ const Net = ({ stickers, cubeSize, sides, wrongSpots, onSelect }) => (
         return (
           <g
             key={face}
-            role="button"
             aria-label={own.sides[face]}
             data-current={sides.includes(face)}
-            onClick={() => onSelect(face)}
+            {...asButton(() => onSelect(face))}
           >
             {getSpots(cubeSize, face).map((spot, index) => (
               <Fragment key={spot}>

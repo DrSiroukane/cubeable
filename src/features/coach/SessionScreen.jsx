@@ -7,6 +7,8 @@ import { Button, Card, CardContent, Typography } from "@mui/material";
 import LessonText from "../../ui/LessonText";
 import TopBar from "../../ui/TopBar";
 import { coach, lessons as lessonTexts, sheet } from "../../localization/words";
+import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
+import { TipsProvider } from "../../localization/useWriteMoves";
 import { getWordsOf } from "../../puzzles/puzzles";
 import { useIsWide } from "../../ui/wide";
 import { StyledSession } from "./Coach.styles";
@@ -74,48 +76,50 @@ const SessionScreen = ({ session, onBack, onOpenScreen, onOpenNext }) => {
   }, [session]);
 
   return (
-    <StyledSession>
-      <TopBar title={words.title} onBack={onBack} />
-      <main>
-        <p>
-          <strong>{coach.atTheEnd}</strong> {words.goal}
-        </p>
-        {!isWide && (
-          <Typography variant="body2" color="text.secondary">
-            {coach.needsBigScreen}
-          </Typography>
-        )}
-        {session.rounds.map((round, index) => (
-          <Round
-            key={words.rounds[index].title}
-            puzzle={session.puzzle}
-            round={round}
-            words={words.rounds[index]}
-            number={index + 1}
-            total={session.rounds.length}
-            onPresent={
-              isWide && (() => onOpenScreen(`present-${session.id}-${index}`))
-            }
-          />
-        ))}
-        <Button
-          startIcon={<SheetIcon />}
-          sx={{ minHeight: 48 }}
-          onClick={() => onOpenScreen(`sheet${session.puzzle}`)}
-        >
-          {sheet.open}
-        </Button>
-        {next?.puzzle === session.puzzle && (
+    <TipsProvider value={session.puzzle === PYRAMID}>
+      <StyledSession>
+        <TopBar title={words.title} onBack={onBack} />
+        <main>
+          <p>
+            <strong>{coach.atTheEnd}</strong> {words.goal}
+          </p>
+          {!isWide && (
+            <Typography variant="body2" color="text.secondary">
+              {coach.needsBigScreen}
+            </Typography>
+          )}
+          {session.rounds.map((round, index) => (
+            <Round
+              key={words.rounds[index].title}
+              puzzle={session.puzzle}
+              round={round}
+              words={words.rounds[index]}
+              number={index + 1}
+              total={session.rounds.length}
+              onPresent={
+                isWide && (() => onOpenScreen(`present-${session.id}-${index}`))
+              }
+            />
+          ))}
           <Button
-            variant="outlined"
+            startIcon={<SheetIcon />}
             sx={{ minHeight: 48 }}
-            onClick={() => onOpenNext(`session-${next.id}`)}
+            onClick={() => onOpenScreen(`sheet${session.puzzle}`)}
           >
-            {`${coach.nextSession} ${coach.sessions[next.id].title}`}
+            {sheet.open}
           </Button>
-        )}
-      </main>
-    </StyledSession>
+          {next?.puzzle === session.puzzle && (
+            <Button
+              variant="outlined"
+              sx={{ minHeight: 48 }}
+              onClick={() => onOpenNext(`session-${next.id}`)}
+            >
+              {`${coach.nextSession} ${coach.sessions[next.id].title}`}
+            </Button>
+          )}
+        </main>
+      </StyledSession>
+    </TipsProvider>
   );
 };
 

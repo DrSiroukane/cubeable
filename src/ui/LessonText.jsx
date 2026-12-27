@@ -7,10 +7,11 @@ import {
 import { splitAlgorithm } from "../lessons/algorithmParts";
 import { markParagraphs, markWords } from "../localization/markWords";
 import { marks } from "../localization/words";
-import { writeMoves } from "../localization/wideLetters";
+import { useWriteMoves } from "../localization/useWriteMoves";
 
 // Longer algorithms get brackets, to be easier to remember.
 const Moves = ({ children }) => {
+  const writeMoves = useWriteMoves();
   const parts = splitAlgorithm(children);
   if (parts.every(({ notations }) => notations.length === 1)) {
     return writeMoves(children);

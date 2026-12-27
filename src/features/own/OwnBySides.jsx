@@ -6,6 +6,7 @@ import { StyledLessonText } from "../../ui/LessonPanel.styles";
 import LessonText from "../../ui/LessonText";
 import { StyledRow } from "../../ui/Screen.styles";
 import { own } from "../../localization/words";
+import { asButton } from "../../ui/asButton";
 import { Sign } from "../../ui/signs/Sign";
 import BigSide from "./BigSide";
 import { StyledBigRow, StyledSides } from "./OwnBySides.styles";
@@ -21,11 +22,10 @@ const AllSides = ({ puzzle, stickers, side, wrongSpots, onSelect }) => (
         return (
           <g
             key={one}
-            role="button"
             aria-label={own.sides[one]}
             data-current={one === side}
             transform={`translate(${puzzle.net.places[one].join()})`}
-            onClick={() => onSelect(one)}
+            {...asButton(() => onSelect(one))}
           >
             {puzzle.getSpots(one).map((spot) => {
               const { points, middle } =

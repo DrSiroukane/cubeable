@@ -16,6 +16,7 @@ import TurnKeysButton from "../../cube/TurnKeysButton";
 import { useThreeAppActions } from "../../context";
 import { prepareHugeInBackground } from "../../solvers/hugeInBackground";
 import { own, timer, ui } from "../../localization/words";
+import { useWriteMoves } from "../../localization/useWriteMoves";
 import { usePieceFocus } from "../../cube/usePieceFocus";
 import { getPlayerStatus } from "./playerStatus";
 import { METHODS, chooseSolveMethod } from "../../cube/solveMethods";
@@ -61,6 +62,7 @@ const MovePlayer = ({
   onChangeColours,
 }) => {
   const threeAppActions = useThreeAppActions();
+  const writeMoves = useWriteMoves();
   const { settings, playerState } = usePlayer();
   const isSolving = settings.scrambleEnabled;
   const { cubeSize } = settings;
@@ -112,7 +114,7 @@ const MovePlayer = ({
           aria-live="polite"
           sx={{ textAlign: "center" }}
         >
-          {getPlayerStatus(playerState, isSolving, hasMouse)}
+          {getPlayerStatus(playerState, { isSolving, hasMouse, writeMoves })}
         </Typography>
         {isSolving && isLong && (
           <Typography variant="body2" sx={{ textAlign: "center" }}>
