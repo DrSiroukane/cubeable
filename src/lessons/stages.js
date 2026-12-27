@@ -50,7 +50,7 @@ import {
   markAsSkewb,
   nameAfterCorners,
 } from "../skewb/skewbMoves.js";
-import { SKEWB_STAGES } from "../skewb/skewbStages.js";
+import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "../skewb/skewbStages.js";
 import {
   getPlaces,
   isSquare1,
@@ -846,6 +846,7 @@ const ALL_STAGES = [
   ...PYRAMID_STAGES,
   FAST_PYRAMID_STAGES.at(-1),
   ...SKEWB_STAGES,
+  ...FAST_SKEWB_STAGES.slice(2),
   ...SQUARE1_STAGES,
 ];
 
@@ -881,6 +882,7 @@ export const getStagesOf = (ids) =>
     PYRAMID_STAGES,
     FAST_PYRAMID_STAGES,
     SKEWB_STAGES,
+    FAST_SKEWB_STAGES,
     SQUARE1_STAGES,
   ].find((stages) =>
     ids.every((id) => stages.some((stage) => stage.id === id))

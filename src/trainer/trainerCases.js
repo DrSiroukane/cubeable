@@ -50,6 +50,9 @@ import { solveYau } from "../lessons/yauSolver.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
 import { solvePyramidFast } from "../pyramid/pyramidSolver.js";
 import { LAST_THREE } from "../pyramid/pyramidStages.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
+import { solveSkewbFast } from "../skewb/skewbSolver.js";
+import { LAST_CENTRES, LAST_CORNERS, LAST_ENDS } from "../skewb/skewbStages.js";
 import {
   HOLDS,
   TOP_TURNS,
@@ -92,12 +95,21 @@ const SETS = {
   hugeYauSides: ADD_CORNER_PIECE,
   hugeYauRest: SINGLE_LAST_EDGES,
   pyraEdges: LAST_THREE,
+  skewbTwist: LAST_CORNERS,
+  skewbFive: LAST_CENTRES,
 };
 
-export const TRAINER_SIZES = [2, 3, 4, 5, PYRAMID];
+export const TRAINER_SIZES = [2, 3, 4, 5, PYRAMID, SKEWB];
 
 // How the names of the stages start, if they are not for a 3x3.
-const SIZES = { mini: 2, big: 4, yau: 4, huge: 5, pyra: PYRAMID };
+const SIZES = {
+  mini: 2,
+  big: 4,
+  yau: 4,
+  huge: 5,
+  pyra: PYRAMID,
+  skewb: SKEWB,
+};
 
 const getSize = (stageId) =>
   SIZES[Object.keys(SIZES).find((start) => stageId.startsWith(start))] ?? 3;
@@ -140,6 +152,10 @@ const SET_PACKS = {
   topCorners: CORNER_PACK_NAMES,
   winterTop: WINTER_PACK_NAMES,
   yauRest: { bigFlip: ["flip"], bigSwap: ["swap", "both"] },
+  skewbFive: {
+    skewbRow: ["overTop", "aroundRight", "aroundLeft"],
+    skewbFive: ["swapFront", "swapRight"],
+  },
 };
 
 const findSteps = ([stageId, packs]) =>
@@ -260,6 +276,8 @@ const SOLVERS = {
   hugeYauSides: solveHugeYau,
   hugeYauRest: solveHugeYau,
   pyraEdges: solvePyramidFast,
+  skewbTwist: solveSkewbFast,
+  skewbFive: solveSkewbFast,
 };
 
 const PAIR_SOLVERS = { corners: solveBlindPairs, m2: solveBlindEdgePairs };
@@ -278,6 +296,9 @@ const TURNS = {
   pyraEdges: ["", "U", "U'"].flatMap((turn) =>
     ["", "y", "y'"].map((hold) => join(turn, hold))
   ),
+  // Its top does not turn alone.
+  skewbTwist: HOLDS,
+  skewbFive: HOLDS,
   // The letters are only right when the cube is held like this.
   blindOdd: [""],
 };
@@ -285,9 +306,17 @@ const TURNS = {
 // The other four centres are built with white on the left.
 const WHITE_LEFT = { hugeSides: "z", hugeYauSides: "z" };
 
+// The moves before a case. They leave the puzzle held in the usual way.
+export const getCaseSetup = ({ algorithm, name, cubeSize }) =>
+  join(
+    cubeSize === SKEWB ? LAST_ENDS[name] : "",
+    getMovesOfSize(cubeSize).invertAlgorithm(algorithm)
+  );
+
 // The algorithm backwards, seen from any side.
-export const getSetups = ({ algorithm, stageId, cubeSize }) => {
-  const mix = getMovesOfSize(cubeSize).invertAlgorithm(algorithm);
+export const getSetups = (trainerCase) => {
+  const { stageId } = trainerCase;
+  const mix = getCaseSetup(trainerCase);
   // Both layers count, so each of them can be the one with the pair, and the
   // top does not have to fit the bottom.
   if (stageId === "miniEnds") {

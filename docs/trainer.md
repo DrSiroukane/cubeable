@@ -2,17 +2,18 @@
 
 [← Back to the README](../README.md)
 
-The trainer is on the **Practise** tab. Choose a cube from 2x2 to 5x5, or the pyramid (Pyraminx). It shows a random case, and you solve it on the cube by swiping or with the buttons.
+The trainer is on the **Practise** tab. Choose a cube from 2x2 to 5x5, the pyramid (Pyraminx) or the Skewb. It shows a random case, and you solve it on the cube by swiping or with the buttons.
 
 ## Which cases
 
-| Cube     | Cases | What they are                                                                             |
-| -------- | ----- | ----------------------------------------------------------------------------------------- |
-| 3x3      | 141   | The last layer, as [Level 2 to Level 4 and the extra levels](lessons.md) teach it         |
-| 2x2      | 12    | Both stages of the faster method after the first face                                     |
-| 4x4      | 5     | The last two edges, a flipped edge and two swapped edges                                  |
-| 5x5      | 11    | The last centre pieces, the last edges, and the end of the cube without a middle layer    |
-| Pyraminx | 5     | The last three edges in one go, as [Level 2](lessons.md#how-the-pyramid-works) teaches it |
+| Cube     | Cases | What they are                                                                                           |
+| -------- | ----- | ------------------------------------------------------------------------------------------------------- |
+| 3x3      | 141   | The last layer, as [Level 2 to Level 4 and the extra levels](lessons.md) teach it                       |
+| 2x2      | 12    | Both stages of the faster method after the first face                                                   |
+| 4x4      | 5     | The last two edges, a flipped edge and two swapped edges                                                |
+| 5x5      | 11    | The last centre pieces, the last edges, and the end of the cube without a middle layer                  |
+| Pyraminx | 5     | The last three edges in one go, as [Level 2](lessons.md#how-the-pyramid-works) teaches it               |
+| Skewb    | 7     | The yellow corners and the last five centres, as [Level 2](lessons.md#how-the-skewb-works) teaches them |
 
 The big cubes only have what is special about them. Their last layer is the same as on the 3x3, so train that there.
 
@@ -40,7 +41,7 @@ The seven algorithms of the beginner method take part too, from Level 1 on. They
 
 Each time you solve a case without help, it takes longer to come back: 1 day, then 3, 7, 14, 30 and 60 days. If you ask for help, it comes again on the same day and starts again at 1 day. Practising more on the same day does not change this. At most 5 cases are new on a day.
 
-One review can have cases of several cubes. It stays with one cube as long as there is another case of it, then the cube on the screen changes. Going from a cube to the pyramid starts a new 3D picture.
+One review can have cases of several cubes. It stays with one cube as long as there is another case of it, then the cube on the screen changes. Going from a cube to the pyramid or the Skewb starts a new 3D picture.
 
 Clearing your progress on the **Me** tab also clears the reviews.
 

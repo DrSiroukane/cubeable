@@ -46,7 +46,15 @@ const BOX_WITH_LETTERS = "-2.8 -3.1 5.6 5.5";
 
 // Like CubePicture, for a Skewb. turn: "corner", "back" or "wheel" for an arrow. way: the
 // two sides between which a centre moves, such as "UF".
-const SkewbPicture = ({ setup, shown, label, turn, way, hasLetters }) => {
+const SkewbPicture = ({
+  setup,
+  shown,
+  label,
+  turn,
+  way,
+  hasLetters,
+  width,
+}) => {
   const { sides, stickers } = drawSkewb(makeCube(setup), shown);
   const [from, to] = turn
     ? findArrow(turn)
@@ -57,6 +65,7 @@ const SkewbPicture = ({ setup, shown, label, turn, way, hasLetters }) => {
       {...(label
         ? { role: "img", "aria-label": label }
         : { "aria-hidden": true })}
+      width={width}
       strokeLinejoin="round"
     >
       {sides.map(({ key, corners }) => (

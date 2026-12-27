@@ -1,4 +1,5 @@
-// Solves a Skewb like the lessons, one part after the other. The words for the notes are
+// Solves a Skewb like the lessons, one part after the other: the way for beginners, and the
+// faster one. The words for the notes are
 // under the same ids in enSkewb.js.
 import {
   countStagesInView,
@@ -8,15 +9,20 @@ import {
 import { join } from "../lessons/solverTools.js";
 import {
   SKEWB_HOLDS,
+  getSolvedSkewb,
   nameAfterCorner,
   nameAfterCorners,
   turnSkewb,
 } from "./skewbMoves.js";
 import {
+  FAST_SKEWB_STAGES,
   FIRST,
+  LAST_CENTRES,
+  LAST_CORNERS,
   MOVE_CENTRES,
   PUT,
   SIDE_CENTRES,
+  SKEWB_CENTRES,
   SKEWB_STAGES,
   TURN_CORNERS,
   WHITE_SKEWB_CORNERS,
@@ -185,34 +191,167 @@ const solveSides = (view) => {
   };
 };
 
+// All the yellow corners at once. White stays below.
+const solveTwist = (view) => {
+  const isWhiteSideBelow = (held) =>
+    WHITE_SKEWB_CORNERS.every((name) => held[name].D === "D");
+  const wrong = YELLOW_SKEWB_CORNERS.filter(
+    (name) => !isRight(nameAfterCorners(view))(name)
+  );
+  const isTwice = wrong.length === 2;
+  const algorithm = isTwice ? LAST_CORNERS.two : LAST_CORNERS.four;
+  const areCornersRight = (held) =>
+    YELLOW_SKEWB_CORNERS.every(isRight(nameAfterCorners(held)));
+  const hold = findHold(
+    view,
+    (held) =>
+      isWhiteSideBelow(held) && areCornersRight(turnSkewb(held, algorithm)),
+    [...HOLDS_ON_TABLE, ...HOLDS]
+  );
+  return {
+    note: { id: isTwice ? "skewbTwistTwo" : "skewbTwistFour", pieces: wrong },
+    moves: join(hold, algorithm),
+  };
+};
+
+// For the last five centres, only this counts: from where to where moves take the centres,
+// seen from the corners around them. { U: "F", ... } for the one on top that then is between
+// the corners that were in front.
+const findWays = (moves) => {
+  const turned = nameAfterCorners(
+    turnSkewb(viewStickers(getSolvedSkewb()), moves)
+  );
+  return Object.fromEntries(
+    SKEWB_CENTRES.map((face) => [face, turned[face][face]])
+  );
+};
+
+const writeWays = (ways) => SKEWB_CENTRES.map((face) => ways[face]).join("");
+
+const NOTES_OF_CENTRES = {
+  overTop: "skewbRow",
+  aroundRight: "skewbRow",
+  aroundLeft: "skewbRow",
+  swapFront: "skewbSwapFront",
+  swapRight: "skewbSwapRight",
+};
+
+// hold: all that is done before the first turn.
+const listWays = (note, algorithm, holds) =>
+  holds.map((first) => {
+    const moves = join(first, algorithm);
+    const hold = moves.slice(0, moves.search(/[ULRB]/)).trim();
+    return { note, hold, moves, ways: findWays(moves) };
+  });
+
+// Only made when somebody needs it. First as the lessons hold it, with white below.
+let centreMoves = null;
+const getCentreMoves = () => {
+  centreMoves ??= [HOLDS_ON_TABLE, HOLDS].flatMap((holds) =>
+    Object.entries(LAST_CENTRES).flatMap(([name, algorithm]) =>
+      listWays(NOTES_OF_CENTRES[name], algorithm, holds)
+    )
+  );
+  return centreMoves;
+};
+
+// Where each centre has to go.
+const findGoals = (view) => {
+  const named = nameAfterCorners(view);
+  const places = Object.fromEntries(
+    SKEWB_CENTRES.map((name) => [named[name][name], view[name][name]])
+  );
+  return Object.fromEntries(
+    SKEWB_CENTRES.map((name) => [view[name][name], places[name]])
+  );
+};
+
+const getSolved = (goals) =>
+  SKEWB_CENTRES.filter((face) => goals[face] === face);
+
+// The goals after such moves.
+const moveGoals = (goals, { ways }) =>
+  Object.fromEntries(SKEWB_CENTRES.map((face) => [ways[face], goals[face]]));
+
+const findCentreMoves = (goals) => {
+  const wanted = writeWays(goals);
+  return getCentreMoves().find(({ ways }) => writeWays(ways) === wanted);
+};
+
+// When one algorithm is not enough, two are. The first one keeps white where it is.
+const findFirstOfTwo = (view, goals) => {
+  const white = view.D.D;
+  const ways = getCentreMoves()
+    .map((way) => ({ ...way, next: moveGoals(goals, way) }))
+    .filter(({ ways, next }) => ways[white] === white && findCentreMoves(next));
+  const isRow = ({ note }) => note === "skewbRow";
+  // Only white and one side are right.
+  const right = getSolved(goals);
+  if (right.length === 2 && !right.includes(view.U.U)) {
+    return ways.find(
+      ({ note, hold }) =>
+        note === "skewbSwapFront" && findGoals(turnSkewb(view, hold)).F === "F"
+    );
+  }
+  const bringsTopToFront = ({ hold }) =>
+    findGoals(turnSkewb(view, hold)).U === "F";
+  const rows = ways
+    .filter(isRow)
+    .sort(
+      (one, other) => getSolved(other.next).length - getSolved(one.next).length
+    );
+  return rows.find(bringsTopToFront) ?? { ...rows[0], isOpposite: true };
+};
+
+const solveFive = (view) => {
+  const goals = findGoals(view);
+  const pieces = SKEWB_CENTRES.filter((name) => {
+    const face = view[name][name];
+    return goals[face] !== face;
+  });
+  const last = findCentreMoves(goals);
+  if (last) return { note: { id: last.note, pieces }, moves: last.moves };
+  const { note, moves, isOpposite } = findFirstOfTwo(view, goals);
+  const id = isOpposite ? "skewbOpposite" : "skewbOneMore";
+  return {
+    note: { id: note === "skewbRow" ? id : "skewbSwapTwice", pieces },
+    moves,
+  };
+};
+
 const PART_SOLVERS = {
   skewbStart: solveStart,
   skewbLayer: solveLayer,
   skewbCorners: solveCorners,
   skewbTop: solveTop,
   skewbSides: solveSides,
+  skewbTwist: solveTwist,
+  skewbFive: solveFive,
 };
 
 // No Skewb needs nearly this many parts.
 const MAX_PARTS = 40;
 
-export const solveSkewbView = (
-  scrambled,
-  lastStage = SKEWB_STAGES.at(-1).id
-) => {
-  const numStages = SKEWB_STAGES.findIndex(({ id }) => id === lastStage) + 1;
+const solveInStages = (scrambled, stages, lastStage = stages.at(-1).id) => {
+  const numStages = stages.findIndex(({ id }) => id === lastStage) + 1;
   const parts = [];
   let view = scrambled;
   for (;;) {
-    const numDone = countStagesInView(view, SKEWB_STAGES);
+    const numDone = countStagesInView(view, stages);
     if (numDone >= numStages) return parts;
     if (parts.length === MAX_PARTS) throw new Error("Cannot solve this Skewb");
-    const { id } = SKEWB_STAGES[numDone];
+    const { id } = stages[numDone];
     const part = { stage: id, ...PART_SOLVERS[id](view) };
     parts.push(part);
     view = turnSkewb(view, part.moves);
   }
 };
+
+export const solveSkewbView = (view, lastStage) =>
+  solveInStages(view, SKEWB_STAGES, lastStage);
+
+export const solveSkewbFast = (skewb, lastStage) =>
+  solveInStages(viewStickers(skewb), FAST_SKEWB_STAGES, lastStage);
 
 export const solveSkewb = (skewb, lastStage) =>
   solveSkewbView(viewStickers(skewb), lastStage);

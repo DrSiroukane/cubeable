@@ -96,16 +96,19 @@ describe("the lists of cases", () => {
       "pyraBeginner",
       "pyraFast",
     ]);
-    expect(getSheetsOf(SKEWB).map(({ id }) => id)).toEqual(["skewbBeginner"]);
+    expect(getSheetsOf(SKEWB).map(({ id }) => id)).toEqual([
+      "skewbBeginner",
+      "skewbFast",
+    ]);
     expect(getSheetsOf(SQUARE1).map(({ id }) => id)).toEqual([
       "square1Beginner",
     ]);
   });
 
-  it("have every case of the trainer for a 2x2, a 3x3 and a pyramid", () => {
+  it("have every case of the trainer for a 2x2, a 3x3, a pyramid and a Skewb", () => {
     const listed = LISTS.flatMap(getCases).map(({ id }) => id);
     const wanted = TRAINER_CASES.filter(({ cubeSize }) =>
-      [2, 3, PYRAMID].includes(cubeSize)
+      [2, 3, PYRAMID, SKEWB].includes(cubeSize)
     );
     expect(wanted.filter(({ id }) => !listed.includes(id))).toEqual([]);
   });
@@ -127,7 +130,14 @@ describe("the lists of cases", () => {
       for (const letter of others) {
         expect(sheet.otherLetters[letter]).toBeTruthy();
       }
-      const known = ["U", "D", "F", "B", "R", "L", ...others];
+      const known =
+        list.puzzle === SKEWB
+          ? Object.values(sheet.skewb.allMoves)
+              .concat(
+                Object.keys(sheet.skewb.allLetters).map((one) => `\`${one}\``)
+              )
+              .flatMap((text) => text.match(/(?<=`)[a-z]/gi))
+          : ["U", "D", "F", "B", "R", "L", ...others];
       const used = getCases(list).flatMap(
         ({ algorithm }) => algorithm.match(/[a-z]/gi) ?? []
       );

@@ -8,14 +8,20 @@ import {
   invertAlgorithm,
   makeCube,
   makeScramble,
+  nameAfterCorner,
   nameAfterCorners,
   turnSkewb,
 } from "./skewbMoves.js";
-import { solveSkewb } from "./skewbSolver.js";
+import { solveSkewb, solveSkewbFast } from "./skewbSolver.js";
 import {
+  LAST_CENTRES,
+  LAST_CORNERS,
+  LAST_ENDS,
   MOVE_CENTRES,
   PUT,
+  SKEWB_CENTRES,
   TURN_CORNERS,
+  TWIST,
   WHITE_SKEWB_CORNERS,
   YELLOW_SKEWB_CORNERS,
   isRight,
@@ -239,5 +245,196 @@ describe("the lessons for a Skewb", () => {
         expect(words.notes?.length).toBe(step.moves?.length);
       }
     }
+  });
+});
+
+describe("what the lessons of the faster way say", () => {
+  const PLACES = ["ULF", "URF", "URB", "ULB"];
+
+  // Which way the yellow stickers of the corners on top look, by place.
+  const readYellow = (view) =>
+    PLACES.map((place) => getFaceOf(view, place, "U")).join("");
+
+  const isWhiteBelow = (view) =>
+    view.D.D === "D" && getColourOfFace(view, "D") === "D";
+
+  // The centre at each face that belongs somewhere else: { from: to }.
+  const findWays = (view) => {
+    const faces = [..."UFRBLD"];
+    const places = Object.fromEntries(
+      faces.map((face) => [getColourOfFace(view, face), face])
+    );
+    return Object.fromEntries(
+      SKEWB_CENTRES.map((name) => [view[name][name], places[name]]).filter(
+        ([from, to]) => from !== to
+      )
+    );
+  };
+
+  const OPPOSITE = { U: "D", D: "U", F: "B", B: "F", R: "L", L: "R" };
+  const hasOpposites = (faces) =>
+    faces.some((face) => faces.includes(OPPOSITE[face]));
+
+  it("start with white below and green in front, for each case", () => {
+    for (const [name, algorithm] of Object.entries({
+      ...LAST_CORNERS,
+      ...LAST_CENTRES,
+    })) {
+      const view = viewStickers(
+        makeCube(`${LAST_ENDS[name]} ${invertAlgorithm(algorithm)}`)
+      );
+      expect([name, view.DLF]).toEqual([name, { D: "D", L: "L", F: "F" }]);
+      expect(isWhiteBelow(view)).toBe(true);
+    }
+  });
+
+  it("the yellow corners: once with none on top, twice with two", () => {
+    for (const key of ["skewbTwist/idea", "skewbTwist/four"]) {
+      expect(readYellow(makeStart(key))).toBe("LFBL");
+    }
+    const two = makeStart("skewbTwist/two");
+    expect(readYellow(two)).toBe("FURU");
+    const between = turnSkewb(two, `${TWIST} x`);
+    expect(isWhiteBelow(between)).toBe(true);
+    expect(readYellow(between)).toBe("LFBL");
+
+    // Nothing in front, and two at the back.
+    const held = makeStart("skewbTwist/holding");
+    expect(readYellow(held)).toBe("LRBB");
+    expect(readYellow(turnSkewb(held, "y'"))).toBe("LFBL");
+  });
+
+  it("the row: the middle one in front, and on top what belongs there", () => {
+    expect(findWays(makeStart("skewbRow/idea"))).toEqual({
+      U: "F",
+      F: "B",
+      B: "U",
+    });
+    // The front corners have the colour of the centre at the back, on the left or on the
+    // right after it is on top.
+    for (const [name, hold, from] of [
+      ["overTop", "x'", "U"],
+      ["aroundRight", "z", "L"],
+      ["aroundLeft", "z'", "R"],
+    ]) {
+      const view = makeStart(`skewbRow/${name}`);
+      expect(isWhiteBelow(view)).toBe(true);
+      expect(findWays(view)[from]).toBe("F");
+      expect(findWays(turnSkewb(view, hold))).toEqual({
+        U: "F",
+        F: "D",
+        D: "U",
+      });
+    }
+  });
+
+  it("only one is right: how to hold it", () => {
+    const front = { U: "L", L: "U", R: "B", B: "R" };
+    expect(findWays(makeStart("skewbFive/one"))).toEqual(front);
+    expect(findWays(makeStart("skewbFive/swapFront"))).toEqual(front);
+    expect(findWays(makeStart("skewbFive/swapRight"))).toEqual({
+      U: "B",
+      B: "U",
+      F: "L",
+      L: "F",
+    });
+    const decide = makeStart("skewbFive/decide");
+    expect(findWays(decide).F).toBeUndefined();
+    expect(decide.U.U).toBe("R");
+    const held = turnSkewb(decide, "y'");
+    expect(findWays(held).R).toBeUndefined();
+    expect(held.U.U).toBe("B");
+  });
+
+  it("others: the wrong ones touch one corner first, and then are in a row", () => {
+    const view = makeStart("skewbFive/others");
+    expect(isWhiteBelow(view)).toBe(true);
+    const ways = findWays(view);
+    expect(Object.keys(ways).sort()).toEqual(["F", "R", "U"]);
+    expect(ways.R).toBe("F");
+    const after = turnSkewb(view, `z' ${MOVE_CENTRES}`);
+    expect(findWays(after)).toEqual({ U: "R", R: "D", D: "U" });
+  });
+
+  it("decide: what one algorithm can do, and what takes two", () => {
+    const seen = {};
+    for (let number = 0; number < 200; number++) {
+      const { setup } = makeCase(getStep("skewbFive/mixed"));
+      const view = viewStickers(makeCube(setup));
+      const parts = solveSkewbFast(makeCube(setup));
+      const ways = findWays(view);
+      const wrong = Object.keys(ways);
+      const yellow = view.U.U;
+      const right = [..."FRBL"].filter((face) => !wrong.includes(face));
+      const isRow = wrong.length === 3 && hasOpposites(wrong);
+      const isSwap =
+        wrong.length === 4 &&
+        right.length === 1 &&
+        ways.U !== right[0] &&
+        yellow !== OPPOSITE[right[0]] &&
+        wrong.includes("U");
+      expect(parts.length).toBe(isRow || isSwap ? 1 : 2);
+      const { id } = parts[0].note;
+      expect(id).toMatch(
+        isRow
+          ? /^skewbRow$/
+          : isSwap
+            ? /^skewbSwap(Front|Right)$/
+            : wrong.length === 4 && right.length === 1
+              ? /^skewbSwapTwice$/
+              : /^skewb(OneMore|Opposite)$/
+      );
+      seen[id] = (seen[id] ?? 0) + 1;
+    }
+    expect(Object.keys(seen).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("the first of two always makes at least one more centre right", () => {
+    for (let number = 0; number < 100; number++) {
+      const { setup } = makeCase(getStep("skewbFive/mixed"));
+      const view = viewStickers(makeCube(setup));
+      const [{ note, moves }] = solveSkewbFast(makeCube(setup));
+      if (note.id !== "skewbOneMore") continue;
+      const held = turnSkewb(view, moves.slice(0, -MOVE_CENTRES.length).trim());
+      expect(findWays(held).U).toBe("F");
+      expect(findWays(turnSkewb(view, moves)).F).toBeUndefined();
+    }
+  });
+
+  it("yellow opposite the only right one: the two algorithms after each other", () => {
+    let count = 0;
+    for (let number = 0; number < 200; number++) {
+      const { setup } = makeCase(getStep("skewbFive/mixed"));
+      const view = viewStickers(makeCube(setup));
+      const parts = solveSkewbFast(makeCube(setup));
+      if (parts[0].note.id !== "skewbSwapTwice") continue;
+      count++;
+      const { swapFront } = LAST_CENTRES;
+      expect(parts[0].moves).toMatch(swapFront);
+      const hold = parts[0].moves.slice(0, -swapFront.length).trim();
+      const held = turnSkewb(view, hold);
+      expect(findWays(held).F).toBeUndefined();
+      expect(held.U.U).toBe("B");
+      expect(parts[1].note.id).toMatch(/^skewbSwap(Front|Right)$/);
+    }
+    expect(count).toBeGreaterThan(0);
+  });
+
+  it("start: three corners go in, one after the other", () => {
+    const step = getStep("skewbSolveFaster/start");
+    let view = makeStart(step.key);
+    const count = () =>
+      Math.max(
+        ...WHITE_SKEWB_CORNERS.filter((name) => view[name].D === view.D.D).map(
+          (name) =>
+            WHITE_SKEWB_CORNERS.filter(isRight(nameAfterCorner(view, name)))
+              .length
+        )
+      );
+    expect(count()).toBe(1);
+    step.moves.forEach((moves, index) => {
+      view = turnSkewb(view, moves);
+      expect(count()).toBe(index + 2);
+    });
   });
 });

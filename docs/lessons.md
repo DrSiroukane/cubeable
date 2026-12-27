@@ -82,15 +82,17 @@ The Pyraminx has its own files in `src/pyramid/`, so that the code of the cubes 
 
 ## How the Skewb works
 
-The Skewb has its own files in `src/skewb/`, and the name `SKEWB` where a cube has its size. It has lessons, and it is on the Solve tab, also [with the colours of a real one](own-cube.md#a-skewb). It is also in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). It is not in the trainer yet.
+The Skewb has its own files in `src/skewb/`, and the name `SKEWB` where a cube has its size. It has lessons, and it is on the Solve tab, also [with the colours of a real one](own-cube.md#a-skewb). It is also in the [timer](timer.md), on a [cheat sheet](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2.
 
 - `skewbMoves.js` has the 8 corners and the 6 centres, with the names and colours of those of a cube, and the moves. The letters are those of competitions: `R`, `L`, `U` and `B` turn half of the Skewb around a corner, and the corner that points at you never moves. `x`, `y` and `z` turn the whole. A corner turn only has `'` behind it, but `z2` is there, as the method needs it. A 2×2 view can also have 14 pieces, so `markAsSkewb` puts a sign on the views of a Skewb.
 - `skewbShape.js` is what `three-app.js` asks when it shows one, like `pyramidShape.js`. `roundPiece.js` gives the pieces the same round edges and spaces as those of a cube.
-- `skewbStages.js`, `skewbSolver.js` and `skewbLessons.js` have the stages, a solution with a reason for each part, and the lessons. The words are in `src/lessons/enSkewb.js`, `frSkewb.js` and `arSkewb.js`.
+- `skewbStages.js`, `skewbSolver.js` and `skewbLessons.js` have the stages, a solution with a reason for each part, and the lessons, each for both levels. The words are in `src/lessons/enSkewb.js`, `frSkewb.js` and `arSkewb.js`.
 
 - `skewbShortest.js` has [the shortest solution](solving.md#the-computer-solver).
 
 The method needs little to remember: four ways to put in a white corner, which follow one rule (`PUT`), then `TURN_CORNERS` for the yellow corners and `MOVE_CENTRES` for the centres. The last two are both four moves, `z2`, and the same four moves backwards. A whole solve takes about 40 moves.
+
+Level 2 begins in the same way, and takes about 33. White then stays below. `LAST_CORNERS` turns the yellow corners: `R U' R' B` once if all four are twisted, and twice if two are. `LAST_CENTRES` has five ways to finish the last five centres (L5C) at once: three of them are `MOVE_CENTRES`, held in another way, and the two others exchange two pairs. A third of all positions need only one of these, and no position needs more than two. The solver chooses the first of two by the rules that the lesson gives, and `skewbLessons.test.js` checks that.
 
 `skewbLessons.test.js` checks that what the lessons say is true for the Skewb beside them, and `skewb.test.js` solves many scrambled ones, however they are held.
 
@@ -261,31 +263,32 @@ When you change an English text, change it in the other languages too. The tests
 
 **Cheat sheets to print**, in the card of a puzzle on the Learn tab, opens the sheets of that puzzle, starting with the one of the level where the learner is. The list at the top has the others, and the button beside it prints the sheet or saves it as a PDF. All pages fit on A4 and on letter paper, in all languages. On a phone, they adapt to the screen.
 
-| Sheet                             | Pages | What is on it                                     |
-| --------------------------------- | ----- | ------------------------------------------------- |
-| 3×3, Level 1                      | 2     | The whole beginner method                         |
-| 3×3, Level 2                      | 2     | Cross and pairs, then 2-look OLL and PLL          |
-| 3×3, Level 3                      | 2     | The 21 PLL cases                                  |
-| 3×3, Level 4                      | 3     | The 57 OLL cases                                  |
-| 3×3, extra: corners               | 2     | COLL                                              |
-| 3×3, extra: last pair             | 2     | Winter Variation                                  |
-| 2×2, Level 1                      | 1     | The whole beginner method                         |
-| 2×2, faster                       | 1     | Ortega                                            |
-| Pyramid (Pyraminx)                | 1     | The whole beginner method                         |
-| Pyramid, faster                   | 1     | The five cases of the last three edges (L3E)      |
-| Skewb                             | 2     | The whole beginner method                         |
-| Square-1                          | 2     | The whole beginner method                         |
-| 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has |
-| 4×4, faster                       | 2     | Yau                                               |
-| 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges   |
-| 5×5, faster                       | 2     | Yau                                               |
-| 2×2 blindfolded                   | 1     | The plan, the letters, and the turns for each     |
-| 3×3 blindfolded                   | 1     | The same for corners and edges (Old Pochmann)     |
-| 3×3 blindfolded, M2               | 1     | The same with M2 for the edges                    |
-| 3×3 blindfolded, 3-style: corners | 2     | How it works, and all pairs of corners            |
-| 3×3 blindfolded, 3-style: edges   | 2     | The same for the edges                            |
-| 4×4 blindfolded                   | 2     | The same for centres, wings and corners           |
-| 5×5 blindfolded                   | 3     | The same for all five kinds of pieces             |
+| Sheet                             | Pages | What is on it                                       |
+| --------------------------------- | ----- | --------------------------------------------------- |
+| 3×3, Level 1                      | 2     | The whole beginner method                           |
+| 3×3, Level 2                      | 2     | Cross and pairs, then 2-look OLL and PLL            |
+| 3×3, Level 3                      | 2     | The 21 PLL cases                                    |
+| 3×3, Level 4                      | 3     | The 57 OLL cases                                    |
+| 3×3, extra: corners               | 2     | COLL                                                |
+| 3×3, extra: last pair             | 2     | Winter Variation                                    |
+| 2×2, Level 1                      | 1     | The whole beginner method                           |
+| 2×2, faster                       | 1     | Ortega                                              |
+| Pyramid (Pyraminx)                | 1     | The whole beginner method                           |
+| Pyramid, faster                   | 1     | The five cases of the last three edges (L3E)        |
+| Skewb                             | 2     | The whole beginner method                           |
+| Skewb, faster                     | 1     | The yellow corners, and the last five centres (L5C) |
+| Square-1                          | 2     | The whole beginner method                           |
+| 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has   |
+| 4×4, faster                       | 2     | Yau                                                 |
+| 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges     |
+| 5×5, faster                       | 2     | Yau                                                 |
+| 2×2 blindfolded                   | 1     | The plan, the letters, and the turns for each       |
+| 3×3 blindfolded                   | 1     | The same for corners and edges (Old Pochmann)       |
+| 3×3 blindfolded, M2               | 1     | The same with M2 for the edges                      |
+| 3×3 blindfolded, 3-style: corners | 2     | How it works, and all pairs of corners              |
+| 3×3 blindfolded, 3-style: edges   | 2     | The same for the edges                              |
+| 4×4 blindfolded                   | 2     | The same for centres, wings and corners             |
+| 5×5 blindfolded                   | 3     | The same for all five kinds of pieces               |
 
 The sheet of Level 1 shows the whole beginner method on two pages: the first two layers, and the last layer. It is made for somebody who sits alone with a real cube. The first page starts with what the letters mean, in pictures. Each stage shows how the cube looks when it is done, its cases, the main moves with the brackets and colours of the lessons, how often to make them, and a few points to remember. They always say whether to turn the whole cube or only the top, and a ✓ marks the pieces that are already correct. It is one sheet of paper with two sides, so a coach can hand it out.
 

@@ -5,7 +5,7 @@ import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
 } from "../pyramid/pyramidLessons.js";
-import { SKEWB_LEVEL } from "../skewb/skewbLessons.js";
+import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { SQUARE1_LEVEL } from "../square1/square1Lessons.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
@@ -47,8 +47,17 @@ const ADVICE = {
     { id: "lookAhead", from: 0, levels: [PYRAMID_FAST_LEVEL] },
   ],
   [SKEWB]: [
-    { id: "knowTheMoves", from: 30_000, levels: [SKEWB_LEVEL] },
-    { id: "planWhiteSide", from: 0, levels: [SKEWB_LEVEL] },
+    {
+      id: "knowTheMoves",
+      from: 30_000,
+      levels: [SKEWB_LEVEL, SKEWB_FAST_LEVEL],
+    },
+    {
+      id: "lastFive",
+      from: 12_000,
+      levels: [SKEWB_FAST_LEVEL, SKEWB_LEVEL],
+    },
+    { id: "planWhiteSide", from: 0, levels: [SKEWB_FAST_LEVEL] },
   ],
   [SQUARE1]: [
     { id: "knowTheMoves", from: 90_000, levels: [SQUARE1_LEVEL] },

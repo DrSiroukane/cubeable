@@ -318,15 +318,20 @@ const KEYS = {
 
 // The same in a few lines, for who has read them often.
 const Letters = ({ shown }) => {
-  const { letters, moves, otherLetters, pyramid } = sheet;
-  const isPyramid = shown.puzzle === PYRAMID;
+  const { letters, moves, otherLetters, pyramid, skewb } = sheet;
+  const own = {
+    [PYRAMID]: { sides: Object.keys(CORNERS), letters, moves: pyramid.moves },
+    [SKEWB]: {
+      sides: Object.keys(skewb.allLetters),
+      letters: skewb.allLetters,
+      moves: skewb.allMoves,
+    },
+  }[shown.puzzle] ?? { sides: SIDES, letters, moves };
   return (
     <StyledLetters>
       {[
-        ...(isPyramid ? Object.keys(CORNERS) : SIDES).map(
-          (side) => `\`${side}\` ${letters[side]}`
-        ),
-        ...Object.values(isPyramid ? pyramid.moves : moves),
+        ...own.sides.map((side) => `\`${side}\` ${own.letters[side]}`),
+        ...Object.values(own.moves),
         ...findOtherLetters(shown).map(
           (letter) => `\`${letter}\` ${otherLetters[letter]}`
         ),

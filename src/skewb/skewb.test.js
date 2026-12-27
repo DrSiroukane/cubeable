@@ -20,8 +20,9 @@ import {
   splitHalfTurn,
   turnSkewb,
 } from "./skewbMoves.js";
-import { solveSkewb } from "./skewbSolver.js";
+import { solveSkewb, solveSkewbFast } from "./skewbSolver.js";
 import {
+  FAST_SKEWB_STAGES,
   MOVE_CENTRES,
   PUT,
   SKEWB_STAGES,
@@ -155,9 +156,24 @@ describe("stages of a Skewb", () => {
     }
   );
 
+  it.each(FAST_SKEWB_STAGES.slice(2).map(({ id }, index) => [id, index + 2]))(
+    "%s keeps the earlier ones of the faster way, and how it is held",
+    (id, index) => {
+      for (const mixer of getStage(id).mixers) {
+        const view = turnSkewb(solved, mixer);
+        FAST_SKEWB_STAGES.slice(0, index).forEach((stage) =>
+          expect(isReachedInView(stage, view)).toBe(true)
+        );
+        expect(view.DLF).toEqual({ D: "D", L: "L", F: "F" });
+      }
+    }
+  );
+
   it("does not matter how the Skewb is held", () => {
     for (const hold of SKEWB_HOLDS) {
-      expect(countStagesInView(turnSkewb(solved, hold), SKEWB_STAGES)).toBe(5);
+      const held = turnSkewb(solved, hold);
+      expect(countStagesInView(held, SKEWB_STAGES)).toBe(5);
+      expect(countStagesInView(held, FAST_SKEWB_STAGES)).toBe(4);
     }
   });
 });
@@ -189,6 +205,27 @@ describe("the solver for a Skewb", () => {
     expect(most.skewbCorners).toBeLessThanOrEqual(2);
     expect(most.skewbTop).toBe(1);
     expect(most.skewbSides).toBeLessThanOrEqual(2);
+  });
+
+  it("needs one part for the yellow corners the faster way, and two at most for the centres", () => {
+    const countTurns = (parts) =>
+      parts
+        .flatMap(({ moves }) => moves.split(" "))
+        .filter((move) => /^[ULRB]/.test(move)).length;
+    let [numFast, numSlow] = [0, 0];
+    for (const scramble of SCRAMBLES) {
+      const skewb = makeCube(scramble);
+      const parts = solveSkewbFast(skewb);
+      const moves = parts.map((part) => part.moves).join(" ");
+      expect(isSolvedHoweverHeld(makeCube(`${scramble} ${moves}`))).toBe(true);
+      const count = (id) => parts.filter(({ stage }) => stage === id).length;
+      expect(count("skewbTwist")).toBeLessThanOrEqual(1);
+      expect(count("skewbFive")).toBeLessThanOrEqual(2);
+      numFast += countTurns(parts);
+      numSlow += countTurns(solveSkewb(skewb));
+    }
+    expect(numFast / SCRAMBLES.length).toBeLessThan(35);
+    expect(numSlow - numFast).toBeGreaterThan(6 * SCRAMBLES.length);
   });
 
   it("stops after a stage", () => {

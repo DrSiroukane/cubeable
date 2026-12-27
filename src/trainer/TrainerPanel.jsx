@@ -33,7 +33,6 @@ import {
 import { countQuarterTurns } from "../lessons/solverTools";
 import { getStage, makeStickerFilter } from "../lessons/stages";
 import { usePieceFocus } from "../pieceFocus";
-import { PYRAMID } from "../pyramid/pyramidMoves";
 import { usePracticeKeys } from "../turnKeys";
 import { useFrontLabel } from "../useFrontLabel";
 import { usePauses } from "../usePauses";
@@ -50,7 +49,7 @@ import {
   saveNeededHelp,
 } from "./trainerResults";
 import { useReviews } from "./useReviews";
-import { makeView } from "./useTrainerView";
+import { isOwnShape, makeView } from "./useTrainerView";
 
 // Turning the top and the cube first can always be done in other ways.
 const EXTRA_TURNS = 4;
@@ -110,9 +109,9 @@ const CasePanel = ({ view, setView, source, onBack }) => {
     : needsMiddle({ id: stageId });
   const isReview = source === "review";
   const texts = getTexts(trainerCase);
-  // Letters only fit when the cube is held in one way. And on a pyramid, two sides look
-  // like the front.
-  useFrontLabel(Boolean(letterKind) || cubeSize === PYRAMID);
+  // Letters only fit when the cube is held in one way. And on a pyramid or a Skewb, two
+  // sides look like the front.
+  useFrontLabel(Boolean(letterKind) || isOwnShape(cubeSize));
 
   useEffect(() => {
     const { cube } = view;

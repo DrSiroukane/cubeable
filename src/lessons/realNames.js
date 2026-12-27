@@ -31,6 +31,7 @@ const LEVEL_NAMES = {
   27: "L3E",
   28: "Layer by layer",
   29: "Vandenbergh",
+  30: "L5C",
 };
 
 // Only where it says more than the name of the level.

@@ -92,6 +92,7 @@ export const ui = {
     "Pyraminx: Solve faster",
     "Skewb: Your first solve",
     "Square-1: Your first solve",
+    "Skewb: Solve faster",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,
@@ -644,6 +645,8 @@ export const trainer = {
     hugeYauSides: "Complete the centres and keep the white edges together.",
     hugeYauRest: "Put the last edges in their places.",
     pyraEdges: "Finish the last three edges with one algorithm.",
+    skewbTwist: "Turn all the yellow corners the right way.",
+    skewbFive: "Finish the last five centres with one algorithm.",
   },
   cases: {
     "fastYellowCross/line": "Line",
@@ -729,6 +732,15 @@ export const trainer = {
     "pyraEdges/mixedRight": "Two matches, both on the right",
     "pyraEdges/mixedLeft": "Two matches, both on the left",
     "pyraEdges/flip": "One match on the left, one on the right",
+    "skewbTwist/four": "All four twisted",
+    "skewbTwist/two": "Two twisted",
+    "skewbFive/overTop": "Three in a row, over the top",
+    "skewbFive/aroundRight":
+      "Three around the sides, the left one belongs in front",
+    "skewbFive/aroundLeft":
+      "Three around the sides, the right one belongs in front",
+    "skewbFive/swapFront": "One right in front, yellow on the left",
+    "skewbFive/swapRight": "One right on the right, yellow at the back",
   },
 };
 
@@ -1226,6 +1238,8 @@ export const timer = {
       "Now the number of moves counts. Finishing the last three edges with one algorithm instead of two saves the most.",
     lookAhead:
       "You know the moves. Now look for the next edge while your hands still turn. And before you start, plan the tips, the centres and the first edge.",
+    lastFive:
+      "Now the number of moves counts. Turning all the yellow corners with the same four moves, and then solving the five centres together, saves the most.",
     planWhiteSide:
       "You know the moves. Now plan the whole white side before you start. And while you put in its last corner, look where the yellow ones are.",
     planShape:

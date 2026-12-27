@@ -86,8 +86,8 @@ import { useQuestion } from "./useQuestion";
 import { useFrontLabel } from "./useFrontLabel";
 import { PYRAMID_FAST_LEVEL, PYRAMID_LEVEL } from "./pyramid/pyramidLessons";
 import { FAST_PYRAMID_STAGES, PYRAMID_STAGES } from "./pyramid/pyramidStages";
-import { SKEWB_LEVEL } from "./skewb/skewbLessons";
-import { SKEWB_STAGES } from "./skewb/skewbStages";
+import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "./skewb/skewbLessons";
+import { FAST_SKEWB_STAGES, SKEWB_STAGES } from "./skewb/skewbStages";
 import Square1Figure from "./square1/Square1Figure";
 import { SQUARE1_LEVEL } from "./square1/square1Lessons";
 import { SQUARE1_STAGES } from "./square1/square1Stages";
@@ -109,6 +109,7 @@ const STAGES_BY_LEVEL = {
   [PYRAMID_LEVEL]: PYRAMID_STAGES,
   [PYRAMID_FAST_LEVEL]: FAST_PYRAMID_STAGES,
   [SKEWB_LEVEL]: SKEWB_STAGES,
+  [SKEWB_FAST_LEVEL]: FAST_SKEWB_STAGES,
   [SQUARE1_LEVEL]: SQUARE1_STAGES,
 };
 

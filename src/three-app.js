@@ -20,7 +20,7 @@ import { solvePyramid, solvePyramidFast } from "./pyramid/pyramidSolver";
 import * as skewbMoves from "./skewb/skewbMoves";
 import { createSkewbShape } from "./skewb/skewbShape";
 import { solveSkewbShortest } from "./skewb/skewbShortest";
-import { solveSkewb } from "./skewb/skewbSolver";
+import { solveSkewb, solveSkewbFast } from "./skewb/skewbSolver";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest";
 import { getColourOfSide } from "./square1/square1Colours";
 import * as square1Moves from "./square1/square1Moves";
@@ -233,7 +233,7 @@ const SOLVERS = {
   4: { beginner: solveBig, fast: solveYau },
   5: { beginner: solveHuge, fast: solveHugeYau },
   [pyramidMoves.PYRAMID]: { beginner: solvePyramid, fast: solvePyramidFast },
-  [skewbMoves.SKEWB]: { beginner: solveSkewb },
+  [skewbMoves.SKEWB]: { beginner: solveSkewb, fast: solveSkewbFast },
   [square1Moves.SQUARE1]: { beginner: solveSquare1 },
 };
 

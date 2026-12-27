@@ -2,11 +2,11 @@ import { invertAlgorithm } from "../logic/moves3x3";
 import { ALL_STICKERS, getStage, parseSticker } from "../lessons/stages";
 import { turnStickers } from "../lessons/stickerMoves";
 import PyramidPicture from "../pyramid/PyramidPicture";
-import {
-  PYRAMID,
-  invertAlgorithm as invertPyramidMoves,
-} from "../pyramid/pyramidMoves";
+import { PYRAMID } from "../pyramid/pyramidMoves";
+import { SKEWB } from "../skewb/skewbMoves";
+import SkewbPicture from "../skewb/SkewbPicture";
 import { getBigStickers } from "./bigIcon";
+import { getCaseSetup } from "./trainerCases";
 
 const COLOURS = {
   U: "#ffff00",
@@ -101,7 +101,16 @@ const CaseIcon = ({ trainerCase }) => {
   if (trainerCase.cubeSize === PYRAMID) {
     return (
       <PyramidPicture
-        setup={invertPyramidMoves(trainerCase.algorithm)}
+        setup={getCaseSetup(trainerCase)}
+        shown={getStage(trainerCase.stageId).shown}
+        width={52}
+      />
+    );
+  }
+  if (trainerCase.cubeSize === SKEWB) {
+    return (
+      <SkewbPicture
+        setup={getCaseSetup(trainerCase)}
         shown={getStage(trainerCase.stageId).shown}
         width={52}
       />

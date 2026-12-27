@@ -1,4 +1,4 @@
-// The lessons for a Skewb. The words are in enSkewb.js, under the same ids. What a step can
+// The lessons for a Skewb: the first way, and a faster one. The words are in enSkewb.js, under the same ids. What a step can
 // have is explained in lessons.js.
 import { invertAlgorithm } from "./skewbMoves.js";
 import {
@@ -8,15 +8,23 @@ import {
   CORNER_END,
   CORNER_START,
   FIRST,
+  LAST_CENTRES,
+  LAST_CORNERS,
+  LAST_ENDS,
   MOVE_CENTRES,
   PUT,
   SKEWB_CENTRES,
   SKEWB_CORNER_NAMES,
   SKEWB_STAGES,
+  SWAP_FRONT,
+  SWAP_RIGHT,
   TURN_CORNERS,
+  TWIST,
+  WHITE_SIDE,
 } from "./skewbStages.js";
 
 export const SKEWB_LEVEL = 28;
+export const SKEWB_FAST_LEVEL = 30;
 
 // How the solved Skewb is held at the end, for algorithms that are not done with white
 // below: with yellow in front, on the right or on the left. Half a turn like a wheel brings
@@ -218,8 +226,119 @@ const LESSONS = [
   },
 ];
 
-export const SKEWB_LESSONS = LESSONS.map((lesson) => ({
+// The steps with an algorithm have the names of the cases, so that the trainer finds them.
+const makeCaseStep = (id, moves) => ({ id, end: LAST_ENDS[id], moves });
+
+const FOUR_WHEEL_FOUR = [CENTRE_START, "z2", CENTRE_END];
+
+const HOLDS_ON_TABLE = ["", "y ", "y' ", "y2 "];
+
+// With white below at the start and at the end.
+const ROW_CASES = [
+  `${LAST_CENTRES.overTop} x`,
+  `${LAST_CENTRES.aroundRight} z`,
+  `${LAST_CENTRES.aroundLeft} z'`,
+];
+
+const FAST_LESSONS = [
+  {
+    id: "skewbTwist",
+    steps: [
+      { id: "idea", tour: "aside", setup: invertAlgorithm(LAST_CORNERS.four) },
+      makeCaseStep("four", ["R U' R'", "B", "x"]),
+      makeCaseStep("two", [TWIST, "x", TWIST, "x"]),
+      { id: "holding", end: LAST_ENDS.four, moves: ["y'", TWIST, "x"] },
+      {
+        id: "practice",
+        cases: Object.values(LAST_CORNERS).flatMap((algorithm) =>
+          HOLDS_ON_TABLE.map((hold) => `${hold}${algorithm}`)
+        ),
+      },
+      { id: "mixed", mixedStage: "skewbTwist" },
+    ].map((step) => ({
+      shown: SKEWB_STAGES.find(({ id }) => id === "skewbCorners").shown,
+      goal: "skewbTwist",
+      ...step,
+    })),
+  },
+  {
+    id: "skewbRow",
+    steps: [
+      {
+        id: "idea",
+        tour: "aside",
+        setup: makeSetup(LAST_ENDS.overTop, LAST_CENTRES.overTop),
+      },
+      makeCaseStep("overTop", ["x'", ...FOUR_WHEEL_FOUR]),
+      makeCaseStep("aroundRight", ["z", ...FOUR_WHEEL_FOUR]),
+      makeCaseStep("aroundLeft", ["z'", ...FOUR_WHEEL_FOUR]),
+      {
+        id: "practice",
+        cases: ROW_CASES.flatMap((algorithm) =>
+          HOLDS_ON_TABLE.map((hold) => `${hold}${algorithm}`)
+        ),
+      },
+    ].map((step) => ({ goal: "skewbFive", ...step })),
+  },
+  {
+    id: "skewbFive",
+    steps: [
+      {
+        id: "one",
+        tour: "aside",
+        setup: invertAlgorithm(LAST_CENTRES.swapFront),
+      },
+      makeCaseStep("swapFront", SWAP_FRONT),
+      makeCaseStep("swapRight", SWAP_RIGHT),
+      {
+        id: "others",
+        end: "z' y'",
+        moves: ["z'", ...FOUR_WHEEL_FOUR, "y", ...FOUR_WHEEL_FOUR],
+      },
+      {
+        id: "decide",
+        tour: "aside",
+        setup: invertAlgorithm(`y' ${LAST_CENTRES.swapRight}`),
+      },
+      {
+        id: "practice",
+        cases: [
+          ...ROW_CASES,
+          `y ${ROW_CASES[0]}`,
+          ...[LAST_CENTRES.swapFront, LAST_CENTRES.swapRight].flatMap(
+            (algorithm) => HOLDS_ON_TABLE.map((hold) => `${hold}${algorithm}`)
+          ),
+        ],
+      },
+      { id: "mixed", mixedStage: "skewbFive" },
+    ].map((step) => ({ goal: "skewbFive", ...step })),
+  },
+  {
+    id: "skewbSolveFaster",
+    steps: [
+      {
+        id: "start",
+        shown: WHITE_SIDE,
+        moves: [PUT.front, `y ${PUT.right}`, `y ${PUT.front}`],
+      },
+      {
+        id: "full",
+        goal: "skewbFive",
+        mixedStage: "skewbStart",
+        showStages: true,
+        showPauses: true,
+      },
+    ],
+  },
+];
+
+const addLevel = (level) => (lesson) => ({
   ...lesson,
-  level: SKEWB_LEVEL,
+  level,
   steps: lesson.steps.map((step) => ({ shown: ALL_SKEWB_STICKERS, ...step })),
-}));
+});
+
+export const SKEWB_LESSONS = [
+  ...LESSONS.map(addLevel(SKEWB_LEVEL)),
+  ...FAST_LESSONS.map(addLevel(SKEWB_FAST_LEVEL)),
+];

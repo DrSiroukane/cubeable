@@ -193,11 +193,11 @@ const CubeView = ({
 
 const TrainerView = ({ trainerSource, options, ...props }) => {
   const trainer = useTrainerView(trainerSource);
-  const { isPyramid } = trainer;
+  const { shape } = trainer;
   return (
     <CubeView
-      key={isPyramid ? PYRAMID : "cube"}
-      options={isPyramid ? { ...options, cubeSize: PYRAMID } : options}
+      key={shape ?? "cube"}
+      options={shape ? { ...options, cubeSize: shape } : options}
       trainer={trainer}
       {...props}
     />

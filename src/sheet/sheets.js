@@ -5,7 +5,7 @@ import {
   PYRAMID_LEVEL,
 } from "../pyramid/pyramidLessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
-import { SKEWB_LEVEL } from "../skewb/skewbLessons.js";
+import { SKEWB_FAST_LEVEL, SKEWB_LEVEL } from "../skewb/skewbLessons.js";
 import { SKEWB } from "../skewb/skewbMoves.js";
 import { SQUARE1_LEVEL } from "../square1/square1Lessons.js";
 import { SQUARE1 } from "../square1/square1Moves.js";
@@ -74,6 +74,12 @@ const LISTS = [
     puzzle: PYRAMID,
     level: PYRAMID_FAST_LEVEL,
     pages: [["pyraEdges"]],
+  },
+  {
+    id: "skewbFast",
+    puzzle: SKEWB,
+    level: SKEWB_FAST_LEVEL,
+    pages: [["skewbTwist", "skewbRow", "skewbFive"]],
   },
 ];
 
@@ -198,7 +204,9 @@ export const getShortName = (caseId) => SHORT_NAMES[caseId];
 // The letters of the moves that turn more than one layer, or the whole cube.
 const OTHER_LETTERS = ["r", "l", "f", "M", "x", "y"];
 
-export const findOtherLetters = ({ letters, pages }) => {
+export const findOtherLetters = ({ letters, pages, puzzle }) => {
+  // Those of a Skewb have their own words.
+  if (puzzle === SKEWB) return [];
   if (letters) return letters;
   const used = pages
     .flatMap(({ groups = [] }) => groups)

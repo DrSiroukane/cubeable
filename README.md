@@ -83,9 +83,10 @@ The pyramid (Pyraminx):
 
 The Skewb, a cube that turns around its corners:
 
-| Level | Goal             | What you learn                                                                                                |
-| ----- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| **1** | Your first solve | The white side with one simple rule, and then two short move sequences for the yellow corners and the centres |
+| Level | Goal             | What you learn                                                                                                    |
+| ----- | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **1** | Your first solve | The white side with one simple rule, and then two short algorithms for the yellow corners and the centres         |
+| **2** | Solve faster     | All yellow corners with four moves, once or twice, and then the last five centres (L5C) in at most two algorithms |
 
 The Square-1, a cube that loses its shape:
 

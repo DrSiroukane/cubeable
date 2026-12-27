@@ -54,6 +54,22 @@ export const skewbExplanations = {
     "Un de ces centres est bon : tiens-le derrière, avec le blanc et le jaune à gauche et à droite. Le centre du haut va devant. Alors `L R L' R'`, `z2`, `R L R' L'` les finit tous.",
   skewbNoneRight: () =>
     "Aucun des 4 centres des côtés n'est bon. Tiens le blanc et le jaune à gauche et à droite, et fais une fois `L R L' R'`, `z2`, `R L R' L'`. Ensuite, l'un d'eux est bon.",
+  skewbTwistFour: () =>
+    "Aucun autocollant jaune des coins n'est en haut : les quatre sont donc mal orientés. Le blanc reste en bas. Tiens à gauche le côté qui a deux autocollants jaunes, et fais `R U' R' B`. Puis `x` remet le blanc en bas.",
+  skewbTwistTwo: () =>
+    "Deux coins ont du jaune en haut, et les deux autres sont mal orientés. Le blanc reste en bas. Tiens-le pour que les deux autocollants jaunes de ceux-là te regardent. Puis fais deux fois `R U' R' B` et `x`.",
+  skewbRow: () =>
+    "Les trois centres faux sont en ligne autour du Skewb. Tiens devant celui du milieu de la ligne, et en haut celui qui doit aller devant. Alors `L R L' R'`, `z2`, `R L R' L'` finit tout.",
+  skewbSwapFront: () =>
+    "Un centre des côtés est bon, et quatre centres sont faux. Tiens le bon devant, avec le centre jaune à gauche. Alors `R U L U' L' U' R' U` finit tout.",
+  skewbSwapRight: () =>
+    "Un centre des côtés est bon, et quatre centres sont faux. Tiens le bon à droite, avec le centre jaune derrière. Alors `L' U' R' U R U L U'` finit tout.",
+  skewbSwapTwice: () =>
+    "Un centre des côtés est bon, et le centre jaune est à l'opposé. Ici, il faut deux algorithmes. Tiens le bon devant et fais `R U L U' L' U' R' U`. Le jaune est alors juste à côté de lui, et un seul autre finit tout.",
+  skewbOpposite: () =>
+    "Le centre jaune est bon, et chaque centre des côtés va sur le côté opposé. Ici, il faut deux algorithmes. Tiens-le comme ça et fais `L R L' R'`, `z2`, `R L R' L'`. Ensuite, un seul autre finit tout.",
+  skewbOneMore: () =>
+    "Ici, il faut deux algorithmes. Tiens-le pour que le centre du haut soit celui qui va devant, et fais `L R L' R'`, `z2`, `R L R' L'`. Ensuite, un seul autre finit tout.",
 };
 
 const quiz = {
@@ -457,6 +473,232 @@ export const skewbLessons = {
         text: [
           "Le centre blanc et un coin, le côté blanc, les coins jaunes, le centre jaune, les derniers centres. Tu sais tout faire !",
           "Prends ton temps. La liste montre où tu en es.",
+        ],
+      },
+    },
+  },
+  skewbTwist: {
+    title: "Tous les coins jaunes en quatre mouvements",
+    steps: {
+      idea: {
+        title: "Laisse le blanc en bas",
+        text: [
+          "Le côté blanc est fini, comme avant. Mais maintenant, tu ne retournes plus le Skewb : le blanc reste en bas, et le jaune est en haut.",
+          "Pour les coins jaunes, quatre mouvements suffisent : `R U' R' B`. Tu les fais une ou deux fois, et tous sont bons.",
+          "Regarde d'abord les coins du haut. Ici, aucun n'a son jaune en haut : les quatre sont donc mal orientés.",
+        ],
+      },
+      four: {
+        title: "Les quatre sont mal orientés : une fois",
+        text: [
+          "Aucun autocollant jaune des coins n'est en haut. Alors un côté en a deux. Tiens ce côté à gauche.",
+          "Tu vois maintenant un autocollant jaune devant, et aucun à droite. Fais `R U' R' B`.",
+          "Tu connais le début : `R U' R'` fait aussi entrer un coin blanc. Il n'y a que `B` en plus.",
+        ],
+        notes: [
+          "`R U' R'` : comme pour un coin blanc.",
+          "`B` tourne la moitié en bas derrière. Tous les coins sont bons !",
+          "Le blanc est maintenant derrière, et `x` le remet en bas.",
+        ],
+      },
+      two: {
+        title: "Deux sont mal orientés : deux fois",
+        text: [
+          "Deux coins ont du jaune en haut. Ils sont déjà bons, et les deux autres sont mal orientés.",
+          "Tiens-le pour que les deux autocollants jaunes de ceux-là te regardent : un devant à gauche, et un sur le côté droit vers l'arrière. Puis fais deux fois la même chose.",
+        ],
+        notes: [
+          "`R U' R' B` : la première fois.",
+          "`x` remet le blanc en bas. Maintenant, les quatre sont mal orientés, et deux autocollants jaunes sont déjà à gauche.",
+          "`R U' R' B` : la deuxième fois. Tous les coins sont bons !",
+          "`x` remet le blanc en bas.",
+        ],
+      },
+      holding: {
+        title: "D'abord, tiens-le comme il faut",
+        text: [
+          "Encore aucun jaune en haut : les quatre sont donc mal orientés. Mais devant, il n'y a pas de jaune du tout.",
+          "Tourne le Skewb entier avec `y` ou `y'`, jusqu'à avoir à gauche le côté avec deux autocollants jaunes. Ici, il est derrière.",
+        ],
+        notes: [
+          "`y'` amène à gauche le côté de derrière.",
+          "Maintenant, c'est comme avant : `R U' R' B`.",
+          "`x` remet le blanc en bas.",
+        ],
+      },
+      practice: {
+        title: "Entraînement : une ou deux fois ?",
+        text: [
+          "Aucun jaune en haut : tiens à gauche le côté avec deux autocollants jaunes, et fais une fois `R U' R' B`.",
+          "Deux coins avec du jaune en haut : tiens-le pour que les deux autres autocollants jaunes te regardent, et fais deux fois `R U' R' B` et `x`.",
+        ],
+      },
+      mixed: {
+        title: "Entraînement : après le côté blanc",
+        text: [
+          "Le côté blanc est fini. Regarde les coins du haut, tiens le Skewb pour tes quatre mouvements, et oriente-les tous.",
+        ],
+      },
+    },
+  },
+  skewbRow: {
+    title: "Trois centres en ligne",
+    steps: {
+      idea: {
+        title: "Cinq centres d'un coup",
+        text: [
+          "Tous les coins sont bons. Cinq centres peuvent encore être faux : le jaune et les 4 des côtés. Les cubeurs les appellent L5C, les cinq derniers centres (last 5 centres).",
+          "Jusqu'ici, le centre jaune passait en premier. C'était un algorithme de trop. Regarde donc les cinq en même temps.",
+          "Compare chaque centre avec les coins autour de lui. Ici, le côté droit et le côté gauche sont bons. Les trois faux sont en ligne : devant, en haut, derrière.",
+        ],
+      },
+      overTop: {
+        title: "La ligne passe par le haut",
+        text: [
+          "Tu connais les mouvements : `L R L' R'`, `z2`, `R L R' L'`. Ils finissent trois centres faux dès qu'ils sont en ligne. Seule la façon de le tenir est nouvelle.",
+          "Tiens devant celui du milieu de la ligne, et en haut le centre qui doit aller devant. Ici, celui du milieu est en haut, et `x'` l'amène donc devant.",
+        ],
+        notes: [
+          "`x'` : la ligne va maintenant du haut vers le bas en passant par l'avant. Le centre jaune est en haut, et il va devant.",
+          "`L R L' R'` : les quatre premiers.",
+          "`z2` : comme une roue.",
+          "`R L R' L'` : tous sont bons. Résolu !",
+        ],
+      },
+      aroundRight: {
+        title: "La ligne fait le tour des côtés",
+        text: [
+          "Maintenant, le centre jaune est bon, et les trois faux sont à gauche, devant et à droite. Celui du milieu est déjà devant.",
+          "Lequel va devant : celui de gauche ou celui de droite ? Ici, c'est celui de gauche. Amène-le donc en haut avec `z`.",
+        ],
+        notes: [
+          "`z` : comme une roue, vers la droite. Le centre du haut va devant.",
+          "`L R L' R'` : les quatre premiers.",
+          "`z2` : comme une roue.",
+          "`R L R' L'` : résolu !",
+        ],
+      },
+      aroundLeft: {
+        title: "Pareil, de l'autre côté",
+        text: [
+          "La même ligne, mais maintenant c'est le centre de droite qui va devant. Ça se voit tout de suite : il a la couleur des coins de devant.",
+          "Amène donc celui de droite en haut avec `z'`, et fais les mêmes mouvements.",
+        ],
+        notes: [
+          "`z'` : comme une roue, vers la gauche. Le centre du haut va devant.",
+          "`L R L' R'` : les quatre premiers.",
+          "`z2` : comme une roue.",
+          "`R L R' L'` : résolu !",
+        ],
+      },
+      practice: {
+        title: "Entraînement : trois en ligne",
+        text: [
+          "Trouve les trois centres faux. Tiens devant celui du milieu, et en haut celui qui doit aller devant.",
+          "Puis `L R L' R'`, `z2`, `R L R' L'`.",
+        ],
+      },
+    },
+  },
+  skewbFive: {
+    title: "Les cinq derniers centres",
+    steps: {
+      one: {
+        title: "Un seul côté est bon",
+        text: [
+          "Ici, un seul des cinq est bon : le centre vert, devant. Les quatre autres sont faux.",
+          "Ils échangent seulement leurs places deux par deux : celui du haut avec celui de gauche, et celui de droite avec celui de derrière. Un nouvel algorithme fait les deux d'un coup.",
+        ],
+      },
+      swapFront: {
+        title: "Le bon devant, le jaune à gauche",
+        text: [
+          "Tiens devant le centre qui est bon. Le centre jaune est à gauche ? Alors fais `R U L U' L' U' R' U`.",
+          "Il est facile à retenir : trois mouvements, `U'`, les mêmes trois mouvements à l'envers, puis `U`.",
+        ],
+        notes: [
+          "`R U L` : droite, haut, gauche.",
+          "`U'` : haut retour.",
+          "`L' U' R'` : les trois mouvements à l'envers.",
+          "`U` : encore une fois le haut. Résolu !",
+        ],
+      },
+      swapRight: {
+        title: "Le bon à droite, le jaune derrière",
+        text: [
+          "Le centre jaune est de l'autre côté du bon ? Alors tiens le bon à droite, pour avoir le jaune derrière.",
+          "Commence maintenant par le chemin du retour : `L' U' R'`, `U`, `R U L`, `U'`.",
+        ],
+        notes: [
+          "`L' U' R'` : avant, c'était le retour.",
+          "`U` : le haut.",
+          "`R U L` : et ça, c'était l'aller.",
+          "`U'` : haut retour. Résolu !",
+        ],
+      },
+      others: {
+        title: "Tout le reste : deux algorithmes",
+        text: [
+          "Ici, les trois centres faux ne sont pas en ligne. Ils touchent tous le coin qui est pointé vers toi.",
+          "Alors fais une fois les mouvements que tu connais : `L R L' R'`, `z2`, `R L R' L'`. Tiens-le pour que le centre du haut soit celui qui va devant. Ensuite, un centre de plus est bon, et tu regardes de nouveau.",
+          "Ça aide aussi quand aucun centre des côtés n'est bon.",
+        ],
+        notes: [
+          "Le centre de droite va devant : `z'` l'amène donc en haut.",
+          "`L R L' R'` : les quatre premiers.",
+          "`z2` : comme une roue.",
+          "`R L R' L'` : l'avant est bon maintenant. Regarde de nouveau : les trois faux sont en ligne, avec celui du milieu à droite.",
+          "`y` amène devant celui du milieu. Celui du haut va là.",
+          "`L R L' R'` : les quatre premiers.",
+          "`z2` : comme une roue.",
+          "`R L R' L'` : résolu !",
+        ],
+      },
+      decide: {
+        title: "Comment décider",
+        text: [
+          "Compte les centres faux. Trois en ligne : celui du milieu devant, et en haut celui qui doit aller devant.",
+          "Quatre, et le jaune est juste à côté du seul bon : `R U L U' L' U' R' U` ou `L' U' R' U R U L U'`.",
+          "Quatre, et le jaune est à l'opposé du seul bon : tiens le bon devant, fais `R U L U' L' U' R' U`, et regarde de nouveau.",
+          "Tout le reste : amène un centre à sa place finale, et regarde de nouveau.",
+          "Essaie ici. L'avant est bon, et le jaune est sur le côté droit. Mets donc l'avant à droite avec `y'` : le jaune est alors derrière.",
+        ],
+      },
+      practice: {
+        title: "Entraînement : un seul algorithme",
+        text: [
+          "Chacun de ces cas demande un seul algorithme. Trois faux ou quatre faux ? Puis trouve comment le tenir.",
+          "Tu en as oublié un ? « Montre-moi » n'est pas une honte.",
+        ],
+      },
+      mixed: {
+        title: "Entraînement : centres au hasard",
+        text: [
+          "Tous les coins sont bons. Finis les cinq centres avec un ou deux algorithmes. L'entraîneur d'algorithmes a ces cas, avec un chronomètre.",
+        ],
+      },
+    },
+  },
+  skewbSolveFaster: {
+    title: "Ta résolution du Skewb, plus vite",
+    steps: {
+      start: {
+        title: "Prévois le côté blanc avant de tourner",
+        text: [
+          "Tu peux regarder le Skewb avant de commencer : en compétition, pendant 15 secondes. Cherche des coins blancs qui vont déjà bien à côté du centre blanc.",
+          "Prévois le premier coin, et si tu peux, aussi le deuxième. Pendant que tes mains en font entrer un, tes yeux cherchent le suivant.",
+        ],
+        notes: [
+          "Le premier coin : celui-là était prévu.",
+          "`y`, et le suivant entre sans pause.",
+          "`y`, et le dernier. Regarde maintenant les coins jaunes.",
+        ],
+      },
+      full: {
+        title: "Résous le Skewb entier",
+        text: [
+          "Le côté blanc, quatre mouvements pour les coins jaunes, une ou deux fois, puis les cinq centres.",
+          "Tes mouvements et ta plus longue pause sont affichés en dessous. Environ 35 mouvements, c'est très bien.",
         ],
       },
     },

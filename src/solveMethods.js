@@ -11,7 +11,7 @@ export const METHODS = {
   4: ["beginner", "fast", "computer"],
   5: ["beginner", "fast", "computer"],
   [PYRAMID]: ["beginner", "fast", "computer"],
-  [SKEWB]: ["beginner", "computer"],
+  [SKEWB]: ["beginner", "fast", "computer"],
   [SQUARE1]: ["beginner", "computer"],
 };
 

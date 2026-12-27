@@ -1,8 +1,7 @@
 // Which case comes next. It is outside of the 3D view, as going from a cube to a pyramid
-// takes a new one of those.
+// or a Skewb takes a new one of those.
 import { useState } from "react";
 import { getProgress } from "../lessons/progress";
-import { PYRAMID } from "../pyramid/pyramidMoves";
 import {
   ALL_CASES,
   findPairsToTrain,
@@ -15,6 +14,11 @@ import {
   getTrainerState,
 } from "./trainerResults";
 import { readDueCases } from "./useReviews";
+
+// What is no cube has a name in place of its size.
+export const isOwnShape = (cubeSize) => typeof cubeSize === "string";
+
+const findShape = ({ cubeSize }) => (isOwnShape(cubeSize) ? cubeSize : null);
 
 const findCase = (id) => ALL_CASES.find((other) => other.id === id);
 
@@ -59,9 +63,9 @@ export const makeView = (source, previousCase) => {
 // the kind of the letters for two of them at once.
 export const useTrainerView = (source) => {
   const [view, setView] = useState(() => makeView(source));
-  const [isPyramid, setIsPyramid] = useState(false);
+  const [lastShape, setLastShape] = useState(null);
   // When nothing is left to do, the last one stays.
-  const isNowPyramid = view ? view.trainerCase.cubeSize === PYRAMID : isPyramid;
-  if (isNowPyramid !== isPyramid) setIsPyramid(isNowPyramid);
-  return { view, setView, source, isPyramid: isNowPyramid };
+  const shape = view ? findShape(view.trainerCase) : lastShape;
+  if (shape !== lastShape) setLastShape(shape);
+  return { view, setView, source, shape };
 };

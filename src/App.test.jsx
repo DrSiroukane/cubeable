@@ -3566,6 +3566,25 @@ describe("algorithm trainer", () => {
     expect(getResults()["pyraEdges/flip"].level).toBe(1);
   });
 
+  it("trains the last corners and centres of a Skewb", async () => {
+    mockRandom();
+    openApp("?animationSpeed=100");
+    openTab("Practise");
+    fireEvent.click(screen.getAllByLabelText("Skewb")[0]);
+    fireEvent.click(screen.getByText("Choose the cases"));
+    expect(screen.getByText("2 of 7 cases chosen")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByLabelText("Choose none: All yellow corners with four moves")
+    );
+    fireEvent.click(screen.getByText("One right in front, yellow on the left"));
+    fireEvent.click(screen.getByText("Start training"));
+    await wait(100);
+    expect(countPieces()).toBe(14);
+    await turn("R U L U' L' U' R' U");
+    expect(screen.getByText("Well done!")).toBeInTheDocument();
+    expect(getResults()["skewbFive/swapFront"].level).toBe(1);
+  });
+
   it("does not offer a review before there is something to repeat", () => {
     openApp();
     expect(screen.queryByText("Daily review")).not.toBeInTheDocument();
@@ -3991,6 +4010,7 @@ describe("main menu", () => {
     const method = screen.getByLabelText("Method");
     expect([...method.options].map(({ text }) => text)).toEqual([
       "Beginner",
+      "Faster",
       "Computer",
     ]);
   });
@@ -5254,7 +5274,8 @@ describe("solve timer", () => {
   it("times a Skewb too, with a hint and the way to solve it", async () => {
     openApp();
     openTab("Practise");
-    fireEvent.click(screen.getByRole("button", { name: "Skewb" }));
+    // The trainer comes first, and then the timer.
+    fireEvent.click(screen.getAllByRole("button", { name: "Skewb" })[1]);
     fireEvent.click(screen.getByText("Start the timer"));
     await screen.findByLabelText(/^The scrambled Skewb/, {}, waitLong);
     expect(screen.getByText("Skewb timer")).toBeInTheDocument();
@@ -5291,7 +5312,7 @@ describe("solve timer", () => {
   }, 60_000);
 
   it("knows how to get faster with a Skewb", async () => {
-    const solve = { time: 9000, penalty: null };
+    const solve = { time: 15_000, penalty: null };
     window.localStorage.setItem(
       "rubiks-cube-timer",
       JSON.stringify({
@@ -5301,12 +5322,14 @@ describe("solve timer", () => {
     );
     openApp();
     openTab("Practise");
-    expect(screen.getByText(/Now plan the whole white side/)).toBeVisible();
-    fireEvent.click(screen.getByText("Next: Meet the Skewb"));
+    expect(screen.getByText(/the same four moves/)).toBeVisible();
+    fireEvent.click(
+      screen.getByText("Next: All yellow corners with four moves")
+    );
     await screen.findByLabelText("Back to the menu");
     expect(
       screen.getByLabelText("Lesson").selectedOptions[0]
-    ).toHaveTextContent("Meet the Skewb");
+    ).toHaveTextContent("All yellow corners with four moves");
   });
 
   it("times a Square-1 too, with a hint and the way to solve it", async () => {
@@ -5587,6 +5610,15 @@ describe("cheat sheet", () => {
     expect(screen.getByText("2 / 2")).toBeInTheDocument();
     expect(screen.getByText(/^around the corner on top/)).toBeInTheDocument();
     expect(document.title).toBe("Skewb: Your first solve");
+
+    const picker = screen.getByLabelText("Which sheet");
+    fireEvent.change(picker, { target: { value: picker.options[1].value } });
+    expect(getHeadings()).toEqual([
+      "All yellow corners with four moves",
+      "Three centres in a row",
+      "The last five centres",
+    ]);
+    expect(screen.getByText(/^around the corner below at the/)).toBeVisible();
   });
 
   it("has the whole method for a Square-1 on two pages", () => {

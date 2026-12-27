@@ -1,5 +1,5 @@
-// The stages of the way for beginners, with white below and yellow on top. Pieces are
-// named after their colours, with the letters of the faces in the order of stages.js.
+// The stages of the way for beginners and of the faster one, with white below and yellow on
+// top. Pieces are named after their colours, with the letters of the faces in the order of stages.js.
 
 // A white corner goes into the gap in front, by where its white sticker is: in front, on
 // the right, on the left or at the back.
@@ -21,6 +21,39 @@ export const CENTRE_START = "L R L' R'";
 export const CENTRE_END = "R L R' L'";
 export const TURN_CORNERS = `${CORNER_START} z2 ${CORNER_END}`;
 export const MOVE_CENTRES = `${CENTRE_START} z2 ${CENTRE_END}`;
+
+// The faster way. White stays below, or comes back there with the last turn of the whole
+// Skewb: these four moves turn all four yellow corners, or have to be done twice.
+export const TWIST = "R U' R' B";
+export const LAST_CORNERS = {
+  four: `${TWIST} x`,
+  two: `${TWIST} x ${TWIST} x`,
+};
+
+// Then the last five centres. Three wrong ones in a row are done with the moves from above,
+// held with the middle one in front. Or two pairs change places: with the right one in
+// front, or on the right.
+export const SWAP_FRONT = ["R U L", "U'", "L' U' R'", "U"];
+export const SWAP_RIGHT = ["L' U' R'", "U", "R U L", "U'"];
+export const LAST_CENTRES = {
+  overTop: `x' ${MOVE_CENTRES}`,
+  aroundRight: `z ${MOVE_CENTRES}`,
+  aroundLeft: `z' ${MOVE_CENTRES}`,
+  swapFront: SWAP_FRONT.join(" "),
+  swapRight: SWAP_RIGHT.join(" "),
+};
+
+// How the solved Skewb is held after each of them, so that it starts with white below and
+// green in front.
+export const LAST_ENDS = {
+  four: "y'",
+  two: "y2",
+  overTop: "x' z2",
+  aroundRight: "z'",
+  aroundLeft: "z",
+  swapFront: "",
+  swapRight: "",
+};
 
 export const WHITE_SKEWB_CORNERS = ["DLF", "DRF", "DRB", "DLB"];
 export const YELLOW_SKEWB_CORNERS = ["ULF", "URF", "URB", "ULB"];
@@ -101,5 +134,30 @@ export const SKEWB_STAGES = [
     shown: ALL_SKEWB_STICKERS,
     isReached: areDone(ALL_SKEWB_STICKERS),
     mixers: fromSide(MOVE_CENTRES),
+  },
+];
+
+// After R U' R' B x, one more turn on the table has the white side as it was.
+const TWIST_MIXERS = ["", "y", "y'", "y2"].map((hold) =>
+  [hold, LAST_CORNERS.four, "y", { y: "y'", "y'": "y" }[hold] ?? hold]
+    .filter(Boolean)
+    .join(" ")
+);
+
+// The same start. Then all the yellow corners at once, and all five centres.
+export const FAST_SKEWB_STAGES = [
+  ...SKEWB_STAGES.slice(0, 2),
+  {
+    id: "skewbTwist",
+    shown: LAYER_AND_CORNERS,
+    isReached: areDone(LAYER_AND_CORNERS),
+    mixers: [...TWIST_MIXERS, ...fromYellow(MOVE_CENTRES)],
+  },
+  {
+    id: "skewbFive",
+    sidesMatter: true,
+    shown: ALL_SKEWB_STICKERS,
+    isReached: areDone(ALL_SKEWB_STICKERS),
+    mixers: [...fromYellow(MOVE_CENTRES), ...fromSide(MOVE_CENTRES)],
   },
 ];

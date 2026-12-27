@@ -93,6 +93,7 @@ export const ui = {
     "Pyraminx : résoudre plus vite",
     "Skewb : ta première résolution",
     "Square-1 : ta première résolution",
+    "Skewb : résoudre plus vite",
   ],
   language: "Langue",
   step: (number, total) => `Étape ${number} sur ${total}`,
@@ -657,6 +658,8 @@ export const trainer = {
     hugeYauSides: "Complète les centres sans séparer les arêtes blanches.",
     hugeYauRest: "Mets les dernières arêtes à leur place.",
     pyraEdges: "Termine les trois dernières arêtes avec un seul algorithme.",
+    skewbTwist: "Oriente bien tous les coins jaunes.",
+    skewbFive: "Finis les cinq derniers centres avec un seul algorithme.",
   },
   cases: {
     "fastYellowCross/line": "Ligne",
@@ -742,6 +745,14 @@ export const trainer = {
     "pyraEdges/mixedRight": "Deux bonnes arêtes, toutes les deux à droite",
     "pyraEdges/mixedLeft": "Deux bonnes arêtes, toutes les deux à gauche",
     "pyraEdges/flip": "Une bonne arête à gauche, une à droite",
+    "skewbTwist/four": "Les quatre mal orientés",
+    "skewbTwist/two": "Deux mal orientés",
+    "skewbFive/overTop": "Trois en ligne, par le haut",
+    "skewbFive/aroundRight":
+      "Trois autour des côtés, celui de gauche va devant",
+    "skewbFive/aroundLeft": "Trois autour des côtés, celui de droite va devant",
+    "skewbFive/swapFront": "Un bon devant, le jaune à gauche",
+    "skewbFive/swapRight": "Un bon à droite, le jaune derrière",
   },
 };
 
@@ -1228,6 +1239,8 @@ export const timer = {
       "Maintenant, c'est le nombre de mouvements qui compte. Finir les trois dernières arêtes avec un seul algorithme au lieu de deux fait gagner le plus.",
     lookAhead:
       "Tu connais les mouvements. Cherche maintenant l'arête suivante pendant que tes mains tournent encore. Et avant de partir, prévois les pointes, les centres et la première arête.",
+    lastFive:
+      "Maintenant, c'est le nombre de mouvements qui compte. Orienter tous les coins jaunes avec les mêmes quatre mouvements, puis finir les cinq centres ensemble, fait gagner le plus.",
     planWhiteSide:
       "Tu connais les mouvements. Prévois maintenant toute la face blanche avant de partir. Et pendant que tu places son dernier coin, regarde où sont les coins jaunes.",
     planShape:

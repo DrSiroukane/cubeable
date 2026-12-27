@@ -61,6 +61,20 @@ export const sheet = {
       back: "`R'` the other way",
       wheel: "`z2` the whole Skewb, half a turn like a wheel",
     },
+    // For the faster way, which also needs these.
+    allLetters: {
+      R: "around the corner below on the right",
+      L: "around the corner below on the left",
+      U: "around the corner on top at the back",
+      B: "around the corner below at the back",
+    },
+    allMoves: {
+      corner:
+        "`R` half of the Skewb, clockwise when you look at the corner of the letter",
+      back: "`R'` the other way",
+      tip: "`x` the whole Skewb: the front goes to the top",
+      wheel: "`z` the whole Skewb like a wheel, to the right. `z2` half a turn",
+    },
   },
   // The same for a Square-1. Its moves have numbers.
   square1: {
@@ -185,6 +199,11 @@ export const sheet = {
       "When the yellow side is done, one of these five algorithms finishes the pyramid. First turn only the top until its centre matches the sides below.",
       "Just below the top tip, every side has a row: edge, centre, edge. That is the upper row. An edge with the same colour as the centre beside it is a match.",
       "Count the matches on all sides. Then turn the whole pyramid until it looks like the picture. The pictures show it from above, with the front below.",
+    ],
+    skewbFast: [
+      "The white side is done, and it stays below. First turn all the yellow corners the right way, and then finish the five centres.",
+      "Turn the whole Skewb until it looks like the picture. A corner points at you, so you see the top, the front on the left, and the right side.",
+      "Three centres in a row: hold the middle one in front, and on top the one that belongs there. Anything else that is not on the sheet takes two algorithms: bring one centre to its final place, and look again.",
     ],
   },
   legends: {

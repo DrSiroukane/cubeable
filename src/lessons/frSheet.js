@@ -58,6 +58,21 @@ export const sheet = {
       back: "`R'` dans l'autre sens",
       wheel: "`z2` tout le Skewb, un demi-tour comme une roue",
     },
+    // For the faster way, which also needs these.
+    allLetters: {
+      R: "autour du coin en bas à droite",
+      L: "autour du coin en bas à gauche",
+      U: "autour du coin en haut derrière",
+      B: "autour du coin en bas derrière",
+    },
+    allMoves: {
+      corner:
+        "`R` la moitié du Skewb, dans le sens des aiguilles d'une montre quand tu regardes le coin de la lettre",
+      back: "`R'` dans l'autre sens",
+      tip: "`x` le Skewb entier : la face avant va en haut",
+      wheel:
+        "`z` le Skewb entier comme une roue, vers la droite. `z2` un demi-tour",
+    },
   },
   square1: {
     picture: "Les étages du Square-1 avant les mouvements",
@@ -181,6 +196,11 @@ export const sheet = {
       "Quand le côté jaune est fait, l'un de ces cinq algorithmes finit la pyramide. Tourne d'abord seulement le haut jusqu'à ce que son centre corresponde aux côtés en dessous.",
       "Juste sous la pointe du haut, chaque côté a une rangée : arête, centre, arête. C'est la rangée du haut. Une arête de la même couleur que le centre à côté est une bonne arête.",
       "Compte les bonnes arêtes de tous les côtés. Puis tourne toute la pyramide jusqu'à ce qu'elle ressemble au dessin. Les dessins la montrent vue d'en haut, avec l'avant en bas.",
+    ],
+    skewbFast: [
+      "Le côté blanc est fini, et il reste en bas. Oriente d'abord tous les coins jaunes, puis finis les cinq centres.",
+      "Tourne le Skewb entier jusqu'à ce qu'il ressemble à l'image. Un coin est pointé vers toi : tu vois donc le haut, la face avant à gauche, et le côté droit.",
+      "Trois centres en ligne : tiens devant celui du milieu, et en haut celui qui doit aller devant. Tout ce qui n'est pas sur la feuille demande deux algorithmes : amène un centre à sa place finale, et regarde de nouveau.",
     ],
   },
   legends: {

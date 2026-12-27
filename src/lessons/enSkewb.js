@@ -54,6 +54,22 @@ export const skewbExplanations = {
     "One of these centres is right: hold it at the back, with white and yellow left and right. The centre on top belongs in front. Then `L R L' R'`, `z2`, `R L R' L'` solves them all.",
   skewbNoneRight: () =>
     "None of the 4 side centres is right. Hold white and yellow left and right, and do `L R L' R'`, `z2`, `R L R' L'` once. Then one of them is right.",
+  skewbTwistFour: () =>
+    "No yellow sticker of the corners is on top, so all four are twisted. White stays below. Hold the side with two yellow stickers on the left, and do `R U' R' B`. Then `x` brings white below again.",
+  skewbTwistTwo: () =>
+    "Two corners have yellow on top, and the two others are twisted. White stays below. Hold it so that both yellow stickers of those look at you. Then do `R U' R' B` and `x` twice.",
+  skewbRow: () =>
+    "The three wrong centres are in a row around the Skewb. Hold the one in the middle of the row in front, and on top the one that belongs there. Then `L R L' R'`, `z2`, `R L R' L'` finishes everything.",
+  skewbSwapFront: () =>
+    "One side centre is right, and four centres are wrong. Hold the right one in front, with the yellow centre on the left. Then `R U L U' L' U' R' U` finishes everything.",
+  skewbSwapRight: () =>
+    "One side centre is right, and four centres are wrong. Hold the right one on the right side, with the yellow centre at the back. Then `L' U' R' U R U L U'` finishes everything.",
+  skewbSwapTwice: () =>
+    "One side centre is right, and the yellow centre is opposite it. This takes two algorithms. Hold the right one in front and do `R U L U' L' U' R' U`. Then the yellow one is beside it, and one more finishes everything.",
+  skewbOpposite: () =>
+    "The yellow centre is right, and every side centre belongs on the opposite side. This takes two algorithms. Hold it like this and do `L R L' R'`, `z2`, `R L R' L'`. After that, one more finishes everything.",
+  skewbOneMore: () =>
+    "This takes two algorithms. Hold it so that the centre on top belongs in front, and do `L R L' R'`, `z2`, `R L R' L'`. After that, one more finishes everything.",
 };
 
 const quiz = {
@@ -451,6 +467,232 @@ export const skewbLessons = {
         text: [
           "White centre and one corner, the white side, the yellow corners, the yellow centre, the last centres. You know it all!",
           "Take your time. The list shows how far you are.",
+        ],
+      },
+    },
+  },
+  skewbTwist: {
+    title: "All yellow corners with four moves",
+    steps: {
+      idea: {
+        title: "Leave white below",
+        text: [
+          "The white side is done, as before. But now you do not turn the Skewb over: white stays below, and yellow is on top.",
+          "For the yellow corners, you only need four moves: `R U' R' B`. You do them once or twice, and then all of them are right.",
+          "First look at the corners on top. Here none of them has yellow on top, so all four are twisted.",
+        ],
+      },
+      four: {
+        title: "All four are twisted: once",
+        text: [
+          "No yellow sticker of the corners is on top. Then one side has two of them. Hold this side on the left.",
+          "Now you see one yellow sticker in front, and none on the right. Do `R U' R' B`.",
+          "You know the beginning: `R U' R'` also puts a white corner in. The rest is only `B`.",
+        ],
+        notes: [
+          "`R U' R'`: as for a white corner.",
+          "`B` turns the half below at the back. All the corners are right!",
+          "White is at the back now, and `x` brings it below again.",
+        ],
+      },
+      two: {
+        title: "Two are twisted: twice",
+        text: [
+          "Two corners have yellow on top. They are right already, and the two others are twisted.",
+          "Hold it so that both yellow stickers of those look at you: one in front on the left, and one on the right side at the back. Then do the same thing twice.",
+        ],
+        notes: [
+          "`R U' R' B`: the first time.",
+          "`x` brings white below. Now all four are twisted, and two yellow stickers are on the left already.",
+          "`R U' R' B`: the second time. All the corners are right!",
+          "`x` brings white below again.",
+        ],
+      },
+      holding: {
+        title: "Hold it the right way first",
+        text: [
+          "No yellow on top again, so all four are twisted. But in front there is no yellow at all.",
+          "Turn the whole Skewb with `y` or `y'`, until the side with two yellow stickers is on the left. Here it is at the back.",
+        ],
+        notes: [
+          "`y'` brings the side at the back to the left.",
+          "Now it looks as before: `R U' R' B`.",
+          "`x` brings white below again.",
+        ],
+      },
+      practice: {
+        title: "Practise: once or twice?",
+        text: [
+          "No yellow on top: hold the side with two yellow stickers on the left, and do `R U' R' B` once.",
+          "Two with yellow on top: hold it so that the two other yellow stickers look at you, and do `R U' R' B` and `x` twice.",
+        ],
+      },
+      mixed: {
+        title: "Practise: from the white side",
+        text: [
+          "The white side is done. Look at the corners on top, hold it for your four moves, and turn them all right.",
+        ],
+      },
+    },
+  },
+  skewbRow: {
+    title: "Three centres in a row",
+    steps: {
+      idea: {
+        title: "Five centres at once",
+        text: [
+          "All corners are right. Five centres can still be wrong: the yellow one and the 4 on the sides. Cubers call them L5C, the last 5 centres.",
+          "Until now, the yellow centre came first. That was one algorithm too many. So look at all five at once.",
+          "Compare each centre with the corners around it. Here the right side and the left side are right. The three wrong ones are in a row: front, top, back.",
+        ],
+      },
+      overTop: {
+        title: "The row goes over the top",
+        text: [
+          "You know the moves: `L R L' R'`, `z2`, `R L R' L'`. They finish any three wrong centres that are in a row. Only the way to hold it is new.",
+          "Hold the middle one of the row in front, and on top the centre that belongs there. Here the middle one is on top, so `x'` brings it to the front.",
+        ],
+        notes: [
+          "`x'`: the row now goes from the top over the front to the bottom. The yellow centre is on top, and it belongs in front.",
+          "`L R L' R'`: the first four.",
+          "`z2`: like a wheel.",
+          "`R L R' L'`: all of them are right. Solved!",
+        ],
+      },
+      aroundRight: {
+        title: "The row goes around the sides",
+        text: [
+          "Now the yellow centre is right, and the three wrong ones are on the left, in front and on the right. The middle one is in front already.",
+          "Which one belongs in front: the left one or the right one? Here it is the left one. So bring it to the top with `z`.",
+        ],
+        notes: [
+          "`z`: like a wheel, to the right. The centre on top belongs in front.",
+          "`L R L' R'`: the first four.",
+          "`z2`: like a wheel.",
+          "`R L R' L'`: solved!",
+        ],
+      },
+      aroundLeft: {
+        title: "The same from the other side",
+        text: [
+          "The same row, but now the right centre belongs in front. You see it at once: it has the colour of the front corners.",
+          "So bring the right one to the top with `z'`, and do the same moves.",
+        ],
+        notes: [
+          "`z'`: like a wheel, to the left. The centre on top belongs in front.",
+          "`L R L' R'`: the first four.",
+          "`z2`: like a wheel.",
+          "`R L R' L'`: solved!",
+        ],
+      },
+      practice: {
+        title: "Practise: three in a row",
+        text: [
+          "Find the three wrong centres. Hold the middle one in front, and on top the one that belongs there.",
+          "Then `L R L' R'`, `z2`, `R L R' L'`.",
+        ],
+      },
+    },
+  },
+  skewbFive: {
+    title: "The last five centres",
+    steps: {
+      one: {
+        title: "Only one side is right",
+        text: [
+          "Here only one of the five is right: the green centre in front. The four others are wrong.",
+          "They only change places in pairs: the one on top with the one on the left, and the one on the right with the one at the back. A new algorithm does both at once.",
+        ],
+      },
+      swapFront: {
+        title: "The right one in front, yellow on the left",
+        text: [
+          "Hold the centre that is right in front. Is the yellow centre on the left? Then do `R U L U' L' U' R' U`.",
+          "It is easy to remember: three moves, `U'`, the same three moves backwards, and `U`.",
+        ],
+        notes: [
+          "`R U L`: right, top, left.",
+          "`U'`: top back.",
+          "`L' U' R'`: the three moves backwards.",
+          "`U`: the top once more. Solved!",
+        ],
+      },
+      swapRight: {
+        title: "The right one on the right, yellow at the back",
+        text: [
+          "Is the yellow centre on the other side of the right one? Then hold the right one on the right side, so that yellow is at the back.",
+          "Now begin with the way back: `L' U' R'`, `U`, `R U L`, `U'`.",
+        ],
+        notes: [
+          "`L' U' R'`: before, this was the way back.",
+          "`U`: the top.",
+          "`R U L`: and this was the way there.",
+          "`U'`: top back. Solved!",
+        ],
+      },
+      others: {
+        title: "Everything else: two algorithms",
+        text: [
+          "Here the three wrong centres are not in a row. They all touch the corner that points at you.",
+          "Then do the moves that you know once: `L R L' R'`, `z2`, `R L R' L'`. Hold it so that the centre on top belongs in front. One more centre is right after that, and you look again.",
+          "This also helps when no centre on the sides is right.",
+        ],
+        notes: [
+          "The right centre belongs in front, so `z'` brings it to the top.",
+          "`L R L' R'`: the first four.",
+          "`z2`: like a wheel.",
+          "`R L R' L'`: the front is right now. Look again: the three wrong ones are in a row, with the middle one on the right.",
+          "`y` brings the middle one to the front. The one on top belongs there.",
+          "`L R L' R'`: the first four.",
+          "`z2`: like a wheel.",
+          "`R L R' L'`: solved!",
+        ],
+      },
+      decide: {
+        title: "How to decide",
+        text: [
+          "Count the wrong centres. Three in a row: middle one in front, and on top the one that belongs there.",
+          "Four, and the yellow one is next to the only right one: `R U L U' L' U' R' U` or `L' U' R' U R U L U'`.",
+          "Four, and the yellow one is opposite the only right one: hold the right one in front, do `R U L U' L' U' R' U`, and look again.",
+          "Anything else: bring one centre to its final place, and look again.",
+          "Try it here. The front is right, and yellow is on the right side. So hold the front on the right with `y'`: then yellow is at the back.",
+        ],
+      },
+      practice: {
+        title: "Practise: one algorithm",
+        text: [
+          "Each of these needs only one algorithm. Three wrong or four wrong? Then find the way to hold it.",
+          "Forgotten one? There is no shame in “Show me”.",
+        ],
+      },
+      mixed: {
+        title: "Practise: random centres",
+        text: [
+          "All corners are right. Finish the five centres with one or two algorithms. The algorithm trainer has these cases with a clock.",
+        ],
+      },
+    },
+  },
+  skewbSolveFaster: {
+    title: "Your faster Skewb solve",
+    steps: {
+      start: {
+        title: "Plan the white side before you turn",
+        text: [
+          "You may look at the Skewb before you begin: at a competition, for 15 seconds. Look for white corners that already match beside the white centre.",
+          "Plan the first corner, and if you can, the second one too. While your hands put one in, your eyes look for the next one.",
+        ],
+        notes: [
+          "The first corner: this one you planned.",
+          "`y`, and the next one goes in without a pause.",
+          "`y`, and the last one. Now look at the yellow corners.",
+        ],
+      },
+      full: {
+        title: "Solve the whole Skewb",
+        text: [
+          "The white side, four moves for the yellow corners, once or twice, and then the five centres.",
+          "Your moves and your longest pause are shown below. About 35 moves is very good.",
         ],
       },
     },
