@@ -25,7 +25,7 @@ export const coach = {
   },
   minutes: (count) => `Environ ${count} minutes`,
   wasHere: "Tu étais ici la dernière fois",
-  atTheEnd: "À la fin",
+  atTheEnd: "À la fin :",
   part: (number, total) => `Partie ${number} sur ${total}`,
   show: "Montre",
   showButton: "Montrer au groupe",
@@ -34,8 +34,9 @@ export const coach = {
   tryIt: "Tout le monde essaie",
   check: "Regarde chaque cube",
   checkPyramid: "Regarde chaque pyramide",
+  checkSkewb: "Regarde chaque Skewb",
   help: "Si quelqu'un est bloqué",
-  nextSession: "Séance suivante",
+  nextSession: "Séance suivante :",
   more: {
     title: "Encore plus pour ton groupe",
     text: "Montre n'importe quelle autre leçon, aussi sur les plus grands cubes et sur la résolution à l'aveugle.",
@@ -350,6 +351,93 @@ export const coach = {
             "Demande quels mouvements ils connaissent déjà sans l'aide-mémoire, et réjouis-toi avec eux.",
           ],
           help: "Ne leur prends pas la pyramide des mains. Demande ce qui est déjà fini, et laisse-les trouver cette partie sur l'aide-mémoire.",
+        },
+      ],
+    },
+    skewbMeet: {
+      title: "Découvrir le Skewb",
+      goal: "Tout le monde sait lire un mouvement, et le centre blanc a son premier coin.",
+      rounds: [
+        {
+          title: "Les pièces",
+          task: "Tiens ton Skewb avec un coin pointé vers toi. Trouve un coin et un centre. Trouve ensuite les deux coins qui ont du blanc et du vert.",
+          checks: [
+            "Ils distinguent les pièces : un coin a trois autocollants, et un centre est un seul grand carré.",
+            "Demande : un centre peut-il aller sur une autre face ? Oui. Sur un cube normal, non.",
+          ],
+          help: "Tourne lentement une moitié, et demande ce qui bouge avec elle et ce qui reste. Le coin pointé vers toi reste toujours. Sur certains Skewbs, les couleurs sont ailleurs. Ce n'est pas grave.",
+        },
+        {
+          title: "Le centre blanc et un coin",
+          task: "Mélange ton Skewb. Tiens le centre blanc en bas, et cherche à côté un coin blanc, aussi avec le blanc en bas. Il n'y en a pas ? Fais-en descendre un du haut avec `U` ou `U'`.",
+          checks: [
+            "Le centre et un coin à côté ont tous les deux le blanc en bas.",
+            "Un coin est pointé vers eux pendant qu'ils tournent, et pas une face.",
+          ],
+          help: "Regardez d'abord : souvent, c'est déjà fait. Tourné dans le mauvais sens ? Encore un tour dans la même direction, et c'est bon.",
+        },
+      ],
+    },
+    skewbLayer: {
+      title: "Le côté blanc",
+      goal: "Tout le monde sait finir le côté blanc.",
+      rounds: [
+        {
+          title: "Les premiers coins",
+          task: "Tiens un emplacement vide en bas devant, et trouve son coin en haut. À gauche, avec le blanc devant : `R U' R'`. À droite, avec le blanc à droite : `L' U L`.",
+          checks: [
+            "Ils choisissent le coin par ses trois couleurs, et pas seulement par le blanc.",
+            "L'emplacement vide est devant avant qu'ils commencent.",
+          ],
+          help: "Dis-le avec des mots : ouvre l'emplacement, amène le coin, et referme. Faites les trois mouvements ensemble, un à la fois.",
+        },
+        {
+          title: "Tout le côté",
+          task: "Finis le côté blanc. Blanc à gauche : `L' U' L`. Blanc derrière : `R U R'`. Un coin est déjà en bas, mais faux ? Tiens-le devant et fais-le d'abord sortir : `R U' R'` si le blanc est devant, et `L' U L` si le blanc est à droite.",
+          checks: [
+            "Les couleurs autour du côté blanc correspondent aussi.",
+            "Ils tournent tout le Skewb vers l'emplacement vide suivant, et gardent le blanc en bas.",
+          ],
+          help: "Pose deux questions. Où est le blanc ? Ça dit quelle moitié ouvre l'emplacement. Le coin est-il à gauche ou à droite ? Ça dit comment tourner le haut.",
+        },
+      ],
+    },
+    skewbLast: {
+      title: "Coins jaunes et centres",
+      goal: "Tout le monde a résolu un Skewb avec ton aide.",
+      rounds: [
+        {
+          title: "Les coins jaunes",
+          task: "Tiens les coins jaunes devant. Tourne le Skewb comme une roue, jusqu'à ce que le coin en haut à gauche ait du jaune sur le dessus, et le coin en bas à droite du jaune sur le côté droit. Puis fais `L R' L' R`, `z2`, `R' L R L'`.",
+          checks: [
+            "Les coins jaunes restent devant, aussi pendant le demi-tour comme une roue.",
+            "À la fin, les quatre coins jaunes montrent du jaune devant. Le centre jaune ne compte pas encore.",
+          ],
+          help: "Dites-le ensemble à voix haute : quatre mouvements, une roue, et les quatre mouvements à l'envers. Les quatre coins sont mal orientés ? Alors il faut tout faire deux fois. Ça n'a pas marché ? Refaites d'abord le côté blanc.",
+        },
+        {
+          title: "Les centres",
+          task: "Amène le centre jaune en haut, avec les coins jaunes devant. Fais `L R L' R'`, `z2`, `R L R' L'`. Tiens ensuite le blanc et le jaune à gauche et à droite, et le centre qui est bon derrière. Refais les mêmes mouvements.",
+          checks: [
+            "Ils regardent d'abord le centre du haut : a-t-il la couleur des coins de devant ? Sinon, ils retournent le Skewb.",
+            "Ils voient que ces mouvements ne changent que des centres. Tous les coins restent bons.",
+          ],
+          help: "Aucun des derniers centres n'est bon ? Alors faites les mouvements une fois, avec n'importe lequel en haut. Ensuite, un centre est bon, et ils peuvent continuer.",
+        },
+      ],
+    },
+    skewbWhole: {
+      title: "Un Skewb entier, sans aide",
+      goal: "Tout le monde a résolu un Skewb entier, avec ou sans l'aide-mémoire.",
+      rounds: [
+        {
+          title: "Du mélange à la résolution",
+          task: "Mélange bien ton Skewb, et résous-le. Regarde ton aide-mémoire quand tu ne sais pas comment continuer.",
+          checks: [
+            "Ils savent quelle partie vient ensuite.",
+            "Demande quels mouvements ils connaissent déjà sans l'aide-mémoire, et réjouis-toi avec eux.",
+          ],
+          help: "Ne leur prends pas le Skewb des mains. Demande ce qui est déjà fini, et laisse-les trouver cette partie sur l'aide-mémoire.",
         },
       ],
     },

@@ -8,10 +8,15 @@ import LessonText from "../LessonText";
 import TopBar from "../TopBar";
 import { coach, lessons as lessonTexts, sheet } from "../lessons/words";
 import { PYRAMID } from "../pyramid/pyramidMoves";
+import { SKEWB } from "../skewb/skewbMoves";
 import { useIsWide } from "../wide";
 import { StyledSession } from "./Coach.styles";
 import { saveSession } from "./coaching";
 import { SESSIONS } from "./sessions";
+
+const getCheckTitle = (puzzle) =>
+  ({ [PYRAMID]: coach.checkPyramid, [SKEWB]: coach.checkSkewb })[puzzle] ??
+  coach.check;
 
 const Round = ({ puzzle, round, words, number, total, onPresent }) => (
   <Card component="section">
@@ -42,7 +47,7 @@ const Round = ({ puzzle, round, words, number, total, onPresent }) => (
       <p>
         <LessonText>{words.task}</LessonText>
       </p>
-      <h3>{puzzle === PYRAMID ? coach.checkPyramid : coach.check}</h3>
+      <h3>{getCheckTitle(puzzle)}</h3>
       <ul>
         {words.checks.map((check) => (
           <li key={check}>
@@ -75,7 +80,7 @@ const SessionScreen = ({ session, onBack, onOpenScreen, onOpenNext }) => {
       <TopBar title={words.title} onBack={onBack} />
       <main>
         <p>
-          <strong>{coach.atTheEnd}:</strong> {words.goal}
+          <strong>{coach.atTheEnd}</strong> {words.goal}
         </p>
         {!isWide && (
           <Typography variant="body2" color="text.secondary">
@@ -108,7 +113,7 @@ const SessionScreen = ({ session, onBack, onOpenScreen, onOpenNext }) => {
             sx={{ minHeight: 48 }}
             onClick={() => onOpenNext(`session-${next.id}`)}
           >
-            {`${coach.nextSession}: ${coach.sessions[next.id].title}`}
+            {`${coach.nextSession} ${coach.sessions[next.id].title}`}
           </Button>
         )}
       </main>

@@ -7,6 +7,7 @@ import {
 } from "../lessons/lessons";
 import { LANGUAGES } from "../lessons/words";
 import { makeCube } from "../pyramid/pyramidMoves";
+import { makeCube as makeSkewb } from "../skewb/skewbMoves";
 import { SESSIONS, countMinutes, makeSlides } from "./sessions";
 import { formatLeft } from "./useCountdown";
 
@@ -34,6 +35,16 @@ describe("the sessions for a coach", () => {
       true
     );
     expect(isGoalReached("pyraFlip", makeCaseCube(rounds[1].goal))).toBe(true);
+
+    const isSkewbReached = (sessionId, stageId, round) => {
+      const session = SESSIONS.find(({ id }) => id === sessionId);
+      const { setup } = makeCase(session.rounds[round].goal);
+      return isGoalReached(stageId, makeSkewb(setup));
+    };
+    expect(isSkewbReached("skewbMeet", "skewbStart", 1)).toBe(true);
+    expect(isSkewbReached("skewbLayer", "skewbLayer", 1)).toBe(true);
+    expect(isSkewbReached("skewbLast", "skewbCorners", 0)).toBe(true);
+    expect(isSkewbReached("skewbLast", "skewbSides", 1)).toBe(true);
   });
 
   it("fit into an hour", () => {

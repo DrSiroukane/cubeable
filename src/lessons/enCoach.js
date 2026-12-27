@@ -25,7 +25,7 @@ export const coach = {
   },
   minutes: (count) => `About ${count} minutes`,
   wasHere: "You were here last",
-  atTheEnd: "At the end",
+  atTheEnd: "At the end:",
   part: (number, total) => `Part ${number} of ${total}`,
   show: "Show it",
   showButton: "Show it to the class",
@@ -34,8 +34,9 @@ export const coach = {
   tryIt: "Everybody tries",
   check: "Look at each cube",
   checkPyramid: "Look at each pyramid",
+  checkSkewb: "Look at each Skewb",
   help: "If somebody is stuck",
-  nextSession: "Next session",
+  nextSession: "Next session:",
   more: {
     title: "More for your class",
     text: "Show any other lesson, also about the bigger cubes and about solving blindfolded.",
@@ -351,6 +352,93 @@ export const coach = {
             "Ask which moves they already know without the sheet, and be glad with them.",
           ],
           help: "Do not take the pyramid out of their hands. Ask what is finished already, and let them find that part on the sheet.",
+        },
+      ],
+    },
+    skewbMeet: {
+      title: "Meet the Skewb",
+      goal: "Everybody can read a move, and the white centre has its first corner.",
+      rounds: [
+        {
+          title: "The pieces",
+          task: "Hold your Skewb so that a corner points at you. Find a corner and a centre. Then find the two corners that have white and green.",
+          checks: [
+            "They tell the pieces apart: a corner has three stickers, and a centre is one big square.",
+            "Ask: can a centre go to another side? Yes. On a normal cube it cannot.",
+          ],
+          help: "Turn one half slowly, and ask what moves with it and what stays. The corner that points at you always stays. On some Skewbs the colours are in other places. That is fine.",
+        },
+        {
+          title: "The white centre and a corner",
+          task: "Scramble your Skewb. Hold the white centre below, and look for a white corner beside it, also with white below. There is none? Then bring one down from the top with `U` or `U'`.",
+          checks: [
+            "The centre and one corner beside it both have white below.",
+            "A corner points at them while they turn, and not a side.",
+          ],
+          help: "Look first: often it is done already. Turned the wrong way? One more turn in the same direction, and it is right.",
+        },
+      ],
+    },
+    skewbLayer: {
+      title: "The white side",
+      goal: "Everybody can finish the white side.",
+      rounds: [
+        {
+          title: "The first corners",
+          task: "Hold a gap below in front, and find its corner on top. On the left, with white in front: `R U' R'`. On the right, with white on the right: `L' U L`.",
+          checks: [
+            "They choose the corner by all three colours, and not only by white.",
+            "The gap is in front before they start.",
+          ],
+          help: "Say it in words: open the gap, bring the corner to it, and close the gap. Do the three moves together, one at a time.",
+        },
+        {
+          title: "The whole side",
+          task: "Finish the white side. White on the left: `L' U' L`. White at the back: `R U R'`. Is a corner already below, but wrong? Hold it in front and take it out first: `R U' R'` if white is in front, and `L' U L` if white is on the right.",
+          checks: [
+            "The colours around the white side match too.",
+            "They turn the whole Skewb to the next gap, and keep white below.",
+          ],
+          help: "Ask two questions. Where is white? That says which half opens the gap. Is the corner on the left or on the right? That says how to turn the top.",
+        },
+      ],
+    },
+    skewbLast: {
+      title: "Yellow corners and centres",
+      goal: "Everybody has solved a Skewb with your help.",
+      rounds: [
+        {
+          title: "The yellow corners",
+          task: "Hold the yellow corners in front. Turn the Skewb like a wheel, until the upper left corner has yellow on top, and the lower right one has yellow on the right. Then do `L R' L' R`, `z2`, `R' L R L'`.",
+          checks: [
+            "The yellow corners stay in front, also during the half turn like a wheel.",
+            "At the end, all four yellow corners show yellow in front. The yellow centre does not matter yet.",
+          ],
+          help: "Say it aloud together: four moves, a wheel, and the four moves backwards. Are all four corners twisted? Then it takes all of this twice. Did it go wrong? Then finish the white side again first.",
+        },
+        {
+          title: "The centres",
+          task: "Bring the yellow centre to the top, with the yellow corners in front. Do `L R L' R'`, `z2`, `R L R' L'`. Then hold white and yellow on the left and on the right, and the centre that is right at the back. Do the same moves once more.",
+          checks: [
+            "They look at the centre on top first: does it have the colour of the corners in front? If not, they turn the Skewb upside down.",
+            "They see that these moves only change centres. All the corners stay right.",
+          ],
+          help: "None of the last centres is right? Then do the moves once, with any of them on top. After that one is right, and they can go on.",
+        },
+      ],
+    },
+    skewbWhole: {
+      title: "A whole Skewb, alone",
+      goal: "Everybody has solved a whole Skewb, with or without the sheet.",
+      rounds: [
+        {
+          title: "From scrambled to solved",
+          task: "Scramble your Skewb well, and solve it. Look at your sheet when you do not know how to go on.",
+          checks: [
+            "They know which part comes next.",
+            "Ask which moves they already know without the sheet, and be glad with them.",
+          ],
+          help: "Do not take the Skewb out of their hands. Ask what is finished already, and let them find that part on the sheet.",
         },
       ],
     },

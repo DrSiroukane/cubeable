@@ -5191,9 +5191,28 @@ describe("cheat sheet", () => {
     expect(screen.queryByText("D")).not.toBeInTheDocument();
   });
 
+  it("has the whole method for a Skewb on two pages", () => {
+    openApp();
+    openSheets(3);
+    expect(getHeadings()).toEqual([
+      "1. White centre and one corner",
+      "2. The white side",
+      "3. The yellow corners",
+      "4. The yellow centre",
+      "5. The last centres",
+    ]);
+    expect(
+      screen.getAllByRole("img", { name: "The Skewb before the moves" })
+    ).toHaveLength(11);
+    expect(screen.getAllByRole("img", { name: /^Done/ })).toHaveLength(5);
+    expect(screen.getByText("2 / 2")).toBeInTheDocument();
+    expect(screen.getByText(/^around the corner on top/)).toBeInTheDocument();
+    expect(document.title).toBe("Skewb: Your first solve");
+  });
+
   it.each([
-    [3, 6, "u"],
-    [4, 5, "d"],
+    [4, 6, "u"],
+    [5, 5, "d"],
   ])(
     "has the stages of a big cube, and its letters",
     (puzzle, count, letter) => {
@@ -5218,9 +5237,9 @@ describe("cheat sheet", () => {
 describe("cheat sheets for solving blindfolded", () => {
   it("have the letters, the plan, and the turns for every letter", () => {
     openApp();
-    // After those of the 3x3, 2x2, pyramid, 4x4 and 5x5, and of the 2x2 blindfolded.
+    // After those of the 3x3, 2x2, pyramid, Skewb, 4x4 and 5x5, and of the 2x2 blindfolded.
     fireEvent.click(
-      screen.getAllByRole("button", { name: "Cheat sheets to print" })[6]
+      screen.getAllByRole("button", { name: "Cheat sheets to print" })[7]
     );
     const picker = screen.getByLabelText("Which sheet");
     expect([...picker.options].map(({ text }) => text)).toEqual([
@@ -5440,6 +5459,27 @@ describe("coach mode", () => {
     press("ArrowDown");
     await seeTitle("Your turn!");
     expect(getWords()).toMatch(/^Are two edges flipped/);
+    expect(screen.getByRole("timer")).toHaveTextContent("15:00");
+  });
+
+  it("shows a session about the Skewb", async () => {
+    saveCoach();
+    openApp("?animationSpeed=20");
+    fireEvent.click(screen.getByText("2. The white side"));
+    expect(await screen.findAllByText("Look at each Skewb")).toHaveLength(2);
+    expect(screen.getByText(/^Next session/)).toHaveTextContent(
+      "Yellow corners and centres"
+    );
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Show it to the class" })[1]
+    );
+    await waitForSlide();
+    expect(screen.getByText("Part 2 of 2")).toBeInTheDocument();
+    for (let index = 0; index < 3; index++) {
+      press("ArrowDown");
+    }
+    await seeTitle("Your turn!");
+    expect(getWords()).toMatch(/^Finish the white side/);
     expect(screen.getByRole("timer")).toHaveTextContent("15:00");
   });
 

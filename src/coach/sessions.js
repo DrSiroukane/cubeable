@@ -3,6 +3,7 @@
 // words are in enCoach.js and the files beside it.
 import { STEPS } from "../lessons/lessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 
 // show: the steps, as lesson/step. goal: the step whose cube stays on the screen while
 // everybody tries. The minutes come from experience with lessons in general. They are
@@ -218,6 +219,77 @@ export const SESSIONS = [
     id: "pyraWhole",
     puzzle: PYRAMID,
     rounds: [makeRound(["pyraSolve/full"], "pyraMeet/hold", 10, 25)],
+  },
+  {
+    id: "skewbMeet",
+    puzzle: SKEWB,
+    rounds: [
+      makeRound(
+        [
+          ...inLesson("skewbMeet", "shape", "corners", "centres", "hold"),
+          "skewbMeet/quiz",
+        ],
+        "skewbMeet/hold",
+        10,
+        5
+      ),
+      makeRound(
+        [
+          ...inLesson("skewbMoves", "letters", "three"),
+          ...inLesson("skewbStart", "goal", "fromLeft", "fromRight"),
+        ],
+        "skewbStart/goal",
+        10,
+        15
+      ),
+    ],
+  },
+  {
+    id: "skewbLayer",
+    puzzle: SKEWB,
+    rounds: [
+      makeRound(
+        inLesson("skewbLayer", "goal", "find", "front", "right"),
+        "skewbLayer/goal",
+        10,
+        15
+      ),
+      makeRound(
+        inLesson("skewbLayer", "away", "rule", "stuck"),
+        "skewbLayer/goal",
+        10,
+        15
+      ),
+    ],
+  },
+  {
+    id: "skewbLast",
+    puzzle: SKEWB,
+    rounds: [
+      makeRound(
+        [
+          "skewbMoves/whole",
+          ...inLesson("skewbCorners", "goal", "look", "turn", "twice"),
+        ],
+        "skewbCorners/goal",
+        10,
+        15
+      ),
+      makeRound(
+        [
+          ...inLesson("skewbTop", "goal", "move"),
+          ...inLesson("skewbSides", "goal", "look", "once", "holding", "none"),
+        ],
+        "skewbMeet/hold",
+        15,
+        20
+      ),
+    ],
+  },
+  {
+    id: "skewbWhole",
+    puzzle: SKEWB,
+    rounds: [makeRound(["skewbSolve/full"], "skewbMeet/hold", 10, 25)],
   },
 ];
 

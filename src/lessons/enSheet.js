@@ -12,6 +12,8 @@ export const sheet = {
     fastLayers: "The first two layers",
     miniWhole: "The whole method",
     pyraWhole: "The whole method",
+    skewbWhite: "The white side",
+    skewbYellow: "The yellow corners and the centres",
     bigParts: "Make it as simple as a 3x3",
     bigEnd: "Solve it like a 3x3",
     hugeParts: "The centres",
@@ -41,6 +43,21 @@ export const sheet = {
       corner: "`R` the right corner, clockwise when you look at its tip",
       back: "`R'` the other way",
       tip: "`r` only the tip",
+    },
+  },
+  // The same for a Skewb. Its letters are corners.
+  skewb: {
+    picture: "The Skewb before the moves",
+    letters: {
+      R: "around the corner below on the right",
+      L: "around the corner below on the left",
+      U: "around the corner on top at the back",
+    },
+    moves: {
+      corner:
+        "`R` half of the Skewb, clockwise when you look at the corner of the letter",
+      back: "`R'` the other way",
+      wheel: "`z2` the whole Skewb, half a turn like a wheel",
     },
   },
   otherLetters: {
@@ -175,6 +192,14 @@ export const sheet = {
       "Hold the pyramid with yellow at the bottom, until the end. “Turn the whole pyramid” means: yellow stays there, and another side comes to the front.",
       "The pictures of the stages show it from above, with the front below. Grey stickers do not matter yet. ×2 means: do all the moves twice.",
       "Does yours have the colours in other places? Any side can take the place of yellow.",
+    ],
+    skewbWhite: [
+      "Hold the Skewb so that a corner points at you. Then you see the top, the front on the left, and the right side. The pictures show it like that.",
+      "Grey stickers do not matter yet. Does yours have the colours in other places? Begin with white all the same, and compare the colours of the pieces with each other.",
+    ],
+    skewbYellow: [
+      "The white side stays done from now on. All three stages go the same way: four moves, half a turn like a wheel (`z2`), and the four moves backwards. Do them without a break.",
+      "The arrow shows where the centre goes. Grey stickers do not matter yet.",
     ],
     bigParts: [
       "First make the 4x4 as simple as a 3x3: complete the centres, and then join the two halves of every edge. You should know how to solve a 3x3.",
@@ -407,6 +432,61 @@ export const sheet = {
         "Now either the pyramid is solved, or exactly two edges are flipped.",
         "Turn the whole pyramid until these two are on the left and on the right of the front.",
         "Do all eight moves without a break, and your pyramid is solved!",
+      ],
+    },
+    skewbStart: {
+      cases: {
+        front: "On the left, white in front:",
+        right: "On the right, white on the right:",
+      },
+      points: [
+        "Hold the white centre below. Often a white corner is beside it already, also with white below. Then go on with the next stage.",
+        "If not, turn the whole Skewb until it looks like one of the pictures.",
+        "No corner like that? Do `U`, and look again.",
+      ],
+    },
+    skewbLayer: {
+      cases: {
+        front: "On the left, white in front:",
+        right: "On the right, white on the right:",
+        left: "On the left, white on the left:",
+        back: "On the right, white at the back:",
+      },
+      points: [
+        "Hold a gap below in front. The finished corners beside it show the colours that it needs. Find this corner on top.",
+        "Already below, but wrong? Hold it in front. White in front: `R U' R'` takes it out. White on the right: `L' U L` does.",
+        "White on top? On the left `R U' R'`, on the right `L' U L`. Then look again.",
+        "Turn the whole Skewb to the next gap. White stays below.",
+      ],
+    },
+    skewbCorners: {
+      cases: {
+        two: "Two are twisted: the upper left one has yellow on top, the lower right one on the right",
+        four: "All 4 are twisted: do the moves, turn it like a wheel until it looks like this again, and do them once more",
+      },
+      points: [
+        "Hold the yellow corners in front now, and white at the back.",
+        "Turn the Skewb like a wheel until it looks like one of the pictures.",
+      ],
+    },
+    skewbTop: {
+      cases: {
+        top: "The yellow centre is on top",
+      },
+      points: [
+        "Is the yellow centre in front already? Then go on with the next stage.",
+        "If not, turn the Skewb like a wheel until the yellow centre is on top. The yellow corners stay in front.",
+      ],
+    },
+    skewbSides: {
+      cases: {
+        one: "One is right: hold it at the back",
+        none: "None is right: do the moves once, and look again",
+      },
+      points: [
+        "Hold white and yellow on the left and on the right. The moves are the same as before.",
+        "Is one of the 4 other centres right? Roll the Skewb until it is at the back.",
+        "The centre on top must have the colour of the corners in front. If not, turn the Skewb upside down first: `z2`.",
       ],
     },
     bigFirst: {

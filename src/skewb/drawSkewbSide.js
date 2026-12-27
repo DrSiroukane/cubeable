@@ -1,3 +1,5 @@
+// corners: the points as numbers. points: the same as an SVG needs them.
+//
 // Where the five stickers of a side are drawn: a square that stands on a corner, and a
 // triangle in each corner around it.
 export const SKEWB_SIDE_SIZE = 3;
@@ -26,28 +28,30 @@ export const drawSkewbSide = (gap) => {
       isRight ? SKEWB_SIDE_SIZE - across : across,
       isBelow ? SKEWB_SIDE_SIZE - down : down,
     ];
+    const corners = [
+      [inside, inside],
+      [inside + leg, inside],
+      [inside, inside + leg],
+    ].map(place);
     return {
       middle: place([inside + leg / 3, inside + leg / 3]),
-      points: toPoints(
-        [
-          [inside, inside],
-          [inside + leg, inside],
-          [inside, inside + leg],
-        ].map(place)
-      ),
+      corners,
+      points: toPoints(corners),
     };
   };
+  const whole = [
+    [0, 0],
+    [SKEWB_SIDE_SIZE, 0],
+    [SKEWB_SIDE_SIZE, SKEWB_SIDE_SIZE],
+    [0, SKEWB_SIDE_SIZE],
+  ];
   return {
-    whole: toPoints([
-      [0, 0],
-      [SKEWB_SIDE_SIZE, 0],
-      [SKEWB_SIDE_SIZE, SKEWB_SIDE_SIZE],
-      [0, SKEWB_SIDE_SIZE],
-    ]),
+    corners: whole,
+    whole: toPoints(whole),
     stickers: [
       makeCorner(false, false),
       makeCorner(true, false),
-      { middle: [HALF, HALF], points: toPoints(middle) },
+      { middle: [HALF, HALF], corners: middle, points: toPoints(middle) },
       makeCorner(false, true),
       makeCorner(true, true),
     ],

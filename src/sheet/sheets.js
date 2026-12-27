@@ -5,12 +5,15 @@ import {
   PYRAMID_LEVEL,
 } from "../pyramid/pyramidLessons.js";
 import { PYRAMID } from "../pyramid/pyramidMoves.js";
+import { SKEWB_LEVEL } from "../skewb/skewbLessons.js";
+import { SKEWB } from "../skewb/skewbMoves.js";
 import { TRAINER_GROUPS } from "../trainer/trainerCases.js";
 import { FAST_STAGES } from "./fastStages.js";
 import { LETTER_SHEETS } from "./letterSheets.js";
 import { BIG_STAGES, HUGE_STAGES, MINI_STAGES } from "./otherStages.js";
 import { PYRAMID_SHEET_STAGES } from "./pyramidStages.js";
 import { SHEET_PAGES } from "./sheetStages.js";
+import { SKEWB_SHEET_STAGES } from "./skewbStages.js";
 import { HUGE_YAU_STAGES, YAU_STAGES } from "./yauStages.js";
 
 // The lessons on each page, so that no page ends in the middle of one. before: a page with
@@ -92,6 +95,15 @@ const METHODS = [
     puzzle: PYRAMID,
     level: PYRAMID_LEVEL,
     pages: [{ id: "pyraWhole", stages: PYRAMID_SHEET_STAGES }],
+  },
+  {
+    id: "skewbBeginner",
+    puzzle: SKEWB,
+    level: SKEWB_LEVEL,
+    pages: [
+      { id: "skewbWhite", stages: SKEWB_SHEET_STAGES.slice(0, 2) },
+      { id: "skewbYellow", stages: SKEWB_SHEET_STAGES.slice(2) },
+    ],
   },
   {
     id: "big",

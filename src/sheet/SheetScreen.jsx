@@ -17,6 +17,9 @@ import { makeCube } from "../logic/moves3x3";
 import PyramidPicture from "../pyramid/PyramidPicture";
 import { CORNERS, PYRAMID } from "../pyramid/pyramidMoves";
 import { ALL_PYRAMID_STICKERS } from "../pyramid/pyramidStages";
+import SkewbPicture from "../skewb/SkewbPicture";
+import { SKEWB } from "../skewb/skewbMoves";
+import { ALL_SKEWB_STICKERS } from "../skewb/skewbStages";
 import CaseList from "./CaseList";
 import CubePicture from "./CubePicture";
 import LetterPage from "./LetterPage";
@@ -61,7 +64,8 @@ const MainMoves = ({ moves, name }) => (
 );
 
 const Case = ({ stage, sheetCase, text }) => {
-  const { setup, shown, moves, name, times, isLeft, open, hasWays } = sheetCase;
+  const { setup, shown, moves, name, times, isLeft, open, hasWays, way } =
+    sheetCase;
   const { size } = stage;
   const figure = useMemo(
     () => stage.isFlat && findFigure(makeCube(setup), stage.figureId),
@@ -78,7 +82,15 @@ const Case = ({ stage, sheetCase, text }) => {
           label={sheet.pyramid.picture}
         />
       )}
-      {!figure && size !== PYRAMID && (
+      {size === SKEWB && (
+        <SkewbPicture
+          setup={setup}
+          shown={shown}
+          way={way}
+          label={sheet.skewb.picture}
+        />
+      )}
+      {!figure && ![PYRAMID, SKEWB].includes(size) && (
         <CubePicture
           setup={setup}
           shown={shown}
@@ -123,6 +135,8 @@ const Goal = ({ goal, size }) => {
           view={goal.isBelow ? "below" : "above"}
           label={text}
         />
+      ) : size === SKEWB ? (
+        <SkewbPicture setup={goal.setup} shown={goal.shown} label={text} />
       ) : (
         <CubePicture
           setup={goal.setup}
@@ -240,6 +254,36 @@ const PyramidKey = () => (
   </StyledKey>
 );
 
+const RIGHT_HALF = ["R", "DRB", "URB", "DRF"];
+const SKEWB_LAYERS = {
+  corner: RIGHT_HALF,
+  back: RIGHT_HALF,
+  wheel: ALL_SKEWB_STICKERS,
+};
+
+const SkewbKey = () => (
+  <StyledKey>
+    <SkewbPicture setup="" shown={ALL_SKEWB_STICKERS} hasLetters />
+    <ul>
+      {Object.entries(sheet.skewb.letters).map(([letter, text]) => (
+        <li key={letter}>
+          <LessonText>{`\`${letter}\` ${text}`}</LessonText>
+        </li>
+      ))}
+    </ul>
+    {Object.entries(sheet.skewb.moves).map(([turn, text]) => (
+      <figure key={turn}>
+        <SkewbPicture setup="" shown={SKEWB_LAYERS[turn]} turn={turn} />
+        <figcaption>
+          <LessonText>{text}</LessonText>
+        </figcaption>
+      </figure>
+    ))}
+  </StyledKey>
+);
+
+const KEYS = { [PYRAMID]: PyramidKey, [SKEWB]: SkewbKey };
+
 // The same in a few lines, for who has read them often.
 const Letters = ({ shown }) => {
   const { letters, moves, otherLetters, pyramid } = sheet;
@@ -276,16 +320,16 @@ const Legend = ({ texts }) => (
 const hasOpenSide = ({ stages }) =>
   stages.some(({ cases }) => cases.some(({ open }) => open));
 
+const KeyOf = ({ puzzle, size }) => {
+  const Own = KEYS[puzzle] ?? Key;
+  return <Own size={size} />;
+};
+
 const StagePage = ({ shown, page, index }) => (
   <>
-    {index === 0 &&
-      !shown.isList &&
-      !shown.letters &&
-      (shown.puzzle === PYRAMID ? (
-        <PyramidKey />
-      ) : (
-        <Key size={page.stages[0].size} />
-      ))}
+    {index === 0 && !shown.isList && !shown.letters && (
+      <KeyOf puzzle={shown.puzzle} size={page.stages[0].size} />
+    )}
     <Legend
       texts={[
         ...sheet.legends[page.id],

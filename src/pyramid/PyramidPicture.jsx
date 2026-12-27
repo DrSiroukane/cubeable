@@ -1,3 +1,4 @@
+import Arrow, { Line } from "../Arrow";
 import { FIGURE_COLOURS, FIGURE_HIDDEN } from "../figureColours";
 import { Sign } from "../signs/Sign";
 import { drawPyramid, findCorners, findTurnArrow } from "./drawPyramid";
@@ -6,38 +7,11 @@ import { toPoints } from "./triangles";
 
 const DARK = "#16202c";
 
-// As a style, which is stronger than those for all the lines in the pictures of a cube.
-const getLine = (stroke, strokeWidth) => ({
-  fill: "none",
-  stroke,
-  strokeWidth,
-  strokeLinecap: "round",
-});
-
-// Between two points. The heads stop a bit before the end, as two arrows can meet there.
-const Arrow = ({ from, to, gap = 0, head = 0.24 }) => {
-  const length = Math.hypot(to[0] - from[0], to[1] - from[1]) - 2 * gap;
-  const angle = (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
-  const path = [
-    `M0,0 H${length}`,
-    `M${length - head},${-0.8 * head} L${length},0 L${length - head},${0.8 * head}`,
-  ].join(" ");
-  return (
-    <g
-      data-arrow
-      transform={`translate(${from}) rotate(${angle}) translate(${gap} 0)`}
-    >
-      <path d={path} style={getLine(DARK, 0.2)} />
-      <path d={path} style={getLine("#ffffff", 0.09)} />
-    </g>
-  );
-};
-
 // Says that a piece is already correct.
 const Tick = ({ at }) => (
   <g data-tick transform={`translate(${at})`}>
     <circle r={0.21} fill="#ffffff" stroke={DARK} strokeWidth={0.035} />
-    <path d="M-0.1,0.01 L-0.025,0.09 L0.11,-0.08" style={getLine(DARK, 0.06)} />
+    <Line path="M-0.1,0.01 L-0.025,0.09 L0.11,-0.08" width={0.06} />
   </g>
 );
 

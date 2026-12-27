@@ -11,6 +11,8 @@ export const sheet = {
     fastLayers: "Les deux premiers étages",
     miniWhole: "Toute la méthode",
     pyraWhole: "Toute la méthode",
+    skewbWhite: "Le côté blanc",
+    skewbYellow: "Les coins jaunes et les centres",
     bigParts: "Le rendre aussi simple qu'un 3x3",
     bigEnd: "Le résoudre comme un 3x3",
     hugeParts: "Les centres",
@@ -39,6 +41,20 @@ export const sheet = {
       corner: "`R` le coin droit, comme une montre vue face à la pointe",
       back: "`R'` dans l'autre sens",
       tip: "`r` seulement la pointe",
+    },
+  },
+  skewb: {
+    picture: "Le Skewb avant les mouvements",
+    letters: {
+      R: "autour du coin en bas à droite",
+      L: "autour du coin en bas à gauche",
+      U: "autour du coin en haut derrière",
+    },
+    moves: {
+      corner:
+        "`R` la moitié du Skewb, comme une montre vue face au coin de la lettre",
+      back: "`R'` dans l'autre sens",
+      wheel: "`z2` tout le Skewb, un demi-tour comme une roue",
     },
   },
   otherLetters: {
@@ -173,6 +189,14 @@ export const sheet = {
       "Tiens la pyramide avec le jaune en bas, jusqu'à la fin. « Tourne toute la pyramide » veut dire : le jaune y reste, et un autre côté vient devant.",
       "Les dessins des étapes la montrent vue d'en haut, avec l'avant en bas. Les autocollants gris ne comptent pas encore. ×2 veut dire : fais tous les mouvements deux fois.",
       "Les couleurs de la tienne sont ailleurs ? N'importe quel côté peut prendre la place du jaune.",
+    ],
+    skewbWhite: [
+      "Tiens le Skewb avec un coin pointé vers toi. Tu vois alors le haut, la face avant à gauche, et le côté droit. Les dessins le montrent comme ça.",
+      "Les autocollants gris ne comptent pas encore. Les couleurs du tien sont ailleurs ? Commence quand même par le blanc, et compare les couleurs des pièces entre elles.",
+    ],
+    skewbYellow: [
+      "À partir de maintenant, le côté blanc reste fini. Les trois étapes se font de la même façon : quatre mouvements, un demi-tour comme une roue (`z2`), et les quatre mouvements à l'envers. Fais-les sans t'arrêter.",
+      "La flèche montre où va le centre. Les autocollants gris ne comptent pas encore.",
     ],
     bigParts: [
       "Rends d'abord le 4x4 aussi simple qu'un 3x3 : complète les centres, puis réunis les deux moitiés de chaque arête. Tu dois savoir résoudre un 3x3.",
@@ -404,6 +428,61 @@ export const sheet = {
         "Soit la pyramide est résolue, soit exactement deux arêtes sont retournées.",
         "Tourne toute la pyramide pour que ces deux-là soient à gauche et à droite de la face avant.",
         "Fais les huit mouvements d'une traite : résolu !",
+      ],
+    },
+    skewbStart: {
+      cases: {
+        front: "À gauche, blanc devant :",
+        right: "À droite, blanc à droite :",
+      },
+      points: [
+        "Tiens le centre blanc en bas. Souvent, un coin blanc est déjà à côté, aussi avec le blanc en bas. Alors passe à l'étape suivante.",
+        "Sinon, tourne tout le Skewb jusqu'à ce qu'il ressemble à un des dessins.",
+        "Aucun coin comme ça ? Fais `U`, et regarde de nouveau.",
+      ],
+    },
+    skewbLayer: {
+      cases: {
+        front: "À gauche, blanc devant :",
+        right: "À droite, blanc à droite :",
+        left: "À gauche, blanc à gauche :",
+        back: "À droite, blanc derrière :",
+      },
+      points: [
+        "Tiens un emplacement vide en bas devant. Les coins finis à côté montrent les couleurs qu'il lui faut. Trouve ce coin en haut.",
+        "Déjà en bas, mais faux ? Tiens-le devant. Blanc devant : `R U' R'` le fait sortir. Blanc à droite : c'est `L' U L`.",
+        "Blanc en haut ? À gauche `R U' R'`, à droite `L' U L`. Puis regarde de nouveau.",
+        "Tourne tout le Skewb, et passe au suivant. Le blanc reste en bas.",
+      ],
+    },
+    skewbCorners: {
+      cases: {
+        two: "Deux sont mal orientés : celui en haut à gauche a du jaune sur le dessus, celui en bas à droite sur le côté droit",
+        four: "Les 4 sont mal orientés : fais les mouvements, tourne-le comme une roue jusqu'à revoir ce dessin, et refais-les",
+      },
+      points: [
+        "Tiens maintenant les coins jaunes devant, et le blanc derrière.",
+        "Tourne le Skewb comme une roue jusqu'à ce qu'il ressemble à un des dessins.",
+      ],
+    },
+    skewbTop: {
+      cases: {
+        top: "Le centre jaune est en haut",
+      },
+      points: [
+        "Le centre jaune est déjà devant ? Passe à l'étape suivante.",
+        "Sinon, tourne le Skewb comme une roue jusqu'à ce que le centre jaune soit en haut. Les coins jaunes restent devant.",
+      ],
+    },
+    skewbSides: {
+      cases: {
+        one: "Un seul est bon : tiens-le derrière",
+        none: "Aucun n'est bon : fais les mouvements une fois, et regarde de nouveau",
+      },
+      points: [
+        "Tiens le blanc et le jaune à gauche et à droite. Les mouvements sont les mêmes qu'avant.",
+        "Un des 4 autres centres est bon ? Fais rouler le Skewb jusqu'à ce qu'il soit derrière.",
+        "Le centre du haut doit avoir la couleur des coins de devant. Sinon, retourne d'abord le Skewb : `z2`.",
       ],
     },
     bigFirst: {
