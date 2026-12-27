@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-Dq_gU_ei.js","assets/index-q2a7ZrGp.js","assets/index-BZHbh_uw.css","assets/bigShortest-B1ZLH6J6.js"])))=>i.map(i=>d[i]);
-import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr as l,si as u,tr as d,xt as f}from"./index-q2a7ZrGp.js";var p=e(()=>new Worker(new URL(`/rubiks-cube-siroukane/assets/hugeWorker-g4TEm-DX.js`,``+import.meta.url),{type:`module`})),m=!1,h=()=>{!m&&l()&&(m=!0,p(null).catch(e=>{m=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},g=async e=>{if(l())try{return await p(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:t}=await c(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-Dq_gU_ei.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return t(e)},_=n.div`
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-BvVpjU23.js","assets/index-IoNVxIZv.js","assets/index-BZHbh_uw.css","assets/bigShortest-BAT6DR40.js"])))=>i.map(i=>d[i]);
+import{$r as e,Hn as t,Ia as n,L as r,La as i,Mr as a,St as o,jr as s,li as c,nr as l,oi as u,ui as d,wt as f}from"./index-IoNVxIZv.js";var p=a(()=>new Worker(new URL(`/rubiks-cube-siroukane/assets/hugeWorker-g4TEm-DX.js`,``+import.meta.url),{type:`module`})),m=!1,h=()=>{!m&&s()&&(m=!0,p(null).catch(e=>{m=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},g=async e=>{if(s())try{return await p(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:t}=await u(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-BvVpjU23.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return t(e)},_=i.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -24,13 +24,13 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
     gap: 0.375rem;
   }
 
-  ${s} {
+  ${d} {
     max-width: 40rem;
     padding-block: 1.25rem 1.5rem;
   }
 
   /* The whole cube on one side, and what to do now on the other. */
-  ${u} {
+  ${c} {
     max-width: 72rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 4rem;
@@ -55,20 +55,20 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
       "buttons buttons buttons" auto
       / minmax(0, 1fr) auto minmax(0, 1fr);
   }
-`,v=n.div`
+`,v=i.div`
   grid-area: size;
 
   .MuiToggleButtonGroup-root {
     margin: 0;
   }
-`,y=n.div`
+`,y=i.div`
   grid-area: camera;
   margin-inline-start: 0.75rem;
 
   button {
     min-height: 2.75rem;
   }
-`,b=n.div`
+`,b=i.div`
   grid-area: net;
   height: clamp(4rem, 14vh, 9rem);
 
@@ -76,7 +76,7 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
     height: 11vh;
   }
 
-  ${u} {
+  ${c} {
     height: clamp(8rem, 28vh, 17rem);
   }
 
@@ -104,7 +104,7 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
     stroke: #ff3df2;
     stroke-width: 0.35;
   }
-`,x=n.div`
+`,x=i.div`
   grid-area: words;
   text-align: center;
   display: flow-root;
@@ -144,7 +144,7 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
     outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
-`,C=n.div`
+`,C=i.div`
   grid-area: side;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -162,7 +162,7 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
   > div {
     grid-area: 1 / 2;
   }
-`,w=n.div`
+`,w=i.div`
   justify-self: center;
   display: grid;
   gap: 0.25rem;
@@ -178,7 +178,7 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
   &[data-size="2"] button {
     width: clamp(3.75rem, 10vh, 6rem);
   }
-  ${u} {
+  ${c} {
     button {
       width: clamp(3rem, 10.5vh, 6rem);
     }
@@ -217,7 +217,7 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
       width: clamp(1.5rem, 7vh, 2.5rem);
     }
   }
-`,T=n.div`
+`,T=i.div`
   grid-area: colours;
   width: 100%;
   display: grid;
@@ -251,11 +251,11 @@ import{Ar as e,Ct as t,Fa as n,I as r,Pa as i,Vn as a,Zr as o,ci as s,ii as c,kr
   button[data-over="true"] {
     outline: 3px solid var(--bad);
   }
-`,E=n.div`
+`,E=i.div`
   grid-area: buttons;
   position: sticky;
   bottom: -0.75rem;
   z-index: 1;
   padding: 0.25rem 0 0.75rem;
   background: var(--screen);
-`,D=i(),O=({stickers:e,cubeSize:n,side:r,spots:i,spot:a,wrongSpots:s=[],onChoose:c})=>D.jsx(w,{dir:`ltr`,role:`group`,"aria-label":o.sides[r],"data-size":n,style:{gridTemplateColumns:`repeat(${n}, auto)`},children:i.map((r,i)=>D.jsx(`button`,{type:`button`,"aria-label":o.sticker(i+1,o.colours[e[r]]??o.noColour),"aria-pressed":r===a,"data-empty":!e[r],"data-wrong":s.includes(r),disabled:d(r,n),style:t(e[r]),onClick:()=>c(r),children:D.jsx(f,{letter:e[r]})},r))}),k=({colours:e=a,getNumLeft:n,onPaint:r})=>D.jsx(T,{role:`group`,"aria-label":o.chooseColour,"data-count":e.length,children:e.map(e=>{let i=o.colours[e],a=n?.(e);return D.jsxs(`button`,{type:`button`,"aria-label":n?o.colourLeft(i,a):i,"data-over":a<0,style:t(e),onClick:()=>r(e),children:[D.jsx(f,{letter:e}),a]},e)})});export{b as a,C as c,g as d,x as i,v as l,O as n,E as o,y as r,_ as s,k as t,h as u};
+`,D=n(),O=({stickers:t,cubeSize:n,side:r,spots:i,spot:a,wrongSpots:s=[],onChoose:c})=>D.jsx(w,{dir:`ltr`,role:`group`,"aria-label":e.sides[r],"data-size":n,style:{gridTemplateColumns:`repeat(${n}, auto)`},children:i.map((r,i)=>D.jsx(`button`,{type:`button`,"aria-label":e.sticker(i+1,e.colours[t[r]]??e.noColour),"aria-pressed":r===a,"data-empty":!t[r],"data-wrong":s.includes(r),disabled:l(r,n),style:f(t[r]),onClick:()=>c(r),children:D.jsx(o,{letter:t[r]})},r))}),k=({colours:n=t,getNumLeft:r,onPaint:i})=>D.jsx(T,{role:`group`,"aria-label":e.chooseColour,"data-count":n.length,children:n.map(t=>{let n=e.colours[t],a=r?.(t);return D.jsxs(`button`,{type:`button`,"aria-label":r?e.colourLeft(n,a):n,"data-over":a<0,style:f(t),onClick:()=>i(t),children:[D.jsx(o,{letter:t}),a]},t)})});export{b as a,C as c,g as d,x as i,v as l,O as n,E as o,y as r,_ as s,k as t,h as u};
