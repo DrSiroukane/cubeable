@@ -38,7 +38,11 @@ const CubeSizePicker = ({ sizes, value, onChange }) => (
         }}
       >
         <PuzzleIcon puzzle={size} />
-        {isCube(size) ? ui.cubeSize(size) : ui.shortNames[size]}
+        {isCube(size) ? (
+          ui.cubeSize(size)
+        ) : (
+          <span aria-hidden="true">{ui.shortNames[size]}</span>
+        )}
       </ToggleButton>
     ))}
   </ToggleButtonGroup>

@@ -120,10 +120,10 @@
   --on-accent: #ffffff;
   --glow: rgba(29, 78, 216, 0.18);
   --current-line: #0b2f5c;
-  --good: #0f8a4b;
+  --good: #0d7a42;
   --good-soft: rgba(15, 138, 75, 0.1);
   --good-strong: #0d7a42;
-  --bad: #dc2626;
+  --bad: #c62828;
   --bad-soft: rgba(220, 38, 38, 0.09);
   --step-done: #16a34a;
   --shadow-card:

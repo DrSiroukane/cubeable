@@ -24,8 +24,8 @@ const PALETTES = {
     text: { primary: "#0f172a", secondary: "#526075" },
     primary: { main: "#1d4ed8", dark: "#1e40af", contrastText: "#ffffff" },
     // High contrast on a light background.
-    success: { main: "#0f8a4b", light: "#0f8a4b", dark: "#0a6b39" },
-    error: { main: "#dc2626", light: "#ef4444", dark: "#b91c1c" },
+    success: { main: "#0d7a42", light: "#0d7a42", dark: "#0a6b39" },
+    error: { main: "#c62828", light: "#ef4444", dark: "#a31f1f" },
     divider: "rgba(15, 23, 42, 0.09)",
   },
 };
