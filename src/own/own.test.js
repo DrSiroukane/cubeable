@@ -329,6 +329,7 @@ describe("a slip on the way", () => {
 
   it("is found from the colours of the sides", () => {
     const numSides = [0, 0, 0, 0];
+    let numUnsure = 0;
     for (let i = 0; i < 40; i++) {
       const { before, moves } = makeSection();
       const index = Math.floor(Math.random() * moves.length);
@@ -358,9 +359,13 @@ describe("a slip on the way", () => {
         matches = matchSlips(slips, typed);
       }
       numSides[count - 1] += 1;
-      expect(matches).toHaveLength(1);
-      const [slip] = matches;
-      expect(slip.stickers).toEqual(real);
+      // About one in 15,000 looks like another one from all the sides, and only the top or
+      // the bottom is different. The app then shows one of them, and asks.
+      if (matches.length > 1) numUnsure++;
+      const slip = matches.find(
+        ({ stickers }) => stickers.join() === real.join()
+      );
+      expect(slip).toBeDefined();
       // The way back really leads back.
       const fixed = [before, ...slip.made, ...slip.back].join(" ");
       expect(readCube(fixed)).toEqual(
@@ -370,6 +375,7 @@ describe("a slip on the way", () => {
     // One side is often enough, and two nearly always.
     expect(numSides[0]).toBeGreaterThan(10);
     expect(numSides[0] + numSides[1]).toBeGreaterThan(34);
+    expect(numUnsure).toBeLessThan(2);
   }, 60_000);
 
   it("is told in the way that it happened", () => {
