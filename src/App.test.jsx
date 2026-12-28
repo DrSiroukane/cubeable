@@ -4277,6 +4277,9 @@ describe("main menu", () => {
 
   it("scrambles a Megaminx, and shows how to solve it", async () => {
     await openScreen("Megaminx", "?animationSpeed=60");
+    // With luck, a stage is done already, and then it is not in the list. Only now, as
+    // the screen takes some numbers too, and not always as many.
+    mockMixing();
     fireEvent.click(screen.getByText("Scramble"));
     expect(
       await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 })
