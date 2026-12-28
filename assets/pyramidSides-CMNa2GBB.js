@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-CcFd5GX5.js","assets/index-BOKmB5AS.js","assets/index-BNE6WC4P.css","assets/bigShortest-Db5Cz8rW.js"])))=>i.map(i=>d[i]);
-import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,Ot as l,Rr as u,U as d,Vr as f,Yn as p,b as m,eo as h,gi as g,jr as _,jt as v,kt as y,lr as b,qr as x,y as S,zr as C}from"./index-BOKmB5AS.js";var w=o(()=>new Worker(new URL(`/cubeable/assets/hugeWorker-BqUqt8vy.js`,``+import.meta.url),{type:`module`})),T=!1,E=()=>{!T&&x()&&(T=!0,w(null).catch(e=>{T=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},D=async e=>{if(x())try{return await w(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:t}=await n(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-CcFd5GX5.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return t(e)},O=e=>({role:`button`,tabIndex:0,onClick:e,onKeyDown:t=>{[` `,`Enter`].includes(t.key)&&(t.preventDefault(),e())}}),k=h.div`
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hugeShortest-3kuTS5Gc.js","assets/index-eJnCHgah.js","assets/index-Brko6WhX.css","assets/bigShortest-HNLTUucE.js"])))=>i.map(i=>d[i]);
+import{Ai as e,Ei as t,Fr as n,Hr as r,Ir as i,Mt as a,Pr as o,Pt as s,Qn as c,U as l,Ur as u,Vr as d,Wr as f,Xr as p,Zr as m,ao as h,b as g,fr as _,io as v,ji as y,jt as b,y as x,yi as S,zr as C}from"./index-eJnCHgah.js";var w=m(()=>new Worker(new URL(`/cubeable/assets/hugeWorker-BqUqt8vy.js`,``+import.meta.url),{type:`module`})),T=!1,E=()=>{!T&&p()&&(T=!0,w(null).catch(e=>{T=!1,console.warn(`Cannot get ready to solve a 5x5:`,e)}))},D=async e=>{if(p())try{return await w(e)}catch(e){console.warn(`Solving without a worker:`,e)}let{solveHugeShortest:n}=await t(async()=>{let{solveHugeShortest:e}=await import(`./hugeShortest-3kuTS5Gc.js`);return{solveHugeShortest:e}},__vite__mapDeps([0,1,2,3]));return n(e)},O=e=>({role:`button`,tabIndex:0,onClick:e,onKeyDown:t=>{[` `,`Enter`].includes(t.key)&&(t.preventDefault(),e())}}),k=h.div`
   grid-area: net;
   height: clamp(4.5rem, 16vh, 10rem);
 
@@ -7,10 +7,10 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     height: 13vh;
   }
 
-  ${i} {
+  ${e} {
     height: clamp(8rem, 28vh, 17rem);
   }
-  ${d} {
+  ${l} {
     height: 20vh;
   }
 
@@ -79,12 +79,12 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
       width: min(100%, 32vh);
     }
   }
-  ${i} {
+  ${e} {
     svg {
       width: min(100%, 60vh, 32rem);
     }
   }
-  ${d} {
+  ${l} {
     svg {
       width: min(100%, 46vh);
     }
@@ -93,10 +93,10 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
   &[data-turns="true"] svg {
     width: min(48vw, 25vh, 22rem);
 
-    ${i} {
+    ${e} {
       width: min(34vw, 50vh, 26rem);
     }
-    ${d} {
+    ${l} {
       width: min(28vw, 46vh);
     }
   }
@@ -105,10 +105,10 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
   &[data-small="true"] svg {
     width: clamp(9.25rem, 21vh, 15.5rem);
 
-    ${i} {
+    ${e} {
       width: min(100%, 40vh, 22rem);
     }
-    ${d} {
+    ${l} {
       width: 34vh;
     }
   }
@@ -145,7 +145,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     stroke-width: 0.07;
     stroke-dasharray: none;
   }
-`,M=e(),N=({puzzle:e,stickers:t,side:n,chosenSpot:r,wrongSpots:i=[],isSmall:a=!1,onChoose:o})=>{let s=e.big.draw(n);return M.jsx(j,{dir:`ltr`,"data-turns":!!e.turnSide,"data-small":a,children:M.jsxs(`svg`,{viewBox:e.big.box,role:`group`,"aria-label":g.sides[n],children:[M.jsx(`polygon`,{"data-body":!0,points:s.whole}),e.getSpots(n).map((n,a)=>{let{points:c,middle:u}=s.stickers[e.getPlace(n)],d=t[n];return M.jsxs(`g`,{"aria-label":g.sticker(a+1,g.colours[d]??g.noColour),"aria-pressed":n===r,"data-empty":!d,"data-wrong":i.includes(n),...O(()=>o(n)),children:[M.jsx(`polygon`,{points:c,fill:v(d).background}),M.jsx(l,{letter:d,x:u[0],y:u[1],size:e.signSize})]},n)})]})})},P=h.div`
+`,M=v(),N=({puzzle:e,stickers:t,side:n,chosenSpot:r,wrongSpots:i=[],isSmall:a=!1,onChoose:o})=>{let c=e.big.draw(n);return M.jsx(j,{dir:`ltr`,"data-turns":!!e.turnSide,"data-small":a,children:M.jsxs(`svg`,{viewBox:e.big.box,role:`group`,"aria-label":S.sides[n],children:[M.jsx(`polygon`,{"data-body":!0,points:c.whole}),e.getSpots(n).map((n,a)=>{let{points:l,middle:u}=c.stickers[e.getPlace(n)],d=t[n];return M.jsxs(`g`,{"aria-label":S.sticker(a+1,S.colours[d]??S.noColour),"aria-pressed":n===r,"data-empty":!d,"data-wrong":i.includes(n),...O(()=>o(n)),children:[M.jsx(`polygon`,{points:l,fill:s(d).background}),M.jsx(b,{letter:d,x:u[0],y:u[1],size:e.signSize})]},n)})]})})},P=h.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -175,13 +175,13 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     gap: 0.25rem;
   }
 
-  ${r} {
+  ${y} {
     max-width: 40rem;
     padding-block: 1.25rem 1.5rem;
   }
 
   /* The whole cube on one side, and what to do now on the other. */
-  ${i} {
+  ${e} {
     max-width: 72rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 4rem;
@@ -195,7 +195,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
       / minmax(0, 2fr) auto minmax(0, 3fr);
   }
 
-  ${d} {
+  ${l} {
     max-width: 56rem;
     gap: 0.25rem 1.5rem;
     grid-template:
@@ -231,7 +231,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     height: 9vh;
   }
 
-  ${i} {
+  ${e} {
     height: clamp(8rem, 28vh, 17rem);
   }
 
@@ -299,7 +299,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     text-align: start;
   }
 
-  ${d} {
+  ${l} {
     padding: 0.375rem 0.625rem;
 
     &::before {
@@ -356,7 +356,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
   &[data-size="2"] button {
     width: clamp(3.75rem, 10vh, 6rem);
   }
-  ${i} {
+  ${e} {
     button {
       width: clamp(3rem, 10.5vh, 6rem);
     }
@@ -371,10 +371,10 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
   &[data-small="true"] button {
     width: clamp(2.375rem, 5.5vh, 3.125rem);
 
-    ${i} {
+    ${e} {
       width: clamp(3rem, 9vh, 5rem);
     }
-    ${d} {
+    ${l} {
       width: 7.75vh;
     }
   }
@@ -382,10 +382,10 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     width: clamp(1.75rem, 4vh, 2.25rem);
     border-radius: 0.4rem;
 
-    ${i} {
+    ${e} {
       width: clamp(2.25rem, 7vh, 4rem);
     }
-    ${d} {
+    ${l} {
       width: 5.5vh;
     }
   }
@@ -393,10 +393,10 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     width: clamp(1.4rem, 3.1vh, 1.75rem);
     border-radius: 0.35rem;
 
-    ${i} {
+    ${e} {
       width: clamp(1.875rem, 5.5vh, 3.25rem);
     }
-    ${d} {
+    ${l} {
       width: 4.2vh;
     }
   }
@@ -415,7 +415,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     box-shadow: 0 0 0 4px #ff3df2;
   }
 
-  ${d} {
+  ${l} {
     align-self: center;
 
     button,
@@ -442,7 +442,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
     svg {
       height: 1.75rem;
     }
-    ${d} {
+    ${l} {
       svg {
         height: 1rem;
       }
@@ -463,7 +463,7 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
       transform: translateY(1px);
     }
   }
-  ${d} {
+  ${l} {
     button {
       min-height: 2.25rem;
     }
@@ -479,4 +479,4 @@ import{$a as e,Br as t,Ci as n,Di as r,Ei as i,Ir as a,Jr as o,Mr as s,Nr as c,O
   padding: 0.25rem 0 0.75rem;
   background: var(--screen);
   border-top: 1px solid var(--border);
-`,W=({stickers:e,cubeSize:t,side:n,spots:r,spot:i,wrongSpots:a=[],isSmall:o=!1,onChoose:s})=>M.jsx(V,{dir:`ltr`,role:`group`,"aria-label":g.sides[n],"data-size":t,"data-small":o,style:{gridTemplateColumns:`repeat(${t}, auto)`},children:r.map((n,r)=>M.jsx(`button`,{type:`button`,"aria-label":g.sticker(r+1,g.colours[e[n]]??g.noColour),"aria-pressed":n===i,"data-empty":!e[n],"data-wrong":a.includes(n),disabled:b(n,t),style:v(e[n]),onClick:()=>s(n),children:M.jsx(y,{letter:e[n]})},n))}),G=({colours:e=p,getNumLeft:t,onPaint:n})=>M.jsx(H,{role:`group`,"aria-label":g.chooseColour,"data-count":e.length,children:e.map(e=>{let r=g.colours[e],i=t?.(e);return M.jsxs(`button`,{type:`button`,"aria-label":t?g.colourLeft(r,i):r,"data-over":i<0,style:v(e),onClick:()=>n(e),children:[M.jsx(y,{letter:e}),i]},e)})}),K={true:m(!0,.78),false:m(!1,.78)},q={true:m(!0,.8),false:m(!1,.8)},J=.35,Y={sides:s,colours:_,numOfColour:9,getSpots:u,getPlace:a,getSide:C,findProblem:c,putTogether:f,signSize:.5,net:{box:`-0.2 -0.2 ${9+2*J+.4} ${2*S+J+.4}`,places:{L:[0,0],F:[3+J,0],R:[2*(3+J),0],D:[3+J,S+J]},draw:e=>K[t(e)]},big:{box:`-0.15 -0.15 3.3 ${S+.3}`,draw:e=>q[t(e)]}};export{R as a,P as c,N as d,A as f,D as g,E as h,I as i,B as l,O as m,G as n,L as o,k as p,W as r,U as s,Y as t,F as u};
+`,W=({stickers:e,cubeSize:t,side:n,spots:r,spot:i,wrongSpots:o=[],isSmall:c=!1,onChoose:l})=>M.jsx(V,{dir:`ltr`,role:`group`,"aria-label":S.sides[n],"data-size":t,"data-small":c,style:{gridTemplateColumns:`repeat(${t}, auto)`},children:r.map((n,r)=>M.jsx(`button`,{type:`button`,"aria-label":S.sticker(r+1,S.colours[e[n]]??S.noColour),"aria-pressed":n===i,"data-empty":!e[n],"data-wrong":o.includes(n),disabled:_(n,t),style:s(e[n]),onClick:()=>l(n),children:M.jsx(a,{letter:e[n]})},n))}),G=({colours:e=c,getNumLeft:t,onPaint:n})=>M.jsx(H,{role:`group`,"aria-label":S.chooseColour,"data-count":e.length,children:e.map(e=>{let r=S.colours[e],i=t?.(e);return M.jsxs(`button`,{type:`button`,"aria-label":t?S.colourLeft(r,i):r,"data-over":i<0,style:s(e),onClick:()=>n(e),children:[M.jsx(a,{letter:e}),i]},e)})}),K={true:g(!0,.78),false:g(!1,.78)},q={true:g(!0,.8),false:g(!1,.8)},J=.35,Y={sides:n,colours:o,numOfColour:9,getSpots:d,getPlace:C,getSide:r,findProblem:i,putTogether:f,signSize:.5,net:{box:`-0.2 -0.2 ${9+2*J+.4} ${2*x+J+.4}`,places:{L:[0,0],F:[3+J,0],R:[2*(3+J),0],D:[3+J,x+J]},draw:e=>K[u(e)]},big:{box:`-0.15 -0.15 3.3 ${x+.3}`,draw:e=>q[u(e)]}};export{R as a,P as c,N as d,A as f,D as g,E as h,I as i,B as l,O as m,G as n,L as o,k as p,W as r,U as s,Y as t,F as u};
