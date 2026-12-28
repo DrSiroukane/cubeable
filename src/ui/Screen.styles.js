@@ -176,7 +176,7 @@ export const FIGURE_LINES = `
   path[data-dense="true"] {
     stroke-width: 0.075;
   }
-  /* Distinguish corner and edge cycles when both cross on the same top face. */
+  /* Distinguish corner cycles (blue) from edge cycles (dark) on the top face. */
   [data-layer="line"] path[data-piece-kind="corner"] {
     fill: #1d4ed8;
     stroke: #1d4ed8;

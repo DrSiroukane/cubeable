@@ -108,19 +108,44 @@ const getLetters = (text) => text.match(/\{[^}]*\}/g) ?? [];
 // Here every language makes its own words of them.
 const WITH_OWN_LETTERS = "lessons.blindMemory.steps.words";
 
-const getNumbers = (text, ignored = []) =>
+const getNumbers = (text) =>
   (
     text
       .split("`")
       .filter((_, index) => index % 2 === 0)
       .join(" ")
       .match(/\d+/g) ?? []
-  )
-    .filter((number) => !ignored.includes(number))
-    .sort();
+  ).sort();
 
 // French spells "1" as "un/une" and Arabic uses grammatical singular and dual for 1 and 2.
-const IGNORED_COUNTS = { fr: ["1"], ar: ["1", "2"] };
+// A translation may omit those digits when expressed in words, but never add extra ones.
+const SPELLABLE = { fr: ["1"], ar: ["1", "2"] };
+const WORD_FORMS = {
+  fr: { 1: /\b(un|une|seul|seule|chaque|premi[eè]re?)\b/i },
+  ar: {
+    1: /./,
+    2: /(ان|ين|اثن|زوج|مرتين|ضعف|كلتا|كلا|نصف|ثاني|حافت|زاويت|قطعت)/,
+  },
+};
+
+const hasSameNumbers = (english, other, language) => {
+  const enNums = getNumbers(english);
+  const otherNums = getNumbers(other);
+  const spellable = SPELLABLE[language] ?? [];
+  const remaining = [...otherNums];
+  for (const num of enNums) {
+    const idx = remaining.indexOf(num);
+    if (idx !== -1) {
+      remaining.splice(idx, 1);
+    } else if (
+      !spellable.includes(num) ||
+      !WORD_FORMS[language]?.[num]?.test(other)
+    ) {
+      return false;
+    }
+  }
+  return remaining.length === 0;
+};
 
 describe.each(OTHERS)("the words in %s", (language) => {
   const load = async () => {
@@ -140,12 +165,11 @@ describe.each(OTHERS)("the words in %s", (language) => {
   it("have the same moves and numbers", async () => {
     const { english, texts } = await load();
     const translated = new Map(texts);
-    const ignored = IGNORED_COUNTS[language] ?? [];
     const wrong = english.filter(([path, text]) => {
       const other = translated.get(path);
       return (
         getMoves(other).join() !== getMoves(text).join() ||
-        getNumbers(other, ignored).join() !== getNumbers(text, ignored).join()
+        !hasSameNumbers(text, other, language)
       );
     });
     expect(

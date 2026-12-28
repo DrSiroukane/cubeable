@@ -31,12 +31,6 @@ export const sheet = {
       "The cube looks scrambled mid-stage — that is normal! Always finish all 4 moves (`R' D' R D`) and turn only `U` between corners.",
     miniTwist:
       "The cube looks scrambled mid-stage — that is normal! Always finish all 4 moves (`R' D' R D`) and turn only `U` between corners.",
-    shortCross:
-      "Side order going right is always green → orange → blue → red. Place all 4 edges relative to each other, then align the bottom once.",
-    skewbCorners:
-      "All 3 stages on this page share one rhythm: 4 moves, half-turn `z2`, then the 4 moves backwards.",
-    sq1Star:
-      "Never force `/` — if it catches, a corner crosses the cut. Nudge one layer by 1 until the cut aligns.",
     bigFlip:
       "The lower layers look broken mid-algorithm and restore on the final turn — finish every move.",
   },
@@ -369,7 +363,6 @@ export const sheet = {
         "A white corner belongs at the bottom, between the centres of its two other colours.",
         "Turn only the top until it is directly above that place. Then turn the whole cube until it is in front on the right.",
         "Repeat the four moves until white is below.",
-        "Stuck at the bottom? Hold it in front on the right and do them once. Then it is on top.",
       ],
     },
     middle: {
@@ -425,7 +418,6 @@ export const sheet = {
       points: [
         "Turn the whole cube until a twisted corner is in front on the right. Repeat the four moves until its yellow is on top.",
         "Now keep holding it like this. For the next corner, turn only the top.",
-        "The cube looks broken in between. That is normal, if you always finish the four moves.",
         "At the end, turn only the top until all sides match. Your cube is solved!",
       ],
     },
@@ -501,7 +493,6 @@ export const sheet = {
       points: [
         "Turn the whole cube until a twisted corner is in front on the right. Repeat the four moves until its yellow is on top.",
         "Now keep holding it like this. For the next corner, turn only the top.",
-        "The cube looks broken in between. That is normal, if you always finish the four moves.",
         "At the end, turn only the top until all sides match. Your cube is solved!",
       ],
     },
@@ -736,7 +727,6 @@ export const sheet = {
       points: [
         "One or three edges are yellow on top at the yellow cross? Then one edge is upside down. That happens in half of all solves.",
         "Three are yellow: hold the wrong one in front. Only one is yellow: hold any other one in front.",
-        "Do all the moves. The layers below look broken in between, and come back at the end.",
       ],
     },
     bigSwap: {

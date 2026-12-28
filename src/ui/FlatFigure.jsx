@@ -88,7 +88,6 @@ const FlatFigure = ({ figure: { size, stickers, arrows }, kept = [] }) => {
   const kinds = arrows.map(({ from }) =>
     isCornerPlace(from, size) ? "corner" : "edge"
   );
-  const hasMixed = kinds.includes("corner") && kinds.includes("edge");
   const isDense = arrows.length >= 6;
   return (
     <svg
@@ -130,7 +129,7 @@ const FlatFigure = ({ figure: { size, stickers, arrows }, kept = [] }) => {
             <Arrow
               key={arrow.place}
               {...arrow}
-              pieceKind={hasMixed ? kinds[index] : undefined}
+              pieceKind={kinds[index]}
               isDense={isDense}
             />
           ))}

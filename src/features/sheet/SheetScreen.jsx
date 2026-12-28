@@ -19,7 +19,6 @@ import { findFigure } from "../../lessons/caseFigure";
 import { BLIND_PUZZLES, getSizeOfPuzzle, STEPS } from "../../lessons/lessons";
 import { getProgress } from "../../lessons/progress";
 import { getLevelName } from "../../lessons/realNames";
-import { TOPICS } from "../../lessons/topics";
 import {
   app,
   lessons as lessonTexts,
@@ -74,14 +73,17 @@ import {
   StyledTriggerStrip,
 } from "./Sheet.styles";
 import { findKept } from "./sheetStages";
-import { findOtherLetters, findSheetTriggers, getSheetsOf } from "./sheets";
+import {
+  findOtherLetters,
+  findSheetTriggers,
+  getPuzzleUrl,
+  getSheetsOf,
+} from "./sheets";
 import { getPlainTitle } from "../../localization/titles";
-
-const SITE_URL = "https://drsiroukane.github.io/cubeable/";
 
 const PAGE = css`
   @page {
-    margin: 8mm 10mm;
+    margin: 7mm 9.5mm;
   }
 
   @media print {
@@ -99,9 +101,6 @@ const STAGE_CALLOUT_KINDS = {
   yellowCross: "tip",
   twistCorners: "watchOut",
   miniTwist: "watchOut",
-  shortCross: "tip",
-  skewbCorners: "tip",
-  sq1Star: "watchOut",
   bigFlip: "watchOut",
 };
 
@@ -119,12 +118,6 @@ const getPuzzleAccent = (puzzle) => {
   if (puzzle === SQUARE1) return "square1";
   if (puzzle === 4 || puzzle === 5) return "big";
   return "cube";
-};
-
-const getPuzzleUrl = (puzzle) => {
-  if (BLIND_PUZZLES.includes(puzzle)) return `${SITE_URL}blindfolded/`;
-  const topic = Object.entries(TOPICS).find(([, one]) => one.puzzle === puzzle);
-  return topic ? `${SITE_URL}${topic[0]}/` : SITE_URL;
 };
 
 const splitNumberedTitle = (title) => {

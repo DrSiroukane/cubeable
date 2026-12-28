@@ -263,15 +263,24 @@ export const StyledPage = styled(StyledLessonText)`
     min-height: 245mm;
     max-width: none;
     margin: 0;
-    padding: 2mm 0 0;
+    padding: 1.2mm 0 0;
     border-radius: 0;
-    border-top-width: 1.4mm;
+    border-top-width: 1.2mm;
     box-shadow: none;
-    font-size: 9.6pt;
-    line-height: 1.32;
+    font-size: 9pt;
+    line-height: 1.25;
 
     :dir(rtl) & {
-      line-height: 1.44;
+      line-height: 1.35;
+    }
+
+    ul {
+      margin-top: 0.8mm;
+    }
+
+    code {
+      padding: 0.15mm 0.9mm;
+      border-radius: 0.8mm;
     }
 
     &[data-ink-saver="true"] {
@@ -287,22 +296,22 @@ export const StyledPage = styled(StyledLessonText)`
 
     > section:not([data-group]) {
       flex: 1;
-      grid-template-columns: 20mm minmax(0, 1.38fr) minmax(0, 1fr);
-      gap: 3.5mm;
+      grid-template-columns: 18mm minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 2.8mm;
       align-items: center;
-      padding: 2mm 0;
+      padding: 1.2mm 0;
     }
     > section[data-layout="half"] {
-      grid-template-columns: 20mm minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-columns: 18mm minmax(0, 1fr) minmax(0, 1.15fr);
     }
     > section[data-layout="wide"] {
-      row-gap: 2mm;
+      row-gap: 1.2mm;
     }
     > section[data-layout="wide"] svg {
-      max-width: 26mm;
+      max-width: 23mm;
     }
     > section[data-layout="wide"] svg[data-is-wide="true"] {
-      max-width: 44mm;
+      max-width: 40mm;
     }
   }
 
@@ -323,8 +332,8 @@ export const StyledPageHeader = styled.header`
   border-bottom: 1px solid var(--border);
 
   @media print {
-    padding: 1.5mm 0 2mm;
-    margin-bottom: 2mm;
+    padding: 0.8mm 0 1.4mm;
+    margin-bottom: 1.2mm;
   }
 `;
 
@@ -366,13 +375,17 @@ export const StyledHeaderBrand = styled.div`
   }
 
   @media print {
-    gap: 2.5mm;
+    gap: 2mm;
 
     > span:first-of-type {
-      width: 8mm;
-      height: 8mm;
-      padding: 1mm;
-      border-radius: 1.5mm;
+      width: 7mm;
+      height: 7mm;
+      padding: 0.8mm;
+      border-radius: 1.4mm;
+    }
+    h1,
+    p {
+      font-size: 1.28em;
     }
   }
 `;
@@ -428,9 +441,9 @@ export const StyledReferenceBox = styled.div`
   border: 1px solid var(--border);
 
   @media print {
-    padding: 2mm 3mm;
-    margin-bottom: 2mm;
-    border-radius: 2mm;
+    padding: 1.3mm 2.4mm;
+    margin-bottom: 1.3mm;
+    border-radius: 1.6mm;
   }
 `;
 
@@ -443,7 +456,7 @@ export const StyledEyebrow = styled.div`
   margin-bottom: 0.3rem;
 
   @media print {
-    margin-bottom: 1mm;
+    margin-bottom: 0.6mm;
   }
 `;
 
@@ -460,7 +473,8 @@ export const StyledLegend = styled.div`
   }
 
   @media print {
-    padding-bottom: 1.5mm;
+    padding-bottom: 1mm;
+    font-size: 0.9em;
   }
 `;
 
@@ -513,8 +527,9 @@ export const StyledTriggerStrip = styled.div`
   }
 
   @media print {
-    padding-top: 1.2mm;
-    margin-top: 1.2mm;
+    padding-top: 0.9mm;
+    margin-top: 0.9mm;
+    font-size: 0.82em;
   }
 `;
 
@@ -569,7 +584,7 @@ export const StyledKey = styled.div`
 
   @media print {
     grid-template-columns: 1.25fr 1.85fr repeat(3, 1.15fr);
-    gap: 2mm;
+    gap: 1.5mm;
 
     > svg,
     > ul,
@@ -577,16 +592,16 @@ export const StyledKey = styled.div`
       grid-column: auto;
     }
     svg {
-      max-width: 19mm;
+      max-width: 16mm;
     }
     svg[data-is-wide="true"] {
-      max-width: 32mm;
-    }
-    > svg {
       max-width: 28mm;
     }
+    > svg {
+      max-width: 23mm;
+    }
     > svg[data-is-wide="true"] {
-      max-width: 34mm;
+      max-width: 30mm;
     }
   }
 `;
@@ -622,11 +637,11 @@ export const StyledGoal = styled.figure`
   }
 
   @media print {
-    padding: 1.5mm 1.2mm;
-    border-radius: 1.8mm;
+    padding: 1mm 0.8mm;
+    border-radius: 1.4mm;
 
     svg {
-      max-width: 16mm;
+      max-width: 14.5mm;
     }
   }
 `;
@@ -688,9 +703,11 @@ export const StyledCallout = styled.div`
   }
 
   @media print {
-    margin-top: 1.5mm;
-    padding: 1.2mm 2mm;
-    border-radius: 1.2mm;
+    margin-top: 1mm;
+    padding: 0.9mm 1.8mm;
+    border-radius: 1mm;
+    font-size: 0.84em;
+    line-height: 1.24;
   }
 `;
 
@@ -811,6 +828,26 @@ export const StyledCases = styled.div`
   }
   @media print {
     grid-column: auto;
+    gap: 1.6mm;
+
+    svg {
+      max-width: 21mm;
+      margin-bottom: 0.5mm;
+    }
+    [data-is-dense="true"] > section > & svg {
+      max-width: 16.5mm;
+    }
+    svg[data-is-open] {
+      max-width: 24mm;
+    }
+    [data-is-dense="true"] > section > & svg[data-is-open] {
+      max-width: 19mm;
+      max-height: 22mm;
+    }
+    figcaption {
+      font-size: 0.84em;
+      line-height: 1.18;
+    }
   }
 `;
 
@@ -890,59 +927,71 @@ export const StyledGroup = styled.section`
     display: flex;
     flex-direction: column;
     flex: 0 1 auto;
-    padding: 1.6mm 0;
+    padding: 1mm 0;
 
+    > h2 {
+      font-size: 1.04em;
+    }
     && > ul {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.6mm 2.4mm;
-      padding: 1.4mm 0 0;
+      gap: 1.1mm 2mm;
+      padding: 0.9mm 0 0;
     }
     && > ul > li:not([data-info-card="true"]) {
-      gap: 2mm;
-      padding: 1.5mm 2mm;
-      border-radius: 1.6mm;
-      line-height: 1.2;
+      gap: 1.6mm;
+      padding: 0.9mm 1.5mm;
+      border-radius: 1.2mm;
+      line-height: 1.15;
     }
     && > ul > li > svg {
-      width: 15.5mm;
+      width: 13.5mm;
+    }
+    p {
+      margin-bottom: 0.4mm;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    code {
+      padding: 0.2mm 0.8mm;
+      font-size: 0.86em;
     }
     [data-is-roomy="true"] > & {
-      font-size: 10pt;
+      font-size: 9.4pt;
 
       > ul > li:not([data-info-card="true"]) {
-        padding: 2mm 2.4mm;
+        padding: 1.5mm 2mm;
       }
       > ul > li > svg {
-        width: 18.5mm;
+        width: 17mm;
       }
       code {
-        padding: 0.3mm 1mm;
+        padding: 0.25mm 0.9mm;
         font-size: 0.88em;
       }
     }
     [data-has-few="true"] > && > ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3mm;
+      gap: 2.5mm;
     }
     [data-has-few="true"] > & {
       > ul > li:not([data-info-card="true"]) {
-        gap: 3.5mm;
-        padding: 3mm 3.5mm;
+        gap: 3mm;
+        padding: 2.4mm 3mm;
       }
       > ul > li > svg {
-        width: 36mm;
+        width: 34mm;
       }
       p {
-        margin-bottom: 1.2mm;
+        margin-bottom: 1mm;
       }
     }
     &&[data-is-wide="true"] {
       > ul {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2mm 3mm;
+        gap: 1.6mm 2.6mm;
       }
       > ul > li > svg {
-        width: 36mm;
+        width: 34mm;
       }
     }
     /* Anchored cleanly inside the top-right corner of the card. */
@@ -950,18 +999,18 @@ export const StyledGroup = styled.section`
       flex: 1;
       min-width: 0;
       position: relative;
-      padding-inline-end: 4.5mm;
+      padding-inline-end: 4mm;
     }
     && > ul > li:not([data-info-card="true"]) > div::after {
       content: "";
       position: absolute;
-      top: 0.2mm;
+      top: 0.15mm;
       inset-inline-end: 0;
-      width: 3mm;
-      height: 3mm;
+      width: 2.8mm;
+      height: 2.8mm;
       background: #ffffff;
-      border: 0.32mm solid var(--border-strong);
-      border-radius: 0.65mm;
+      border: 0.3mm solid var(--border-strong);
+      border-radius: 0.6mm;
     }
   }
 `;
@@ -1191,28 +1240,29 @@ export const StyledPairs = styled.ul`
   @media print {
     &&& {
       columns: 4;
-      column-gap: 3.5mm;
-      font-size: 7.4pt;
-      line-height: 1.18;
+      column-gap: 3mm;
+      font-size: 6.9pt;
+      line-height: 1.12;
+      padding: 0.8mm 0;
     }
     &&& li {
-      gap: 1mm;
-      padding: 0.25mm 0.8mm;
+      gap: 0.8mm;
+      padding: 0.14mm 0.6mm;
     }
     &&& li[data-group-head="true"] {
-      margin-top: 1.2mm;
-      padding: 0.35mm 1mm;
-      font-size: 7.2pt;
+      margin-top: 0.7mm;
+      padding: 0.15mm 0.8mm;
+      font-size: 6.8pt;
     }
     b {
-      width: 4.8mm;
+      width: 4.5mm;
     }
     /* The box to tick. */
     li:not([data-group-head="true"])::after {
       content: "";
       flex: none;
-      width: 2.2mm;
-      height: 2.2mm;
+      width: 2mm;
+      height: 2mm;
       margin-inline-start: auto;
       background: #ffffff;
       border: 0.25mm solid var(--border-strong);
@@ -1253,12 +1303,16 @@ export const StyledPairPictures = styled.div`
   }
   @media print {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5mm;
-    padding-top: 2mm;
+    gap: 2mm;
+    padding-top: 1.2mm;
 
     figure {
-      padding: 1.5mm;
-      border-radius: 1.6mm;
+      padding: 1.2mm;
+      border-radius: 1.4mm;
+    }
+    svg {
+      max-width: 19mm;
+      margin-bottom: 0.6mm;
     }
   }
 `;
@@ -1335,16 +1389,20 @@ export const StyledTracker = styled.aside`
   }
 
   @media print {
-    margin-top: 2mm;
-    padding: 2mm 3mm;
-    border-radius: 1.8mm;
+    margin-top: 1.2mm;
+    padding: 1.3mm 2.4mm;
+    border-radius: 1.5mm;
+    font-size: 0.86em;
 
     > header {
-      margin-bottom: 1.2mm;
+      margin-bottom: 0.7mm;
+    }
+    ul {
+      gap: 0.4mm 3mm;
     }
     > footer {
-      margin-top: 1.4mm;
-      padding-top: 1.2mm;
+      margin-top: 0.9mm;
+      padding-top: 0.8mm;
     }
   }
 `;
@@ -1361,17 +1419,21 @@ export const StyledPageFooter = styled.footer`
   padding-top: 0.5rem;
   border-top: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.45rem 0.75rem;
   font-size: 0.78em;
   color: var(--text-muted);
 
   > div:first-of-type {
+    flex: 1 1 11rem;
+    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.15rem 0.65rem;
+    overflow-wrap: anywhere;
   }
 
   strong {
@@ -1381,8 +1443,11 @@ export const StyledPageFooter = styled.footer`
   }
 
   @media print {
-    padding-top: 1.8mm;
+    flex-wrap: nowrap;
+    padding-top: 1mm;
     margin-top: auto;
+    gap: 3mm;
+    font-size: 0.75em;
   }
 `;
 
@@ -1390,9 +1455,13 @@ export const StyledQrBlock = styled.div`
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
 
   span {
+    min-width: 0;
     max-width: 11rem;
     text-align: end;
     line-height: 1.2;
@@ -1400,6 +1469,7 @@ export const StyledQrBlock = styled.div`
   }
 
   svg {
+    flex: none;
     display: block;
     width: 2.75rem;
     height: 2.75rem;
@@ -1411,12 +1481,13 @@ export const StyledQrBlock = styled.div`
   }
 
   @media print {
+    flex: none;
     gap: 1.8mm;
 
     svg {
-      width: 10.5mm;
-      height: 10.5mm;
-      padding: 0.6mm;
+      width: 13.5mm;
+      height: 13.5mm;
+      padding: 0.7mm;
       border-radius: 1mm;
     }
   }

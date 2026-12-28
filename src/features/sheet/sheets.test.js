@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { findFigure, hasFigure } from "../../lessons/caseFigure";
 import { lessons, sheet } from "../../localization/words";
@@ -5,6 +7,7 @@ import { invertAlgorithm, makeCube } from "../../logic/moves3x3";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
+import FlatFigure from "../../ui/FlatFigure";
 import { TRAINER_CASES } from "../trainer/trainerCases";
 import { findColours } from "./caseColours";
 import { drawCube } from "./drawCube";
@@ -14,6 +17,7 @@ import {
   SHEETS,
   findOtherLetters,
   findSheetTriggers,
+  getPuzzleUrl,
   getSheetsOf,
   getShortName,
 } from "./sheets";
@@ -251,5 +255,50 @@ describe("the trigger legend and QR codes", () => {
     expect(matrix[6][8]).toBe(1);
     expect(matrix[6][9]).toBe(0);
     expect(matrix[6][10]).toBe(1);
+  });
+
+  it("localizes sheet puzzle URLs for English, French, and Arabic", () => {
+    expect(getPuzzleUrl(3, "en")).toBe(
+      "https://drsiroukane.github.io/cubeable/3x3/"
+    );
+    expect(getPuzzleUrl(3, "fr")).toBe(
+      "https://drsiroukane.github.io/cubeable/fr/3x3/"
+    );
+    expect(getPuzzleUrl(SKEWB, "ar")).toBe(
+      "https://drsiroukane.github.io/cubeable/ar/skewb/"
+    );
+    expect(getPuzzleUrl("blind3", "fr")).toBe(
+      "https://drsiroukane.github.io/cubeable/fr/blindfolded/"
+    );
+  });
+
+  it("marks every corner arrow as a corner on both corner-only and mixed PLLs", () => {
+    // Aa (corners only): every arrow must be a corner arrow so blue matches the PLL legend.
+    const aa = findFigure(
+      makeCube(invertAlgorithm("x R' U R' D2 R U' R' D2 R2 x'")),
+      "lastPieces"
+    );
+    const { container: aaBox } = render(
+      createElement(FlatFigure, { figure: aa })
+    );
+    const aaKinds = [
+      ...aaBox.querySelectorAll('[data-layer="line"] path[data-arrow]'),
+    ].map((node) => node.getAttribute("data-piece-kind"));
+    expect(aaKinds.length).toBeGreaterThan(0);
+    expect(aaKinds.every((kind) => kind === "corner")).toBe(true);
+
+    // Ua (edges only): every arrow must be an edge arrow.
+    const ua = findFigure(
+      makeCube(invertAlgorithm("M2 U M U2 M' U M2")),
+      "lastPieces"
+    );
+    const { container: uaBox } = render(
+      createElement(FlatFigure, { figure: ua })
+    );
+    const uaKinds = [
+      ...uaBox.querySelectorAll('[data-layer="line"] path[data-arrow]'),
+    ].map((node) => node.getAttribute("data-piece-kind"));
+    expect(uaKinds.length).toBeGreaterThan(0);
+    expect(uaKinds.every((kind) => kind === "edge")).toBe(true);
   });
 });

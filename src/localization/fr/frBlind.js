@@ -166,8 +166,8 @@ export const blindUi = {
     centres: "Le cube est couvert. Écris d'abord les lettres des centres.",
     halves: "Écris maintenant les lettres des demi-arêtes.",
     solvedCounts: (halves, corners) =>
-      `Tu as réussi ! Lettres des wings : ${halves}. Lettres des coins : ${corners}. Après un nombre impair vient la parité.`,
-    repairHalves: "Parité : wings",
+      `Tu as réussi ! Lettres des demi-arêtes : ${halves}. Lettres des coins : ${corners}. Après un nombre impair vient la parité.`,
+    repairHalves: "Parité : demi-arêtes",
     repairCorners: "Parité : coins",
   },
 
@@ -206,8 +206,8 @@ export const blindUi = {
       corners: "Maintenant les coins",
     },
     solvedCounts: (halves, corners) =>
-      `Tu as réussi ! Lettres des wings : ${halves}. Lettres des coins (et arêtes du milieu) : ${corners}. Après un nombre impair vient l'algorithme de parité.`,
-    repairHalves: "Parité : wings",
+      `Tu as réussi ! Lettres des demi-arêtes : ${halves}. Lettres des coins (et arêtes du milieu) : ${corners}. Après un nombre impair vient l'algorithme de parité.`,
+    repairHalves: "Parité : demi-arêtes",
     repairMiddle: "Parité : milieu",
     repairCorners: "Parité : coins",
   },
@@ -3000,12 +3000,12 @@ export const blindLessons = {
     },
   },
   blindHugeHalves: {
-    title: "Les wings d'un 5x5",
+    title: "Les demi-arêtes d'un 5x5",
     steps: {
       same: {
         title: "Les parties extérieures d'une arête",
         text: [
-          "Une arête d'un 5x5 a trois parties. Les deux parties extérieures sont des wings (ailes), comme sur un 4x4. Celle du milieu, c'est pour la leçon suivante.",
+          "Une arête d'un 5x5 a trois parties. Les deux parties extérieures (les wings) se résolvent comme les demi-arêtes d'un 4x4. Celle du milieu, c'est pour la leçon suivante.",
           "Les lettres sont les mêmes aussi : en tournant autour d'un côté comme une horloge, la lettre est sur la dernière partie de l'arête. L'échange est `2R2`, et il laisse les parties du milieu tranquilles.",
         ],
       },

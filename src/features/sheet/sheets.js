@@ -1,6 +1,9 @@
 // All the cheat sheets. Those of the beginner methods have stages with instructions. The
 // others are lists of cases, with the pictures and the moves of the trainer.
 import { splitAlgorithm } from "../../lessons/algorithmParts.js";
+import { BLIND_PUZZLES } from "../../lessons/lessons.js";
+import { TOPICS } from "../../lessons/topics.js";
+import { getLanguage } from "../../localization/words.js";
 import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
@@ -243,6 +246,19 @@ const collectMoves = ({ pages }) =>
     ),
     ...(page.sections ?? []).flatMap(({ swap, repair }) => [swap, repair]),
   ]);
+
+export const SITE_URL = "https://drsiroukane.github.io/cubeable/";
+
+export const getPuzzleUrl = (puzzle, language = getLanguage()) => {
+  const langPrefix = language === "en" ? "" : `${language}/`;
+  if (BLIND_PUZZLES.includes(puzzle)) {
+    return `${SITE_URL}${langPrefix}blindfolded/`;
+  }
+  const topic = Object.entries(TOPICS).find(([, one]) => one.puzzle === puzzle);
+  return topic
+    ? `${SITE_URL}${langPrefix}${topic[0]}/`
+    : `${SITE_URL}${langPrefix}`;
+};
 
 export const findSheetTriggers = (shown) => {
   if (shown.puzzle === SQUARE1) return [];

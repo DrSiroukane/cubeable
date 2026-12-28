@@ -30,12 +30,6 @@ export const sheet = {
       "Le cube semble mélangé en cours de route — c'est normal ! Termine toujours les 4 mouvements (`R' D' R D`) et ne tourne que `U` entre deux coins.",
     miniTwist:
       "Le cube semble mélangé en cours de route — c'est normal ! Termine toujours les 4 mouvements (`R' D' R D`) et ne tourne que `U` entre deux coins.",
-    shortCross:
-      "L'ordre vers la droite est toujours vert → orange → bleu → rouge. Place les 4 arêtes entre elles, puis aligne le bas une seule fois.",
-    skewbCorners:
-      "Les 3 étapes de cette page suivent le même rythme : 4 mouvements, demi-tour `z2`, puis les 4 mouvements à l'envers.",
-    sq1Star:
-      "Ne force jamais `/` — si ça bloque, un coin chevauche la coupe. Décale un étage de 1 pour aligner la coupe.",
     bigFlip:
       "Les étages du bas semblent cassés au milieu et reviennent au dernier mouvement — termine toute la séquence.",
   },
@@ -185,7 +179,7 @@ export const sheet = {
       solveWhole:
         "Retiens d'abord les coins, puis les arêtes. Résous-les dans l'autre sens : les arêtes, la parité si leur nombre est impair, puis les coins.",
       solveBig:
-        "Retiens les coins, les wings, puis les centres. Résous-les dans l'autre sens : les centres, les wings, puis les coins.",
+        "Retiens les coins, les demi-arêtes, puis les centres. Résous-les dans l'autre sens : les centres, les demi-arêtes, puis les coins.",
       solveHuge:
         "Retiens d'abord les coins, et les centres de coin en dernier. Résous-les dans l'autre sens, dans l'ordre de ces pages.",
       count:
@@ -368,7 +362,6 @@ export const sheet = {
         "La place d'un coin blanc est en bas, entre les centres de ses deux autres couleurs.",
         "Tourne seulement le haut jusqu'à ce qu'il soit juste au-dessus. Puis tourne tout le cube pour qu'il soit devant à droite.",
         "Répète les quatre mouvements jusqu'à ce que le blanc soit en bas.",
-        "Coincé en bas ? Tiens-le devant à droite et fais-les une fois. Il est alors en haut.",
       ],
     },
     middle: {
@@ -423,7 +416,6 @@ export const sheet = {
       points: [
         "Tourne tout le cube pour qu'un coin mal orienté soit devant à droite. Répète les quatre mouvements jusqu'à ce que son jaune soit en haut.",
         "Continue à tenir le cube comme ça. Pour le coin suivant, tourne seulement le haut.",
-        "Entre-temps, le cube a l'air cassé. C'est normal, si tu termines toujours les quatre mouvements.",
         "À la fin, tourne seulement le haut jusqu'à ce que tous les côtés correspondent. Ton cube est résolu !",
       ],
     },
@@ -499,7 +491,6 @@ export const sheet = {
       points: [
         "Tourne tout le cube pour qu'un coin mal orienté soit devant à droite. Répète les quatre mouvements jusqu'à ce que son jaune soit en haut.",
         "Maintenant, garde le cube tenu ainsi. Pour le coin suivant, tourne seulement le haut.",
-        "Le cube a l'air cassé entre-temps. C'est normal, si tu finis toujours les quatre mouvements.",
         "À la fin, tourne seulement le haut jusqu'à ce que tous les côtés correspondent. Ton cube est résolu !",
       ],
     },
@@ -733,7 +724,6 @@ export const sheet = {
       points: [
         "Une ou trois arêtes sont jaunes en haut à la croix jaune ? Alors une arête est à l'envers. Ça arrive dans la moitié des résolutions.",
         "Trois sont jaunes : tiens la mauvaise devant. Une seule est jaune : tiens n'importe quelle autre devant.",
-        "Fais tous les mouvements. Les couches du bas ont l'air cassées entre-temps, et reviennent à la fin.",
       ],
     },
     bigSwap: {
