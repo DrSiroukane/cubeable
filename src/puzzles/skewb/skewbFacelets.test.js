@@ -11,6 +11,7 @@ import {
   turnSkewbSide,
 } from "./skewbFacelets.js";
 import { SKEWB_HOLDS, makeCube, makeScramble } from "./skewbMoves.js";
+import { solveSkewb } from "./skewbSolver.js";
 
 const scramble = (index) =>
   `${SKEWB_HOLDS[index % SKEWB_HOLDS.length]} ${makeScramble()
@@ -66,6 +67,31 @@ describe("the stickers of a real Skewb", () => {
     });
     expect(findSkewbSetup(read(""))).toBe("");
     expect(findSkewbSetup(read("x"))).toBe("x");
+  });
+});
+
+describe("a real Skewb that somebody solved in part", () => {
+  const expectSame = (moves) => {
+    const setup = findSkewbSetup(read(moves));
+    expect(viewStickers(makeCube(setup)), moves).toEqual(
+      viewStickers(makeCube(moves))
+    );
+  };
+
+  it("is found after each part, however it is held", () => {
+    SCRAMBLES.slice(0, 24).forEach((moves, index) => {
+      const parts = solveSkewb(makeCube(moves)).map((part) => part.moves);
+      const numDone = index % (parts.length + 1);
+      const hold = SKEWB_HOLDS[index % SKEWB_HOLDS.length];
+      expectSame([moves, ...parts.slice(0, numDone), hold].join(" "));
+    });
+  });
+
+  it("is found if the white side was already right by chance", () => {
+    // This one was searched forever.
+    expectSame(
+      "x y2 B' R U' R B U R' B R' B' L' R U R B' U L B L' U' R' L R' B R"
+    );
   });
 });
 

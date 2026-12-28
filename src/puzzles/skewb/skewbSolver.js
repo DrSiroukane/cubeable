@@ -118,6 +118,8 @@ const solveLayer = (view) => {
         }));
       })
     );
+    // Otherwise it would look for a corner forever.
+    if (ways.length === 0) throw new Error("No white corner is missing");
     const [found] = ways
       .filter((way) => findRightWith(way.view, best).length > done.length)
       .sort((one, other) => byLength(one.moves, other.moves));
