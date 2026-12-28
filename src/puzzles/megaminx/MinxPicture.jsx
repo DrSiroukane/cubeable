@@ -1,14 +1,15 @@
 import Arrow from "../../ui/Arrow";
-import { FIGURE_COLOURS } from "../../ui/figureColours";
+import {
+  FIGURE_BODY,
+  FIGURE_COLOURS,
+  MINX_HIDDEN,
+} from "../../ui/figureColours";
 import { Sign } from "../../ui/signs/Sign";
 import { drawMinx, findMinxSide, findMinxTurnArrow } from "./drawMinx";
 import { writePoints } from "./minxDrawing";
 import { makeCube } from "./minxMoves";
 import { NAMES_OF_SIDES } from "./minxTurns";
 
-// One of the colours of a Megaminx is grey, so what does not matter is nearly as dark as
-// the puzzle itself.
-const HIDDEN = "#363c47";
 const DARK = "#16202c";
 
 const BOXES = {
@@ -62,8 +63,8 @@ const MinxPicture = ({
         <polygon
           key={key}
           points={writePoints(corners)}
-          fill="#1b1f26"
-          stroke="#1b1f26"
+          fill={FIGURE_BODY}
+          stroke={FIGURE_BODY}
           strokeWidth={0.06}
         />
       ))}
@@ -72,10 +73,10 @@ const MinxPicture = ({
           key={key}
           data-sticker={letter ?? "hidden"}
           points={writePoints(corners)}
-          fill={FIGURE_COLOURS[letter] ?? HIDDEN}
+          fill={FIGURE_COLOURS[letter] ?? MINX_HIDDEN}
           // The strips have nothing dark behind them.
           {...(look === "top" &&
-            side !== "U" && { stroke: "#1b1f26", strokeWidth: 0.03 })}
+            side !== "U" && { stroke: FIGURE_BODY, strokeWidth: 0.03 })}
         />
       ))}
       {stickers.map(({ key, letter, middle: [x, y] }) => (

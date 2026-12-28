@@ -1,9 +1,14 @@
 import styled from "@emotion/styled";
 import { StyledLessonText } from "../../ui/LessonPanel.styles";
 import { FIGURE_LINES } from "../../ui/Screen.styles";
+import { INK_SAVER_COLOURS } from "../../ui/figureColours";
 
 const MONO_FONT =
   '"Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
+
+const INK_SAVER_FILLS = Object.entries(INK_SAVER_COLOURS)
+  .map(([fill, lighter]) => `svg [fill="${fill}"] { fill: ${lighter}; }`)
+  .join("\n");
 
 // It looks like paper on the screen too, whatever colours the app has.
 export const StyledSheetScreen = styled.div`
@@ -111,17 +116,15 @@ export const StyledPage = styled(StyledLessonText)`
     --accent-border: #c3caf9;
   }
 
-  /* Ink-saver softens tinted fills and dark puzzle bodies for home/classroom printing. */
+  /* Ink-saver softens tinted fills and the stickers that do not matter, for printing at
+     home or for a class. */
   &[data-ink-saver="true"] {
     --surface-subtle: #ffffff;
     --surface-tint: #ffffff;
     --accent-soft: #ffffff;
     --border: #cbd5e1;
 
-    svg polygon[fill="#1b1f26"] {
-      fill: #334155;
-      stroke: #334155;
-    }
+    ${INK_SAVER_FILLS}
   }
 
   box-sizing: border-box;
