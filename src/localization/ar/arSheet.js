@@ -13,13 +13,13 @@ export const sheet = {
     inkSaver: "توفير الحبر",
   },
   triggers: {
-    label: "حركات متكررة",
+    label: "حركات متكررة:",
     hammer: "المطرقة",
   },
   callouts: {
-    watchOut: "لا تقلق",
+    watchOut: "لا تقلق:",
     stuck: "عالق؟",
-    tip: "حيلة للتذكّر",
+    tip: "حيلة للتذكّر:",
   },
   stageCallouts: {
     corners:

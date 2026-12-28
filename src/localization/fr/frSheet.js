@@ -13,13 +13,13 @@ export const sheet = {
     inkSaver: "Éco encre",
   },
   triggers: {
-    label: "Séquences fréquentes",
+    label: "Séquences fréquentes :",
     hammer: "Le marteau",
   },
   callouts: {
-    watchOut: "Pas de panique",
+    watchOut: "Pas de panique :",
     stuck: "Bloqué ?",
-    tip: "Astuce mémoire",
+    tip: "Astuce mémoire :",
   },
   stageCallouts: {
     corners:

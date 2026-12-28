@@ -153,10 +153,10 @@ export const PART_COLOURS = `
   --part: var(--part-plain);
 
   &[data-colour="rightHand"] {
-    --part: var(--part-right-hand);
+    --part: var(--part-hand-r);
   }
   &[data-colour="leftHand"] {
-    --part: var(--part-left-hand);
+    --part: var(--part-hand-l);
   }
   &[data-colour="hammer"] {
     --part: var(--part-hammer);

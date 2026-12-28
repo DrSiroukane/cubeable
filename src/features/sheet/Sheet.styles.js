@@ -75,8 +75,8 @@ export const StyledPage = styled(StyledLessonText)`
   --accent-border: #bfd4f6;
 
   --part-plain: rgba(20, 30, 46, 0.62);
-  --part-right-hand: #7b1fa2;
-  --part-left-hand: #006b5f;
+  --part-hand-r: #7b1fa2;
+  --part-hand-l: #006b5f;
   --part-hammer: #c2185b;
   --part-lift: #1565c0;
 

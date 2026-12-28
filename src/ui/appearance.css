@@ -44,8 +44,8 @@
 
   /* The parts of algorithms, in none of the colours of the cube. */
   --part-plain: rgba(255, 255, 255, 0.58);
-  --part-right-hand: #d8a5e8;
-  --part-left-hand: #7dd3c8;
+  --part-hand-r: #d8a5e8;
+  --part-hand-l: #7dd3c8;
   --part-hammer: #f69ab8;
   --part-lift: #7cc0ff;
 
@@ -134,8 +134,8 @@
   --chart-record: #0f8a4b;
 
   --part-plain: rgba(15, 23, 42, 0.58);
-  --part-right-hand: #8e24aa;
-  --part-left-hand: #00796b;
+  --part-hand-r: #8e24aa;
+  --part-hand-l: #00796b;
   --part-hammer: #c2185b;
   --part-lift: #1d4ed8;
 

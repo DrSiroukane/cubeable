@@ -14,13 +14,13 @@ export const sheet = {
     inkSaver: "Ink-saver",
   },
   triggers: {
-    label: "Repeated triggers",
+    label: "Repeated triggers:",
     hammer: "Sledgehammer",
   },
   callouts: {
-    watchOut: "Don't panic",
+    watchOut: "Don't panic:",
     stuck: "Stuck?",
-    tip: "Memory hook",
+    tip: "Memory hook:",
   },
   stageCallouts: {
     corners:

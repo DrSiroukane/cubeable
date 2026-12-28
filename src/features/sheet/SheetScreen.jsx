@@ -140,7 +140,7 @@ const TriggerStrip = ({ triggers }) => {
     id === "hammer" ? sheet.triggers.hammer : ui.algorithms[id];
   return (
     <StyledTriggerStrip>
-      <strong>{sheet.triggers.label}:</strong>
+      <strong>{sheet.triggers.label}</strong>
       {triggers.map((id) => (
         <span key={id}>
           <Moves>{TRIGGER_EXAMPLES[id]}</Moves>
@@ -271,7 +271,7 @@ const StageCallout = ({ stageId }) => {
   if (!kind || !text) return null;
   return (
     <StyledCallout data-kind={kind}>
-      <strong>{sheet.callouts[kind]}:</strong>
+      <strong>{sheet.callouts[kind]}</strong>
       <LessonText>{text}</LessonText>
     </StyledCallout>
   );

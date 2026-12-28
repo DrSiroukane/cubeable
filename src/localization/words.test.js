@@ -117,35 +117,77 @@ const getNumbers = (text) =>
       .match(/\d+/g) ?? []
   ).sort();
 
-// French spells "1" as "un/une" and Arabic uses grammatical singular and dual for 1 and 2.
-// A translation may omit those digits when expressed in words, but never add extra ones.
-const SPELLABLE = { fr: ["1"], ar: ["1", "2"] };
-const WORD_FORMS = {
-  fr: { 1: /\b(un|une|seul|seule|chaque|premi[eè]re?)\b/i },
+// French and Arabic can say 1 and 2 in words: "qu'une", "واحدة", or the Arabic form for two
+// things. Only words that can mean nothing else count, one for each number that is left out.
+const AR_TWO = [
+  "زاويت",
+  "حافت",
+  "ملصق",
+  "نصف",
+  "يوم",
+  "زوج",
+  "جارت",
+  "حركت",
+  "تمريرت",
+  "بيضاو",
+  "صفراو",
+  "اثن",
+  "اثنت",
+  "اللت",
+].join("|");
+const NUMBER_WORDS = {
+  fr: { 1: /qu['’]une?(?!\p{L})/gu },
   ar: {
-    1: /./,
-    2: /(ان|ين|اثن|زوج|مرتين|ضعف|كلتا|كلا|نصف|ثاني|حافت|زاويت|قطعت)/,
+    1: /(?<!\p{L})(ال)?واحدة?(?!\p{L})/gu,
+    2: new RegExp(
+      `(?<!\\p{L})[وفبلك]?(ال|لل)?(${AR_TWO})(ان|ين)(?!\\p{L})`,
+      "gu"
+    ),
   },
+};
+// Here a word like "a sticker" says it already.
+const SAID_WITHOUT_NUMBER = {
+  ar: ["sheet.cards.pyraGuideItems.2", "lessons.sq1Edges.steps.one.text.0"],
 };
 
 const hasSameNumbers = (english, other, language) => {
-  const enNums = getNumbers(english);
-  const otherNums = getNumbers(other);
-  const spellable = SPELLABLE[language] ?? [];
-  const remaining = [...otherNums];
-  for (const num of enNums) {
-    const idx = remaining.indexOf(num);
-    if (idx !== -1) {
-      remaining.splice(idx, 1);
-    } else if (
-      !spellable.includes(num) ||
-      !WORD_FORMS[language]?.[num]?.test(other)
-    ) {
-      return false;
-    }
-  }
-  return remaining.length === 0;
+  const added = getNumbers(other);
+  const missing = getNumbers(english).filter((number) => {
+    const index = added.indexOf(number);
+    if (index !== -1) added.splice(index, 1);
+    return index === -1;
+  });
+  return (
+    added.length === 0 &&
+    [...new Set(missing)].every((number) => {
+      const words = NUMBER_WORDS[language]?.[number];
+      const numMissing = missing.filter((one) => one === number).length;
+      return words && (other.match(words) ?? []).length >= numMissing;
+    })
+  );
 };
+
+describe("the check of the numbers", () => {
+  it.each([
+    ["Turn it 1 time", "أدر الوجه", "ar"],
+    ["Turn it 1 time", "أدر 3", "ar"],
+    ["Hold 2 edges", "أمسك اليمين", "ar"],
+    ["2 white and 2 yellow edges", "حافتان", "ar"],
+    ["Stage 1: hold a corner", "Tiens une arête", "fr"],
+    ["Hold 3 edges", "Tiens les arêtes", "fr"],
+    ["Hold the edges", "Tiens les 2 arêtes", "fr"],
+  ])("finds the mistake in %s: %s", (english, other, language) => {
+    expect(hasSameNumbers(english, other, language)).toBe(false);
+  });
+
+  it.each([
+    ["Only 1 edge", "حافة واحدة فقط", "ar"],
+    ["The 2 edges", "الحافتان", "ar"],
+    ["Only 1 step is left", "Il ne reste qu’une étape", "fr"],
+  ])("lets %s be said in words: %s", (english, other, language) => {
+    expect(hasSameNumbers(english, other, language)).toBe(true);
+  });
+});
 
 describe.each(OTHERS)("the words in %s", (language) => {
   const load = async () => {
@@ -169,7 +211,8 @@ describe.each(OTHERS)("the words in %s", (language) => {
       const other = translated.get(path);
       return (
         getMoves(other).join() !== getMoves(text).join() ||
-        !hasSameNumbers(text, other, language)
+        (!SAID_WITHOUT_NUMBER[language]?.includes(path) &&
+          !hasSameNumbers(text, other, language))
       );
     });
     expect(
