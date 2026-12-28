@@ -3,6 +3,8 @@ import { timer } from "../../localization/words";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
+import MinxNet from "./MinxNet";
 import PyramidNet from "./PyramidNet";
 import SkewbNet from "./SkewbNet";
 import Square1Net from "./Square1Net";
@@ -65,6 +67,7 @@ const OTHERS = {
   [PYRAMID]: PyramidNet,
   [SKEWB]: SkewbNet,
   [SQUARE1]: Square1Net,
+  [MEGAMINX]: MinxNet,
 };
 
 const CubeNet = ({ cubeSize, ...props }) => {

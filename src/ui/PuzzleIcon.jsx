@@ -1,4 +1,7 @@
 import { BLIND_PUZZLES, getSizeOfPuzzle } from "../lessons/lessons";
+import { MORE_COLOURS } from "../puzzles/megaminx/minxColours";
+import { drawUprightSide } from "../puzzles/megaminx/minxDrawing";
+import { MEGAMINX } from "../puzzles/megaminx/minxMoves";
 import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
 import { SKEWB } from "../puzzles/skewb/skewbMoves";
 import { SQUARE1 } from "../puzzles/square1/square1Moves";
@@ -92,10 +95,33 @@ const Square1Icon = () => (
   </StyledPuzzleIcon>
 );
 
+// One side of a Megaminx: a star with five corners.
+const MINX_STICKERS = drawUprightSide("U", 0.09).stickers;
+const MINX_COLOURS = [
+  ...["#ffff00", "#ff8c00", "#0060ff", MORE_COLOURS.pink],
+  ...[MORE_COLOURS.lightGreen, MORE_COLOURS.purple],
+];
+
+const MinxIcon = () => (
+  <StyledPuzzleIcon viewBox="-0.92 -0.98 1.84 1.84" aria-hidden="true">
+    {MINX_STICKERS.map(({ points }, index) => (
+      <polygon
+        key={points}
+        points={points}
+        fill={MINX_COLOURS[index === 0 ? 0 : ((index - 1) % 5) + 1]}
+        stroke="var(--sticker-line)"
+        strokeWidth={0.024}
+        strokeLinejoin="round"
+      />
+    ))}
+  </StyledPuzzleIcon>
+);
+
 const OTHERS = {
   [PYRAMID]: PyramidIcon,
   [SKEWB]: SkewbIcon,
   [SQUARE1]: Square1Icon,
+  [MEGAMINX]: MinxIcon,
 };
 
 // One face of a cube with this many stickers on each side. Blindfolded, they are dark.

@@ -15,6 +15,12 @@ import { solveMiniShortest } from "./solvers/miniShortest";
 import { solveMini, solveMiniFast } from "./solvers/miniSolver";
 import { getShownLetter } from "./puzzles/pyramid/pyramidColours";
 import * as pyramidMoves from "./puzzles/pyramid/pyramidMoves";
+import {
+  MORE_COLOURS,
+  MINX_LETTERS,
+  getMinxColour,
+} from "./puzzles/megaminx/minxColours";
+import { MEGAMINX } from "./puzzles/megaminx/minxMoves";
 import { getOther } from "./puzzles/puzzles";
 import { SHAPE_MAKERS } from "./puzzles/shapes";
 import { OTHER_SOLVERS } from "./puzzles/solvers";
@@ -78,6 +84,25 @@ const PLAYER_COLOR_TABLE = {
   hidden: new THREE.Color(0x555555),
 };
 
+// By the letter or the name of each colour that has a sign. A Megaminx has six more.
+const SIGN_COLORS = {
+  ...PLAYER_COLOR_TABLE,
+  ...Object.fromEntries(
+    Object.entries(MORE_COLOURS).map(([name, value]) => [
+      name,
+      new THREE.Color(value),
+    ])
+  ),
+};
+
+const MINX_COLOR_TABLE = {
+  ...Object.fromEntries(
+    MINX_LETTERS.map((letter) => [letter, SIGN_COLORS[getMinxColour(letter)]])
+  ),
+  "-": COLOR_TABLE["-"],
+  hidden: PLAYER_COLOR_TABLE.hidden,
+};
+
 // The pieces to watch get a bright rim. The others that matter get a bit darker, but
 // their colours are still easy to tell apart. The rest loses its colour.
 const FOCUS_COLOR = new THREE.Color(0xff40ff);
@@ -88,10 +113,13 @@ const FADED_BODY = 0.3;
 // With less, blue and green would look black, and white would look grey.
 const DIM_PARTS = { U: 0.1, D: 0.1, L: 0.07, R: 0.07, F: 0.06, B: 0.14 };
 const DIM_COLORS = new Map(
-  Object.entries(DIM_PARTS).map(([letter, part]) => [
-    COLOR_TABLE[letter],
-    COLOR_TABLE[letter].clone().multiplyScalar(part),
-  ])
+  [
+    ...Object.entries(DIM_PARTS).map(([letter, part]) => [
+      COLOR_TABLE[letter],
+      part,
+    ]),
+    ...Object.keys(MORE_COLOURS).map((name) => [SIGN_COLORS[name], 0.07]),
+  ].map(([color, part]) => [color, color.clone().multiplyScalar(part)])
 );
 
 const isDim = (color) => [...DIM_COLORS.values()].includes(color);
@@ -479,6 +507,7 @@ const threeApp = ({
         ])
       );
     }
+    if (cubeSize === MEGAMINX) return MINX_COLOR_TABLE;
     return playerEnabled ? PLAYER_COLOR_TABLE : COLOR_TABLE;
   };
 
@@ -513,7 +542,7 @@ const threeApp = ({
   // The other cube has the same colours on other faces.
   const findSign = (sticker) =>
     Object.keys(SIGNS).find(
-      (letter) => PLAYER_COLOR_TABLE[letter] === colorTable[sticker]
+      (letter) => SIGN_COLORS[letter] === colorTable[sticker]
     );
 
   // Not on the grey or dim stickers, as those do not matter.

@@ -18,6 +18,8 @@
 // - pickSticker: the same, but finds one on the piece that the question is about.
 // - letterKind: whether these letters are those of the corners or of the edges.
 // - words: the words to use, if they are not under the id of the question.
+import { isMinx } from "../puzzles/megaminx/minxMoves.js";
+import { ALL_MINX_STICKERS } from "../puzzles/megaminx/minxStages.js";
 import { CORNERS, OPPOSITE_CORNERS } from "../puzzles/pyramid/pyramidMoves.js";
 import { ALL_PYRAMID_STICKERS } from "../puzzles/pyramid/pyramidStages.js";
 import { ALL_SKEWB_STICKERS } from "../puzzles/skewb/skewbStages.js";
@@ -185,6 +187,12 @@ const makeSkewbQuestion = (numLetters) => ({
   mixedStage: "skewbStart",
   shown: ALL_SKEWB_STICKERS,
   isAnswer: ({ name }) => name.length === numLetters,
+});
+
+const makeMinxQuestion = (isAnswer) => ({
+  mixedStage: "minxStar",
+  shown: ALL_MINX_STICKERS,
+  isAnswer,
 });
 
 // Where the corner is around which each letter turns. The one at the back cannot be seen.
@@ -378,6 +386,16 @@ export const QUESTIONS = {
     isAnswer: ({ place }) => place === "URF",
   },
 
+  minxCorner: makeMinxQuestion(isCorner),
+  minxEdge: makeMinxQuestion(isEdge),
+  minxCentre: makeMinxQuestion(isCentre),
+  // The sides that can be seen from the front.
+  minxTurns: {
+    ...makeLetterQuestion(["U", "F", "R", "L", "H", "J"]),
+    words: "minxLetter",
+    shown: ALL_MINX_STICKERS,
+  },
+
   sq1Corner: makeSquare1Question(
     (piece) => isInLayer(piece) && isCorner(piece),
     { mixedStage: "sq1Corners" }
@@ -395,7 +413,8 @@ const NUM_PIECES_3X3 = 26;
 export const viewPlaces = (cube) =>
   cube.map((piece) => {
     const faces = getStickerFaces(piece);
-    const part = cube.length > NUM_PIECES_3X3 && describePart(piece);
+    const part =
+      cube.length > NUM_PIECES_3X3 && !isMinx(cube) && describePart(piece);
     return {
       id: piece.id,
       name: getPieceName(piece),
@@ -418,7 +437,7 @@ export const findAnswers = (question, places) =>
         ? isPartAt(piece.part, question.letterKind, question.sticker)
         : piece.place === findSticker(question).place;
     }
-    return QUESTIONS[question.id].words === "letter"
+    return ["letter", "minxLetter"].includes(QUESTIONS[question.id].words)
       ? piece.name === question.letter
       : isAnswer(question, piece);
   });

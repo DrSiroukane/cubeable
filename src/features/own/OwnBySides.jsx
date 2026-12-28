@@ -1,4 +1,4 @@
-// Here the user types in the colours of a real pyramid or Skewb, side after side.
+// Here the user types in the colours of a real pyramid, Skewb or Megaminx, side after side.
 import { useState } from "react";
 import { RotateRight as TurnIcon } from "@mui/icons-material";
 import { Button, Typography } from "@mui/material";
@@ -14,15 +14,18 @@ import { StyledHowTo, StyledOwnButtons } from "./OwnCubeScreen.styles";
 import { ColourButtons } from "./SideEditor";
 import { getPaint } from "../../ui/paint";
 
-const AllSides = ({ puzzle, stickers, side, wrongSpots, onSelect }) => (
-  <StyledSides dir="ltr">
+// The lines in a drawing, for one that has smaller numbers than the others.
+const scaleLines = (scale = 1) => ({ "--line-scale": scale });
+
+const AllSides = ({ puzzle, names, stickers, side, wrongSpots, onSelect }) => (
+  <StyledSides dir="ltr" style={scaleLines(puzzle.net.scale)}>
     <svg viewBox={puzzle.net.box} role="group" aria-label={own.allSides}>
       {puzzle.sides.map((one) => {
         const drawing = puzzle.net.draw(one);
         return (
           <g
             key={one}
-            aria-label={own.sides[one]}
+            aria-label={names[one]}
             data-current={one === side}
             transform={`translate(${puzzle.net.places[one].join()})`}
             {...asButton(() => onSelect(one))}
@@ -54,9 +57,13 @@ const AllSides = ({ puzzle, stickers, side, wrongSpots, onSelect }) => (
   </StyledSides>
 );
 
-const describeProblem = ({ id, colour, count, needed }, { problems }) =>
+const describeProblem = (
+  { id, colour, count, needed },
+  { problems },
+  colours
+) =>
   id === "tooMany"
-    ? problems.tooMany(own.colours[colour], count, needed)
+    ? problems.tooMany(colours[colour], count, needed)
     : (problems[id] ?? own.problems[id]);
 
 // puzzle: its sides, how they are drawn and what can be wrong with it. getWords: what to
@@ -71,6 +78,9 @@ const OwnBySides = ({
 }) => {
   const { sides, getSpots } = puzzle;
   const words = getWords();
+  // A Megaminx has more sides and colours than the others.
+  const sideNames = words.sides ?? own.sides;
+  const colourNames = { ...own.colours, ...words.colours };
   const [side, setSide] = useState(sides[0]);
   // The sticker that gets the next colour. By itself, it goes from one to the next.
   const [chosen, setChosen] = useState(null);
@@ -95,8 +105,21 @@ const OwnBySides = ({
     setRepair(null);
   };
 
+  const tellProblem = (found) => {
+    setProblem(found);
+    const isHere = found.spots.some((spot) => puzzle.getSide(spot) === side);
+    if (found.spots.length > 0 && !isHere) goTo(puzzle.getSide(found.spots[0]));
+    setIsProblemTold(true);
+  };
+
   // The first side after this one with something missing, or simply the next one.
   const goOn = () => {
+    // Who has read it already can go on all the same.
+    const early = toldProblem ? null : puzzle.findEarly?.(stickers);
+    if (early) {
+      tellProblem(early);
+      return;
+    }
     const others = [
       ...sides.slice(sideIndex + 1),
       ...sides.slice(0, sideIndex),
@@ -105,7 +128,7 @@ const OwnBySides = ({
   };
 
   const paint = (colour) => {
-    if (chosenSpot === null) return;
+    if (chosenSpot === null || puzzle.isFixed?.(chosenSpot)) return;
     onChange(stickers.map((old, spot) => (spot === chosenSpot ? colour : old)));
     setChosen(null);
     setProblem(null);
@@ -136,25 +159,24 @@ const OwnBySides = ({
       setRepair(together);
       return;
     }
-    setProblem(found);
-    if (!found) {
-      onSolve();
+    if (found) {
+      tellProblem(found);
       return;
     }
-    if (found.spots.length > 0) goTo(puzzle.getSide(found.spots[0]));
-    setIsProblemTold(true);
+    setProblem(null);
+    onSolve();
   };
 
   const getTitle = () => {
     if (toldProblem) return own.problems.title;
     if (repair) return repair.isMoved ? own.moved.title : own.turned.title;
-    return words.sideTitle(sideIndex + 1, own.sides[side]);
+    return words.sideTitle(sideIndex + 1, sideNames[side]);
   };
 
   const getText = () => {
-    if (toldProblem) return describeProblem(toldProblem, words);
+    if (toldProblem) return describeProblem(toldProblem, words, colourNames);
     if (repair) {
-      const names = repair.sides.map((one) => own.sides[one]);
+      const names = repair.sides.map((one) => sideNames[one]);
       const text = repair.isMoved
         ? own.moved.text
         : own.turned.mini(names.join(own.comma));
@@ -167,6 +189,7 @@ const OwnBySides = ({
     <>
       <AllSides
         puzzle={puzzle}
+        names={sideNames}
         stickers={stickers}
         side={side}
         wrongSpots={wrongSpots}
@@ -183,6 +206,8 @@ const OwnBySides = ({
       <StyledBigRow>
         <BigSide
           puzzle={puzzle}
+          sideNames={sideNames}
+          colourNames={colourNames}
           stickers={stickers}
           side={side}
           chosenSpot={chosenSpot}
@@ -198,6 +223,7 @@ const OwnBySides = ({
       </StyledBigRow>
       <ColourButtons
         colours={puzzle.colours}
+        names={colourNames}
         getNumLeft={(colour) =>
           puzzle.numOfColour - stickers.filter((one) => one === colour).length
         }

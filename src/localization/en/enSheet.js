@@ -1,4 +1,12 @@
 // The words of the cheat sheet. The names of the stages come from their lessons.
+import {
+  minxSheet,
+  minxSheetLegends,
+  minxSheetLists,
+  minxSheetPages,
+  minxSheetStages,
+} from "./enMinxPages.js";
+
 export const sheet = {
   open: "Cheat sheets to print",
   choose: "Which sheet",
@@ -77,6 +85,7 @@ export const sheet = {
     skewbYellow: "The yellow corners and the centres",
     square1Shape: "From any shape to a cube",
     square1Colours: "The colours",
+    ...minxSheetPages,
     bigParts: "Make it as simple as a 3x3",
     bigEnd: "Solve it like a 3x3",
     hugeParts: "The centres",
@@ -138,6 +147,7 @@ export const sheet = {
     },
   },
   // The same for a Square-1. Its moves have numbers.
+  megaminx: minxSheet,
   square1: {
     picture: "The layers of the Square-1 before the moves",
     signs: [
@@ -271,8 +281,10 @@ export const sheet = {
       "Every picture shows the upper layer on the left, from above, with the front below. On the right is the lower one, as you see it when you tip the puzzle back, with the front above. Turn each layer by 3 or by 6 until it looks like the picture.",
       "A pair is two corners next to each other with the same colour on their side. Does nothing fit? For the edges, swap two neighbours once and look again. Only one white edge on top, or only one layer with wrong corners: those are on the first sheet.",
     ],
+    ...minxSheetLists,
   },
   legends: {
+    ...minxSheetLegends,
     firstLayers: [
       "Hold the cube with yellow on top, until the end. “Turn the whole cube” means: yellow stays on top, and another side comes to the front.",
       "Grey stickers do not matter yet. ×2 means: do all the moves twice.",
@@ -927,5 +939,6 @@ export const sheet = {
         "Start with the first two. With them you can solve the others too, if you do two of them.",
       ],
     },
+    ...minxSheetStages,
   },
 };

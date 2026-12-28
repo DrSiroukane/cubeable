@@ -4,10 +4,14 @@
 // before it, and its moves in a string.
 
 // Four turns of a cube bring a layer back to where it was. The corners of a pyramid or a
-// Skewb only need three. getAround says how many it is for a layer.
+// Skewb only need three, and a Megaminx five. getAround says how many it is for a layer.
 const SUFFIXES = { 1: "", 2: "2", 3: "'" };
 
 const splitMove = (notation, getAround) => {
+  // Only on a Megaminx, where two turns back are not the same as two forwards.
+  if (/2'$/.test(notation) && getAround(notation.slice(0, -2)) === 5) {
+    return { layer: notation.slice(0, -2), turns: 3 };
+  }
   const suffix = notation.slice(-1);
   if (suffix === "2") return { layer: notation.slice(0, -1), turns: 2 };
   if (suffix === "'") {
@@ -17,8 +21,11 @@ const splitMove = (notation, getAround) => {
   return { layer: notation, turns: 1 };
 };
 
-const formatMove = ({ layer, turns }, getAround) =>
-  `${layer}${turns === getAround(layer) - 1 ? "'" : SUFFIXES[turns]}`;
+const formatMove = ({ layer, turns }, getAround) => {
+  const numBack = getAround(layer) - turns;
+  if (numBack === 1) return `${layer}'`;
+  return `${layer}${turns === 3 && numBack === 2 ? "2'" : SUFFIXES[turns]}`;
+};
 
 // Joins turns of the same layer, as the user makes a half turn in two steps. A turn
 // that was undone goes away.

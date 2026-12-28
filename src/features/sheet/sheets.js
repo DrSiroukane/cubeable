@@ -5,6 +5,11 @@ import { BLIND_PUZZLES } from "../../lessons/lessons.js";
 import { TOPICS } from "../../lessons/topics.js";
 import { getLanguage } from "../../localization/words.js";
 import {
+  MINX_FAST_LEVEL,
+  MINX_LEVEL,
+} from "../../puzzles/megaminx/minxLessons.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
+import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
 } from "../../puzzles/pyramid/pyramidLessons.js";
@@ -23,6 +28,7 @@ import { TRAINER_GROUPS } from "../trainer/trainerCases.js";
 import { FAST_STAGES } from "./fastStages.js";
 import { LETTER_SHEETS } from "./letterSheets.js";
 import { BIG_STAGES, HUGE_STAGES, MINI_STAGES } from "./otherStages.js";
+import { FAST_MINX_SHEET_STAGES, MINX_SHEET_STAGES } from "./minxStages.js";
 import { PYRAMID_SHEET_STAGES } from "./pyramidStages.js";
 import { SHEET_PAGES } from "./sheetStages.js";
 import { SKEWB_SHEET_STAGES } from "./skewbStages.js";
@@ -30,7 +36,7 @@ import { SQUARE1_SHEET_STAGES } from "./square1Stages.js";
 import { HUGE_YAU_STAGES, YAU_STAGES } from "./yauStages.js";
 
 // The lessons on each page, so that no page ends in the middle of one. before: a page with
-// instructions that comes first.
+// instructions that comes first. isRoomy: bigger pictures, also with many cases.
 const LISTS = [
   {
     id: "lastLayer",
@@ -97,6 +103,17 @@ const LISTS = [
     level: SQUARE1_FAST_LEVEL,
     pages: [["sq1Colours", "sq1BothCorners", "sq1BothEdges"]],
   },
+  {
+    id: "minxFast",
+    isRoomy: true,
+    puzzle: MEGAMINX,
+    level: MINX_FAST_LEVEL,
+    before: { id: "minxFastLayers", stages: FAST_MINX_SHEET_STAGES },
+    pages: [
+      ["minxFace", "minxFaceMore", "minxFaceLast"],
+      ["minxLastCorners", "minxLastEdges"],
+    ],
+  },
 ];
 
 const findGroup = (lessonId, without = []) => {
@@ -137,6 +154,16 @@ const METHODS = [
     pages: [
       { id: "square1Shape", stages: SQUARE1_SHEET_STAGES.slice(0, 2) },
       { id: "square1Colours", stages: SQUARE1_SHEET_STAGES.slice(2) },
+    ],
+  },
+  {
+    id: "minxBeginner",
+    puzzle: MEGAMINX,
+    level: MINX_LEVEL,
+    pages: [
+      { id: "minxLower", stages: MINX_SHEET_STAGES.slice(0, 3) },
+      { id: "minxUpwards", stages: MINX_SHEET_STAGES.slice(3, 6) },
+      { id: "minxTop", stages: MINX_SHEET_STAGES.slice(6) },
     ],
   },
   {
@@ -221,8 +248,8 @@ export const getShortName = (caseId) => SHORT_NAMES[caseId];
 const OTHER_LETTERS = ["r", "l", "f", "M", "x", "y"];
 
 export const findOtherLetters = ({ letters, pages, puzzle }) => {
-  // Those of a Skewb have their own words, and a Square-1 has numbers.
-  if ([SKEWB, SQUARE1].includes(puzzle)) return [];
+  // Those of a Skewb and a Megaminx have their own words, and a Square-1 has numbers.
+  if ([SKEWB, SQUARE1, MEGAMINX].includes(puzzle)) return [];
   if (letters) return letters;
   const used = pages
     .flatMap(({ groups = [] }) => groups)

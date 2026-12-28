@@ -97,6 +97,7 @@ const FILES_WITH_3D = [
   "src/puzzles/skewb/roundPiece.js",
   "src/puzzles/skewb/skewbShape.js",
   "src/puzzles/square1/square1Shape.js",
+  "src/puzzles/megaminx/minxShape.js",
   "src/cube/swipe.js",
   "src/three-app.js",
   "src/cube/turnArrows.js",

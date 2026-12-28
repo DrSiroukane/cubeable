@@ -68,6 +68,22 @@ export const StyledLessonText = styled.div`
   [data-colour="red"] {
     color: #ff6b5e;
   }
+  /* Only a Megaminx has these. */
+  [data-colour="lightGreen"] {
+    color: #9bea5e;
+  }
+  [data-colour="lightBlue"] {
+    color: #7fd4ff;
+  }
+  [data-colour="pink"] {
+    color: #ff9fd2;
+  }
+  [data-colour="cream"] {
+    color: #f6dfa4;
+  }
+  [data-colour="purple"] {
+    color: #c08cf5;
+  }
 
   /* The same as in src/ui/signs/shapes.js. A screen reader already says the colour. */
   [data-signs="true"] & {
@@ -88,6 +104,21 @@ export const StyledLessonText = styled.div`
     }
     [data-colour="red"]::before {
       content: "★\\00a0" / "";
+    }
+    [data-colour="lightGreen"]::before {
+      content: "♦\\00a0" / "";
+    }
+    [data-colour="lightBlue"]::before {
+      content: "∨\\00a0" / "";
+    }
+    [data-colour="pink"]::before {
+      content: "♥\\00a0" / "";
+    }
+    [data-colour="cream"]::before {
+      content: "☾\\00a0" / "";
+    }
+    [data-colour="purple"]::before {
+      content: "►◄\\00a0" / "";
     }
   }
 
@@ -119,6 +150,25 @@ export const StyledLessonText = styled.div`
   }
   [data-theme="light"] & [data-colour="red"] {
     background: #d01f1f;
+  }
+  [data-theme="light"] & [data-colour="lightGreen"] {
+    background: #7be032;
+    color: #0f172a;
+  }
+  [data-theme="light"] & [data-colour="lightBlue"] {
+    background: #5fcbff;
+    color: #0f172a;
+  }
+  [data-theme="light"] & [data-colour="pink"] {
+    background: #ff8ac8;
+    color: #0f172a;
+  }
+  [data-theme="light"] & [data-colour="cream"] {
+    background: #f6dfa4;
+    color: #0f172a;
+  }
+  [data-theme="light"] & [data-colour="purple"] {
+    background: #8a2bd0;
   }
 
   code {

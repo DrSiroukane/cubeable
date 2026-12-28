@@ -8,6 +8,7 @@ export const TOPICS = {
   pyraminx: { puzzle: "pyraminx" },
   skewb: { puzzle: "skewb" },
   "square-1": { puzzle: "square1" },
+  megaminx: { puzzle: "megaminx" },
   "4x4": { puzzle: 4 },
   "5x5": { puzzle: 5 },
   blindfolded: { puzzle: "blind2" },

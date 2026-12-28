@@ -1,6 +1,7 @@
 // A friend solves the same mix, and both see who was faster. Everything about it is in
 // the link, so nobody needs an account.
 import { createSavedState } from "../../storage/savedState.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
 import { keepMix } from "./currentMix.js";
 import { readTurns } from "./readTurns.js";
@@ -37,19 +38,35 @@ export const canChallenge = (cubeSize, solve) =>
   Boolean(readTurns(solve.scramble, cubeSize).turns);
 
 // Without signs that some apps change in a link: 3.2345.R2U-F2, or square1.2345.1x0s-3x3
-// for (1,0) / (-3,3).
-const writeTurns = (cubeSize, scramble) =>
-  cubeSize === SQUARE1
-    ? scramble
+// for (1,0) / (-3,3), or megaminx.2345.RdRdu for R++ D-- R++ D-- U'.
+const LINK_WRITERS = {
+  [SQUARE1]: {
+    write: (scramble) =>
+      scramble
         .replace(/[\s()]/g, "")
         .replaceAll(",", "x")
-        .replaceAll("/", "s")
-    : scramble.replace(/\s+/g, "").replaceAll("'", "-");
+        .replaceAll("/", "s"),
+    read: (turns) => turns.replaceAll("x", ",").replaceAll("s", "/"),
+  },
+  [MEGAMINX]: {
+    write: (scramble) =>
+      scramble
+        .replace(/([RDU])(--|')/g, (_, letter) => letter.toLowerCase())
+        .replace(/[\s+]/g, ""),
+    read: (turns) =>
+      turns
+        .replace(/[RD]/g, "$&++ ")
+        .replace(/[rd]/g, (letter) => `${letter.toUpperCase()}-- `)
+        .replaceAll("u", "U' "),
+  },
+};
+
+const writeTurns = (cubeSize, scramble) =>
+  LINK_WRITERS[cubeSize]?.write(scramble) ??
+  scramble.replace(/\s+/g, "").replaceAll("'", "-");
 
 const readTurnsOfLink = (cubeSize, turns) =>
-  cubeSize === SQUARE1
-    ? turns.replaceAll("x", ",").replaceAll("s", "/")
-    : turns.replaceAll("-", "'");
+  LINK_WRITERS[cubeSize]?.read(turns) ?? turns.replaceAll("-", "'");
 
 export const makeLink = (cubeSize, solve, page = window.location.href) => {
   const link = new URL(import.meta.env.BASE_URL, page);

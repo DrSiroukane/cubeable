@@ -13,6 +13,7 @@ import {
 } from "../../lessons/lessons.js";
 import { countStages, getStagesOf } from "../../solvers/stages.js";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves.js";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
 import { getBigStickers } from "./bigIcon.js";
@@ -49,8 +50,10 @@ describe("trainer cases", () => {
   it("are the algorithms of the lessons, with their words", () => {
     const countCases = (size) =>
       TRAINER_CASES.filter(({ cubeSize }) => cubeSize === size).length;
-    expect(TRAINER_SIZES.map(countCases)).toEqual([12, 141, 5, 11, 5, 7, 9]);
-    expect(IDS).toHaveLength(190);
+    expect(TRAINER_SIZES.map(countCases)).toEqual([
+      12, 141, 5, 11, 5, 7, 9, 22,
+    ]);
+    expect(IDS).toHaveLength(212);
     expect(Object.keys(trainerTexts.cases).sort()).toEqual([...IDS].sort());
     expect(Object.keys(trainerTexts.goals)).toEqual(
       TRAINER_SETS.map(({ stageId }) => stageId)
@@ -106,7 +109,9 @@ describe("trainer cases", () => {
       expect(setups.size).toBe(
         cubeSize === SQUARE1
           ? 16
-          : ({ miniEnds: 32, hugeSides: 2, pyraEdges: 9 }[stageId] ?? 4)
+          : ({ miniEnds: 32, hugeSides: 2, pyraEdges: 9, minxLastCorners: 25 }[
+              stageId
+            ] ?? (cubeSize === MEGAMINX ? 5 : 4))
       );
     }
   );
@@ -135,6 +140,8 @@ describe("trainer cases", () => {
   it("start with what the lessons have shown", () => {
     expect(getDefaultCases([], 3)).toEqual(IDS.slice(0, 3));
     expect(getDefaultCases([], 2)).toHaveLength(7);
+    // Only the first pack of a big set.
+    expect(getDefaultCases([], MEGAMINX)).toHaveLength(5);
     const doneSteps = [
       "yellowCross/line",
       "yellowFace/sune",
@@ -148,7 +155,7 @@ describe("trainer cases", () => {
     // Every case can be reached this way.
     const allSteps = STEPS.map(({ key }) => key);
     expect(
-      [3, 2, 4, 5, PYRAMID, SKEWB, SQUARE1].flatMap((cubeSize) =>
+      [3, 2, 4, 5, PYRAMID, SKEWB, SQUARE1, MEGAMINX].flatMap((cubeSize) =>
         getDefaultCases(allSteps, cubeSize)
       )
     ).toEqual(IDS);

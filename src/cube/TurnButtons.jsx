@@ -62,6 +62,9 @@ const TurnButtons = ({
     [...chosenLayers].map((layer) => widenTurn(layer, turnMode))
   );
   const [isWarning, setIsWarning] = useState(false);
+  // The sides at the back of a Megaminx only have a key when they are needed.
+  const nextLayer = nextMove?.replace(/2?'?$/, "");
+  if (Array.isArray(chosenLayers) && nextLayer) layers.add(nextLayer);
   const isSquare1 = cubeSize === SQUARE1;
   const notations = isSquare1
     ? Object.keys(SQUARE1_KEYS)
@@ -72,7 +75,7 @@ const TurnButtons = ({
   const nextKey =
     nextMove && isSquare1
       ? getKeyOfMove(nextMove)
-      : nextMove?.replace(/2$/, "");
+      : nextMove?.replace(/2(?='?$)/, "");
   const hasNext = notations.includes(nextKey);
 
   const press = (notation) => {
@@ -101,6 +104,7 @@ const TurnButtons = ({
             title={describeTurn(notation, cubeSize)}
             data-next={notation === nextKey}
             data-letter={write(notation)[0]}
+            data-long={notation.length > 2}
             disabled={disabled}
             onClick={() => press(notation)}
           >

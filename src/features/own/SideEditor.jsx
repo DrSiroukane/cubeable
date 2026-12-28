@@ -46,14 +46,19 @@ export const SideEditor = ({
 );
 
 // getNumLeft: how many stickers of a colour are missing, if that matters.
-export const ColourButtons = ({ colours = COLOURS, getNumLeft, onPaint }) => (
+export const ColourButtons = ({
+  colours = COLOURS,
+  names = own.colours,
+  getNumLeft,
+  onPaint,
+}) => (
   <StyledColours
     role="group"
     aria-label={own.chooseColour}
     data-count={colours.length}
   >
     {colours.map((colour) => {
-      const name = own.colours[colour];
+      const name = names[colour];
       const numLeft = getNumLeft?.(colour);
       return (
         <button

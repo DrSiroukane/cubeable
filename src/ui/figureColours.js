@@ -1,3 +1,5 @@
+import { MORE_COLOURS } from "../puzzles/megaminx/minxColours.js";
+
 // The colours of the stickers in the drawn pictures.
 export const FIGURE_COLOURS = {
   U: "#ffe500",
@@ -6,6 +8,7 @@ export const FIGURE_COLOURS = {
   R: "#ff8c00",
   B: "#1450d8",
   L: "#e00000",
+  ...MORE_COLOURS,
 };
 
 export const FIGURE_HIDDEN = "#5b616b";

@@ -10,6 +10,7 @@ import {
 } from "./lessons";
 import { findNextMove, joinTurns } from "./nextMove";
 import { PYRAMID } from "../puzzles/pyramid/pyramidMoves";
+import { MEGAMINX } from "../puzzles/megaminx/minxMoves";
 import { SKEWB } from "../puzzles/skewb/skewbMoves";
 import {
   SQUARE1,
@@ -131,6 +132,7 @@ describe("the arrow of a hint", () => {
   const WRONG_MOVES_BY_PUZZLE = {
     [PYRAMID]: ["U", "R'", "b", "y", "l'", "L"],
     [SKEWB]: ["U", "R'", "B", "y", "L'", "x"],
+    [MEGAMINX]: ["U", "R'", "DR", "y", "BL'", "L"],
     [SQUARE1]: ["U", "/", "D'", "U'", "D", "/"],
   };
 

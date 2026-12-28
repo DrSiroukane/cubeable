@@ -31,6 +31,14 @@ import { invertAlgorithm, makeCube } from "./logic/moves3x3";
 import { findChecks } from "./cube/checks";
 import { getSpots, isCentre, readStickers } from "./features/own/facelets";
 import {
+  MINX_SIDES_TO_TYPE,
+  getMinxSpots,
+  isCentreSpot,
+  readMinxStickers,
+} from "./puzzles/megaminx/minxFacelets";
+import { makeCube as makeMinx } from "./puzzles/megaminx/minxMoves";
+import { ownMinx } from "./localization/en/enMinx";
+import {
   PYRAMID_SIDES,
   getPyramidSpots,
   readPyramidStickers,
@@ -2472,6 +2480,57 @@ describe("lessons", () => {
     });
   });
 
+  describe("on a Megaminx", () => {
+    const openMinx = async (lastStep) => {
+      window.localStorage.setItem(
+        "rubiks-cube-lessons",
+        JSON.stringify({ lastStep })
+      );
+      await openLessons("?animationSpeed=60");
+    };
+
+    it("solves an exercise with the keys", async () => {
+      fake.cases = [];
+      await openMinx("minxUpper/practice");
+      expect(countPieces()).toBe(62);
+      const step = STEPS.find(({ key }) => key === "minxUpper/practice");
+      const { solution } = solveFrom(step, fake.cases[0], []);
+      const { ui } = await import("./localization/words");
+      for (const notation of solution.split(" ")) {
+        const [, letter, isTwice, isBack] = /^(\w+?)(2?)('?)$/.exec(notation);
+        const key = screen.getByTitle(
+          `${ui.otherLayers.megaminx[letter]}, ${isBack ? "counter-clockwise" : "clockwise"}`
+        );
+        fireEvent.click(key);
+        if (isTwice) fireEvent.click(key);
+      }
+      await waitFor(
+        () => expect(getDoneSteps()).toEqual(["minxUpper/practice"]),
+        { timeout: 15_000 }
+      );
+    }, 20_000);
+
+    it("shows how to finish", async () => {
+      fake.cases = [];
+      await openMinx("minxSolve/full");
+      expect(screen.getByText("1. The white star")).toBeInTheDocument();
+      click("Show me");
+      await wait(100);
+      expect(screen.getByLabelText("Moves")).toBeInTheDocument();
+      expect(document.querySelector("[data-note]").textContent).toMatch(
+        /white|edge|centre/
+      );
+    });
+
+    it("helps with a real Megaminx", async () => {
+      await openMinx("minxCorners/practice");
+      click("Lost with your real Megaminx?");
+      await wait(100);
+      expect(screen.getByText("My own Megaminx")).toBeInTheDocument();
+      expect(screen.getByText("Side 1 of 12: Grey")).toBeInTheDocument();
+    });
+  });
+
   describe("on a Square-1", () => {
     const openSquare1 = async (lastStep) => {
       window.localStorage.setItem(
@@ -3678,6 +3737,21 @@ describe("algorithm trainer", () => {
     expect(getResults()["skewbFive/swapFront"].level).toBe(1);
   });
 
+  it("trains the grey side of a Megaminx", async () => {
+    mockRandom();
+    openApp("?animationSpeed=100");
+    openTab("Practise");
+    fireEvent.click(screen.getAllByLabelText("Megaminx")[0]);
+    fireEvent.click(screen.getByText("Choose the cases"));
+    expect(screen.getByText("5 of 22 cases chosen")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Start training"));
+    await wait(100);
+    expect(countPieces()).toBe(62);
+    fireEvent.click(screen.getByText("Show me"));
+    await wait(100);
+    expect(document.querySelector("[data-note]")).toHaveTextContent(/grey/);
+  });
+
   it("trains the corners of both layers of a Square-1", async () => {
     mockRandom();
     openApp("?animationSpeed=100");
@@ -4031,6 +4105,53 @@ describe("main menu", () => {
     expect(document.body).toHaveTextContent("This Skewb is solved.");
   }, 40_000);
 
+  it("solves the user's own Megaminx from its colours", async () => {
+    const click = (text) => fireEvent.click(screen.getByText(text));
+    const stickers = readMinxStickers(makeMinx("DR R' U2"));
+    const names = {
+      ...ownMinx.colours,
+      ...{ U: "Yellow", D: "White", R: "Orange", L: "Red" },
+    };
+    const paint = (colour) =>
+      fireEvent.click(
+        within(screen.getByRole("group", { name: "Colours" })).getByLabelText(
+          new RegExp(`^${names[colour]}`)
+        )
+      );
+    await openScreen("My own cube", "?animationSpeed=60");
+    fireEvent.click(screen.getByLabelText("Megaminx"));
+    expect(screen.getByText("My own Megaminx")).toBeInTheDocument();
+    for (const [index, side] of MINX_SIDES_TO_TYPE.entries()) {
+      expect(
+        screen.getByText(new RegExp(`^Side ${index + 1} of 12`))
+      ).toBeInTheDocument();
+      getMinxSpots(side)
+        .filter((spot) => !isCentreSpot(spot))
+        .forEach((spot) => paint(stickers[spot]));
+      if (index < 11) click("Next side");
+    }
+    click("Solve it");
+    expect(
+      await screen.findByText("Does yours look like this?")
+    ).toBeInTheDocument();
+    click("Yes, go on");
+    expect(screen.getByText(/^Next move 1 of/)).toBeInTheDocument();
+    const method = screen.getByLabelText("Method");
+    expect([...method.options].map(({ text }) => text)).toEqual([
+      "Beginner",
+      "Faster",
+    ]);
+    // It stops now and then to compare.
+    fireEvent.click(screen.getByLabelText("Play"));
+    expect(
+      await screen.findByText(
+        /Is yours solved too\?|Does yours look like this\?/,
+        {},
+        { timeout: 20_000 }
+      )
+    ).toBeInTheDocument();
+  }, 40_000);
+
   it("solves the user's own Square-1, typed in piece by piece", async () => {
     const setup = "(1,0) / (3,0) /";
     const click = (text) => fireEvent.click(screen.getByText(text));
@@ -4124,6 +4245,16 @@ describe("main menu", () => {
       "Computer",
     ]);
   });
+
+  it("scrambles a Megaminx, and shows how to solve it", async () => {
+    await openScreen("Megaminx", "?animationSpeed=60");
+    fireEvent.click(screen.getByText("Scramble"));
+    expect(
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 })
+    ).toBeInTheDocument();
+    const stages = screen.getByRole("group", { name: "Stages" });
+    expect(within(stages).getAllByRole("button")).toHaveLength(10);
+  }, 20_000);
 
   it("scrambles a Skewb, and shows how to solve it", async () => {
     await openScreen("Skewb", "?animationSpeed=60");
@@ -5669,6 +5800,60 @@ describe("solve timer", () => {
     expect(getScramble()).toBe("(1,0) / (3,-4) /");
   }, 60_000);
 
+  it("times a Megaminx too, with a hint and the way to solve it", async () => {
+    openApp();
+    openTab("Practise");
+    fireEvent.click(screen.getAllByRole("button", { name: "Megaminx" })[1]);
+    fireEvent.click(screen.getByText("Start the timer"));
+    await screen.findByLabelText(/^The scrambled Megaminx/, {}, waitLong);
+    expect(screen.getByText("Megaminx timer")).toBeInTheDocument();
+    expect(screen.getByText(/^Hold your Megaminx with white/)).toBeVisible();
+
+    openMore("Use another scramble");
+    const field = screen.getByLabelText("The scramble");
+    fireEvent.change(field, { target: { value: "R++ F" } });
+    expect(
+      screen.getByText(/“F” is no move of a Megaminx scramble/)
+    ).toBeVisible();
+    fireEvent.change(field, { target: { value: "R++D--\nU'" } });
+    fireEvent.click(screen.getByRole("button", { name: "Use this scramble" }));
+    await waitFor(() =>
+      expect(getScramble().replace(/\s+/g, " ")).toBe("R++ D-- U'")
+    );
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.click(screen.getByText("Hint"));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent(/^Hint.*Begin with the white star/);
+    fireEvent.click(screen.getByText("Next hint"));
+    expect(dialog).toHaveTextContent("These 5 edges belong to the star.");
+    expect(dialog.querySelectorAll("polygon[opacity='1']")).toHaveLength(11);
+    fireEvent.click(screen.getByText("Next hint"));
+    fireEvent.click(screen.getByText("Next hint"));
+    expect(screen.queryByText("Next hint")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Show me the whole solution"));
+    await screen.findByText(/^To follow with your own Megaminx/, {}, waitLong);
+    expect(countPieces()).toBe(62);
+  }, 60_000);
+
+  it("knows how to get faster with a Megaminx", () => {
+    const solve = { time: 200_000, penalty: null };
+    window.localStorage.setItem(
+      "rubiks-cube-timer",
+      JSON.stringify({
+        cubeSize: "megaminx",
+        solves: { megaminx: Array(5).fill(solve) },
+      })
+    );
+    openApp();
+    openTab("Practise");
+    expect(
+      screen.getByText(/Now the number of moves counts\. Putting a corner/)
+    ).toBeVisible();
+    expect(screen.getByText("Next: Two pieces at once")).toBeVisible();
+  });
+
   it("knows how to get faster with a Square-1", () => {
     const solve = { time: 50_000, penalty: null };
     window.localStorage.setItem(
@@ -6001,9 +6186,32 @@ describe("cheat sheet", () => {
     expect(document.querySelector("main")).not.toHaveTextContent("((");
   });
 
+  it("has the whole method for a Megaminx on three pages", () => {
+    openApp();
+    openSheets(5);
+    expect(getHeadings()).toHaveLength(10);
+    expect(getHeadings()[3]).toBe("4. The five sides");
+    expect(screen.getAllByRole("img", { name: /^Done/ })).toHaveLength(10);
+    expect(screen.getByText("3 / 3")).toBeInTheDocument();
+    expect(document.title).toBe("Megaminx: Your first solve");
+
+    const picker = screen.getByLabelText("Which sheet");
+    fireEvent.change(picker, { target: { value: picker.options[1].value } });
+    expect(getHeadings()).toEqual([
+      "Two pieces at once",
+      "The grey star",
+      "The top grey, part 1",
+      "The top grey, part 2",
+      "The top grey, part 3",
+      "The corners change places",
+      "The last edges",
+    ]);
+    expect(document.querySelectorAll("main li > svg")).toHaveLength(22);
+  });
+
   it.each([
-    [5, 6, "u"],
-    [6, 5, "d"],
+    [6, 6, "u"],
+    [7, 5, "d"],
   ])(
     "has the stages of a big cube, and its letters",
     (puzzle, count, letter) => {
@@ -6028,10 +6236,10 @@ describe("cheat sheet", () => {
 describe("cheat sheets for solving blindfolded", () => {
   it("have the letters, the plan, and the turns for every letter", () => {
     openApp();
-    // After those of the 3x3, 2x2, pyramid, Skewb, Square-1, 4x4 and 5x5, and of the 2x2
-    // blindfolded.
+    // After those of the 3x3, 2x2, pyramid, Skewb, Square-1, Megaminx, 4x4 and 5x5, and of
+    // the 2x2 blindfolded.
     fireEvent.click(
-      screen.getAllByRole("button", { name: "Cheat sheets to print" })[8]
+      screen.getAllByRole("button", { name: "Cheat sheets to print" })[9]
     );
     const picker = screen.getByLabelText("Which sheet");
     expect([...picker.options].map(({ text }) => text)).toEqual([
@@ -6296,12 +6504,34 @@ describe("coach mode", () => {
     expect(screen.getByRole("timer")).toHaveTextContent("15:00");
   });
 
+  it("shows a session about the Megaminx", async () => {
+    saveCoach();
+    openApp("?animationSpeed=20");
+    fireEvent.click(screen.getByText("3. The five sides"));
+    expect(await screen.findAllByText("Look at each Megaminx")).toHaveLength(2);
+    expect(screen.getByText(/^Next session/)).toHaveTextContent(
+      "Up to the last layer"
+    );
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Show it to the class" })[0]
+    );
+    await waitForSlide();
+    expect(screen.getByText("Part 1 of 2")).toBeInTheDocument();
+    // The four steps, and then the task.
+    for (let index = 0; index < 4; index++) {
+      press("ArrowDown");
+    }
+    await seeTitle("Your turn!");
+    expect(getWords()).toMatch(/^Take the front side/);
+    expect(screen.getByRole("timer")).toHaveTextContent("20:00");
+  });
+
   it("shows a session about a faster way, with its own sheet", async () => {
     saveCoach();
     openApp("?animationSpeed=20");
     expect(
       screen.getAllByText("Faster, for those who can already solve it")
-    ).toHaveLength(3);
+    ).toHaveLength(4);
     fireEvent.click(screen.getByText("7. All the edges"));
     expect(await screen.findAllByText("Look at each Square-1")).toHaveLength(2);
     expect(screen.getByText(/^Next session/)).toHaveTextContent(

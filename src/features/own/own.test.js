@@ -47,6 +47,11 @@ import {
   makeCube as makePyramid,
   makeScramble as makePyramidScramble,
 } from "../../puzzles/pyramid/pyramidMoves.js";
+import { readMinxStickers } from "../../puzzles/megaminx/minxFacelets.js";
+import {
+  MEGAMINX,
+  makeCube as makeMinx,
+} from "../../puzzles/megaminx/minxMoves.js";
 import { solvePyramidView } from "../../puzzles/pyramid/pyramidSolver.js";
 import { readSkewbStickers } from "../../puzzles/skewb/skewbFacelets.js";
 import {
@@ -776,6 +781,22 @@ describe("what the browser remembers of it", () => {
     expect(getOwnCube().stickers[SKEWB]).toEqual(Array(30).fill(null));
   });
 
+  it("keeps a Megaminx too, and how far it is", async () => {
+    chooseOwnSize(MEGAMINX);
+    setStickers(readMinxStickers(makeMinx("R DR' U2")));
+    const setup = await findSetup(getOwnCube().stickers[MEGAMINX], MEGAMINX);
+    // On the way, the whole Megaminx is held in another way.
+    const next = `${setup} U2' y DR`;
+    saveCube(makeMinx(next), next);
+    expect(getOwnCube().stickers[MEGAMINX]).toEqual(
+      readMinxStickers(makeMinx("R DR' y DR"))
+    );
+    clearStickers();
+    const empty = getOwnCube().stickers[MEGAMINX];
+    expect(empty).toHaveLength(132);
+    expect(empty.filter(Boolean)).toHaveLength(12);
+  });
+
   it("ignores what cannot be", () => {
     window.localStorage.setItem(
       "rubiks-cube-own",
@@ -791,7 +812,7 @@ describe("what the browser remembers of it", () => {
     expect(stickers[3].slice(0, 5)).toEqual([null, "U", null, "U", "U"]);
     expect(setups).toEqual({
       ...{ 2: "", 3: "", 4: "", 5: "" },
-      ...{ pyraminx: "", skewb: "", square1: "" },
+      ...{ pyraminx: "", skewb: "", square1: "", megaminx: "" },
     });
     expect(stickers[4]).toEqual(makeEmpty(4));
     expect(COLOURS).toHaveLength(6);

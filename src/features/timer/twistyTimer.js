@@ -1,17 +1,20 @@
 // Reads the backup of Twisty Timer, another timer for the phone. It has a line for each
 // solve: puzzle, category, time, date, scramble, penalty and comment.
 import { OTHER_PUZZLES, getOther } from "../../puzzles/puzzles.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
 import { readTurns } from "./readTurns.js";
 import { PLUS_TWO, DNF } from "./timerStats.js";
 
-const LINE =
-  /^\s*"([^"]*)";"(.*?)";"(\d+)";"(\d+)";"([^"]*)";"(\d+)"(?:;|\s*$)/;
+// The scramble of a Megaminx has several lines, so one solve can too.
+const SOLVE =
+  /^\s*"([^"\r\n]*)";"(.*?)";"(\d+)";"(\d+)";"([^"]*)";"(\d+)"(?:;|\s*$)/gm;
 const SIZES = {
   ...{ 222: 2, 333: 3, 444: 4, 555: 5 },
   ...Object.fromEntries(
     OTHER_PUZZLES.map((puzzle) => [getOther(puzzle).shortId, puzzle])
   ),
+  mega: MEGAMINX,
 };
 // Others are such as with one hand, which would spoil the averages.
 const CATEGORY = "Normal";
@@ -21,15 +24,15 @@ const PENALTIES = { 0: null, 1: PLUS_TWO, 2: DNF };
 const getTime = (time, penalty) =>
   Math.floor((penalty === PLUS_TWO ? time - 2000 : time) / 10) * 10;
 
-// It writes the turns of a Square-1 in another way.
+// It writes the turns of a Square-1 in another way, and those of a Megaminx in lines.
 const getScramble = (scramble, size) =>
-  (size === SQUARE1 && readTurns(scramble, size).turns) || scramble;
+  ([SQUARE1, MEGAMINX].includes(size) && readTurns(scramble, size).turns) ||
+  scramble;
 
 // Gives { solves, numOther }: the solves of each puzzle, and how many there are of
 // what this timer does not know. Gives null for a file of another kind.
 export const readTwistyTimer = (text) => {
-  const lines = text.split("\n").map((line) => LINE.exec(line));
-  const found = lines.filter(Boolean);
+  const found = [...text.matchAll(SOLVE)];
   if (found.length === 0) return null;
   const solves = {};
   let numOther = 0;

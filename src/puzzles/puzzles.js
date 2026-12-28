@@ -2,6 +2,7 @@
 // edge. The others are described here, and most of the app asks this file instead of
 // asking which puzzle it is. puzzles.test.jsx checks that none of them lacks anything,
 // and docs/development.md says how to add one.
+import * as minxMoves from "./megaminx/minxMoves.js";
 import * as pyramidMoves from "./pyramid/pyramidMoves.js";
 import * as skewbMoves from "./skewb/skewbMoves.js";
 import * as square1Moves from "./square1/square1Moves.js";
@@ -11,13 +12,15 @@ export const CUBE_SIZES = [2, 3, 4, 5];
 // - moves: the puzzle itself, with makeCube, parseAlgorithm, invertAlgorithm...
 // - getSolved: its pieces when it is solved.
 // - words: how the texts about it are called in each group of en.js.
-// - shortId: how the names of its stages begin. Other timers call it like that too.
+// - shortId: how the names of its stages begin. Other timers call it like that too, but not a
+//   Megaminx.
 // - levels: those of its lessons, also in en.js. The first one is for beginners.
 // - methods: the ways to solve it, with the first one for beginners.
 // - keys: the turns that have a key, or none if it draws its own keys.
 // - turnsCorners: nothing but the label shows then where the front is.
 // - isMixedAsHeld: a scramble starts with the puzzle held as in the lessons. For a cube,
 //   white is on top then, and yellow in the lessons.
+// - turnToMix: the moves from there to how it is held for a scramble. A cube has z2.
 const OTHERS = {
   [pyramidMoves.PYRAMID]: {
     moves: pyramidMoves,
@@ -51,6 +54,18 @@ const OTHERS = {
     keys: null,
     turnsCorners: false,
     isMixedAsHeld: true,
+  },
+  [minxMoves.MEGAMINX]: {
+    moves: minxMoves,
+    getSolved: minxMoves.getSolvedMinx,
+    words: "megaminx",
+    shortId: "minx",
+    levels: [32, 33],
+    methods: ["beginner", "fast"],
+    keys: minxMoves.MINX_KEYS,
+    turnsCorners: false,
+    isMixedAsHeld: false,
+    turnToMix: minxMoves.TURN_TO_MIX,
   },
 };
 

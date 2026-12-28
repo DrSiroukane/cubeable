@@ -2,14 +2,21 @@
 // words that a beginner has to learn. What is between backticks are moves, and what is
 // between braces is the letter of a sticker.
 
+// The colours of a Megaminx come first, as "light green" would only be green otherwise. Its
+// grey is not one of them: elsewhere, grey is what does not matter.
 // Each list has every form of a word. In Arabic other words are joined to it.
 const WORDS = {
   en: {
     colours: {
+      lightGreen: "light green",
+      lightBlue: "light blue",
+      pink: "pink",
+      cream: "cream",
+      purple: "purple",
       white: "white",
       yellow: "yellow",
-      green: "green",
-      blue: "blue",
+      green: "(?:dark )?green",
+      blue: "(?:dark )?blue",
       orange: "orange",
       red: "red",
     },
@@ -24,10 +31,15 @@ const WORDS = {
   },
   fr: {
     colours: {
+      lightGreen: "vert clair",
+      lightBlue: "bleu clair",
+      pink: "roses?",
+      cream: "crème",
+      purple: "violet(?:te)?s?",
       white: "blanc(?:he)?s?",
       yellow: "jaunes?",
-      green: "verte?s?",
-      blue: "bleue?s?",
+      green: "vert foncé|verte?s?",
+      blue: "bleu foncé|bleue?s?",
       orange: "oranges?",
       red: "rouges?",
     },
@@ -44,10 +56,15 @@ const WORDS = {
     before: "(?:[وف]?(?:لل|[بكل]?(?:ال)?))",
     after: "[\\p{L}\\p{M}]*",
     colours: {
+      lightGreen: "أخضر (?:ال)?فاتح|خضراء (?:ال)?فاتح",
+      lightBlue: "أزرق (?:ال)?فاتح|زرقاء (?:ال)?فاتح",
+      pink: "وردي",
+      cream: "كريمي",
+      purple: "بنفسجي",
       white: "أبيض|بيضا",
       yellow: "أصفر|صفرا",
-      green: "أخضر|خضرا",
-      blue: "أزرق|زرقا",
+      green: "أخضر (?:ال)?غامق|خضراء (?:ال)?غامق|أخضر|خضرا",
+      blue: "أزرق (?:ال)?غامق|زرقاء (?:ال)?غامق|أزرق|زرقا",
       orange: "برتقالي",
       red: "أحمر|حمرا",
     },

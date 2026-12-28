@@ -40,10 +40,11 @@ const Moves = ({ children }) => {
   });
 };
 
-// The moves of a Square-1 are often wider than the text. They flow with it, as the full
-// stop after a block of two rows would be alone in the next one.
+// The moves of a Square-1 are often wider than the text, and so are very long algorithms.
+// They flow with it, as the full stop after a block of two rows would be alone in the next
+// one.
 const isLongInRow = (moves) =>
-  (moves.includes("(") && moves.length > 24) || undefined;
+  moves.length > (moves.includes("(") ? 24 : 36) || undefined;
 
 // A comma or a full stop after a letter stays on the line of that letter.
 const SIGN_AT_START = /^[\u00a0\u202f]?[.,:;!?)،؛؟]/;

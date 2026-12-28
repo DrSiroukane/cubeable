@@ -5,6 +5,7 @@ import { findFigure, hasFigure } from "../../lessons/caseFigure";
 import { lessons, sheet } from "../../localization/words";
 import { invertAlgorithm, makeCube } from "../../logic/moves3x3";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import FlatFigure from "../../ui/FlatFigure";
@@ -40,7 +41,10 @@ describe("the sheets with instructions", () => {
   it("have words for all their pages, stages and cases, and for no others", () => {
     const sortIds = (all) => all.map(({ id }) => id).sort();
     expect(Object.keys(sheet.pages).sort()).toEqual(sortIds(pages));
-    expect(Object.keys(sheet.stages).sort()).toEqual(sortIds(stages));
+    // The grey star of a Megaminx is on both sheets.
+    expect(Object.keys(sheet.stages).sort()).toEqual([
+      ...new Set(sortIds(stages)),
+    ]);
     for (const { id, cases } of stages) {
       expect(lessons[id].title).toBeTruthy();
       expect([id, Object.keys(sheet.stages[id].cases)]).toEqual([
@@ -79,6 +83,7 @@ describe("the sheets with instructions", () => {
         [PYRAMID]: [..."ULRBr"],
         [SKEWB]: [..."RLUz"],
         [SQUARE1]: [],
+        [MEGAMINX]: [..."UFRLD"],
       }[puzzle] ?? [..."UDFBRL", ...letters];
       const used = own
         .flatMap((page) => page.stages)
@@ -115,12 +120,16 @@ describe("the lists of cases", () => {
       "square1Beginner",
       "square1Fast",
     ]);
+    expect(getSheetsOf(MEGAMINX).map(({ id }) => id)).toEqual([
+      "minxBeginner",
+      "minxFast",
+    ]);
   });
 
   it("have every case of the trainer for all puzzles but the big cubes", () => {
     const listed = LISTS.flatMap(getCases).map(({ id }) => id);
     const wanted = TRAINER_CASES.filter(({ cubeSize }) =>
-      [2, 3, PYRAMID, SKEWB, SQUARE1].includes(cubeSize)
+      [2, 3, PYRAMID, SKEWB, SQUARE1, MEGAMINX].includes(cubeSize)
     );
     expect(wanted.filter(({ id }) => !listed.includes(id))).toEqual([]);
   });

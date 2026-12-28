@@ -1,5 +1,7 @@
 // From which side the cube is seen best. The front and the top can always be seen,
 // and also the right side or the left one.
+import { isMinx } from "../puzzles/megaminx/minxMoves.js";
+import { findBestMinxSide } from "../puzzles/megaminx/minxSide.js";
 import { isSkewb } from "../puzzles/skewb/skewbMoves.js";
 import { isSquare1 } from "../puzzles/square1/square1Moves.js";
 import { getStickerFaces } from "../solvers/stages.js";
@@ -25,6 +27,7 @@ export const findBestSide = ({ moves, ids, cube, endCube }) => {
   // The letters of a Skewb are for one whose corner points at the user, and / turns the
   // right half of a Square-1.
   if (isSkewb(cube) || isSquare1(cube)) return "right";
+  if (isMinx(cube)) return findBestMinxSide({ moves, ids, cube, endCube });
   const notations = moves.split(" ").filter(Boolean);
   const sideTurns = notations.filter((notation) => /[lr]/i.test(notation));
   // Turning the whole cube brings the pieces to where they can be seen.

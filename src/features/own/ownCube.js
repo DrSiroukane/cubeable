@@ -9,6 +9,13 @@ import { exportFacelets } from "../../logic/notation.js";
 import { formatMove, invertAlgorithm, makeCube } from "../../logic/moves3x3.js";
 import { solveFacelets } from "../../logic/solver.js";
 import {
+  MINX_COLOURS,
+  findMinxSetup,
+  makeEmptyMinx,
+  readMinxStickers,
+} from "../../puzzles/megaminx/minxFacelets.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
+import {
   PYRAMID_COLOURS,
   findPyramidSetup,
   hasSwappedColours,
@@ -66,6 +73,12 @@ const OTHERS = {
     makeEmpty: makeEmptySquare1,
     findSetup: findSquare1Setup,
     readStickers: readSquare1Entries,
+  },
+  [MEGAMINX]: {
+    colours: MINX_COLOURS,
+    makeEmpty: makeEmptyMinx,
+    findSetup: findMinxSetup,
+    readStickers: readMinxStickers,
   },
 };
 

@@ -1,4 +1,6 @@
 // Everything for a coach. Said to the coach, but the tasks are for the class.
+import { minxSessions } from "./frMinxPages.js";
+
 export const coach = {
   iTeach: "J'enseigne aux autres",
   start: {
@@ -37,6 +39,7 @@ export const coach = {
     pyramid: "Regarde chaque pyramide",
     skewb: "Regarde chaque Skewb",
     square1: "Regarde chaque Square-1",
+    megaminx: "Regarde chaque Megaminx",
   },
   help: "Si quelqu'un est bloqué",
   // Above the sessions about a faster way.
@@ -749,5 +752,6 @@ export const coach = {
         },
       ],
     },
+    ...minxSessions,
   },
 };

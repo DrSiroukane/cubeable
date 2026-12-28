@@ -31,6 +31,9 @@ const PIECES = [
 const PLACES = ["frontLeft", "backRight", "backLeft"];
 const YES_NO = [true, false];
 
+// These are always about a corner and an edge.
+const isAboutPair = (id) => /^minx\w*Pair$/.test(id);
+
 const makeNotes = (id) =>
   (NAMES[id] ?? [undefined]).flatMap((name) =>
     PIECES.flatMap((pieces) =>
@@ -42,7 +45,7 @@ const makeNotes = (id) =>
               name,
               place,
               count,
-              pieces: pieces.slice(0, count),
+              pieces: pieces.slice(0, isAboutPair(id) ? 2 : count),
               piece: pieces[count % 3],
               colour: "UDLRF"[count - 1],
               letter: "UDLRFB"[is ? count : count - 1],

@@ -13,6 +13,8 @@ const getKeyWords = (language, ...texts) =>
   );
 
 const EVERY_COLOUR = ["white", "yellow", "green", "blue", "orange", "red"];
+// Those that only a Megaminx has.
+const MORE_COLOURS = ["lightGreen", "lightBlue", "pink", "cream", "purple"];
 
 describe("the marked words", () => {
   it("are known in every language", () => {
@@ -79,6 +81,21 @@ describe("the marked words", () => {
         new Set(EVERY_COLOUR)
       );
       expect(getKeyWords(language, texts.join(" "))[0]).toHaveLength(6);
+    }
+  );
+
+  it.each(Object.keys(LANGUAGES))(
+    "are all found for a Megaminx in %s",
+    async (language) => {
+      const { lessons } = await LANGUAGES[language].load();
+      const colours = getColours(
+        language,
+        lessons.minxMeet.steps.centres.text.join(" ")
+      );
+      // Its dark green and its dark blue are those of a cube.
+      expect(colours.map(([, colour]) => colour).sort()).toEqual(
+        [...EVERY_COLOUR, ...MORE_COLOURS].sort()
+      );
     }
   );
 });

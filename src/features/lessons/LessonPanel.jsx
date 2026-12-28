@@ -100,6 +100,14 @@ import {
 import { OTHER_PUZZLES, getWordsOf } from "../../puzzles/puzzles";
 import { getPlainTitle } from "../../localization/titles";
 import {
+  MINX_FAST_LEVEL,
+  MINX_LEVEL,
+} from "../../puzzles/megaminx/minxLessons";
+import {
+  FAST_MEGAMINX_STAGES,
+  MEGAMINX_STAGES,
+} from "../../puzzles/megaminx/minxStages";
+import {
   SKEWB_FAST_LEVEL,
   SKEWB_LEVEL,
 } from "../../puzzles/skewb/skewbLessons";
@@ -137,6 +145,8 @@ const STAGES_BY_LEVEL = {
   [SKEWB_FAST_LEVEL]: FAST_SKEWB_STAGES,
   [SQUARE1_LEVEL]: SQUARE1_STAGES,
   [SQUARE1_FAST_LEVEL]: FAST_SQUARE1_STAGES,
+  [MINX_LEVEL]: MEGAMINX_STAGES,
+  [MINX_FAST_LEVEL]: FAST_MEGAMINX_STAGES,
 };
 
 const LEVELS_WITH_HINTS = [

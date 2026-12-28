@@ -16,6 +16,8 @@ import OwnPyramid from "./OwnPyramid";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import OwnSkewb from "./OwnSkewb";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves";
+import OwnMinx from "./OwnMinx";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import OwnSquare1 from "./OwnSquare1";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import { app, own } from "../../localization/words";
@@ -405,6 +407,7 @@ const OTHERS = {
   [PYRAMID]: OwnPyramid,
   [SKEWB]: OwnSkewb,
   [SQUARE1]: OwnSquare1,
+  [MEGAMINX]: OwnMinx,
 };
 
 // Here the user types in the colours of a real cube, side after side.

@@ -134,10 +134,12 @@ const Screens = () => {
   };
 
   // A mix is made with white on top, and the cubes of the app begin with yellow on top.
-  const openReplay = (cubeSize, scramble) =>
+  const openReplay = (cubeSize, scramble) => {
+    const { isMixedAsHeld, turnToMix = "z2" } = getOther(cubeSize) ?? {};
     openScreen(`replay${cubeSize}`, {
-      setup: getOther(cubeSize)?.isMixedAsHeld ? scramble : `z2 ${scramble}`,
+      setup: isMixedAsHeld ? scramble : `${turnToMix} ${scramble}`,
     });
+  };
 
   if (screen?.id === "timer") {
     return (

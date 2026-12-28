@@ -3,6 +3,10 @@ import { findMiniLayer } from "../../solvers/miniShortest.js";
 import { planShortCross } from "../../solvers/shortCross.js";
 import { viewStickers } from "../../solvers/stages.js";
 import { makeCube } from "../../logic/moves3x3.js";
+import { findMinxSpots } from "../../puzzles/megaminx/minxFacelets.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
+import { solveMegaminx } from "../../puzzles/megaminx/minxSolver.js";
+import { WHITE_STAR } from "../../puzzles/megaminx/minxStages.js";
 import { findPyramidSpots } from "../../puzzles/pyramid/pyramidFacelets.js";
 import {
   PYRAMID,
@@ -20,7 +24,7 @@ import {
   readState,
 } from "../../puzzles/square1/square1Moves.js";
 import { findShortStar } from "../../puzzles/square1/square1Star.js";
-import { makeTimedSkewb } from "./timerScramble.js";
+import { makeTimedMinx, makeTimedSkewb } from "./timerScramble.js";
 
 // A mix is made with white on top, and solved with white at the bottom. The cubes of the
 // app begin with white at the bottom.
@@ -127,6 +131,32 @@ const planSquare1 = (scramble) => {
   };
 };
 
+// steps: the white edges, then the turns for the first one that is not in its place, and
+// then those for the whole star. The solution begins with turning white down.
+const planMegaminx = (scramble) => {
+  const minx = makeTimedMinx(scramble);
+  const parts = solveMegaminx(minx, "minxStar");
+  const [turned, turns] = [true, false].map((isHold) =>
+    parts.filter(({ note }) => (note.id === "minxWhiteBelow") === isHold)
+  );
+  const write = (some) => [...turned, ...some].map(({ moves }) => moves);
+  const mark = (pieces) => findMinxSpots(minx, pieces);
+  const star = mark(["D", ...WHITE_STAR]);
+  return {
+    kind: "megaminx",
+    moves: turns.flatMap(({ moves }) => moves.split(" ")),
+    steps: [
+      { id: "edges", moves: write(turns), marked: star },
+      {
+        id: "first",
+        moves: write(turns.slice(0, 1)),
+        marked: mark(["D", ...(turns[0]?.note.pieces ?? [])]),
+      },
+      { id: "turns", moves: write(turns), marked: star },
+    ],
+  };
+};
+
 // The first stage of a big cube is no matter of a few moves, so it has no hint.
 const PLANS = {
   2: planLayer,
@@ -134,6 +164,7 @@ const PLANS = {
   [PYRAMID]: planPyramid,
   [SKEWB]: planSkewb,
   [SQUARE1]: planSquare1,
+  [MEGAMINX]: planMegaminx,
 };
 
 export const planStart = (cubeSize, scramble) =>

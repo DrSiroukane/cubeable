@@ -86,6 +86,15 @@ import {
   solvePyramidFast,
 } from "../puzzles/pyramid/pyramidSolver.js";
 import {
+  MINX_FAST_LEVEL,
+  MINX_LESSONS,
+  MINX_LEVEL,
+} from "../puzzles/megaminx/minxLessons.js";
+import {
+  solveMegaminx,
+  solveMegaminxFast,
+} from "../puzzles/megaminx/minxSolver.js";
+import {
   SKEWB_FAST_LEVEL,
   SKEWB_LESSONS,
   SKEWB_LEVEL,
@@ -2246,6 +2255,7 @@ export const LESSONS = [
   ...PYRAMID_LESSONS,
   ...SKEWB_LESSONS,
   ...SQUARE1_LESSONS,
+  ...MINX_LESSONS,
   ...BIG_LESSONS,
   ...YAU_LESSONS,
   ...HUGE_LESSONS,
@@ -2431,6 +2441,8 @@ const SOLVERS = {
   [SKEWB_FAST_LEVEL]: solveSkewbFast,
   [SQUARE1_LEVEL]: solveSquare1,
   [SQUARE1_FAST_LEVEL]: solveSquare1Fast,
+  [MINX_LEVEL]: solveMegaminx,
+  [MINX_FAST_LEVEL]: solveMegaminxFast,
 };
 
 export const getMovesOfSize = (size) => {

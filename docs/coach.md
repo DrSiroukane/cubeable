@@ -6,7 +6,7 @@ The app has pages for a coach and pages for a learner, so that nobody has to loo
 
 ## Ready-made sessions
 
-The **Teach** tab has seven sessions for the 3x3, from the first look at a cube to a whole solve, three for the 2x2, four each for the pyramid (Pyraminx) and the Skewb, and five for the Square-1. For people who can already solve one of these last three, there are two or three more about the faster way. Each one takes at most an hour and has one or two parts:
+The **Teach** tab has seven sessions for the 3x3, from the first look at a cube to a whole solve, three for the 2x2, four each for the pyramid (Pyraminx) and the Skewb, five for the Square-1, and six for the Megaminx. For people who can already solve one of these last four, there are two or three more about the faster way. Each one takes at most an hour and has one or two parts:
 
 1. **Show it**: a few steps of the lessons, on the big screen.
 2. **Everybody tries**: a task, on a real cube. It is on the big screen too, beside the cube that they want to reach and a clock.
@@ -18,6 +18,8 @@ Every Skewb of a class can have its colours in other places. The tasks only need
 The sessions about a faster way work in pairs: one makes a case on a solved puzzle, and the other one finds the algorithm for it. So nobody waits for the right case, and a mistake costs no time. The last one is about planning the start, and about an average of five solves (Ao5). Their button for the cheat sheet opens the one with the faster way.
 
 For the Square-1, everybody should have the cheat sheet from the second session on, as nobody has to know its longer moves by heart.
+
+A Megaminx takes much longer than a cube, so its sessions end after a part of it, and everybody can keep theirs as it is until the next time. The colours of some are in other places. That is fine too, as everybody compares with their own centres.
 
 Read the plan before, or keep it on your phone during the session: a phone shows the plan, and a computer or a tablet also has the button **Show it to the class**. The times are only a start, as every class is different. `+1` and `−1` beside the clock change them.
 

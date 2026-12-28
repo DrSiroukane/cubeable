@@ -36,6 +36,14 @@ import {
   square1Lessons,
   square1Questions,
 } from "./enSquare1.js";
+import {
+  minxCases,
+  minxExplanations,
+  minxLessons,
+  minxQuestions,
+  ownMinx,
+} from "./enMinx.js";
+import { minxAdvice, minxHint, minxKeys, minxTimer } from "./enMinxPages.js";
 import { makeYauExplanations, yauLessons } from "./enYau.js";
 
 // The same words for every exercise from memory.
@@ -94,6 +102,8 @@ export const ui = {
     "Square-1: Your first solve",
     "Skewb: Solve faster",
     "Square-1: Solve faster",
+    "Megaminx: Your first solve",
+    "Megaminx: Solve faster",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,
@@ -155,6 +165,7 @@ export const ui = {
     pyramid: "Lost with your real pyramid?",
     skewb: "Lost with your real Skewb?",
     square1: "Lost with your real Square-1?",
+    megaminx: "Lost with your real Megaminx?",
   },
   withoutHint: "Well done! Now try another one without the hint.",
   // A whole cube that was solved without the light and without its moves.
@@ -283,6 +294,7 @@ export const ui = {
       D: "Lower layer",
       "/": "Right half, turned over",
     },
+    megaminx: minxKeys,
   },
   layers: {
     U: "Top face",
@@ -335,7 +347,12 @@ export const ui = {
   whichCube: "Which cube",
   cubeSize: (size) => `${size}x${size}`,
   // Below the pictures to choose from, where there is little room.
-  shortNames: { pyramid: "Pyra", skewb: "Skewb", square1: "Sq-1" },
+  shortNames: {
+    pyramid: "Pyra",
+    skewb: "Skewb",
+    square1: "Sq-1",
+    megaminx: "Mega",
+  },
   methods: {
     beginner: "Beginner",
     fast: "Faster",
@@ -400,6 +417,7 @@ export const app = {
       monthly: "Monthly",
       never: "Off",
     },
+
     due: {
       daily: "Your backup of today is ready.",
       weekly: "Your weekly backup is ready.",
@@ -521,6 +539,7 @@ export const app = {
   pyramid: "Pyramid (Pyraminx)",
   skewb: "Skewb",
   square1: "Square-1",
+  megaminx: "Megaminx",
   // For who opens a puzzle before the one that it needs.
   puzzleBefore: {
     blind3:
@@ -552,7 +571,7 @@ export const app = {
     own: {
       title: "My own cube",
       details:
-        "Type in its colours, and see how to solve it step by step. Also for a pyramid, a Skewb or a Square-1.",
+        "Type in its colours, and see how to solve it step by step. Also for a pyramid, a Skewb, a Square-1 or a Megaminx.",
     },
     own2: { title: "My own cube" },
     own3: { title: "My own cube" },
@@ -561,6 +580,7 @@ export const app = {
     ownpyraminx: { title: "My own pyramid" },
     ownskewb: { title: "My own Skewb" },
     ownsquare1: { title: "My own Square-1" },
+    ownmegaminx: { title: "My own Megaminx" },
     replay2: { title: "Solve this scramble" },
     replay3: { title: "Solve this scramble" },
     replay4: { title: "Solve this scramble" },
@@ -568,6 +588,7 @@ export const app = {
     replaypyraminx: { title: "Solve this scramble" },
     replayskewb: { title: "Solve this scramble" },
     replaysquare1: { title: "Solve this scramble" },
+    replaymegaminx: { title: "Solve this scramble" },
     cube3: {
       title: "3x3 cube",
       details: "Scramble it, turn it, and see how it is solved step by step",
@@ -590,6 +611,12 @@ export const app = {
       details:
         "Loses its shape: scramble it, turn it, and see how it is solved",
     },
+    cubemegaminx: {
+      title: "Megaminx",
+      details:
+        "12 sides, solved like a big brother of the cube: scramble it, turn it, and see how it is solved",
+    },
+
     cube4: {
       title: "4x4 cube",
       details: "Turn one or two layers, and see how it becomes a 3x3",
@@ -686,6 +713,9 @@ export const trainer = {
     sq1BothCorners: "Bring all the corners to their final places.",
     sq1BothEdges:
       "Bring the edges to their final places, and match the layers.",
+    minxFace: "Turn all the grey corners up with one algorithm.",
+    minxLastCorners: "Bring all the grey corners to their final places.",
+    minxLastEdges: "Finish the last edges with one algorithm.",
   },
   cases: {
     "fastYellowCross/line": "Line",
@@ -789,6 +819,7 @@ export const trainer = {
     "sq1BothEdges/opposite": "Two across from each other, in both layers",
     "sq1BothEdges/three": "Three wrong in both layers",
     "sq1BothEdges/last": "Only two on top wrong (parity)",
+    ...minxCases,
   },
 };
 
@@ -810,6 +841,7 @@ export const own = {
   pyramid: ownPyramid,
   skewb: ownSkewb,
   square1: ownSquare1,
+  megaminx: ownMinx,
   allSides: "All sides",
   sides: {
     F: "Front",
@@ -1003,14 +1035,18 @@ export const own = {
 };
 
 const namePuzzle = (size) =>
-  ({ pyraminx: "Pyraminx", skewb: "Skewb", square1: "Square-1" })[size] ??
-  `${size}x${size}`;
+  ({
+    pyraminx: "Pyraminx",
+    skewb: "Skewb",
+    square1: "Square-1",
+    megaminx: "Megaminx",
+  })[size] ?? `${size}x${size}`;
 
 export const timer = {
   title: "Solve timer",
   titleOf: (size) => `${namePuzzle(size)} timer`,
   intro:
-    "Scramble your own cube, pyramid, Skewb or Square-1, solve it, and see how fast you are. It keeps your best time and averages.",
+    "Scramble your own cube, pyramid, Skewb, Square-1 or Megaminx, solve it, and see how fast you are. It keeps your best time and averages.",
   start: "Start the timer",
   summary: (count, best) =>
     `${count} ${count === 1 ? "solve" : "solves"} · Best: ${best}`,
@@ -1120,6 +1156,8 @@ export const timer = {
       turns: (moves) =>
         `Hold your Square-1 like for the scramble, and do \`${moves}\`. The star is on top then. Go on with the shape of a cube.`,
     },
+    megaminx: minxHint,
+
     cross: {
       count: (count) =>
         `The white cross can be made in ${count} ${count === 1 ? "move" : "moves"}. Do you see how?`,
@@ -1178,6 +1216,8 @@ export const timer = {
       "One / does not go here, as a corner is in its way. Look at the numbers before it again.",
   },
 
+  megaminx: minxTimer,
+
   // Before the solve, as at a competition.
   inspection: {
     title: "Inspection",
@@ -1230,7 +1270,7 @@ export const timer = {
       tooOld: (count) =>
         `Left out: ${count} of the oldest ones. The timer keeps the last 5000 solves of each puzzle.`,
       other: (count) =>
-        `Left out: ${count} of other puzzles, or of another category such as one-handed. This timer is for the 2x2 to the 5x5, the Pyraminx, the Skewb and the Square-1.`,
+        `Left out: ${count} of other puzzles, or of another category such as one-handed. This timer is for the 2x2 to the 5x5, the Pyraminx, the Skewb, the Square-1 and the Megaminx.`,
       see: "See your times",
     },
     challenge: {
@@ -1300,6 +1340,7 @@ export const timer = {
       "You know the moves. Now plan the whole white side before you start. And while you put in its last corner, look where the yellow ones are.",
     planShape:
       "You know the moves. Now plan the whole way to the star before you start. And while your hands do an algorithm, look for the next pieces.",
+    ...minxAdvice,
     bothLayers:
       "Now each stage should be one algorithm. Turning the whole top yellow at once, and then finishing both layers together, saves the most.",
     bigStages:
@@ -1357,6 +1398,7 @@ export const questions = {
   ...pyramidQuestions,
   ...skewbQuestions,
   ...square1Questions,
+  ...minxQuestions,
 };
 
 export const explanations = {
@@ -1541,6 +1583,7 @@ export const explanations = {
   ...pyramidExplanations,
   ...skewbExplanations,
   ...square1Explanations,
+  ...minxExplanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -3235,6 +3278,7 @@ export const lessons = {
   ...pyramidLessons,
   ...skewbLessons,
   ...square1Lessons,
+  ...minxLessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

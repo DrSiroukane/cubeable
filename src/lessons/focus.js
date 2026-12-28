@@ -2,6 +2,13 @@
 // on the cube. It compares the cube before and after the part, so it works for
 // every method and every size.
 import { LETTER_SETS, describePart } from "../solvers/blindLetters.js";
+import {
+  MINX_HOLDS,
+  invertAlgorithm as invertMinx,
+  isMinx,
+  isMinxView,
+  markAsMinx,
+} from "../puzzles/megaminx/minxMoves.js";
 import { isPyramidView } from "../puzzles/pyramid/pyramidMoves.js";
 import {
   isSkewb,
@@ -33,6 +40,7 @@ const HOLDS = ["", "x", "x'", "x2", "z", "z'"].flatMap((first) =>
 
 const PYRAMID_HOLDS = ["", "y", "y'"];
 const PYRAMID_TOP_TURNS = ["U", "U'"];
+const MINX_TOP_TURNS = ["U", "U2", "U2'", "U'"];
 
 // These notes name a corner, but are also about the edge that belongs to it.
 const PAIR_NOTES = [
@@ -62,6 +70,7 @@ const viewPieces = (cube) => {
     cube.map((piece) => [piece.id, getStickerFaces(piece)])
   );
   if (isSquare1(cube)) return { ...view, ...wrapState(readState(cube)) };
+  if (isMinx(cube)) return markAsMinx(view);
   return isSkewb(cube) ? markAsSkewb(view) : view;
 };
 
@@ -80,15 +89,17 @@ const pickSmallest = (options, getSize) =>
     getSize(option) < getSize(best) ? option : best
   );
 
-const invertRotations = (rotations) =>
-  rotations
-    .split(" ")
-    .filter(Boolean)
-    .reverse()
-    .map((turn) =>
-      turn.endsWith("2") ? turn : turn.endsWith("'") ? turn[0] : `${turn}'`
-    )
-    .join(" ");
+const invertRotations = (rotations, cube) =>
+  isMinx(cube)
+    ? invertMinx(rotations)
+    : rotations
+        .split(" ")
+        .filter(Boolean)
+        .reverse()
+        .map((turn) =>
+          turn.endsWith("2") ? turn : turn.endsWith("'") ? turn[0] : `${turn}'`
+        )
+        .join(" ");
 
 const pickRotations = (moves) =>
   moves
@@ -99,13 +110,22 @@ const pickRotations = (moves) =>
 // Holds a cube like the other one, by the rotations between them. A few algorithms
 // also turn the whole cube with wide moves. Then nearly everything is somewhere
 // else, unless the cube is held in another way.
+const getHolds = (view) => {
+  if (isMinxView(view)) return MINX_HOLDS;
+  return isPyramidView(view) ? PYRAMID_HOLDS : HOLDS;
+};
+
+const getTopTurns = (view) => {
+  if (isMinxView(view)) return MINX_TOP_TURNS;
+  return isPyramidView(view) ? PYRAMID_TOP_TURNS : TOP_TURNS;
+};
+
 const holdLike = (other, view, rotations) => {
   // It is always held in the same way.
   if (isSquare1View(view)) return view;
   const held = turnStickers(view, rotations);
-  const holds = isPyramidView(view) ? PYRAMID_HOLDS : HOLDS;
   const best = pickSmallest(
-    holds.map((hold) => turnStickers(view, hold)),
+    getHolds(view).map((hold) => turnStickers(view, hold)),
     (option) => countChanged(other, option)
   );
   return countChanged(other, best) * 2 < countChanged(other, held)
@@ -149,8 +169,7 @@ const findChanged = (before, after, letters) => {
   const changed = findDifferent(before, after, letters);
   // No layer of a Skewb is only the top. On a Square-1, the turn is a part of the move.
   if (isSkewbView(after) || isSquare1View(after)) return changed;
-  const topTurns = isPyramidView(after) ? PYRAMID_TOP_TURNS : TOP_TURNS;
-  return topTurns
+  return getTopTurns(after)
     .map((turn) => findDifferent(before, turnStickers(after, turn), letters))
     .filter((ids) => ids.length > 0)
     .reduce((best, ids) => (ids.length < best.length ? ids : best), changed);
@@ -215,7 +234,7 @@ export const findPartFocus = ({ stage, note, moves }, cube, endCube) => {
   const after = holdLike(
     before,
     viewPieces(endCube),
-    invertRotations(pickRotations(moves))
+    invertRotations(pickRotations(moves), cube)
   );
 
   // A centre of a big cube: the pieces of its colour that go there.
@@ -285,7 +304,7 @@ export const areInPlace = (ids, cube, endCube, movesMade, moves) => {
   const now = holdLike(
     end,
     viewPieces(cube),
-    `${invertRotations(pickRotations(movesMade))} ${pickRotations(moves)}`
+    `${invertRotations(pickRotations(movesMade), cube)} ${pickRotations(moves)}`
   );
   return ids.every((id) => areSame(now[id], end[id]));
 };

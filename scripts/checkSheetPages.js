@@ -46,6 +46,7 @@ const PUZZLES = [
   "pyraminx",
   "skewb",
   "square1",
+  "megaminx",
   "4",
   "5",
   "blind3",

@@ -28,6 +28,11 @@ export const TOPIC_WORDS = {
       description:
         "Learn to solve the Square-1, from its strange shapes back to a cube, on a 3D puzzle that you can turn. An easy way first, then a faster one. Free.",
     },
+    megaminx: {
+      title: "How to solve a Megaminx, step by step | Cubeable",
+      description:
+        "Learn to solve the Megaminx, the big brother of the cube with twelve sides, on a 3D puzzle that you can turn. Step by step, with cheat sheets. Free.",
+    },
     "4x4": {
       title: "How to solve a 4x4 cube, step by step | Cubeable",
       description:
@@ -46,12 +51,12 @@ export const TOPIC_WORDS = {
     solver: {
       title: "Cube solver for your own scrambled cube | Cubeable",
       description:
-        "Enter the colours of your own cube, and see in 3D how to solve it, step by step. From 2x2 to 5x5, also for the Pyraminx, the Skewb and the Square-1.",
+        "Enter the colours of your own cube, and see in 3D how to solve it, step by step. From 2x2 to 5x5, also for the Pyraminx, Skewb, Square-1 and Megaminx.",
     },
     timer: {
       title: "Cube timer with scrambles and averages | Cubeable",
       description:
-        "A free cube timer with scrambles, inspection, averages and sessions, from 2x2 to 5x5, Pyraminx, Skewb and Square-1. It also shows how to solve a scramble.",
+        "A free cube timer with scrambles, inspection, averages and sessions, from 2x2 to 5x5, Pyraminx, Skewb, Square-1 and Megaminx. It can solve a scramble too.",
     },
   },
   fr: {
@@ -80,6 +85,11 @@ export const TOPIC_WORDS = {
       description:
         "Apprends à résoudre le Square-1, de ses formes étranges jusqu’au cube, sur un casse-tête en 3D que tu peux tourner. D’abord simplement, puis plus vite.",
     },
+    megaminx: {
+      title: "Résoudre un Megaminx, étape par étape | Cubeable",
+      description:
+        "Apprends à résoudre le Megaminx, le grand frère du cube avec ses douze faces, sur un casse-tête en 3D que tu peux tourner. Étape par étape, gratuit.",
+    },
     "4x4": {
       title: "Résoudre un cube 4x4, étape par étape | Cubeable",
       description:
@@ -98,12 +108,12 @@ export const TOPIC_WORDS = {
     solver: {
       title: "Solveur pour ton propre cube mélangé | Cubeable",
       description:
-        "Entre les couleurs de ton propre cube, et vois en 3D comment le résoudre, étape par étape. Du 2x2 au 5x5, et aussi pour le Pyraminx, le Skewb et le Square-1.",
+        "Entre les couleurs de ton propre cube, et vois en 3D comment le résoudre, étape par étape. Du 2x2 au 5x5, et aussi Pyraminx, Skewb, Square-1 et Megaminx.",
     },
     timer: {
       title: "Chronomètre pour cubes, avec mélanges et moyennes | Cubeable",
       description:
-        "Un chronomètre gratuit avec mélanges, inspection, moyennes et sessions, du 2x2 au 5x5, Pyraminx, Skewb et Square-1. Il montre aussi la solution d’un mélange.",
+        "Un chronomètre gratuit avec mélanges, inspection, moyennes et sessions, du 2x2 au 5x5, Pyraminx, Skewb, Square-1 et Megaminx. Il montre aussi la solution.",
     },
   },
   ar: {
@@ -132,6 +142,11 @@ export const TOPIC_WORDS = {
       description:
         "تعلّم حلّ Square-1، من أشكاله الغريبة حتى يعود مكعبًا، على لغز ثلاثي الأبعاد يمكنك تدويره. طريقة سهلة أولًا، ثم طريقة أسرع. مجاني.",
     },
+    megaminx: {
+      title: "كيف تحلّ لغز Megaminx خطوة بخطوة | Cubeable",
+      description:
+        "تعلّم حلّ Megaminx، الأخ الكبير للمكعب ذو الاثني عشر وجهًا، على لغز ثلاثي الأبعاد يمكنك تدويره. خطوة بخطوة، مع ملخّصات للطباعة. مجاني.",
+    },
     "4x4": {
       title: "كيف تحلّ مكعب 4x4 خطوة بخطوة | Cubeable",
       description:
@@ -150,12 +165,12 @@ export const TOPIC_WORDS = {
     solver: {
       title: "حلّ مكعبك المخلوط من ألوانه | Cubeable",
       description:
-        "أدخل ألوان مكعبك، وشاهد بالأبعاد الثلاثة كيف تحلّه خطوة بخطوة. من 2x2 إلى 5x5، وكذلك Pyraminx و Skewb و Square-1.",
+        "أدخل ألوان مكعبك، وشاهد بالأبعاد الثلاثة كيف تحلّه خطوة بخطوة. من 2x2 إلى 5x5، وكذلك Pyraminx و Skewb و Square-1 و Megaminx.",
     },
     timer: {
       title: "مؤقّت للمكعبات مع خلطات ومتوسطات | Cubeable",
       description:
-        "مؤقّت مجاني مع خلطات ووقت للفحص ومتوسطات وجلسات، من 2x2 إلى 5x5، ومع Pyraminx و Skewb و Square-1. ويريك أيضًا كيف تُحلّ الخلطة.",
+        "مؤقّت مجاني مع خلطات ووقت للفحص ومتوسطات وجلسات، من 2x2 إلى 5x5، ومع Pyraminx و Skewb و Square-1 و Megaminx. ويريك أيضًا كيف تُحلّ الخلطة.",
     },
   },
 };

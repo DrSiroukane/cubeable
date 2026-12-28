@@ -19,6 +19,13 @@ import {
   makeCube as makePyramid,
   turnPyramid,
 } from "../../puzzles/pyramid/pyramidMoves.js";
+import { getSideOfMinxSpot } from "../../puzzles/megaminx/minxFacelets.js";
+import {
+  MEGAMINX,
+  nameAfterMinxCentres,
+  viewMinx,
+} from "../../puzzles/megaminx/minxMoves.js";
+import { MEGAMINX_STAGES } from "../../puzzles/megaminx/minxStages.js";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves.js";
 import {
   SQUARE1,
@@ -58,8 +65,10 @@ import { formatDay, groupByDay } from "./timerDays.js";
 import {
   TIMER_SIZES,
   canMix,
+  makeTimedMinx,
   makeTimerScramble,
   readFaces,
+  readTimedMinx,
   readTimedSkewb,
 } from "./timerScramble.js";
 import {
@@ -515,6 +524,30 @@ describe("hint for the start", () => {
     expect(steps[0].marked).toHaveLength(6);
   });
 
+  it("knows the way to the white star of a Megaminx", () => {
+    expect(planStart(MEGAMINX, "")).toMatchObject({
+      kind: "megaminx",
+      moves: [],
+    });
+    const scramble = "R++ D-- R-- D++ R++ D++ R-- D-- R++ D++ U'";
+    const { moves, steps } = planStart(MEGAMINX, scramble);
+    expect(steps.map(({ id }) => id)).toEqual(["edges", "first", "turns"]);
+    const star = MEGAMINX_STAGES.find(({ id }) => id === "minxStar");
+    const isReached = (turns) =>
+      star.isReached(nameAfterMinxCentres(viewMinx(makeTimedMinx(turns))));
+    expect(isReached(scramble)).toBe(false);
+    const all = steps.at(-1).moves.join(" ");
+    expect(isReached(`${scramble} ${all}`)).toBe(true);
+    // The words count the turns without the one that brings white down.
+    expect(all.endsWith(moves.join(" "))).toBe(true);
+    // The white centre and the five edges, on the picture of the scramble.
+    const colours = readTimedMinx(scramble);
+    const { marked } = steps[0];
+    expect(marked).toHaveLength(11);
+    expect(marked.filter((spot) => colours[spot] === "D")).toHaveLength(6);
+    expect(steps[1].marked).toHaveLength(3);
+  });
+
   it("only says where to begin on a big cube", () => {
     expect(planStart(5, "R")).toEqual({ kind: "big" });
   });
@@ -603,6 +636,38 @@ describe("progress", () => {
   });
 });
 
+describe("the scramble of a Megaminx", () => {
+  it("has seven lines, as at a competition", async () => {
+    const scramble = await makeTimerScramble(MEGAMINX);
+    const lines = scramble.split(/(?<=U'?) /);
+    expect(lines).toHaveLength(7);
+    for (const line of lines) {
+      expect(line).toMatch(/^(R(\+\+|--) D(\+\+|--) ){5}U'?$/);
+      // The top turns back after a turn back.
+      expect(line.endsWith("U'")).toBe(line.includes("D-- U"));
+    }
+    expect(readTurns(scramble, MEGAMINX).turns).toBe(scramble);
+  });
+
+  it("begins with white on top and dark green in front", () => {
+    // These two are colours of a cube too.
+    const colours = readTimedMinx("");
+    const getColours = (side) =>
+      new Set(colours.filter((_, spot) => getSideOfMinxSpot(spot) === side));
+    expect([...getColours("U")]).toEqual(["D"]);
+    expect([...getColours("F")]).toEqual(["F"]);
+    // R++ leaves the left side, and D-- the top.
+    const turned = readTimedMinx("D--");
+    const isSame = (side) =>
+      turned.every(
+        (colour, spot) =>
+          getSideOfMinxSpot(spot) !== side || colour === colours[spot]
+      );
+    expect(isSame("U")).toBe(true);
+    expect(isSame("F")).toBe(false);
+  });
+});
+
 describe("what somebody types", () => {
   it.each([
     [3, "R U2 F'", "R U2 F'"],
@@ -617,6 +682,9 @@ describe("what somebody types", () => {
     [PYRAMID, "R F", null],
     [SKEWB, "R U\u2019Lb'", null],
     [SKEWB, "R U\u2019LB2 L2'", "R U' L B' L"],
+    [MEGAMINX, "R++ D-- U\u2019\nR--D\u2212\u2212 U", "R++ D-- U' R-- D-- U"],
+    [MEGAMINX, "R+ D--", null],
+    [MEGAMINX, "R++ D-- U2", null],
     [SQUARE1, "(1, 0) / (-1,-1) / (3,0)", "(1,0) / (-1,-1) / (3,0)"],
     [SQUARE1, "1,0/\u22121,\u22121/ 0,9", "(1,0) / (-1,-1) / (0,-3)"],
     [SQUARE1, "(0,0) / (0,0)", "/"],
@@ -688,6 +756,13 @@ describe("challenge", () => {
       cubeSize: SQUARE1,
       scramble: "(1,0) / (-3,3) / (0,-4) /",
     });
+    const scramble = "R++ D-- R-- D++ U' R++ D++ U";
+    const link2 = new URL(makeLink(MEGAMINX, { ...solve, scramble }, page));
+    expect(link2.search).toBe("?challenge=megaminx.2345.RdrDuRDU");
+    expect(readLink(link2.search)).toMatchObject({
+      cubeSize: MEGAMINX,
+      scramble,
+    });
     expect(readLink("?challenge=clock.2345.R")).toBeNull();
   });
 
@@ -730,7 +805,8 @@ describe("solves from another timer", () => {
     ["pyra", "Normal", 8000, DATE + 5, "R L' u", 0, ""],
     ["clock", "Normal", 9000, DATE + 6, "", 0, ""],
     ["skewb", "Normal", 7000, DATE + 7, "R L' U", 0, ""],
-    ["sq1", "Normal", 60000, DATE + 8, "(1, 0) / (0, -3) /", 0, ""]
+    ["sq1", "Normal", 60000, DATE + 8, "(1, 0) / (0, -3) /", 0, ""],
+    ["mega", "Normal", 90000, DATE + 9, "R++ D-- U\nR-- D++ U'", 0, ""]
   );
   const SOLVES = [
     { time: 20_240, penalty: null, scramble: "B2 L2 U'", date: DATE },
@@ -775,6 +851,14 @@ describe("solves from another timer", () => {
               date: DATE + 8,
             },
           ],
+          [MEGAMINX]: [
+            {
+              time: 90_000,
+              penalty: null,
+              scramble: "R++ D-- U R-- D++ U'",
+              date: DATE + 9,
+            },
+          ],
         },
         numOther: 2,
       });
@@ -794,8 +878,11 @@ describe("solves from another timer", () => {
       3: [...solves[3], solves[3][0]],
     });
     expect(result).toEqual({
-      added: { 3: 3, 4: 1, [PYRAMID]: 1, [SKEWB]: 1, [SQUARE1]: 1 },
-      numAdded: 7,
+      added: {
+        ...{ 3: 3, 4: 1, [PYRAMID]: 1 },
+        ...{ [SKEWB]: 1, [SQUARE1]: 1, [MEGAMINX]: 1 },
+      },
+      numAdded: 8,
       numKnown: 0,
       numTooOld: 0,
     });
@@ -806,7 +893,7 @@ describe("solves from another timer", () => {
     expect(bringSolves(solves)).toMatchObject({
       added: {},
       numAdded: 0,
-      numKnown: 7,
+      numKnown: 8,
     });
     expect(getTimerSolves()).toHaveLength(4);
     expect(getTimerSolves()[0].penalty).toBe(DNF);
@@ -894,6 +981,8 @@ describe("saved solves", () => {
     expect(canMix(SKEWB, "R F")).toBe(false);
     expect(canMix(SQUARE1, "(1,0) / (3,-3) /")).toBe(true);
     expect(canMix(SQUARE1, "R U")).toBe(false);
+    expect(canMix(MEGAMINX, "R++ D-- U'")).toBe(true);
+    expect(canMix(MEGAMINX, "Rw U")).toBe(false);
   });
 
   it("can start again from zero, without losing the older ones", () => {

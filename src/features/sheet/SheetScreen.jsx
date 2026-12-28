@@ -27,6 +27,8 @@ import {
 } from "../../localization/words";
 import { TipsProvider } from "../../localization/useWriteMoves";
 import { makeCube } from "../../logic/moves3x3";
+import MinxPicture from "../../puzzles/megaminx/MinxPicture";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import PyramidPicture from "../../puzzles/pyramid/PyramidPicture";
 import { CORNERS, PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { ALL_PYRAMID_STICKERS } from "../../puzzles/pyramid/pyramidStages";
@@ -38,9 +40,11 @@ import {
   SQUARE1,
   makeCube as makeSquare1,
 } from "../../puzzles/square1/square1Moves";
+import { isOther } from "../../puzzles/puzzles";
 import CaseList from "./CaseList";
 import CubePicture from "./CubePicture";
 import LetterPage from "./LetterPage";
+import MinxKey from "./MinxKey";
 import { makeQrCode } from "./qrCode";
 import Square1Key from "./Square1Key";
 import {
@@ -116,6 +120,7 @@ const getPuzzleAccent = (puzzle) => {
   if (puzzle === PYRAMID) return "pyraminx";
   if (puzzle === SKEWB) return "skewb";
   if (puzzle === SQUARE1) return "square1";
+  if (puzzle === MEGAMINX) return "megaminx";
   if (puzzle === 4 || puzzle === 5) return "big";
   return "cube";
 };
@@ -170,6 +175,7 @@ const Square1Case = ({ sheetCase, ...props }) => {
 const Case = ({ stage, sheetCase, text }) => {
   const { setup, shown, moves, name, times, isLeft, open, hasWays, way } =
     sheetCase;
+  const { look } = sheetCase;
   const { size } = stage;
   const figure = useMemo(
     () => stage.isFlat && findFigure(makeCube(setup), stage.figureId),
@@ -201,7 +207,15 @@ const Case = ({ stage, sheetCase, text }) => {
           label={sheet.square1.picture}
         />
       )}
-      {!figure && ![PYRAMID, SKEWB, SQUARE1].includes(size) && (
+      {size === MEGAMINX && (
+        <MinxPicture
+          setup={setup}
+          shown={shown}
+          look={look}
+          label={sheet.megaminx.picture}
+        />
+      )}
+      {!figure && !isOther(size) && (
         <CubePicture
           setup={setup}
           shown={shown}
@@ -251,6 +265,13 @@ const Goal = ({ goal, size }) => {
         <SkewbPicture setup={goal.setup} shown={goal.shown} label={label} />
       ) : size === SQUARE1 ? (
         <Square1Case sheetCase={goal} hasCut={false} label={label} />
+      ) : size === MEGAMINX ? (
+        <MinxPicture
+          setup={goal.setup}
+          shown={goal.shown}
+          look={goal.look}
+          label={label}
+        />
       ) : (
         <CubePicture
           setup={goal.setup}
@@ -435,11 +456,13 @@ const KEYS = {
   [PYRAMID]: PyramidKey,
   [SKEWB]: SkewbKey,
   [SQUARE1]: Square1Key,
+  [MEGAMINX]: MinxKey,
 };
 
 // The same in a few lines, for who has read them often.
 const Letters = ({ shown }) => {
   const { letters, moves, otherLetters, pyramid, skewb, square1 } = sheet;
+  const { megaminx } = sheet;
   const own = {
     [PYRAMID]: { sides: Object.keys(CORNERS), letters, moves: pyramid.moves },
     [SKEWB]: {
@@ -450,6 +473,11 @@ const Letters = ({ shown }) => {
     [SQUARE1]: {
       sides: [],
       moves: [...Object.values(square1.moves), ...square1.signs],
+    },
+    [MEGAMINX]: {
+      sides: Object.keys(megaminx.letters),
+      letters: megaminx.letters,
+      moves: megaminx.moves,
     },
   }[shown.puzzle] ?? { sides: SIDES, letters, moves };
   return (
@@ -644,7 +672,7 @@ const getName = ({ level, name, letterKind, pairsOf }) =>
     : (name ?? getLevelName(level));
 
 const Page = ({ shown, page, index, triggers, inkSaver, nextSheet }) => {
-  const { isList, isDense, letterKind, pages } = shown;
+  const { isList, isDense, isRoomy, letterKind, pages } = shown;
   const isListPage = Boolean(page.groups);
   const hasBoxes = isListPage || page.sections?.some(({ pairs }) => pairs);
   const isLastPage = index === pages.length - 1;
@@ -654,7 +682,7 @@ const Page = ({ shown, page, index, triggers, inkSaver, nextSheet }) => {
     <StyledPage
       data-accent={getPuzzleAccent(shown.puzzle)}
       data-ink-saver={inkSaver || undefined}
-      data-is-roomy={isListPage && countCases(page) <= MAX_FOR_BIG}
+      data-is-roomy={isListPage && (isRoomy || countCases(page) <= MAX_FOR_BIG)}
       data-has-few={isListPage && countCases(page) <= MAX_FOR_HUGE}
       data-is-dense={isDense || (isList && !isListPage)}
     >

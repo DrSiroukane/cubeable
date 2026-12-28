@@ -1,4 +1,4 @@
-// One side of a real pyramid or Skewb to type in, big enough to tap each sticker.
+// One side of a real pyramid, Skewb or Megaminx to type in, big enough to tap each sticker.
 import { own } from "../../localization/words";
 import { asButton } from "../../ui/asButton";
 import { Sign } from "../../ui/signs/Sign";
@@ -8,6 +8,8 @@ import { StyledBigSide } from "./OwnBySides.styles";
 // puzzle: how its sides are drawn. chosenSpot: the one that gets the next colour.
 const BigSide = ({
   puzzle,
+  sideNames = own.sides,
+  colourNames = own.colours,
   stickers,
   side,
   chosenSpot,
@@ -21,8 +23,9 @@ const BigSide = ({
       dir="ltr"
       data-turns={Boolean(puzzle.turnSide)}
       data-small={isSmall}
+      style={{ "--line-scale": puzzle.big.scale ?? 1 }}
     >
-      <svg viewBox={puzzle.big.box} role="group" aria-label={own.sides[side]}>
+      <svg viewBox={puzzle.big.box} role="group" aria-label={sideNames[side]}>
         <polygon data-body points={drawing.whole} />
         {puzzle.getSpots(side).map((spot, index) => {
           const { points, middle } = drawing.stickers[puzzle.getPlace(spot)];
@@ -32,12 +35,14 @@ const BigSide = ({
               key={spot}
               aria-label={own.sticker(
                 index + 1,
-                own.colours[colour] ?? own.noColour
+                colourNames[colour] ?? own.noColour
               )}
               aria-pressed={spot === chosenSpot}
               data-empty={!colour}
               data-wrong={wrongSpots.includes(spot)}
-              {...asButton(() => onChoose(spot))}
+              {...(puzzle.isFixed?.(spot)
+                ? { role: "img" }
+                : asButton(() => onChoose(spot)))}
             >
               <polygon points={points} fill={getPaint(colour).background} />
               <Sign

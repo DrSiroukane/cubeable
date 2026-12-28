@@ -1,4 +1,5 @@
 // Reads the turns of a mix that somebody typed or copied from anywhere.
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves.js";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves.js";
 import {
@@ -58,10 +59,31 @@ const readSquare1Turns = (text) => {
   return { turns: turns.join(" ") };
 };
 
+// Such as R++ or D--, and U or U' at the end of a line.
+const MINX_TURN = /^(?:[RD](?:\+\+|--)|U'?(?![+-]))/;
+
+// Like below, for a Megaminx.
+const readMinxTurns = (text) => {
+  let rest = text
+    .replace(MINUS, "-")
+    .replace(APOSTROPHES, "'")
+    .replace(BETWEEN, "");
+  const turns = [];
+  while (rest) {
+    const turn = MINX_TURN.exec(rest)?.[0];
+    if (!turn || turns.length === MAX_TURNS)
+      return { wrong: shortenWrong(rest) };
+    turns.push(turn);
+    rest = rest.slice(turn.length).replace(BETWEEN, "");
+  }
+  return { turns: turns.join(" ") };
+};
+
 // Gives { turns } as the app writes them, or { wrong }, the part that is no turn of this
 // cube. Spaces may be missing.
 export const readTurns = (text, cubeSize) => {
   if (cubeSize === SQUARE1) return readSquare1Turns(text);
+  if (cubeSize === MEGAMINX) return readMinxTurns(text);
   const hasCornerTurns = cubeSize in CORNER_TURNS;
   const pattern = CORNER_TURNS[cubeSize] ?? (cubeSize > 3 ? BIG : SMALL);
   let rest = text.replace(APOSTROPHES, "'").replace(BETWEEN, "");

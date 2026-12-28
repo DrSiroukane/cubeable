@@ -1,5 +1,10 @@
 // What would save the most time now, as the timer and the lessons know it.
 import { LESSONS, getNextStep, isLessonDone } from "../../lessons/lessons.js";
+import {
+  MINX_FAST_LEVEL,
+  MINX_LEVEL,
+} from "../../puzzles/megaminx/minxLessons.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves.js";
 import {
   PYRAMID_FAST_LEVEL,
@@ -77,6 +82,19 @@ const ADVICE = {
       levels: [SQUARE1_FAST_LEVEL, SQUARE1_LEVEL],
     },
     { id: "planShape", from: 0, levels: [SQUARE1_FAST_LEVEL] },
+  ],
+  [MEGAMINX]: [
+    {
+      id: "knowTheMoves",
+      from: 420_000,
+      levels: [MINX_LEVEL, MINX_FAST_LEVEL],
+    },
+    {
+      id: "inPairs",
+      from: 150_000,
+      levels: [MINX_FAST_LEVEL, MINX_LEVEL],
+    },
+    { id: "nextPair", from: 0, levels: [MINX_FAST_LEVEL] },
   ],
 };
 

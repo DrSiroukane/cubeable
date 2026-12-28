@@ -10,6 +10,7 @@ import { StyledRow, StyledScreen } from "../../ui/Screen.styles";
 import TopBar from "../../ui/TopBar";
 import { getProgress } from "../../lessons/progress";
 import { timer as texts } from "../../localization/words";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import { useWakeLock } from "../../ui/useWakeLock";
@@ -57,6 +58,10 @@ import {
   isNewBest,
 } from "./timerStats";
 import { getWordsOf } from "../../puzzles/puzzles";
+
+// A Megaminx has seven lines, each with a turn of the top at its end.
+const writeScramble = (cubeSize, scramble) =>
+  cubeSize === MEGAMINX ? scramble?.replace(/(U'?) /g, "$1\n") : scramble;
 
 const RunningTime = ({ timer }) => {
   const [time, setTime] = useState(0);
@@ -262,6 +267,13 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
                 fontSize: "1.1rem",
                 wordSpacing: "0.15em",
               }),
+              ...(cubeSize === MEGAMINX && {
+                fontSize: { xs: "0.8rem", sm: "1rem" },
+                letterSpacing: "0.04em",
+                wordSpacing: "0.1em",
+                whiteSpace: "pre-line",
+                fontVariantNumeric: "tabular-nums",
+              }),
               ...(cubeSize === PYRAMID && {
                 fontSize: "1.2rem",
                 fontFamily: PYRAMID_FONT,
@@ -269,7 +281,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
               }),
             }}
           >
-            {scramble ?? texts.mixing}
+            {writeScramble(cubeSize, scramble) ?? texts.mixing}
           </Typography>
         </StyledScramble>
         <StyledPicture data-wide={cubeSize === SQUARE1}>

@@ -6,6 +6,10 @@ import {
   makeCase,
 } from "../../lessons/lessons";
 import { LANGUAGES } from "../../localization/words";
+import {
+  invertAlgorithm,
+  makeCube as makeMinx,
+} from "../../puzzles/megaminx/minxMoves";
 import { makeCube } from "../../puzzles/pyramid/pyramidMoves";
 import { makeCube as makeSkewb } from "../../puzzles/skewb/skewbMoves";
 import { makeCube as makeSquare1 } from "../../puzzles/square1/square1Moves";
@@ -65,6 +69,55 @@ describe("the sessions for a coach", () => {
     expect(isSquare1Reached("square1White", "sq1Edges", 1)).toBe(true);
     expect(isSquare1Reached("square1Last", "sq1Places", 0)).toBe(true);
     expect(isSquare1Reached("square1Last", "sq1Middle", 1)).toBe(true);
+
+    for (const [sessionId, ...stages] of [
+      ["minxMeet", null, "minxStar"],
+      ["minxLower", "minxCorners", "minxEdges"],
+      ["minxSides", "minxSides", "minxSides"],
+      ["minxUpper", "minxUpper", "minxRing"],
+      ["minxLast", "minxTopEdges", "minxTwist"],
+      ["minxWhole", "minxTwist"],
+      ["minxFastPairs", "minxPairs", "minxUpperPairs"],
+      ["minxFastFace", "minxFace", "minxFace"],
+      ["minxFastLast", "minxLastCorners", "minxLastEdges"],
+    ]) {
+      const session = SESSIONS.find(({ id }) => id === sessionId);
+      expect(session.rounds).toHaveLength(stages.length);
+      session.rounds.forEach(({ goal }, index) => {
+        if (!stages[index]) return;
+        const { setup = "" } = makeCase(goal);
+        const isReached = isGoalReached(stages[index], makeMinx(setup));
+        expect([sessionId, index, isReached]).toEqual([sessionId, index, true]);
+      });
+    }
+  });
+
+  it("have tasks for two with a Megaminx that end with it solved", async () => {
+    const { coach } = await LANGUAGES.en.load();
+    const [pairs, face, last] = [
+      ["minxFastPairs", 0],
+      ["minxFastFace", 0],
+      ["minxFastLast", 0],
+    ].map(([id, round]) =>
+      coach.sessions[id].rounds[round].task
+        .match(/`[^`]+`/g)
+        .map((moves) => moves.replaceAll("`", ""))
+    );
+    const isSolved = (moves) => isGoalReached("minxTwist", makeMinx(moves));
+    const check = (makers, solvers) =>
+      makers.forEach((maker, index) => {
+        expect(solvers[index]).toBe(invertAlgorithm(maker));
+        expect(isSolved(maker)).toBe(false);
+        expect(isSolved(`${maker} ${solvers[index]}`)).toBe(true);
+      });
+    check(pairs.slice(0, 2), pairs.slice(2));
+    check(face, face.toReversed());
+    check(last.slice(0, 1), last.slice(1));
+    // Done twice, it goes the other way round, and three times is once around.
+    const [edges] = coach.sessions.minxFastLast.rounds[1].task.match(/`[^`]+`/);
+    const moves = edges.replaceAll("`", "");
+    expect(isSolved(`${moves} ${moves}`)).toBe(false);
+    expect(isSolved(`${moves} ${moves} ${moves}`)).toBe(true);
   });
 
   // Each task begins with a solved puzzle: one makes a case, and the other one solves it.

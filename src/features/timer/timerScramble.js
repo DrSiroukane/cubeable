@@ -12,6 +12,14 @@ import {
 import { makeRandomScramble } from "../../logic/solver";
 import { solveMiniShortest } from "../../solvers/miniShortest";
 import { ALL_PUZZLES, getOther } from "../../puzzles/puzzles";
+import { readHeldMinxStickers } from "../../puzzles/megaminx/minxFacelets";
+import {
+  MEGAMINX,
+  TURN_TO_MIX,
+  makeCube as makeMinx,
+  formatMove as formatMinxMove,
+  makeScramble,
+} from "../../puzzles/megaminx/minxMoves";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { makePyramidScramble } from "../../puzzles/pyramid/pyramidScramble";
 import { readSkewbStickers } from "../../puzzles/skewb/skewbFacelets";
@@ -81,6 +89,7 @@ const MAKERS = {
     await new Promise((resolve) => setTimeout(resolve, 20));
     return makeSquare1Scramble();
   },
+  [MEGAMINX]: () => makeScramble().map(formatMinxMove).join(" "),
 };
 
 export const TIMER_SIZES = ALL_PUZZLES;
@@ -106,6 +115,15 @@ export const makeTimedSkewb = (scramble) => makeSkewb(`z2 ${scramble}`);
 // The colours of its stickers, in the order of skewbFacelets.js.
 export const readTimedSkewb = (scramble) =>
   readSkewbStickers(makeTimedSkewb(scramble));
+
+// The Megaminxes of the app begin with white below, and a scramble with white on top and
+// dark green in front.
+export const makeTimedMinx = (scramble) =>
+  makeMinx(`${TURN_TO_MIX} ${scramble}`);
+
+// The colours of its stickers as it is held then, in the order of minxFacelets.js.
+export const readTimedMinx = (scramble) =>
+  readHeldMinxStickers(makeTimedMinx(scramble));
 
 const FACES = "URFDLB";
 

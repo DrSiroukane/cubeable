@@ -35,6 +35,14 @@ import {
   square1Lessons,
   square1Questions,
 } from "./arSquare1.js";
+import {
+  minxCases,
+  minxExplanations,
+  minxLessons,
+  minxQuestions,
+  ownMinx,
+} from "./arMinx.js";
+import { minxAdvice, minxHint, minxKeys, minxTimer } from "./arMinxPages.js";
 import { makeYauExplanations, yauLessons } from "./arYau.js";
 
 // Two signs that nobody sees. Without them, the ' of R' is on the wrong side.
@@ -96,6 +104,8 @@ export const ui = {
     "Square-1: أول حلّ لك",
     "Skewb: حلّ أسرع",
     "Square-1: حلّ أسرع",
+    "Megaminx: أول حلّ لك",
+    "Megaminx: حلّ أسرع",
   ],
   language: "اللغة",
   step: (number, total) => `الخطوة ${number} من ${total}`,
@@ -156,6 +166,7 @@ export const ui = {
     pyramid: "هل ضعت مع هرمك الحقيقي؟",
     skewb: "هل ضعت مع Skewb الحقيقي؟",
     square1: "هل ضعت مع Square-1 الحقيقي؟",
+    megaminx: "هل ضعت مع Megaminx الحقيقي؟",
   },
   withoutHint: "أحسنت! جرّب الآن مكعبًا آخر دون التلميح.",
   // A whole cube that was solved without the light and without its moves.
@@ -279,6 +290,7 @@ export const ui = {
       D: "الطبقة السفلى",
       "/": "النصف الأيمن، مقلوبًا",
     },
+    megaminx: minxKeys,
   },
   layers: {
     U: "الوجه العلوي",
@@ -331,7 +343,12 @@ export const ui = {
   whichCube: "أي مكعب",
   cubeSize: (size) => `${size}x${size}`,
   // Below the pictures to choose from, where there is little room.
-  shortNames: { pyramid: "هرم", skewb: "Skewb", square1: "Sq-1" },
+  shortNames: {
+    pyramid: "هرم",
+    skewb: "Skewb",
+    square1: "Sq-1",
+    megaminx: "Mega",
+  },
   methods: {
     beginner: "مبتدئ",
     fast: "أسرع",
@@ -512,6 +529,7 @@ export const app = {
   pyramid: "الهرم (Pyraminx)",
   skewb: "مكعب Skewb",
   square1: "لغز Square-1",
+  megaminx: "لغز Megaminx",
   puzzleBefore: {
     blind3: "ابدأ بمكعب 2x2 دون نظر، ففيه تتعلّم الأحرف والزوايا.",
     blind4: "ابدأ بمكعب 3x3 دون نظر، حتى M2. ستحتاج إليها هنا.",
@@ -540,7 +558,7 @@ export const app = {
     own: {
       title: "مكعبي أنا",
       details:
-        "أدخل ألوانه، وشاهد كيف يُحلّ خطوة بخطوة. وللهرم و Skewb و Square-1 أيضًا.",
+        "أدخل ألوانه، وشاهد كيف يُحلّ خطوة بخطوة. وللهرم و Skewb و Square-1 و Megaminx أيضًا.",
     },
     own2: { title: "مكعبي أنا" },
     own3: { title: "مكعبي أنا" },
@@ -549,6 +567,7 @@ export const app = {
     ownpyraminx: { title: "هرمي أنا" },
     ownskewb: { title: "Skewb الذي معي" },
     ownsquare1: { title: "Square-1 الذي معي" },
+    ownmegaminx: { title: "Megaminx الذي معي" },
     replay2: { title: "حلّ هذه الخلطة" },
     replay3: { title: "حلّ هذه الخلطة" },
     replay4: { title: "حلّ هذه الخلطة" },
@@ -556,6 +575,7 @@ export const app = {
     replaypyraminx: { title: "حلّ هذه الخلطة" },
     replayskewb: { title: "حلّ هذه الخلطة" },
     replaysquare1: { title: "حلّ هذه الخلطة" },
+    replaymegaminx: { title: "حلّ هذه الخلطة" },
     cube3: {
       title: "مكعب 3x3",
       details: "اخلطه وأدره، وشاهد كيف يُحلّ خطوة بخطوة",
@@ -575,6 +595,10 @@ export const app = {
     cubesquare1: {
       title: "لغز Square-1",
       details: "يفقد شكله: اخلطه وأدره، وشاهد كيف يُحلّ",
+    },
+    cubemegaminx: {
+      title: "لغز Megaminx",
+      details: "12 وجهًا، ويُحلّ كأخ كبير للمكعب: اخلطه وأدره وشاهد كيف يُحلّ",
     },
     cube4: {
       title: "مكعب 4x4",
@@ -665,6 +689,9 @@ export const trainer = {
     sq1Colours: "أنزل الحافتين البيضاوين.",
     sq1BothCorners: "أوصل كل الزوايا إلى أماكنها النهائية.",
     sq1BothEdges: "أوصل الحوافّ إلى أماكنها النهائية، واضبط الطبقتين.",
+    minxFace: "أدر كل الزوايا الرمادية إلى الأعلى بخوارزمية واحدة.",
+    minxLastCorners: "أحضر كل الزوايا الرمادية إلى أماكنها النهائية.",
+    minxLastEdges: "أنهِ الحواف الأخيرة بخوارزمية واحدة.",
   },
   cases: {
     "fastYellowCross/line": "خط",
@@ -766,6 +793,7 @@ export const trainer = {
     "sq1BothEdges/opposite": "حافتان متقابلتان في كل طبقة",
     "sq1BothEdges/three": "ثلاث خاطئة في كل طبقة",
     "sq1BothEdges/last": "حافتان خاطئتان فقط في الأعلى (التكافؤ / parity)",
+    ...minxCases,
   },
 };
 
@@ -795,6 +823,7 @@ export const own = {
   pyramid: ownPyramid,
   skewb: ownSkewb,
   square1: ownSquare1,
+  megaminx: ownMinx,
   allSides: "كل الأوجه",
   sides: {
     F: "الأمام",
@@ -980,14 +1009,18 @@ export const own = {
 };
 
 const namePuzzle = (size) =>
-  ({ pyraminx: "الهرم", skewb: "Skewb", square1: "Square-1" })[size] ??
-  `${size}x${size}`;
+  ({
+    pyraminx: "الهرم",
+    skewb: "Skewb",
+    square1: "Square-1",
+    megaminx: "Megaminx",
+  })[size] ?? `${size}x${size}`;
 
 export const timer = {
   title: "مؤقّت الحلّ",
   titleOf: (size) => `مؤقّت ${namePuzzle(size)}`,
   intro:
-    "اخلط مكعبك أو هرمك أو Skewb أو Square-1 وحُلّه، وانظر كم أنت سريع. يحفظ أفضل وقت لك ومتوسطاتك.",
+    "اخلط مكعبك أو هرمك أو Skewb أو Square-1 أو Megaminx وحُلّه، وانظر كم أنت سريع. يحفظ أفضل وقت لك ومتوسطاتك.",
   start: "شغّل المؤقّت",
   summary: (count, best) => `الحلول: ${count} · الأفضل: ${best}`,
 
@@ -1088,6 +1121,8 @@ export const timer = {
       turns: (moves) =>
         `أمسك Square-1 كما للخلط، وقم بـ \`${moves}\`. عندها تكون النجمة في الأعلى. ثم تابع بشكل المكعب.`,
     },
+    megaminx: minxHint,
+
     cross: {
       count: (count) =>
         `يمكن عمل علامة الزائد البيضاء بهذا العدد من الحركات: ${count}. هل ترى كيف؟`,
@@ -1139,7 +1174,7 @@ export const timer = {
     wrongSlash:
       "لا يمكن القيام بـ / هنا، لأن زاوية تعترض الطريق. انظر من جديد إلى الأرقام التي قبلها.",
   },
-
+  megaminx: minxTimer,
   inspection: {
     title: "الفحص (inspection)",
     details: "15 ثانية لتنظر قبل أن تبدأ، كما في المسابقات",
@@ -1188,7 +1223,7 @@ export const timer = {
       tooOld: (count) =>
         `حلول قديمة لم تُضف: ${count}. يحتفظ المؤقّت بآخر 5000 حلّ لكل لغز.`,
       other: (count) =>
-        `حلول لم تُضف: ${count}، لأنها لألغاز أخرى أو لفئة أخرى مثل الحلّ بيد واحدة. هذا المؤقّت للمكعبات من 2x2 إلى 5x5 وللهرم (Pyraminx) ولمكعب Skewb وللغز Square-1.`,
+        `حلول لم تُضف: ${count}، لأنها لألغاز أخرى أو لفئة أخرى مثل الحلّ بيد واحدة. هذا المؤقّت للمكعبات من 2x2 إلى 5x5 وللهرم (Pyraminx) ولمكعب Skewb وللغزي Square-1 و Megaminx.`,
       see: "انظر إلى أوقاتك",
     },
     challenge: {
@@ -1254,6 +1289,7 @@ export const timer = {
       "أنت تعرف الحركات. خطّط الآن للوجه الأبيض كله قبل أن تبدأ. وبينما تضع زاويته الأخيرة، انظر أين الزوايا الصفراء.",
     planShape:
       "أنت تعرف الحركات. خطّط الآن للطريق كله إلى النجمة قبل أن تبدأ. وبينما تقوم يداك بخوارزمية، ابحث عن القطع التالية.",
+    ...minxAdvice,
     bothLayers:
       "الآن يجب أن تكون كل مرحلة خوارزمية واحدة. جعل الأعلى كله أصفر دفعة واحدة، ثم إنهاء الطبقتين معًا، يوفّر أكثر شيء.",
     bigStages:
@@ -1308,6 +1344,7 @@ export const questions = {
   ...pyramidQuestions,
   ...skewbQuestions,
   ...square1Questions,
+  ...minxQuestions,
 };
 
 export const explanations = {
@@ -1488,6 +1525,7 @@ export const explanations = {
   ...pyramidExplanations,
   ...skewbExplanations,
   ...square1Explanations,
+  ...minxExplanations,
   ...bigExplanations,
   ...makeYauExplanations(nameColours, bigExplanations.bigCentre),
   ...makeHugeExplanations(nameColours),
@@ -3151,6 +3189,7 @@ export const lessons = {
   ...pyramidLessons,
   ...skewbLessons,
   ...square1Lessons,
+  ...minxLessons,
   ...bigLessons,
   ...yauLessons,
   ...hugeLessons,

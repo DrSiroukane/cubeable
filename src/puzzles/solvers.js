@@ -1,5 +1,7 @@
 // How each puzzle that is no cube is solved, for the screens with a cube. Every method of
 // puzzles.js is here.
+import { MEGAMINX } from "./megaminx/minxMoves.js";
+import { solveMegaminx, solveMegaminxFast } from "./megaminx/minxSolver.js";
 import { PYRAMID } from "./pyramid/pyramidMoves.js";
 import { solvePyramidShortest } from "./pyramid/pyramidShortest.js";
 import { solvePyramid, solvePyramidFast } from "./pyramid/pyramidSolver.js";
@@ -26,5 +28,9 @@ export const OTHER_SOLVERS = {
     beginner: solveSquare1,
     fast: solveSquare1Fast,
     computer: (square1) => findShortWay(readState(square1)),
+  },
+  [MEGAMINX]: {
+    beginner: solveMegaminx,
+    fast: solveMegaminxFast,
   },
 };

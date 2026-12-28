@@ -35,6 +35,18 @@ import { TOP_CORNERS } from "./topCorners.js";
 import { WHOLE_TOP } from "./wholeTop.js";
 import { READY_PAIR } from "./winterTop.js";
 import {
+  getMinxFaces,
+  isMinx,
+  isMinxPiece,
+  isMinxView,
+  nameAfterMinxCentres,
+  viewMinx,
+} from "../puzzles/megaminx/minxMoves.js";
+import {
+  FAST_MEGAMINX_STAGES,
+  MEGAMINX_STAGES,
+} from "../puzzles/megaminx/minxStages.js";
+import {
   PYRAMID_DIRECTIONS,
   PYRAMID_NORMALS,
   isPyramidView,
@@ -69,6 +81,8 @@ import {
 const { areThreeWhiteEdgesDone, isWhiteCrossDone } = bigWhiteEdges;
 
 const FACE_LETTERS = "UDLRFB";
+// A Megaminx has six more sides.
+const ORDER_OF_LETTERS = `${FACE_LETTERS}CGHJKN`;
 
 const LOCAL_NORMALS = {
   up: [0, 1, 0],
@@ -82,7 +96,7 @@ const LOCAL_NORMALS = {
 
 export const sortLetters = (letters) =>
   [...letters]
-    .sort((a, b) => FACE_LETTERS.indexOf(a) - FACE_LETTERS.indexOf(b))
+    .sort((a, b) => ORDER_OF_LETTERS.indexOf(a) - ORDER_OF_LETTERS.indexOf(b))
     .join("");
 
 // The tip of a pyramid has the same colours as the centre below it.
@@ -116,20 +130,22 @@ const NUM_PIECES_4X4 = 56;
 
 // Which face each sticker of a piece is on, e.g. { D: "U", F: "F" }. On a Square-1 it is
 // the place of the piece.
-export const getStickerFaces = (piece) =>
-  isSquare1Piece(piece)
-    ? getPlaces(piece)
-    : Object.fromEntries(
-        Object.entries(piece.faces)
-          .filter(([, letter]) => letter !== "-")
-          .map(([localFace, letter]) => [letter, getFace(piece, localFace)])
-      );
+export const getStickerFaces = (piece) => {
+  if (isSquare1Piece(piece)) return getPlaces(piece);
+  if (isMinxPiece(piece)) return getMinxFaces(piece);
+  return Object.fromEntries(
+    Object.entries(piece.faces)
+      .filter(([, letter]) => letter !== "-")
+      .map(([localFace, letter]) => [letter, getFace(piece, localFace)])
+  );
+};
 
 // Says which face each sticker is on as the cube is held now,
 // e.g. { DF: { D: "U", F: "F" }, ... }. On a big cube several pieces have the
 // same name, so there it gives the colours of all the places instead.
 export const viewStickers = (cube) => {
   if (isSquare1(cube)) return viewSquare1(cube);
+  if (isMinx(cube)) return viewMinx(cube);
   if (cube.length > NUM_PIECES_3X3) {
     const { readColours } = cube.length > NUM_PIECES_4X4 ? huge : big;
     return { colours: readColours(cube) };
@@ -146,6 +162,7 @@ const nameAfterCentres = (view) => {
   if (view.colours || isSquare1View(view)) return view;
   if (isPyramidView(view)) return nameAfterColours(view);
   if (isSkewbView(view)) return nameAfterCorners(view);
+  if (isMinxView(view)) return nameAfterMinxCentres(view);
   const centres = Object.fromEntries(
     [...FACE_LETTERS].map((letter) => [view[letter][letter], letter])
   );
@@ -855,6 +872,8 @@ const ALL_STAGES = [
   ...FAST_SKEWB_STAGES.slice(2),
   ...SQUARE1_STAGES,
   ...FAST_SQUARE1_STAGES.filter((stage) => !SQUARE1_STAGES.includes(stage)),
+  ...MEGAMINX_STAGES,
+  ...FAST_MEGAMINX_STAGES.filter((stage) => !MEGAMINX_STAGES.includes(stage)),
 ];
 
 export const getStage = (id) => ALL_STAGES.find((stage) => stage.id === id);
@@ -892,6 +911,8 @@ export const getStagesOf = (ids) =>
     FAST_SKEWB_STAGES,
     SQUARE1_STAGES,
     FAST_SQUARE1_STAGES,
+    MEGAMINX_STAGES,
+    FAST_MEGAMINX_STAGES,
   ].find((stages) =>
     ids.every((id) => stages.some((stage) => stage.id === id))
   );

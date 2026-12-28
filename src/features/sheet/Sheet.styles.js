@@ -100,6 +100,11 @@ export const StyledPage = styled(StyledLessonText)`
     --accent-soft: #f2ecfe;
     --accent-border: #d5c1fb;
   }
+  &[data-accent="megaminx"] {
+    --accent: #be185d;
+    --accent-soft: #fdeef5;
+    --accent-border: #f6c3da;
+  }
   &[data-accent="blind"] {
     --accent: #3730a3;
     --accent-soft: #eceffd;

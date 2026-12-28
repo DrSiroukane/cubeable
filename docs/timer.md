@@ -2,12 +2,12 @@
 
 [← Back to the README](../README.md)
 
-The timer is on the **Practise** tab. It is for a real cube, a 2×2, 3×3, 4×4 or 5×5, and for a Pyraminx, a Skewb and a Square-1. Each of them has its own times and averages.
+The timer is on the **Practise** tab. It is for a real cube, a 2×2, 3×3, 4×4 or 5×5, and for a Pyraminx, a Skewb, a Square-1 and a Megaminx. Each of them has its own times and averages.
 
 ## How to use it
 
 1. Choose your cube and start the timer.
-2. Hold your cube with white on top and green in front, and do the turns on the screen. A pyramid has yellow at the bottom and green in front. A Skewb points a corner at you, with white on top, green on the left and red on the right. A Square-1 has yellow on top and red in front, with the small part of its middle layer on the left. The picture shows how the cube should look after them.
+2. Hold your cube with white on top and green in front, and do the turns on the screen. A pyramid has yellow at the bottom and green in front. A Skewb points a corner at you, with white on top, green on the left and red on the right. A Square-1 has yellow on top and red in front, with the small part of its middle layer on the left. A Megaminx has white on top and dark green in front. The picture shows how the cube should look after them.
 3. Hold the big area, or the space bar, until the numbers are green. Let go to start.
 4. Solve the cube. Touch anywhere, or press any key, to stop.
 
@@ -34,6 +34,9 @@ If you start after 15 seconds, the solve gets **+2**, and after 17 seconds it is
 | Pyraminx | A random position, always 11 turns away, and then the tips                  |
 | Skewb    | A random position, always 11 turns away                                     |
 | Square-1 | A random position in which `/` is possible, about 23 moves away             |
+| Megaminx | Seven lines, each with ten large turns and one of the top                   |
+
+The turns of a Megaminx are `R++` and `D++`: everything but the left side, or everything but the top, turns two fifths. With `--` it goes the other way. So a scramble is quick to do, although it has 77 turns.
 
 Like at a competition, a pyramid that would only need 5 turns or fewer without its tips is not used, no Skewb that would need fewer than 7, and no Square-1 that would need fewer than 11. The way to hold each puzzle and these limits are those of the [WCA regulations](https://www.worldcubeassociation.org/regulations/).
 
@@ -63,7 +66,7 @@ The scramble stays when you open another page, so you can look at your times wit
 2. The edge to begin with. The picture shows where it is.
 3. The turns.
 
-For the 2×2, it is about a finished white side, with the right colours around it. For the pyramid, it is about the tips and then the lower centres, which the picture shows. For the Skewb, it is about a finished white side, in the fewest turns, and the picture shows its five pieces. For the Square-1, it is about the star: how many times `/` is needed for it at least, which six corners it can have, and the moves. For the 4×4 and the 5×5, it only says where to begin, as the first stage takes many more turns.
+For the 2×2, it is about a finished white side, with the right colours around it. For the pyramid, it is about the tips and then the lower centres, which the picture shows. For the Skewb, it is about a finished white side, in the fewest turns, and the picture shows its five pieces. For the Square-1, it is about the star: how many times `/` is needed for it at least, which six corners it can have, and the moves. For the Megaminx, it is about the white star: the picture shows its five edges, then the one to begin with, and the last hint has all the turns of the beginner method. For the 4×4 and the 5×5, it only says where to begin, as the first stage takes many more turns.
 
 **Show me the whole solution** opens the 3D cube with this scramble, like for the times below. The scramble is still there when you come back.
 
@@ -71,12 +74,12 @@ For the 2×2, it is about a finished white side, with the right colours around i
 
 **More**, at the top of the timer, has what is not needed for every solve:
 
-- **Use another scramble**: type or paste the moves, such as those of a friend. The picture shows at once how the cube will look. Spaces may be missing, and `r` is the same as `Rw`. A 2×2 and a 3×3 only have turns of one layer here. For the pyramid, a small letter is a tip. A Skewb only has the letters `R`, `L`, `U` and `B`. For the Square-1, `1,0/-3,3/` is the same as `(1,0) / (-3,3) /`, and the app says when a `/` is not possible.
+- **Use another scramble**: type or paste the moves, such as those of a friend. The picture shows at once how the cube will look. Spaces may be missing, and `r` is the same as `Rw`. A 2×2 and a 3×3 only have turns of one layer here. For the pyramid, a small letter is a tip. A Skewb only has the letters `R`, `L`, `U` and `B`. For the Square-1, `1,0/-3,3/` is the same as `(1,0) / (-3,3) /`, and the app says when a `/` is not possible. A Megaminx has `R++`, `D--`, `U` and so on, and the lines do not matter.
 - **Type in a time**: from another timer or a watch. It can belong to the scramble on the screen, which then gives way to the next one.
-- **Bring your solves from another timer**: from the backup file of [Twisty Timer](https://github.com/aricneto/TwistyTimer), an app for Android. In that app, choose **Export/Import**, **Export** and **For backup** in the menu. Each solve comes with its scramble, its date and its penalty, and takes its place among the others. The same file can be read again later, and only adds what is new. The solves of the Pyraminx, the Skewb and the Square-1 come along too. Other puzzles, and other categories such as one-handed, are left out. The file stays on the device.
+- **Bring your solves from another timer**: from the backup file of [Twisty Timer](https://github.com/aricneto/TwistyTimer), an app for Android. In that app, choose **Export/Import**, **Export** and **For backup** in the menu. Each solve comes with its scramble, its date and its penalty, and takes its place among the others. The same file can be read again later, and only adds what is new. The solves of the Pyraminx, the Skewb, the Square-1 and the Megaminx come along too. Other puzzles, and other categories such as one-handed, are left out. The file stays on the device.
 - **Challenge a friend**: a link with the scramble and the time of your last solve. The page of each older time has this button too.
 
-The friend opens the link and gets the same scramble, without an account. After the solve, the timer says who was faster, and the friend can send their time back in the same way. Everything is in the link itself, such as `?challenge=3.2345.R2U-F2`: the cube (or `pyraminx`, `skewb` or `square1`), the time in hundredths of a second, and the moves with `-` for `'`. The moves of a Square-1 look like `1x0s-3x3s`, for `(1,0) / (-3,3) /`. No server knows about it.
+The friend opens the link and gets the same scramble, without an account. After the solve, the timer says who was faster, and the friend can send their time back in the same way. Everything is in the link itself, such as `?challenge=3.2345.R2U-F2`: the cube (or `pyraminx`, `skewb`, `square1` or `megaminx`), the time in hundredths of a second, and the moves with `-` for `'`. The moves of a Square-1 look like `1x0s-3x3s`, for `(1,0) / (-3,3) /`, and those of a Megaminx like `RdRdu`, for `R++ D-- R++ D-- U'`. No server knows about it.
 
 ## All your times
 
@@ -106,7 +109,7 @@ After five solves with a cube, the card on the **Practise** tab says what would 
 | 45 seconds or more    | The same from Level 2, as fewer moves count the most now                                   |
 | Less                  | The algorithms of Level 3 and Level 4, then the rest of Level 2, and the extra levels last |
 
-For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. For the Square-1, it starts with the beginner lessons from 90 seconds, and with the faster way below that. Below 35 seconds it says to plan the whole way to the star.
+For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. For the Square-1, it starts with the beginner lessons from 90 seconds, and with the faster way below that. Below 35 seconds it says to plan the whole way to the star. For the Megaminx, it starts with the beginner lessons from 7 minutes, and with the faster way below that. Below 2 and a half minutes it also says to look for the next pair.
 
 The limits are in `src/features/timer/advice.js`.
 
@@ -138,6 +141,7 @@ The limits are in `src/features/timer/advice.js`.
 | `src/features/timer/PyramidNet.jsx`      | The same for the pyramid                                    |
 | `src/features/timer/SkewbNet.jsx`        | The same for the Skewb                                      |
 | `src/features/timer/Square1Net.jsx`      | The same for the Square-1                                   |
+| `src/features/timer/MinxNet.jsx`         | The same for the Megaminx                                   |
 | `src/puzzles/pyramid/pyramidScramble.js` | The moves to scramble a pyramid                             |
 | `src/puzzles/skewb/skewbScramble.js`     | The moves to scramble a Skewb                               |
 | `src/puzzles/skewb/skewbSide.js`         | The shortest way to its white side, for the hint            |

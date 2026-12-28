@@ -2,6 +2,7 @@
 // of the lessons, everybody tries on a real cube, and the coach looks at the cubes. The
 // words are in enCoach.js and the files beside it.
 import { STEPS } from "../../lessons/lessons.js";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves.js";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves.js";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
@@ -570,6 +571,167 @@ export const SESSIONS = [
         10
       ),
       makeRound(["sq1SolveFaster/full"], "sq1Meet/picture", 5, 35),
+    ],
+  },
+  {
+    id: "minxMeet",
+    puzzle: MEGAMINX,
+    rounds: [
+      makeRound(
+        inLesson("minxMeet", "shape", "edges", "corners", "centres", "quiz"),
+        "minxMeet/hold",
+        10,
+        5
+      ),
+      makeRound(
+        [
+          ...inLesson("minxMoves", "letters", "lower", "five", "double"),
+          ...inLesson("minxStar", "goal", "turn", "flipped", "far"),
+        ],
+        "minxStar/goal",
+        15,
+        20
+      ),
+    ],
+  },
+  {
+    id: "minxLower",
+    puzzle: MEGAMINX,
+    rounds: [
+      makeRound(
+        inLesson("minxCorners", "goal", "find", "right", "left", "front"),
+        "minxCorners/goal",
+        10,
+        15
+      ),
+      makeRound(
+        inLesson("minxEdges", "goal", "find", "right", "left", "stuck"),
+        "minxEdges/goal",
+        10,
+        20
+      ),
+    ],
+  },
+  {
+    id: "minxSides",
+    puzzle: MEGAMINX,
+    rounds: [
+      makeRound(
+        inLesson("minxSides", "goal", "first", "corner", "cornerFront"),
+        "minxSides/goal",
+        10,
+        20
+      ),
+      makeRound(
+        inLesson("minxSides", "edge", "edgeTop", "around"),
+        "minxSides/goal",
+        10,
+        20
+      ),
+    ],
+  },
+  {
+    id: "minxUpper",
+    puzzle: MEGAMINX,
+    rounds: [
+      makeRound(
+        inLesson("minxUpper", "goal", "right", "front", "top"),
+        "minxUpper/goal",
+        10,
+        15
+      ),
+      makeRound(
+        inLesson("minxRing", "goal", "front", "top"),
+        "minxRing/goal",
+        10,
+        20
+      ),
+    ],
+  },
+  {
+    id: "minxLast",
+    puzzle: MEGAMINX,
+    rounds: [
+      makeRound(
+        [
+          ...inLesson("minxTopStar", "goal", "apart", "beside", "four"),
+          ...inLesson("minxTopEdges", "goal", "look", "once", "twice"),
+        ],
+        "minxTopEdges/goal",
+        15,
+        15
+      ),
+      makeRound(
+        [
+          ...inLesson("minxTopCorners", "goal", "look", "once", "again"),
+          ...inLesson("minxTwist", "goal", "four", "more", "next"),
+        ],
+        "minxTwist/goal",
+        15,
+        15
+      ),
+    ],
+  },
+  {
+    id: "minxWhole",
+    puzzle: MEGAMINX,
+    rounds: [makeRound(["minxSolve/full"], "minxMeet/hold", 5, 50)],
+  },
+  {
+    id: "minxFastPairs",
+    puzzle: MEGAMINX,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        inLesson("minxPairs", "goal", "ready", "readyLeft", "join"),
+        "minxCorners/goal",
+        10,
+        15
+      ),
+      makeRound(
+        inLesson("minxPairs", "sides", "upper"),
+        "minxRing/goal",
+        5,
+        25
+      ),
+    ],
+  },
+  {
+    id: "minxFastFace",
+    puzzle: MEGAMINX,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        inLesson("minxFace", "idea", "three1", "three2", "three3"),
+        "minxMeet/hold",
+        10,
+        10
+      ),
+      makeRound(
+        inLesson("minxFace", "three4", "two1", "mixed"),
+        "minxMeet/hold",
+        10,
+        15
+      ),
+    ],
+  },
+  {
+    id: "minxFastLast",
+    puzzle: MEGAMINX,
+    isFaster: true,
+    rounds: [
+      makeRound(
+        inLesson("minxLastCorners", "goal", "short", "long"),
+        "minxMeet/hold",
+        10,
+        10
+      ),
+      makeRound(
+        inLesson("minxLastEdges", "goal", "one", "two", "twice"),
+        "minxMeet/hold",
+        10,
+        15
+      ),
     ],
   },
 ];

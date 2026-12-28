@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PYRAMID } from "../puzzles/pyramid/pyramidMoves.js";
+import { MEGAMINX } from "../puzzles/megaminx/minxMoves.js";
 import { SKEWB } from "../puzzles/skewb/skewbMoves.js";
 import { SQUARE1 } from "../puzzles/square1/square1Moves.js";
 import { makeCube } from "../logic/moves3x3.js";
@@ -46,9 +47,14 @@ describe("questions", () => {
       expect(lessonIds).toContain(lesson.id);
     }
     for (const { lesson } of QUIZZES) {
-      expect([3, PYRAMID, SKEWB, SQUARE1, ...BLIND_PUZZLES]).toContain(
-        getPuzzle(lesson)
-      );
+      expect([
+        3,
+        PYRAMID,
+        SKEWB,
+        SQUARE1,
+        MEGAMINX,
+        ...BLIND_PUZZLES,
+      ]).toContain(getPuzzle(lesson));
     }
   });
 

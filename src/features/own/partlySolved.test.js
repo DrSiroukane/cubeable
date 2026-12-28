@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { getMovesOfSize } from "../../lessons/lessons.js";
 import { getOther } from "../../puzzles/puzzles.js";
 import { solvePyramid } from "../../puzzles/pyramid/pyramidSolver.js";
+import { solveMegaminx } from "../../puzzles/megaminx/minxSolver.js";
 import { solveSkewb } from "../../puzzles/skewb/skewbSolver.js";
 import { solveSquare1 } from "../../puzzles/square1/square1Solver.js";
 import { solveLikeBeginner } from "../../solvers/beginnerSolver.js";
@@ -24,6 +25,7 @@ const SOLVERS = {
   pyraminx: solvePyramid,
   skewb: solveSkewb,
   square1: solveSquare1,
+  megaminx: solveMegaminx,
 };
 
 const SCRAMBLE = "R U F' L2 B D' R2 F U' L B2 D R' U2 F";

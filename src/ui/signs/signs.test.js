@@ -7,9 +7,11 @@ const LETTERS = Object.keys(SIGNS);
 
 describe("the signs of the colours", () => {
   it("are all different", () => {
-    expect(LETTERS).toHaveLength(6);
-    expect(new Set(LETTERS.map(getSignPath)).size).toBe(6);
-    expect(new Set(LETTERS.map((letter) => SIGNS[letter].colour)).size).toBe(6);
+    expect(LETTERS).toHaveLength(12);
+    expect(new Set(LETTERS.map(getSignPath)).size).toBe(12);
+    expect(new Set(LETTERS.map((letter) => SIGNS[letter].colour)).size).toBe(
+      12
+    );
   });
 
   it("stay inside of their sticker", () => {

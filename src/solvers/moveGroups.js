@@ -3,7 +3,8 @@ import { countUnits } from "../puzzles/square1/square1Moves.js";
 // (x,y) is a move of a Square-1, which has units instead.
 const countOne = (notation) => {
   if (notation.startsWith("(")) return countUnits(notation);
-  return notation.endsWith("2") ? 2 : 1;
+  // Also R2' and R++ of a Megaminx.
+  return /2'?$|\+\+|--/.test(notation) ? 2 : 1;
 };
 
 const countQuarterTurns = (notations) =>

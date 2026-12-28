@@ -1,3 +1,11 @@
+import {
+  minxSheet,
+  minxSheetLegends,
+  minxSheetLists,
+  minxSheetPages,
+  minxSheetStages,
+} from "./frMinxPages.js";
+
 export const sheet = {
   open: "Aide-mémoires à imprimer",
   choose: "Quelle feuille",
@@ -76,6 +84,7 @@ export const sheet = {
     skewbYellow: "Les coins jaunes et les centres",
     square1Shape: "De n'importe quelle forme au cube",
     square1Colours: "Les couleurs",
+    ...minxSheetPages,
     bigParts: "Le rendre aussi simple qu'un 3x3",
     bigEnd: "Le résoudre comme un 3x3",
     hugeParts: "Les centres",
@@ -136,6 +145,7 @@ export const sheet = {
         "`z` le Skewb entier comme une roue, vers la droite. `z2` un demi-tour",
     },
   },
+  megaminx: minxSheet,
   square1: {
     picture: "Les étages du Square-1 avant les mouvements",
     signs: [
@@ -270,8 +280,10 @@ export const sheet = {
       "Chaque image montre à gauche l'étage du haut, vu d'en haut, avec le devant en bas. À droite, il y a l'étage du bas, comme tu le vois quand tu bascules le puzzle vers l'arrière, avec le devant en haut. Tourne chaque étage de 3 ou de 6 jusqu'à ce qu'il ressemble à l'image.",
       "Une paire, ce sont deux coins côte à côte avec la même couleur sur leur côté. Rien ne va ? Pour les arêtes, échange une fois deux voisines et regarde de nouveau. Une seule arête blanche en haut, ou un seul étage avec des coins mal placés : c'est sur la première feuille.",
     ],
+    ...minxSheetLists,
   },
   legends: {
+    ...minxSheetLegends,
     firstLayers: [
       "Tiens le cube avec le jaune en haut, jusqu'à la fin. « Tourne tout le cube » veut dire : le jaune reste en haut, et un autre côté vient devant.",
       "Les autocollants gris ne comptent pas encore. ×2 veut dire : fais tous les mouvements deux fois.",
@@ -925,5 +937,6 @@ export const sheet = {
         "Commence par les deux premiers. Avec eux, tu peux résoudre les autres aussi, en faisant deux algorithmes.",
       ],
     },
+    ...minxSheetStages,
   },
 };

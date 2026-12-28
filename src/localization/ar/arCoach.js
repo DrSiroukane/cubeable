@@ -1,4 +1,6 @@
 // Everything for a coach. Said to the coach, but the tasks are for the class.
+import { minxSessions } from "./arMinxPages.js";
+
 export const coach = {
   iTeach: "أنا أعلّم الآخرين",
   start: {
@@ -37,6 +39,7 @@ export const coach = {
     pyramid: "انظر إلى كل هرم",
     skewb: "انظر إلى كل Skewb",
     square1: "انظر إلى كل Square-1",
+    megaminx: "انظر إلى كل Megaminx",
   },
   help: "إذا علق أحد",
   // Above the sessions about a faster way.
@@ -748,5 +751,6 @@ export const coach = {
         },
       ],
     },
+    ...minxSessions,
   },
 };

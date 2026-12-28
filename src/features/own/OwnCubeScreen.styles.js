@@ -325,6 +325,24 @@ export const StyledColours = styled.div`
     }
   }
 
+  /* A Megaminx has twelve of them. */
+  &[data-count="12"] {
+    gap: 0.375rem;
+
+    button {
+      min-height: 2.5rem;
+      padding: 0.125rem;
+      line-height: 1.2;
+    }
+    svg {
+      height: 1.125rem;
+    }
+    ${LOW} {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+  }
+
   button {
     ${STICKER}
     min-height: 3rem;

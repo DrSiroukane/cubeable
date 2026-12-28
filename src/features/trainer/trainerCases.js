@@ -48,6 +48,17 @@ import { WHOLE_TOP } from "../../solvers/wholeTop.js";
 import { WINTER_TOP } from "../../solvers/winterTop.js";
 import { solveYau } from "../../solvers/yauSolver.js";
 import { ALL_PUZZLES, OTHER_PUZZLES, getOther } from "../../puzzles/puzzles.js";
+import {
+  EASY_FACES,
+  LAST_FACES,
+  MORE_FACES,
+} from "../../puzzles/megaminx/minxLessons.js";
+import {
+  GREY_FACE,
+  LAST_MINX_CORNERS,
+  LAST_MINX_EDGES,
+} from "../../puzzles/megaminx/minxStages.js";
+import { solveMegaminxFast } from "../../puzzles/megaminx/minxSolver.js";
 import { solvePyramidFast } from "../../puzzles/pyramid/pyramidSolver.js";
 import { LAST_THREE } from "../../puzzles/pyramid/pyramidStages.js";
 import { solveSquare1Fast } from "../../puzzles/square1/square1Solver.js";
@@ -110,6 +121,9 @@ const SETS = {
   sq1Colours: SAME_COLOURS,
   sq1BothCorners: BOTH_CORNERS,
   sq1BothEdges: BOTH_EDGES,
+  minxFace: GREY_FACE,
+  minxLastCorners: LAST_MINX_CORNERS,
+  minxLastEdges: LAST_MINX_EDGES,
 };
 
 export const TRAINER_SIZES = ALL_PUZZLES;
@@ -165,6 +179,11 @@ const SET_PACKS = {
   wholeTop: TOP_PACK_NAMES,
   topCorners: CORNER_PACK_NAMES,
   winterTop: WINTER_PACK_NAMES,
+  minxFace: {
+    minxFace: EASY_FACES,
+    minxFaceMore: MORE_FACES,
+    minxFaceLast: LAST_FACES,
+  },
   yauRest: { bigFlip: ["flip"], bigSwap: ["swap", "both"] },
   skewbFive: {
     skewbRow: ["overTop", "aroundRight", "aroundLeft"],
@@ -219,14 +238,14 @@ export const TRAINER_GROUPS = TRAINER_SETS.flatMap(
   }
 );
 
-// Until the learner chooses, train what the lessons have shown.
+// Until the learner chooses, train what the lessons have shown, or the first pack.
 export const getDefaultCases = (doneSteps, cubeSize) => {
-  const sets = TRAINER_SETS.filter((set) => set.cubeSize === cubeSize);
+  const isOfCube = (one) => one.cubeSize === cubeSize;
   const getIds = ({ cases }) => cases.map(({ id }) => id);
-  const seen = sets
+  const seen = TRAINER_SETS.filter(isOfCube)
     .flatMap(getIds)
     .filter((id) => doneSteps.includes(getLessonStep(id)));
-  return seen.length > 0 ? seen : getIds(sets[0]);
+  return seen.length > 0 ? seen : getIds(TRAINER_GROUPS.find(isOfCube));
 };
 
 export const isOfSize = (cubeSize) => {
@@ -295,6 +314,9 @@ const SOLVERS = {
   sq1Colours: solveSquare1Fast,
   sq1BothCorners: solveSquare1Fast,
   sq1BothEdges: solveSquare1Fast,
+  minxFace: solveMegaminxFast,
+  minxLastCorners: solveMegaminxFast,
+  minxLastEdges: solveMegaminxFast,
 };
 
 const PAIR_SOLVERS = { corners: solveBlindPairs, m2: solveBlindEdgePairs };
@@ -303,6 +325,9 @@ const PAIR_SOLVERS = { corners: solveBlindPairs, m2: solveBlindEdgePairs };
 const BOTH_LAYERS = [0, 3, 6, -3].flatMap((upper) =>
   [0, 3, 6, -3].map((lower) => (upper || lower ? `(${upper},${lower})` : ""))
 );
+
+const MINX_HOLDS_ON_TABLE = ["", "y", "y2", "y2'", "y'"];
+const MINX_TOP_TURNS = ["", "U", "U2", "U2'", "U'"];
 
 // Everywhere else, the case is the same however the top is turned.
 const TURNS = {
@@ -324,6 +349,11 @@ const TURNS = {
   sq1Colours: BOTH_LAYERS,
   sq1BothCorners: BOTH_LAYERS,
   sq1BothEdges: BOTH_LAYERS,
+  minxFace: MINX_TOP_TURNS,
+  minxLastCorners: MINX_TOP_TURNS.flatMap((turn) =>
+    MINX_HOLDS_ON_TABLE.map((hold) => join(turn, hold))
+  ),
+  minxLastEdges: MINX_HOLDS_ON_TABLE,
   // The letters are only right when the cube is held like this.
   blindOdd: [""],
 };

@@ -24,6 +24,7 @@ You need the Node.js version in `.nvmrc`.
 | `src/puzzles/pyramid/`     | The [pyramid](lessons.md#how-the-pyramid-works): moves, shape and lessons                           |
 | `src/puzzles/skewb/`       | The [Skewb](lessons.md#how-the-skewb-works): moves, shape and lessons                               |
 | `src/puzzles/square1/`     | The [Square-1](lessons.md#how-the-square-1-works), in the same way                                  |
+| `src/puzzles/megaminx/`    | The [Megaminx](lessons.md#how-the-megaminx-works), in the same way                                  |
 | `src/solvers/`             | The ways to solve the cubes, with their reasons and algorithms                                      |
 | `src/lessons/`             | What the [lessons](lessons.md) teach, and the progress of the learner                               |
 | `src/localization/`        | All words, in a folder for each language                                                            |

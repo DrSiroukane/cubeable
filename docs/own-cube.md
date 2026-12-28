@@ -2,9 +2,9 @@
 
 [← Back to the README](../README.md)
 
-On the **Solve** tab, **My own cube** takes the colours of a real cube and then shows how to solve it. It works from the 2×2 to the 5×5 and for the [pyramid](#a-pyramid), the [Skewb](#a-skewb) and the [Square-1](#a-square-1), with the usual colours: yellow opposite white, green opposite blue, orange opposite red.
+On the **Solve** tab, **My own cube** takes the colours of a real cube and then shows how to solve it. It works from the 2×2 to the 5×5 and for the [pyramid](#a-pyramid), the [Skewb](#a-skewb), the [Square-1](#a-square-1) and the [Megaminx](#a-megaminx), with the usual colours: yellow opposite white, green opposite blue, orange opposite red.
 
-The lessons of Level 1 lead there too: **Lost with your real cube?** opens it for a 3×3, a pyramid, a Skewb or a Square-1, and the way back goes to the same step of the lesson.
+The lessons of Level 1 lead there too: **Lost with your real cube?** opens it for a 3×3, a pyramid, a Skewb, a Square-1 or a Megaminx, and the way back goes to the same step of the lesson.
 
 ## Typing in the colours
 
@@ -36,11 +36,17 @@ Sides that were held in another way or that came in another order are put right 
 
 ## A Square-1
 
-The last choice at the top is the Square-1. It has no six sides with fixed places, so `OwnSquare1.jsx` does not ask for colours but for the 16 pieces, one after the other: first the upper layer from above, beginning at the cut in front, and then the lower one from below. Each piece can only be chosen once, and a corner only where it does not lie over the cut. Then the app asks if the middle layer is straight. The words say how to hold it, with the small red part of the middle layer in front on the left.
+Then there is the Square-1. It has no six sides with fixed places, so `OwnSquare1.jsx` does not ask for colours but for the 16 pieces, one after the other: first the upper layer from above, beginning at the cut in front, and then the lower one from below. Each piece can only be chosen once, and a corner only where it does not lie over the cut. Then the app asks if the middle layer is straight. The words say how to hold it, with the small red part of the middle layer in front on the left.
 
 Turns can lead to every order of the pieces, so nothing can be wrong in itself, only different from the real one. To correct a piece, tap it in the picture and then the one that belongs there. The two change places.
 
 `square1Entry.js` keeps the pieces where the other puzzles keep their stickers, and finds the moves that lead there. There is no camera for it.
+
+## A Megaminx
+
+The last choice at the top is the Megaminx. `OwnMinx.jsx` uses the same screen as the pyramid, with twelve sides and twelve colours: grey on top, the five sides around it, the five below, and white. The centres never move, so they have their colours from the start, and the words say which side to turn to next, with grey on top or white at the bottom.
+
+`minxFacelets.js` checks the colours, in the order in which somebody can correct them best: too many stickers of one colour, a piece that no Megaminx has, or one that is there twice. If all the pieces are there, it looks at what no turn can do: a single twisted corner, a single flipped edge, or two pieces that have changed places. The colours are those of competitions. If the centres of a real one are in other places, the app cannot solve it yet. There is no camera for it either.
 
 ## With the camera
 
@@ -110,7 +116,7 @@ It works in the same way for a pyramid. There, a tip often turns alone, or by ac
 
 It works for a 4×4 and a 5×5 as well. There it is easy to take too few or too many layers, so `R`, `2R`, `r` and, on a 5×5, `3r` are tried instead of each other. Nothing says for sure how a 4×4 is held. So after a forgotten turn of the whole cube, the app looks for it as it was, and as the one on the screen is held.
 
-`src/features/own/slipRules.js` says what is different for each of these puzzles. For more than one mistake, and for a 2×2, a Skewb or a Square-1, the user shows all sides to the camera or types in the colours again. As soon as the centres of a 4×4 are done, each check says which colours belong in front and on top. On a 5×5 it always does.
+`src/features/own/slipRules.js` says what is different for each of these puzzles. For more than one mistake, and for a 2×2, a Skewb, a Square-1 or a Megaminx, the user shows all sides to the camera or types in the colours again. As soon as the centres of a 4×4 are done, each check says which colours belong in front and on top. On a 5×5 it always does.
 
 At every check, the browser saves how far the cube is. After a phone call, the solution goes on from there.
 
@@ -134,10 +140,12 @@ At every check, the browser saves how far the cube is. After a phone call, the s
 | `src/features/own/slipRules.js`          | What it has to know about each puzzle                            |
 | `src/features/own/useRealCube.js`        | What is asked, and what the answers do                           |
 | `src/features/own/RealCubeCheck.jsx`     | The questions                                                    |
-| `src/features/own/OwnBySides.jsx`        | The screen for the colours of a pyramid or a Skewb               |
+| `src/features/own/OwnBySides.jsx`        | The screen for the colours of a pyramid, a Skewb or a Megaminx   |
 | `src/features/own/BigSide.jsx`           | One of its sides, to tap each sticker                            |
 | `src/features/own/OwnSkewb.jsx`          | What it needs to know about a Skewb                              |
 | `src/puzzles/skewb/skewbFacelets.js`     | Its stickers, the checks, and the moves that scramble it         |
+| `src/features/own/OwnMinx.jsx`           | What it needs to know about a Megaminx                           |
+| `src/puzzles/megaminx/minxFacelets.js`   | Its stickers, the checks, and the moves that scramble it         |
 | `src/features/own/OwnSquare1.jsx`        | The screen for the pieces of a Square-1                          |
 | `src/puzzles/square1/square1Entry.js`    | Its pieces one by one, and the moves that scramble it            |
 | `src/features/own/OwnPyramid.jsx`        | The same screen for a pyramid                                    |

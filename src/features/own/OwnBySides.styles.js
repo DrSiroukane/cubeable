@@ -28,13 +28,13 @@ export const StyledSides = styled.div`
   }
   polygon {
     stroke: var(--line);
-    stroke-width: 0.04;
+    stroke-width: calc(0.04 * var(--line-scale, 1));
     stroke-linejoin: round;
   }
   polygon[data-frame] {
     fill: transparent;
     stroke: transparent;
-    stroke-width: 0.16;
+    stroke-width: calc(0.16 * var(--line-scale, 1));
   }
   g[data-current="true"] polygon[data-frame] {
     stroke: var(--accent);
@@ -47,7 +47,7 @@ export const StyledSides = styled.div`
   }
   polygon[data-wrong="true"] {
     stroke: #ff3df2;
-    stroke-width: 0.2;
+    stroke-width: calc(0.2 * var(--line-scale, 1));
   }
 `;
 
@@ -129,7 +129,7 @@ export const StyledBigSide = styled.div`
   polygon[data-body] {
     fill: #282828;
     stroke: #282828;
-    stroke-width: 0.16;
+    stroke-width: calc(0.16 * var(--line-scale, 1));
   }
   g[role="button"] {
     cursor: pointer;
@@ -137,22 +137,23 @@ export const StyledBigSide = styled.div`
   }
   g[role="button"] polygon {
     stroke: var(--line);
-    stroke-width: 0.03;
+    stroke-width: calc(0.03 * var(--line-scale, 1));
   }
   g[data-empty="true"] polygon {
     stroke: #9aa0a8;
-    stroke-width: 0.03;
-    stroke-dasharray: 0.08 0.06;
+    stroke-width: calc(0.03 * var(--line-scale, 1));
+    stroke-dasharray: calc(0.08 * var(--line-scale, 1))
+      calc(0.06 * var(--line-scale, 1));
   }
   g[data-wrong="true"] polygon {
     stroke: #ff3df2;
-    stroke-width: 0.08;
+    stroke-width: calc(0.08 * var(--line-scale, 1));
     stroke-dasharray: none;
   }
   g[aria-pressed="true"] polygon,
   g[role="button"]:focus-visible polygon {
     stroke: #00e5ff;
-    stroke-width: 0.07;
+    stroke-width: calc(0.07 * var(--line-scale, 1));
     stroke-dasharray: none;
   }
 `;

@@ -121,6 +121,23 @@ Level 2 is the same until the white corners are below. Then it looks at both lay
 
 `square1Lessons.test.js` checks that what the lessons say is true for the Square-1 beside them, and `square1Solver.test.js` solves many scrambled ones.
 
+## How the Megaminx works
+
+The Megaminx has its own files in `src/puzzles/megaminx/`, and the name `MEGAMINX` where a cube has its size. It is on the Solve tab too, also [with the colours of a real one](own-cube.md#a-megaminx), in the [timer](timer.md), on [cheat sheets](#cheat-sheets), and in the [sessions for a class](coach.md). The [trainer](trainer.md) has the cases of Level 2. There is no shortest solution for it, as no computer can find that in a moment.
+
+- `minxTurns.js` has the twelve sides, and the 60 ways to turn the whole so that it looks the same. A piece only keeps the number of one of them, so nothing is ever rounded.
+- `minxMoves.js` has the 12 centres, the 30 edges and the 20 corners, and the moves. The letters are those of cubers: `U`, `F`, `R` and `L` as on a cube, `BR` and `BL` at the back, and `DR` and `DL` below the front. A turn is a fifth, so `R2` and `R2'` are not the same. `R++` and `D++` are only for scrambles. Inside, each side has one letter, as the names of the pieces are made of them: `NAMES_OF_SIDES` says which is which.
+- `minxColours.js` has the twelve colours, those of competitions. White is below and grey on top all the time. The six colours of a cube keep their letters, their words and their signs, and the six others have names.
+- `minxShape.js` is what `three-app.js` asks when it shows one, like `skewbShape.js`. `minxSide.js` finds from where the pieces of a step can be seen best, as more of its sides are hidden than of a cube.
+- `minxStages.js`, `minxSolver.js` and `minxLessons.js` have the stages, a solution with a reason for each part, and the lessons, each for both levels. The words are in `src/localization/en/enMinx.js`, and those of the other pages in `enMinxPages.js`. The other languages have the same files.
+- `minxDrawing.js` knows where the stickers are on a flat picture, for the sheets, the timer and the sides to type in.
+
+Level 1 goes from the bottom to the top, in ten stages: the white star, the white corners, the five edges above them, the lower half of the five sides, the corners and the edges above, and then the grey side, first its star, then the edges, the places of the corners, and their twist. So most of it is what somebody knows from a 3×3. At the five sides, the front turns away first and comes back at the end. In between, its gap is where that of a cube would be. It takes about 320 moves.
+
+Level 2 takes about 180. The corner and the edge beside it go in together, from the white side up to the last layer. Then the corners get grey on top at once (`GREY_FACE`, 16 cases in three packs), and at last the corners and the edges change places (`LAST_MINX_CORNERS` and `LAST_MINX_EDGES`). For these, only the algorithms that do most are in the lessons, and the others are two of them. `minxCases.js` finds out where the grey stickers look, for the words about a case.
+
+`minxLessons.test.js` checks that what the lessons say is true for the Megaminx beside them, and `minx.test.js` solves scrambled ones in both ways.
+
 ## How the blindfolded course works
 
 In `lessons.js`, `blind2` and `blind3` are puzzles like the 2×2 and the 3×3, with levels of their own in `PUZZLE_LEVELS`. For another size, add it to `BLIND_SIZES`, give it levels, and add its screen to the words. If it needs another puzzle first, `LEVELS_BEFORE` in `LearnTab.jsx` says which levels.
@@ -287,6 +304,8 @@ When you change an English text, change it in the other languages too. The tests
 | Skewb, faster                     | 1     | The yellow corners, and the last five centres (L5C)       |
 | Square-1                          | 2     | The whole beginner method                                 |
 | Square-1, faster                  | 1     | The corners and edges of both layers at once (EO, CP, EP) |
+| Megaminx                          | 3     | The whole beginner method                                 |
+| Megaminx, faster                  | 3     | Pairs, and the cases of the grey side                     |
 | 4×4, beginner                     | 2     | Centres, edges, and the two cases a 3×3 never has         |
 | 4×4, faster                       | 2     | Yau                                                       |
 | 5×5, beginner                     | 2     | Centres, edges, and the cases of the last edges           |
@@ -307,6 +326,8 @@ The sheet of the Skewb has the white side on its first page, and the yellow corn
 
 The sheet of the Square-1 goes from any shape to a cube on its first page, and has the colours on the second. Its pictures are the flat ones of the lessons, with both layers side by side, so nothing is hidden. The pieces that change places have a rim.
 
+The sheets of the Megaminx have three pages each. The beginner one goes up to the edges above the white side, then from the five sides to the last layer, and has the grey side on the last page. Its pictures are drawn in space, from where the gap can be seen, and those of the last layer from above.
+
 The beginner sheets of the 2×2, the 4×4 and the 5×5 work in the same way. Those of the big cubes expect that the reader can solve a 3×3, so they only explain the letters that are new. The faster ones start after the first two centres, which are solved as before.
 
 The blindfolded sheets have the plan from the first letter to the last turn, the cube folded open with all its letters, and a table for each kind of piece: which turns go there, the swap, and what comes after an odd number of letters. The sheets for 3-style have all the 378 pairs of corners and the 440 of edges, on two sheets, as most people learn one of them at a time. The other way round, a pair is the same with its parts exchanged, so each algorithm is there once, under the letter that comes first in the alphabet. A letter that is left at the end needs the M2 sheet.
@@ -320,6 +341,7 @@ The others are lists of cases, in the order of their lessons: the picture, the n
 - `src/features/sheet/pyramidStages.js` has the same for the pyramid, with `pyramidStages.test.js`. The pictures are those of `src/puzzles/pyramid/PyramidPicture.jsx`.
 - `src/features/sheet/skewbStages.js` has the same for the Skewb, with `skewbStages.test.js`. `src/puzzles/skewb/drawSkewb.js` finds out what is in sight, and `SkewbPicture.jsx` draws it. `src/ui/Arrow.jsx` is for both puzzles.
 - `src/features/sheet/square1Stages.js` has the same for the Square-1, with `square1Stages.test.js`. The pictures are those of `src/puzzles/square1/Square1Picture.jsx`, and `Square1Key.jsx` explains the numbers and the slash.
+- `src/features/sheet/minxStages.js` has the same for the Megaminx, with `minxStages.test.js`. `src/puzzles/megaminx/drawMinx.js` and `MinxPicture.jsx` draw it, and `MinxKey.jsx` explains the letters of its sides.
 - `src/features/sheet/openSides.js` says which pictures open which hidden sides. `drawCube.js` finds the stickers that matter there, and `sheets.test.js` checks that no side is open for nothing.
 - `src/features/sheet/letterSheets.js` has the blindfolded sheets. The turns are those of `src/solvers/blindSolver.js`, the pairs those of `blindPairs.js`, and `letterSheets.test.js` solves cubes with nothing but what is on the sheets. `LetterPage.jsx` shows them.
 - `src/features/sheet/sheets.js` has all the sheets, and says which lessons of a list are on which page. The cases come from the [trainer](trainer.md), so a new case there only needs its lesson on a page. `CaseList.jsx` shows them.

@@ -77,6 +77,7 @@ That takes one or two seconds on a computer, and several on a phone. The first t
 | **5×5**      | Random slice moves                                      | The same as for the 4×4                                                                            |
 | **Skewb**    | 25 random turns                                         | The way of the lessons, or [the shortest one](#the-computer-solver)                                |
 | **Square-1** | 15 random turns with a slash behind each                | The way of the lessons, or a [short one](#the-computer-solver)                                     |
+| **Megaminx** | Seven lines with ten large turns, like at a competition | The way of the lessons, for beginners or [faster](lessons.md#how-the-megaminx-works)               |
 | **Pyraminx** | Random corners, and then the tips                       | The way of the lessons, or [the shortest one](#the-computer-solver)                                |
 
 For 3×3, the solver replays the scramble on an internal cube model, runs Kociemba search, and returns a move sequence (typically 19–21 face turns). Scrambles and solutions are logged to the browser console in Singmaster notation (e.g. `R U R' U'`).

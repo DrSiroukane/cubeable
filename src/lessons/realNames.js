@@ -33,6 +33,8 @@ const LEVEL_NAMES = {
   29: "Vandenbergh",
   30: "L5C",
   31: "Vandenbergh",
+  32: "Layer by layer",
+  33: "F2L, S2L, 4-look LL",
 };
 
 // Only where it says more than the name of the level.
@@ -56,6 +58,17 @@ const LESSON_NAMES = {
   sq1Colours: "EO",
   sq1BothCorners: "CP",
   sq1BothEdges: "EP",
+  minxSides: "S2L",
+  minxPairs: "F2L, S2L",
+  minxTopStar: "EO",
+  minxTopEdges: "EP",
+  minxTopCorners: "CP",
+  minxTwist: "CO",
+  minxFace: "CO",
+  minxFaceMore: "CO",
+  minxFaceLast: "CO",
+  minxLastCorners: "CP",
+  minxLastEdges: "EP",
 };
 
 export const getLevelName = (level) => LEVEL_NAMES[level];

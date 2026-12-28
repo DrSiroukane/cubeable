@@ -1,6 +1,8 @@
 import { invertAlgorithm } from "../../logic/moves3x3";
 import { ALL_STICKERS, getStage, parseSticker } from "../../solvers/stages";
 import { turnStickers } from "../../solvers/stickerMoves";
+import MinxPicture from "../../puzzles/megaminx/MinxPicture";
+import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import PyramidPicture from "../../puzzles/pyramid/PyramidPicture";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves";
@@ -99,6 +101,10 @@ const getViewBox = ({ cubeSize, stageId }) => {
 
 const STICKERS = new Map();
 
+// Below the last layer everything is done, and nobody has to compare it.
+const getShownOfMinx = ({ stageId }) =>
+  getStage(stageId).shown.filter((entry) => entry.split(":")[0].includes("U"));
+
 const CaseIcon = ({ trainerCase }) => {
   if (trainerCase.cubeSize === PYRAMID) {
     return (
@@ -114,6 +120,16 @@ const CaseIcon = ({ trainerCase }) => {
       <SkewbPicture
         setup={getCaseSetup(trainerCase)}
         shown={getStage(trainerCase.stageId).shown}
+        width={52}
+      />
+    );
+  }
+  if (trainerCase.cubeSize === MEGAMINX) {
+    return (
+      <MinxPicture
+        setup={getCaseSetup(trainerCase)}
+        shown={getShownOfMinx(trainerCase)}
+        look="top"
         width={52}
       />
     );
