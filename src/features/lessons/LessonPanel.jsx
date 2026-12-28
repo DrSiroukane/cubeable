@@ -65,6 +65,7 @@ import {
   saveLastStep,
   subscribeToProgress,
 } from "../../lessons/progress";
+import { showLesson } from "../../lessons/topics";
 import {
   FAST_MINI_STAGES,
   FAST_STAGES,
@@ -315,6 +316,8 @@ const LessonPanel = ({ puzzle, onBack, onOpenOwnCube }) => {
     // Reading alone is not practice yet.
     if (isSolved || isWatched) markPracticeDay();
   }, [step, isDone, isQuizDone, isTaskDone, isWatched, isOnlyRead]);
+
+  useEffect(() => showLesson(puzzle, step.key), [puzzle, step]);
 
   // From memory in the lesson is the first review, so it comes back tomorrow.
   const reviewedId =

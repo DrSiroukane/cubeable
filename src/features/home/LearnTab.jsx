@@ -39,7 +39,7 @@ import {
 } from "../../lessons/lessons";
 import { getLessonName, getLevelName } from "../../lessons/realNames";
 import { getProgress, subscribeToProgress } from "../../lessons/progress";
-import { getTopic } from "../../lessons/topics";
+import { getTopic, getTopicName, showAddress } from "../../lessons/topics";
 import UsedBefore from "../backup/UsedBefore";
 import { chooseOwnSize } from "../own/ownCube";
 import FeedbackButton from "../feedback/FeedbackButton";
@@ -397,11 +397,25 @@ const LearnTab = ({ onOpenScreen, onOpenStep, onSelectTab }) => {
   const isFirstVisit = isEmpty && !lastStep;
 
   // Of the page that somebody came to, such as /pyraminx/.
-  const [linked] = useState(() => getTopic()?.puzzle);
-  const [openPuzzles, setOpenPuzzles] = useState(linked ? [linked] : []);
+  const [linked] = useState(() =>
+    window.history.state?.isOpenCard ? undefined : getTopic()?.puzzle
+  );
+  // The address also follows the card that was opened last, without all that is made for
+  // somebody who comes with a link.
+  const [openPuzzles, setOpenPuzzles] = useState(() => {
+    const puzzle = getTopic()?.puzzle;
+    return puzzle ? [puzzle] : [];
+  });
+  const showCardInAddress = (puzzle) => {
+    if (!openPuzzles.includes(puzzle)) {
+      const state = { ...window.history.state, isOpenCard: true };
+      showAddress(getTopicName(puzzle), "", state);
+    } else if (getTopic()?.puzzle === puzzle) showAddress();
+  };
   const isWide = useIsWide();
   // On a wide screen, only one card of a section is open, and it comes first.
-  const toggle = (puzzle, section) =>
+  const toggle = (puzzle, section) => {
+    showCardInAddress(puzzle);
     setOpenPuzzles(
       openPuzzles.includes(puzzle)
         ? openPuzzles.filter((other) => other !== puzzle)
@@ -412,6 +426,7 @@ const LearnTab = ({ onOpenScreen, onOpenStep, onSelectTab }) => {
             puzzle,
           ]
     );
+  };
   const sortCards = (section) => {
     const isFirst = (puzzle) =>
       isWide ? openPuzzles.includes(puzzle) : puzzle === linked;

@@ -9,6 +9,7 @@ import { Button, Snackbar, Typography } from "@mui/material";
 import { StyledRow, StyledScreen } from "../../ui/Screen.styles";
 import TopBar from "../../ui/TopBar";
 import { getProgress } from "../../lessons/progress";
+import { getTopicName, showAddress } from "../../lessons/topics";
 import { timer as texts } from "../../localization/words";
 import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
@@ -95,6 +96,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
     getHasInspection
   );
   const cubeSize = useSyncExternalStore(subscribeToTimer, getTimerSize);
+  useEffect(() => showAddress("timer", getTopicName(cubeSize)), [cubeSize]);
   const solves = useSyncExternalStore(subscribeToTimer, getTimerSolves);
   const series = useSyncExternalStore(subscribeToTimer, getSeriesSolves);
   const anyChallenge = useSyncExternalStore(subscribeToChallenge, getChallenge);

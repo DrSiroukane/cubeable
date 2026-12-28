@@ -19,21 +19,53 @@ export const TOPICS = {
 const findName = (pathname) =>
   pathname.split("/").find((part) => Object.hasOwn(TOPICS, part));
 
-// What the address is about, or undefined for the main page.
-export const getTopic = () => TOPICS[findName(window.location.pathname)];
+// What an address is about, or undefined for the main page.
+export const findTopic = (pathname) => TOPICS[findName(pathname)];
+
+export const getTopic = () => findTopic(window.location.pathname);
+
+export const findPuzzle = (name) =>
+  Object.hasOwn(TOPICS, name) ? TOPICS[name].puzzle : undefined;
+
+export const getTopicName = (puzzle) =>
+  puzzle && Object.keys(TOPICS).find((name) => TOPICS[name].puzzle === puzzle);
+
+// What comes after the #. src/addresses.js says what it means.
+export const getHash = () => window.location.hash.slice(1);
+
+// base: the main page in the same language, also from /fr/index.html. rest: the puzzle.
+export const splitAddress = (pathname) => {
+  const name = findName(pathname);
+  const base = pathname.replace(`/${name}/`, "/").replace(/[^/]*$/, "");
+  return { base, rest: name ? `${name}/` : "" };
+};
+
+const getMain = () => splitAddress(window.location.pathname).base;
+
+// In the place of the address that is there, so the way back stays the same.
+// name: one of TOPICS, or nothing for the main page.
+export const showAddress = (name, hash = "", state = window.history.state) => {
+  const { href, search } = window.location;
+  const folder = name ? `${name}/` : "";
+  const end = hash ? `#${hash}` : "";
+  const address = new URL(`${getMain()}${folder}${search}${end}`, href).href;
+  if (address !== href) window.history.replaceState(state, "", address);
+};
+
+// All the ways to solve blindfolded share one page.
+export const showLesson = (puzzle, stepKey) =>
+  showAddress(getTopicName(puzzle) ?? "blindfolded", stepKey);
+
+// screenId: ends with the puzzle, which the page already says: /5x5/#sheet. Only most of
+// those for solving blindfolded keep it: /blindfolded/#sheetblind4.
+export const showScreenOf = (puzzle, screenId, detail) => {
+  const kind = getTopicName(puzzle)
+    ? screenId.slice(0, -`${puzzle}`.length)
+    : screenId;
+  showLesson(puzzle, detail ? `${kind}/${detail}` : kind);
+};
 
 // The address becomes that of the main page, in the same language.
 export const leaveTopic = (state = window.history.state) => {
-  const { pathname, search } = window.location;
-  const main = pathname.replace(`/${findName(pathname)}/`, "/");
-  window.history.replaceState(state, "", main + search);
-};
-
-// A tool opens at once, and the way back leads to the main page.
-export const openToolOfLink = () => {
-  const { screenId } = getTopic() ?? {};
-  if (!screenId || window.history.state) return;
-  const address = window.location.href;
-  leaveTopic(null);
-  window.history.pushState({ screenId }, "", address);
+  window.history.replaceState(state, "", getMain() + window.location.search);
 };

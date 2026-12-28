@@ -43,6 +43,7 @@ You need the Node.js version in `.nvmrc`.
 | `src/features/feedback/`   | The ["Something unclear?"](feedback.md) button                                                      |
 | `src/offline/`             | Keeps the app on the device, see [below](#without-internet)                                         |
 | `src/navigation.js`        | The open tab and screen, kept in the browser history                                                |
+| `src/screenList.js`        | All tabs and screens, and `src/addresses.js` the [address](#an-address-for-everything) of each      |
 | `public/cube-bevelled.glb` | The shape of one piece, made in Blender (`cube-bevelled.blend`)                                     |
 
 Colours that do not come from MUI are variables in `src/ui/appearance.css`, once for dark and once for light. Use those instead of fixed colours, and look at a new screen in both, and with very large text on a small phone.
@@ -107,6 +108,20 @@ Somebody who only wants to have a look does not wait for the whole app:
 `scripts/pagesPlugin.js` makes a page for each language: `/` speaks the language of the browser, `/fr/` French and `/ar/` Arabic. They are all the same app, and what the user chose always wins. Each page has its own title and description, from `src/localization/pageWords.js`, and its own picture for links that somebody shares, `public/share-en.png` and so on. To add a language, add it there as well, with a picture of 1200x630.
 
 Each puzzle has an address of its own too, and so do the solver and the timer: `/pyraminx/`, `/fr/square-1/`, `/ar/timer/`. Somebody who looks for one puzzle finds a page about it, and a coach can send a link to it. `src/lessons/topics.js` has the list, `src/localization/topicWords.js` the titles and descriptions, which only the build needs, and `public/share-skewb.png` and so on the pictures. The Learn tab begins with the puzzle of the address, until a lesson is opened. A tool opens at once, with the main page behind it.
+
+### An address for everything
+
+The address follows what is on the screen, so everything can be kept as a bookmark, shared or loaded again. The site only has files, so the part after the page of the puzzle comes after a `#`:
+
+| Address                                 | What it opens                                 |
+| --------------------------------------- | --------------------------------------------- |
+| `/fr/skewb/#skewbMeet/shape`            | A step of a lesson: its `key` in `lessons.js` |
+| `/3x3/#sheet/lastLayer`, `/5x5/#cube`   | A cheat sheet, or the cube to turn            |
+| `/3x3/#coach/meet/turns`                | A step for a class                            |
+| `/timer/#skewb`, `/solver/#4x4`         | A tool, for one puzzle                        |
+| `/timer/#times`, `/#trainer`, `/#solve` | A screen without a puzzle, or a tab           |
+
+`src/addresses.js` writes and reads them. `App.jsx` calls it for each screen. A screen with more than one address, such as a lesson with its steps, writes the rest itself with the functions of `src/lessons/topics.js`. What is only on this device, such as the solution of the user's own cube, has no address that leads to it: the link opens the tool. `src/addresses.test.js` checks that every screen and every step can be found again. `src/pageTitle.js` makes the title that belongs to it.
 
 ## Without internet
 

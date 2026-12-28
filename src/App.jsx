@@ -1,12 +1,14 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { getCoaching, subscribeToCoaching } from "./features/coach/coaching";
-import { SESSIONS } from "./features/coach/sessions";
 import { getCubeOptions } from "./cube/cubeOptions";
 import HomeScreen from "./features/home/HomeScreen";
-import { PUZZLES, getPuzzle, getSizeOfPuzzle } from "./lessons/lessons";
+import { getPuzzle } from "./lessons/lessons";
 import { saveLastStep } from "./lessons/progress";
 import { leaveTopic } from "./lessons/topics";
 import { useNavigation } from "./navigation";
+import { showPlace } from "./addresses";
+import { getTitle } from "./pageTitle";
+import { COACH_TABS, SCREENS, TABS } from "./screenList";
 import {
   CubeScreen,
   OwnCubeScreen,
@@ -15,78 +17,11 @@ import {
   TimerScreen,
   TimesScreen,
 } from "./screens";
-import { SHEET_PUZZLES } from "./features/sheet/sheets";
 import { chooseOwnSize, getOwnCube } from "./features/own/ownCube";
 import UnsavedNotice from "./features/backup/UnsavedNotice";
-import { ALL_PUZZLES, getOther } from "./puzzles/puzzles";
+import { getOther } from "./puzzles/puzzles";
 import { useQueryParams } from "./useQueryParams";
 import { getWatchingSpeed } from "./cube/watching";
-
-const SCREENS = [
-  ...PUZZLES.map((puzzle) => ({
-    id: `learn${puzzle}`,
-    puzzle,
-    cubeSize: getSizeOfPuzzle(puzzle),
-    hasPlayer: true,
-    hasLessons: true,
-  })),
-  // The plan of a session for a coach, and its lessons for a whole room.
-  ...SESSIONS.flatMap((session) => [
-    { id: `session-${session.id}`, session, isPlan: true },
-    ...session.rounds.map((_, startRound) => ({
-      id: `present-${session.id}-${startRound}`,
-      puzzle: session.puzzle,
-      cubeSize: getSizeOfPuzzle(session.puzzle),
-      hasPlayer: true,
-      isCoach: true,
-      session,
-      startRound,
-    })),
-  ]),
-  // Any other lesson for a whole room.
-  ...PUZZLES.map((puzzle) => ({
-    id: `coach${puzzle}`,
-    puzzle,
-    cubeSize: getSizeOfPuzzle(puzzle),
-    hasPlayer: true,
-    isCoach: true,
-  })),
-  { id: "trainer", cubeSize: 3, hasPlayer: true, trainerSource: "chosen" },
-  { id: "review", cubeSize: 3, hasPlayer: true, trainerSource: "review" },
-  { id: "pairs", cubeSize: 3, hasPlayer: true, trainerSource: "corners" },
-  { id: "edgePairs", cubeSize: 3, hasPlayer: true, trainerSource: "m2" },
-  { id: "timer" },
-  { id: "times" },
-  // How to solve the mix of one of the times.
-  ...ALL_PUZZLES.map((puzzle) => ({
-    id: `replay${puzzle}`,
-    cubeSize: puzzle,
-    hasPlayer: true,
-    isReplay: true,
-  })),
-  ...SHEET_PUZZLES.map((puzzle) => ({
-    id: `sheet${puzzle}`,
-    puzzle,
-    isSheet: true,
-  })),
-  ...ALL_PUZZLES.map((puzzle) => ({
-    id: `cube${puzzle}`,
-    cubeSize: puzzle,
-    hasPlayer: true,
-  })),
-  { id: "own" },
-  ...ALL_PUZZLES.map((puzzle) => ({
-    id: `own${puzzle}`,
-    cubeSize: puzzle,
-    hasPlayer: true,
-    isOwn: true,
-  })),
-  { id: "example", isExample: true },
-];
-
-const TABS = ["learn", "practise", "solve", "me"];
-// What a learner needs would only be in the way of a coach.
-const COACH_TABS = ["teach", "solve", "me"];
 
 // The example app takes its cube size from the URL and lets the user change it.
 // The other screens are each dedicated to a single cube size.
@@ -118,6 +53,12 @@ const Screens = () => {
     closeScreen,
   } = useNavigation(tabs, SCREENS);
   const queryParams = useQueryParams();
+
+  useEffect(() => {
+    showPlace({ screen, tab, firstTab: tabs[0] });
+    // A sheet has its own, for the name of the PDF.
+    if (!screen?.isSheet) document.title = getTitle({ screen, tab });
+  }, [screen, tab, tabs]);
 
   // The lessons always open where the learner stopped.
   const openStep = (step) => {

@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
+import { getTopicName, showAddress } from "../../lessons/topics";
 import {
   PhotoCamera as CameraIcon,
   RotateRight as TurnIcon,
@@ -422,6 +423,8 @@ const OwnCubeScreen = ({ onBack, onOpenSolution }) => {
     if (cubeSize === 5) prepareHugeInBackground();
     else if (!OTHERS[cubeSize]) initializeSolver();
   }, [cubeSize]);
+
+  useEffect(() => showAddress("solver", getTopicName(cubeSize)), [cubeSize]);
 
   const solve = async () => {
     saveSetup(await findSetup(stickers[cubeSize], cubeSize));

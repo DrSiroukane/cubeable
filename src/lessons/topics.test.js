@@ -1,10 +1,22 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { getTopic, leaveTopic, openToolOfLink } from "./topics.js";
+import { NORMAL_PUZZLES } from "./lessons.js";
+import {
+  findPuzzle,
+  getTopic,
+  getTopicName,
+  leaveTopic,
+  showAddress,
+  showLesson,
+  showScreenOf,
+} from "./topics.js";
 
 const visit = (address, state = null) =>
   window.history.replaceState(state, "", address);
 
-const getAddress = () => window.location.pathname + window.location.search;
+const getAddress = () => {
+  const { pathname, search, hash } = window.location;
+  return pathname + search + hash;
+};
 
 afterEach(() => visit("/"));
 
@@ -28,26 +40,28 @@ describe("an address about one puzzle or tool", () => {
     expect(window.history.state).toBeNull();
   });
 
-  it("opens a tool, on top of the main page", async () => {
-    visit("/cubeable/fr/timer/");
-    openToolOfLink();
-    expect(window.history.state).toEqual({ screenId: "timer" });
-    expect(getAddress()).toBe("/cubeable/fr/timer/");
-    const isBack = new Promise((resolve) =>
-      window.addEventListener("popstate", resolve, { once: true })
+  it("follows the screen, in the same language", () => {
+    visit("/cubeable/fr/index.html?axesEnabled", { tab: "me" });
+    showLesson(3, "meet/turns");
+    expect(getAddress()).toBe("/cubeable/fr/3x3/?axesEnabled#meet/turns");
+    showScreenOf("skewb", "sheetskewb", "fast");
+    expect(getAddress()).toBe("/cubeable/fr/skewb/?axesEnabled#sheet/fast");
+    showScreenOf("blind2", "sheetblind2");
+    expect(getAddress()).toBe("/cubeable/fr/blindfolded/?axesEnabled#sheet");
+    showScreenOf("blind4", "coachblind4");
+    expect(getAddress()).toBe(
+      "/cubeable/fr/blindfolded/?axesEnabled#coachblind4"
     );
-    window.history.back();
-    await isBack;
-    expect(getAddress()).toBe("/cubeable/fr/");
-    expect(window.history.state).toBeNull();
+    showAddress();
+    expect(getAddress()).toBe("/cubeable/fr/?axesEnabled");
+    expect(window.history.state).toEqual({ tab: "me" });
   });
 
-  it("leaves a puzzle, and a tool that is open already, alone", () => {
-    visit("/cubeable/skewb/");
-    openToolOfLink();
-    expect(window.history.state).toBeNull();
-    visit("/cubeable/timer/", { screenId: "times" });
-    openToolOfLink();
-    expect(window.history.state).toEqual({ screenId: "times" });
+  it("has a page for each puzzle", () => {
+    for (const puzzle of NORMAL_PUZZLES) {
+      expect(findPuzzle(getTopicName(puzzle))).toBe(puzzle);
+    }
+    expect(findPuzzle("timer")).toBeUndefined();
+    expect(findPuzzle("toString")).toBeUndefined();
   });
 });

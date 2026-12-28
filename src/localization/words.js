@@ -2,6 +2,7 @@
 // Everything outside of this folder must get its words from here.
 import { addFrenchSigns } from "./fr/frenchSigns.js";
 import { MARKS } from "./markWords.js";
+import { splitAddress } from "../lessons/topics.js";
 import { createSavedState } from "../storage/savedState.js";
 
 // To add a language, translate en.js and the files that belong to it, and add it
@@ -43,6 +44,17 @@ export const getLanguage = () =>
   findLanguage([getLanguageOfPage() ?? "", ...(navigator.languages ?? [])]);
 
 export const chooseLanguage = (language) => save({ language });
+
+// /fr/skewb/ becomes /ar/skewb/. English has no folder of its own.
+export const showLanguageInAddress = (language) => {
+  const { pathname, search, hash } = window.location;
+  const { base, rest } = splitAddress(pathname);
+  const old = getLanguageOfPage();
+  const start = old ? base.replace(`/${old}/`, "/") : base;
+  const folder = language === DEFAULT_LANGUAGE ? "" : `${language}/`;
+  const address = `${start}${folder}${rest}${search}${hash}`;
+  window.history.replaceState(window.history.state, "", address);
+};
 
 export const subscribeToLanguage = subscribe;
 

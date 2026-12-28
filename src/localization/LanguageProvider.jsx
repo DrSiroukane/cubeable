@@ -7,16 +7,8 @@ import {
   loadWords,
   subscribeToLanguage,
 } from "./words";
-import { PAGE_WORDS } from "./pageWords";
-import { getTopic } from "../lessons/topics";
 
 const addDirection = (theme) => ({ ...theme, direction: "rtl" });
-
-// The page of a puzzle has its titles in the links to its other languages.
-const getTitle = (language) => {
-  const link = document.querySelector(`link[hreflang="${language}"]`);
-  return (getTopic() && link?.title) || PAGE_WORDS[language].title;
-};
 
 const load = async (language) => {
   const { isRightToLeft } = LANGUAGES[language];
@@ -24,7 +16,6 @@ const load = async (language) => {
     isRightToLeft ? import("../ui/rightToLeft") : null,
     loadWords(language),
   ]);
-  document.title = getTitle(language);
   document.documentElement.lang = language;
   document.documentElement.dir = isRightToLeft ? "rtl" : "ltr";
   return { language, cache: styles?.rightToLeftStyles };
@@ -48,15 +39,6 @@ const LanguageProvider = ({ whenFailed = null, children }) => {
     return () => {
       isCurrent = false;
     };
-  }, [language]);
-
-  // The way back may lead from the page of a tool to the main page.
-  useEffect(() => {
-    const showTitle = () => {
-      document.title = getTitle(language);
-    };
-    window.addEventListener("popstate", showTitle);
-    return () => window.removeEventListener("popstate", showTitle);
   }, [language]);
 
   if (!loaded) return hasFailed ? whenFailed : null;

@@ -5,6 +5,7 @@ import {
   LANGUAGES,
   chooseLanguage,
   getLanguage,
+  showLanguageInAddress,
   ui,
 } from "../../localization/words";
 
@@ -14,6 +15,8 @@ const LanguageButton = () => {
 
   const choose = (language) => {
     setAnchor(null);
+    // First, as everything is made again in the new language.
+    showLanguageInAddress(language);
     chooseLanguage(language);
   };
 

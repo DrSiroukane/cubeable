@@ -1249,10 +1249,34 @@ describe("lessons", () => {
     expect(getPuzzle(STEPS.find(({ key }) => key === lastStep).lesson)).toBe(
       "skewb"
     );
+    expect(window.location.pathname).toBe("/skewb/");
+    expect(window.location.hash).toBe(`#${lastStep}`);
     // From then on, the main page is about the last lesson.
-    expect(window.location.pathname).toBe("/");
     fireEvent.click(screen.getByLabelText("Back to the menu"));
     expect(await screen.findByText("Continue")).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/");
+  });
+
+  it("has an address for everything that is open", async () => {
+    const getAddress = () => window.location.pathname + window.location.hash;
+    openApp();
+    openTab("Practise");
+    expect(getAddress()).toBe("/#practise");
+    expect(document.title).toBe("Practise · Cubeable");
+    openTab("Learn");
+    expect(getAddress()).toBe("/");
+
+    fireEvent.click(screen.getByText("Start"));
+    await wait(100);
+    expect(getAddress()).toBe("/3x3/#meet/faces");
+    expect(document.title).toBe("3x3 cube · Cubeable");
+    fireEvent.click(screen.getByText("Next"));
+    expect(getAddress()).toBe("/3x3/#meet/turns");
+    fireEvent.click(screen.getByText("Back"));
+    expect(getAddress()).toBe("/3x3/#meet/faces");
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    await screen.findByLabelText("Main menu");
+    expect(getAddress()).toBe("/");
   });
 
   it("goes on with the puzzle of a link, not with the last lesson", () => {
@@ -4132,7 +4156,12 @@ describe("main menu", () => {
     }
     click("Solve it");
     expect(
-      await screen.findByText("Does yours look like this?")
+      await screen.findByText(
+        "Does yours look like this?",
+        {},
+        // The solver needs a moment when the computer is busy.
+        { timeout: 10_000 }
+      )
     ).toBeInTheDocument();
     click("Yes, go on");
     expect(screen.getByText(/^Next move 1 of/)).toBeInTheDocument();

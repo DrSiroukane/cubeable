@@ -25,6 +25,7 @@ import {
   makeCase,
   solveFrom,
 } from "../../lessons/lessons";
+import { showScreenOf } from "../../lessons/topics";
 import { makeQuestionCase } from "../../lessons/questionCase";
 import { coach, lessons as lessonTexts, ui } from "../../localization/words";
 import { canFocus, useHint, usePieceFocus } from "../../cube/usePieceFocus";
@@ -130,6 +131,10 @@ const CoachPanel = ({ puzzle, session, startRound = 0, onBack }) => {
   const hasMoves = Boolean(step.moves) || isShowingMoves;
   const { question } = currentCase;
   const isShown = playerState.shownCase === view;
+
+  useEffect(() => {
+    if (!session) showScreenOf(puzzle, `coach${puzzle}`, step.key);
+  }, [session, puzzle, step]);
 
   useWakeLock(true);
   useFrontLabel(FRONT_LEVELS.includes(lesson.level) && !step.hasClock);

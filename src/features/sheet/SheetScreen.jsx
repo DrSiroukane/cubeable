@@ -18,6 +18,7 @@ import RealName from "../../ui/RealName";
 import { findFigure } from "../../lessons/caseFigure";
 import { BLIND_PUZZLES, getSizeOfPuzzle, STEPS } from "../../lessons/lessons";
 import { getProgress } from "../../lessons/progress";
+import { getHash, showScreenOf } from "../../lessons/topics";
 import { getLevelName } from "../../lessons/realNames";
 import {
   app,
@@ -775,10 +776,17 @@ const SheetScreen = ({ puzzle, onBack }) => {
     const lesson = isCoach
       ? SESSIONS.find(({ id }) => id === session)?.rounds[0].show[0].lesson
       : STEPS.find(({ key }) => key === getProgress().lastStep)?.lesson;
+    // Or of a link, such as /3x3/#sheet/lastLayer.
+    const linked = sheets.find(({ id }) => getHash().endsWith(`/${id}`));
+    if (linked) return linked.id;
     const isFor = ({ level, levels = [level] }) =>
       levels.includes(lesson?.level);
     return (sheets.find(isFor) ?? sheets[0]).id;
   });
+  useEffect(
+    () => showScreenOf(puzzle, `sheet${puzzle}`, sheetId),
+    [puzzle, sheetId]
+  );
   const sheetIndex = sheets.findIndex(({ id }) => id === sheetId);
   const shown = sheets[sheetIndex];
   const nextSheet = sheets[sheetIndex + 1];
