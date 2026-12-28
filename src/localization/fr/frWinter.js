@@ -85,7 +85,7 @@ export const winterLessons = {
         title: "Un cas est gratuit",
         text: [
           "`R U' R'`",
-          "C'est comme ça que tu insères toujours cette paire. Si les coins disent devant, en haut, en haut, cela rend déjà tout le haut jaune.",
+          "C'est comme ça que tu insères toujours cette paire. Si les coins donnent : devant, en haut, en haut, cela rend déjà tout le haut jaune.",
           "Dans tous les autres cas, `R U' R'` laisse des coins mal orientés. Les lots montrent quoi faire à la place.",
         ],
         notes: [

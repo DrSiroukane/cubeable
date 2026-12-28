@@ -34,14 +34,14 @@ export const sheet = {
     shortCross:
       "Side order going right is always green → orange → blue → red. Place all 4 edges relative to each other, then align the bottom once.",
     skewbCorners:
-      "All 3 yellow stages share one rhythm: 4 moves, half-turn `z2`, then the 4 moves backwards.",
+      "All 3 stages on this page share one rhythm: 4 moves, half-turn `z2`, then the 4 moves backwards.",
     sq1Star:
-      "Never force `/` — if it catches, a corner crosses the cut. Nudge one layer by 1 until the seam aligns.",
+      "Never force `/` — if it catches, a corner crosses the cut. Nudge one layer by 1 until the cut aligns.",
     bigFlip:
       "The lower layers look broken mid-algorithm and restore on the final turn — finish every move.",
   },
   cards: {
-    bigParityTitle: "3x3 Parity Quick-Check",
+    bigParityTitle: "Parity Quick-Check (3x3 Stage)",
     bigParityItems: [
       "1 or 3 yellow edges on top → jump to Stage 5 (OLL parity)",
       "Only 2 corners or 2 edges swapped → jump to Stage 6 (PLL parity)",
@@ -50,7 +50,7 @@ export const sheet = {
     pyraGuideItems: [
       "0 matches → compare front to right or left side (top row)",
       "2 matches → both on right or both on left (middle row)",
-      "1 left + 1 right → opposite flip (bottom left)",
+      "1 left + 1 right → flip two edges (bottom row)",
     ],
     pllGuideTitle: "Fast Recognition",
     pllGuideItems: [
@@ -101,7 +101,7 @@ export const sheet = {
     L: "left",
   },
   moves: {
-    once: "`R` a quarter turn, like a clock seen from the right",
+    once: "`R` a quarter turn, clockwise seen from the right",
     back: "`R'` the other way",
     twice: "`R2` twice",
   },
@@ -147,7 +147,7 @@ export const sheet = {
   square1: {
     picture: "The layers of the Square-1 before the moves",
     signs: [
-      "An edge is 1 wide, a corner 2",
+      "An edge is 1 unit wide, a corner 2",
       "3 is a quarter turn, 6 half a turn",
       "With a minus: the other way",
       "Dashed line: here `/` cuts",
@@ -795,7 +795,7 @@ export const sheet = {
       },
       points: [
         "Now there is often no edge on top that is free. So exchange parts between the two edges in front.",
-        "The rest of the edge on the right turns over. Go on until all twelve edges are complete.",
+        "The middle of the edge on the right flips over. Go on until all twelve edges are complete.",
         "Only one edge is left, and nothing helps? That happens in half of all solves. Hold it in front on top, and do the long moves.",
       ],
     },

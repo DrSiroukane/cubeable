@@ -33,23 +33,23 @@ export const sheet = {
     shortCross:
       "L'ordre vers la droite est toujours vert → orange → bleu → rouge. Place les 4 arêtes entre elles, puis aligne le bas une seule fois.",
     skewbCorners:
-      "Les 3 étapes jaunes suivent le même rythme : 4 mouvements, demi-tour `z2`, puis les 4 mouvements à l'envers.",
+      "Les 3 étapes de cette page suivent le même rythme : 4 mouvements, demi-tour `z2`, puis les 4 mouvements à l'envers.",
     sq1Star:
-      "Ne force jamais `/` — si ça bloque, un coin chevauche la coupe. Décale un étage de 1 pour aligner la fente.",
+      "Ne force jamais `/` — si ça bloque, un coin chevauche la coupe. Décale un étage de 1 pour aligner la coupe.",
     bigFlip:
       "Les étages du bas semblent cassés au milieu et reviennent au dernier mouvement — termine toute la séquence.",
   },
   cards: {
-    bigParityTitle: "Repère rapide de parité 3x3",
+    bigParityTitle: "Repère rapide de parité (étape 3x3)",
     bigParityItems: [
       "1 ou 3 arêtes jaunes en haut → passe à l'étape 5 (parité OLL)",
       "Seulement 2 coins ou 2 arêtes échangés → passe à l'étape 6 (parité PLL)",
     ],
     pyraGuideTitle: "Repérage en 3 secondes",
     pyraGuideItems: [
-      "0 accord → compare l'avant au côté droit ou gauche (rangée du haut)",
-      "2 accords → les deux à droite ou les deux à gauche (milieu)",
-      "1 à gauche + 1 à droite → retournement opposé (en bas à gauche)",
+      "0 autocollant assorti → compare l'avant au côté droit ou gauche (rangée du haut)",
+      "2 autocollants assortis → les deux à droite ou les deux à gauche (rangée du milieu)",
+      "1 à gauche + 1 à droite → retourner deux arêtes (rangée du bas)",
     ],
     pllGuideTitle: "Repérage rapide",
     pllGuideItems: [
@@ -100,14 +100,15 @@ export const sheet = {
     L: "gauche",
   },
   moves: {
-    once: "`R` un quart de tour, comme une horloge vue de droite",
+    once: "`R` un quart de tour, dans le sens des aiguilles d'une montre vu de droite",
     back: "`R'` dans l'autre sens",
     twice: "`R2` deux fois",
   },
   pyramid: {
     picture: "La pyramide avant les mouvements",
     moves: {
-      corner: "`R` le coin droit, comme une montre vue face à la pointe",
+      corner:
+        "`R` le coin droit, dans le sens des aiguilles d'une montre quand tu regardes sa pointe",
       back: "`R'` dans l'autre sens",
       tip: "`r` seulement la pointe",
     },
@@ -121,7 +122,7 @@ export const sheet = {
     },
     moves: {
       corner:
-        "`R` la moitié du Skewb, comme une montre vue face au coin de la lettre",
+        "`R` la moitié du Skewb, dans le sens des aiguilles d'une montre quand tu regardes le coin de la lettre",
       back: "`R'` dans l'autre sens",
       wheel: "`z2` tout le Skewb, un demi-tour comme une roue",
     },
@@ -150,15 +151,16 @@ export const sheet = {
       "Ligne en pointillés : ici, `/` coupe",
     ],
     moves: {
-      top: "`(3,0)` l'étage du haut, comme une montre vue d'en haut",
-      bottom: "`(0,3)` l'étage du bas, comme une montre vue d'en bas",
+      top: "`(3,0)` l'étage du haut, dans le sens des aiguilles d'une montre vu d'en haut",
+      bottom:
+        "`(0,3)` l'étage du bas, dans le sens des aiguilles d'une montre vu d'en bas",
       slash: "`/` retourne la moitié droite : le haut et le bas s'échangent",
     },
   },
   otherLetters: {
-    r: "le côté droit et l'étage à côté, ensemble",
-    l: "le côté gauche et l'étage à côté, ensemble",
-    f: "l'avant et l'étage derrière, ensemble",
+    r: "le côté droit et la tranche à côté, ensemble",
+    l: "le côté gauche et la tranche à côté, ensemble",
+    f: "l'avant et la tranche derrière, ensemble",
     u: "le haut et la couche en dessous, ensemble",
     d: "le bas et la couche au-dessus, ensemble",
     M: "la tranche du milieu entre gauche et droite, dans le sens de `L`",
@@ -176,14 +178,14 @@ export const sheet = {
         "Tiens le cube avec le centre jaune en haut et le vert devant, jusqu'à la fin.",
       follow:
         "Regarde l'autocollant au buffer, la place où tu commences. Où doit-il aller ? Écris cette lettre. Va à cette place, et lis la suivante. Arrête-toi quand tu trouves un autocollant du buffer.",
-      loop: "D'autres pièces sont encore fausses ? Continue avec une lettre de n'importe laquelle. Ce cycle finit quand tu reviens à la même pièce, et tu écris aussi cette dernière lettre.",
+      loop: "D'autres pièces sont encore mal placées ? Continue avec une lettre de n'importe laquelle. Ce cycle finit quand tu reviens à la même pièce, et tu écris aussi cette dernière lettre.",
       remember:
         "Fais un mot avec deux lettres à la fois, et une histoire avec les mots. Dis-la deux fois dans ta tête, et ferme les yeux.",
       solveMini: "Pour chaque lettre : vas-y, fais l'échange, et reviens.",
       solveWhole:
         "Retiens d'abord les coins, puis les arêtes. Résous-les dans l'autre sens : les arêtes, la parité si leur nombre est impair, puis les coins.",
       solveBig:
-        "Retiens les coins, les demi-arêtes, puis les centres. Résous-les dans l'autre sens : les centres, les demi-arêtes, puis les coins.",
+        "Retiens les coins, les wings, puis les centres. Résous-les dans l'autre sens : les centres, les wings, puis les coins.",
       solveHuge:
         "Retiens d'abord les coins, et les centres de coin en dernier. Résous-les dans l'autre sens, dans l'ordre de ces pages.",
       count:
@@ -199,9 +201,9 @@ export const sheet = {
         "Entre les crochets, il y a deux parties. Fais la première, puis la deuxième. Ensuite défais la première, et défais la deuxième.",
         "Les mouvements avant les crochets sont le setup. Fais-les d'abord, et défais-les tout à la fin.",
         "Chaque algorithme est une seule fois dans la liste, sous la lettre qui vient en premier dans l'alphabet. Ton mot est dans l'autre sens ? Échange les deux parties entre les crochets.",
-        "N'apprends pas des mouvements, cherche l'idée. Une partie est un seul mouvement : le tour. Il amène une des trois pièces à la place d'une autre. L'autre partie est la pêche, qui y amène la troisième.",
+        "N'apprends pas des mouvements, cherche l'idée. Une partie est un seul mouvement : l'interchange. Il amène une des trois pièces à la place d'une autre. L'autre partie est l'insertion, qui y amène la troisième.",
         "Il reste une lettre à la fin, les deux lettres sont de la même pièce, ou tu ne connais pas encore le mot ? Résous lettre par lettre, avec les tableaux de la feuille M2.",
-        "Exactement trois pièces sont fausses à la fin ? Une paire est partie dans le mauvais sens. Presque tout est mélangé ? Une partie n'a pas été défaite.",
+        "Exactement trois pièces sont mal placées à la fin ? Une paire est partie dans le mauvais sens. Presque tout est mélangé ? Une partie n'a pas été défaite.",
         "Apprends au plus cinq nouvelles paires par jour, et mélange un cube chaque jour.",
       ],
       written: "Comment les lire",
@@ -215,7 +217,7 @@ export const sheet = {
       `Le buffer est {${start}}, et la place d'échange est {${spot}}.`,
     notes: {
       centres:
-        "La couleur te dit seulement le côté. Écris une lettre de ce côté où cette couleur manque encore. Le buffer est jaune trop tôt ? Continue à n'importe quelle place fausse, d'abord en haut.",
+        "La couleur te dit seulement le côté. Écris une lettre de ce côté où cette couleur manque encore. Le buffer est jaune trop tôt ? Continue à n'importe quelle place mal placée, d'abord en haut.",
       edgeCentres: "Ils suivent les mêmes règles que les centres de coin.",
     },
     swap: "L'échange :",
@@ -261,8 +263,8 @@ export const sheet = {
     ],
     pyraFast: [
       "Quand le côté jaune est fait, l'un de ces cinq algorithmes finit la pyramide. Tourne d'abord seulement le haut jusqu'à ce que son centre corresponde aux côtés en dessous.",
-      "Juste sous la pointe du haut, chaque côté a une rangée : arête, centre, arête. C'est la rangée du haut. Une arête de la même couleur que le centre à côté est une bonne arête.",
-      "Compte les bonnes arêtes de tous les côtés. Puis tourne toute la pyramide jusqu'à ce qu'elle ressemble au dessin. Les dessins la montrent vue d'en haut, avec l'avant en bas.",
+      "Juste sous la pointe du haut, chaque côté a une rangée : arête, centre, arête. C'est la rangée du haut. Un autocollant d'arête de la même couleur que le centre à côté est assorti.",
+      "Compte les autocollants assortis de tous les côtés. Puis tourne toute la pyramide jusqu'à ce qu'elle ressemble au dessin. Les dessins la montrent vue d'en haut, avec l'avant en bas.",
     ],
     skewbFast: [
       "Le côté blanc est fini, et il reste en bas. Oriente d'abord tous les coins jaunes, puis finis les cinq centres.",
@@ -272,7 +274,7 @@ export const sheet = {
     square1Fast: [
       "La forme du cube est revenue, et les coins blancs sont en bas. À partir d'ici, regarde toujours les deux étages. Le chemin jusqu'au cube est sur la première feuille.",
       "Chaque image montre à gauche l'étage du haut, vu d'en haut, avec le devant en bas. À droite, il y a l'étage du bas, comme tu le vois quand tu bascules le puzzle vers l'arrière, avec le devant en haut. Tourne chaque étage de 3 ou de 6 jusqu'à ce qu'il ressemble à l'image.",
-      "Une paire, ce sont deux coins côte à côte avec la même couleur sur leur côté. Rien ne va ? Pour les arêtes, échange une fois deux voisines et regarde de nouveau. Une seule arête blanche en haut, ou un seul étage avec des coins faux : c'est sur la première feuille.",
+      "Une paire, ce sont deux coins côte à côte avec la même couleur sur leur côté. Rien ne va ? Pour les arêtes, échange une fois deux voisines et regarde de nouveau. Une seule arête blanche en haut, ou un seul étage avec des coins mal placés : c'est sur la première feuille.",
     ],
   },
   legends: {
@@ -319,7 +321,7 @@ export const sheet = {
       "Chaque dessin montre le cube avant les mouvements. Les autocollants gris ne comptent pas encore.",
     ],
     bigEnd: [
-      "À partir de maintenant, ne tourne que des côtés seuls, comme sur un 3x3. Deux choses peuvent mal tourner ici, qui n'arrivent jamais sur un 3x3 : OLL parity et PLL parity. Chacune a ses propres mouvements.",
+      "À partir de maintenant, ne tourne que des côtés seuls, comme sur un 3x3. Deux choses peuvent mal tourner ici, qui n'arrivent jamais sur un 3x3 : la parité OLL et la parité PLL. Chacune a ses propres mouvements.",
     ],
     hugeParts: [
       "Rends d'abord le 5x5 aussi simple qu'un 3x3 : complète les centres, puis réunis les trois parties de chaque arête. Connaître le 4x4 aide beaucoup.",
@@ -377,7 +379,7 @@ export const sheet = {
       points: [
         "Prends une arête du haut sans jaune. Tourne seulement le haut jusqu'à ce que sa couleur de côté corresponde au centre en dessous.",
         "Tourne tout le cube pour que ce côté soit devant.",
-        "Toutes les arêtes du haut ont du jaune, mais l'étage n'est pas fini ? Mets-en une là où l'arête est fausse, et celle-ci sort.",
+        "Toutes les arêtes du haut ont du jaune, mais l'étage n'est pas fini ? Mets-en une là où l'arête est mal placée, et celle-ci sort.",
       ],
     },
     yellowCross: {
@@ -521,7 +523,7 @@ export const sheet = {
       points: [
         "Tiens un emplacement vide en bas devant. Il lui faut l'arête jaune qui a la couleur des deux centres voisins.",
         "Tourne seulement le haut jusqu'à ce que cette couleur soit face à toi, et pas le jaune. Regarde les dessins.",
-        "Déjà en bas, mais fausse ? Tiens-la devant, et `R U' R'` la fait remonter.",
+        "Déjà en bas, mais mal placée ? Tiens-la devant, et `R U' R'` la fait remonter.",
         "Tourne toute la pyramide, et passe au suivant.",
       ],
     },
@@ -566,7 +568,7 @@ export const sheet = {
       },
       points: [
         "Tiens un emplacement vide en bas devant. Les coins finis à côté montrent les couleurs qu'il lui faut. Trouve ce coin en haut.",
-        "Déjà en bas, mais faux ? Tiens-le devant. Blanc devant : `R U' R'` le fait sortir. Blanc à droite : c'est `L' U L`.",
+        "Déjà en bas, mais mal placé ? Tiens-le devant. Blanc devant : `R U' R'` le fait sortir. Blanc à droite : c'est `L' U L`.",
         "Blanc en haut ? À gauche `R U' R'`, à droite `L' U L`. Puis regarde de nouveau.",
         "Tourne tout le Skewb, et passe au suivant. Le blanc reste en bas.",
       ],
@@ -664,7 +666,7 @@ export const sheet = {
     sq1Sides: {
       cases: {
         both: "Devant et à droite, en haut et en bas :",
-        last: "Seulement deux en haut sont encore fausses (parité) :",
+        last: "Seulement deux en haut sont encore mal placées (parité) :",
       },
       points: [
         "Chaque arête va entre les deux coins qui ont sa couleur. Finis d'abord l'étage du bas, puis celui du haut.",
@@ -791,7 +793,7 @@ export const sheet = {
       },
       points: [
         "Maintenant, il n'y a souvent plus d'arête libre en haut. Alors échange des parties entre les deux arêtes de devant.",
-        "Le reste de l'arête de droite se retourne. Continue jusqu'à ce que les douze arêtes soient complètes.",
+        "Le milieu de l'arête de droite se retourne. Continue jusqu'à ce que les douze arêtes soient complètes.",
         "Il ne reste qu'une arête, et rien n'aide ? Ça arrive dans la moitié des résolutions. Tiens-la devant en haut, et fais les longs mouvements.",
       ],
     },

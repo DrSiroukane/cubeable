@@ -31,27 +31,27 @@ export const topCases = {
     hold: "Le L jaune est derrière et à droite, et aucun coin n'est jaune. Les deux coins de droite montrent du jaune sur le côté droit, et les autres devant et derrière.",
   },
   wideSune: {
-    title: "Sune double",
+    title: "Sune large",
     hold: "Le L jaune est derrière et à gauche, et le coin devant à gauche est jaune aussi. Devant à droite, le jaune est face à toi.",
   },
   wideAntisune: {
-    title: "Antisune double",
+    title: "Antisune large",
     hold: "Un carré jaune est derrière à droite. Devant à gauche, le jaune est face à toi.",
   },
   wideTwoSides: {
-    title: "Deux côtés double",
+    title: "Deux côtés large",
     hold: "Le L jaune est derrière et à droite, et aucun coin n'est jaune. Deux coins montrent du jaune sur le côté gauche, et deux sur le côté droit.",
   },
   wideSuneBack: {
-    title: "Sune double, autre sens",
+    title: "Sune large, autre sens",
     hold: "Le L jaune est devant et à gauche, et le coin derrière à gauche est jaune aussi. Devant à gauche, le jaune est face à toi.",
   },
   wideAntisuneBack: {
-    title: "Antisune double, autre sens",
+    title: "Antisune large, autre sens",
     hold: "Un carré jaune est devant à droite. Le coin devant à gauche montre du jaune sur le côté gauche.",
   },
   wideTwoSidesBack: {
-    title: "Deux côtés double, autre sens",
+    title: "Deux côtés large, autre sens",
     hold: "Le L jaune est devant et à droite, et aucun coin n'est jaune. Deux coins montrent du jaune sur le côté gauche, et deux sur le côté droit.",
   },
   dotDouble: {
@@ -79,7 +79,7 @@ export const topCases = {
     hold: "Le L jaune est devant et à gauche, et le coin derrière à droite est jaune aussi. Devant à droite, le jaune est face à toi.",
   },
   wideFishSune: {
-    title: "Poisson dans un Sune double",
+    title: "Poisson dans un Sune large",
     hold: "Le L jaune est derrière et à gauche, et le coin derrière à droite est jaune aussi. Devant à droite, le jaune est face à toi.",
   },
   fishTwoTs: {
@@ -123,11 +123,11 @@ export const topCases = {
     hold: "Une ligne jaune va de gauche à droite, et les deux coins de devant sont jaunes aussi. Les coins de derrière montrent du jaune sur les côtés gauche et droit.",
   },
   knightWide: {
-    title: "Cavalier double",
+    title: "Cavalier large",
     hold: "Une ligne jaune va de gauche à droite, et le coin derrière à droite est jaune aussi. Le coin à l'autre bout de la ligne, derrière, montre du jaune sur le côté gauche.",
   },
   knightWideBack: {
-    title: "Cavalier double, autre sens",
+    title: "Cavalier large, autre sens",
     hold: "Une ligne jaune va de gauche à droite, et le coin devant à droite est jaune aussi. Devant à gauche, le jaune regarde à gauche.",
   },
   knightLeft: {
@@ -163,11 +163,11 @@ export const topCases = {
     hold: "Une ligne jaune va de l'avant à l'arrière, et aucun coin n'est jaune. Sur le côté droit, toute la rangée du haut est jaune, et les coins de gauche montrent du jaune devant et derrière.",
   },
   bigBack: {
-    title: "L derrière, double",
+    title: "L derrière, large",
     hold: "Le L jaune est derrière et à droite, et aucun coin n'est jaune. Sur le côté gauche, toute la rangée du haut est jaune, et les coins de droite montrent du jaune devant et derrière.",
   },
   bigFront: {
-    title: "L devant, double",
+    title: "L devant, large",
     hold: "Le L jaune est devant et à droite, et aucun coin n'est jaune. Sur le côté gauche, toute la rangée du haut est jaune, et les coins de droite montrent du jaune devant et derrière.",
   },
   suneCross: {
@@ -175,7 +175,7 @@ export const topCases = {
     hold: "Le L jaune est derrière et à gauche, et les deux coins de devant sont jaunes aussi. Les deux autres coins montrent du jaune derrière.",
   },
   suneBackCross: {
-    title: "Sune à l'envers et croix",
+    title: "Sune dans l'autre sens et croix",
     hold: "Le L jaune est devant et à gauche, et les deux coins de derrière sont jaunes aussi. Les deux autres coins montrent du jaune devant.",
   },
   awkwardFront: {
@@ -187,7 +187,7 @@ export const topCases = {
     hold: "Le L jaune est derrière et à gauche, et les deux coins de droite sont jaunes aussi. Les deux autres coins montrent du jaune devant et derrière.",
   },
   dotTwoSunes: {
-    title: "Point : deux Sunes doubles",
+    title: "Point : deux Sunes larges",
     hold: "Seuls le centre et les deux coins de derrière sont jaunes. Devant, toute la rangée du haut est jaune.",
   },
   dotDiagonal: {
@@ -265,7 +265,7 @@ export const topLessons = {
       ),
       teach(
         "tFrontBack",
-        "Les quatre mouvements, puis une fin courte. C'est aussi le début du T du niveau 2, avec un autre dernier mouvement.",
+        "Les quatre mouvements, puis une fin courte. C'est comme le T du niveau 2 (`r U R' U' r' F R F'`), mais en tournant une seule couche (`R`, `R'`) au lieu de deux (`r`, `r'`).",
         [
           FOUR,
           "La fin : `R' F R F'`. Tu reverras ces quatre-là dans beaucoup de cas.",
@@ -313,7 +313,7 @@ export const topLessons = {
   }),
 
   wideSunes: makePack({
-    title: "Haut 2 : Sunes doubles",
+    title: "Haut 2 : Sunes larges",
     steps: [
       teach(
         "wideSune",
@@ -338,17 +338,17 @@ export const topLessons = {
       ),
       teach(
         "wideSuneBack",
-        "Prends le Sune double et tourne tout dans l'autre sens.",
+        "Prends le Sune large et tourne tout dans l'autre sens.",
         ["`r' U' R U'`", "`R' U2 r`"]
       ),
       teach(
         "wideAntisuneBack",
-        "Prends l'Antisune double et tourne tout dans l'autre sens.",
+        "Prends l'Antisune large et tourne tout dans l'autre sens.",
         ["`r' U2 R U`", "`R' U r`"]
       ),
       teach(
         "wideTwoSidesBack",
-        "Prends le double avec deux côtés et tourne tout dans l'autre sens.",
+        "Prends le large avec deux côtés et tourne tout dans l'autre sens.",
         ["`r' U' R U'`", "`R' U R U'`", "`R' U2 r`"]
       ),
     ],
@@ -410,21 +410,21 @@ export const topLessons = {
       ]),
       teach(
         "wideFishSune",
-        "Pareil avec un Sune double : seuls le premier et le dernier mouvement changent.",
+        "Pareil avec un Sune large : seuls le premier et le dernier mouvement changent.",
         [
-          "La première moitié du Sune double.",
+          "La première moitié du Sune large.",
           CORNER_OUT,
-          "La deuxième moitié du Sune double.",
+          "La deuxième moitié du Sune large.",
         ]
       ),
       teach(
         "fishTwoTs",
-        "Ce sont tes deux T, l'un après l'autre. Le premier finit par `F'` et le deuxième commence par `F`, donc tu peux laisser les deux.",
+        "Fais le deuxième T (`R U R' U' R' F R F'`) suivi du premier T (`F R U R' U' F'`). Là où ils se rejoignent, `F'` et `F` s'annulent, donc tu peux supprimer les deux.",
         [
           FOUR,
-          "Le deuxième T continue, mais sans son `F'`. Le `R2` est déjà le début des quatre mouvements suivants.",
+          "La suite de `R U R' U' R' F R F'`, sans son `F'`. Le `R2` est déjà le début des quatre mouvements suivants.",
           "Le reste des quatre mouvements.",
-          "`F'` termine le premier T.",
+          "`F'` termine `F R U R' U' F'`.",
         ]
       ),
       teach(
@@ -534,7 +534,7 @@ export const topLessons = {
       ),
     ],
     practice: [
-      "Suis la ligne, depuis le coin jaune jusqu'à l'autre bout. Ce coin montre-t-il du jaune au bout de la ligne ? Alors c'est un double : tiens le coin jaune à droite.",
+      "Suis la ligne, depuis le coin jaune jusqu'à l'autre bout. Ce coin montre-t-il du jaune au bout de la ligne ? Alors c'est le cas large : tiens le coin jaune à droite.",
       "Montre-t-il du jaune à côté de la ligne ? Alors tiens-le devant, pour que le jaune soit face à toi.",
     ],
     mixed: [
@@ -574,7 +574,7 @@ export const topLessons = {
     steps: [
       teach(
         "lineEnds",
-        "`U R U' R'` vient deux fois au milieu. `r U r'` commence, et `r U' r'` termine, comme dans le cavalier double.",
+        "`U R U' R'` vient deux fois au milieu. `r U r'` commence, et `r U' r'` termine, comme dans le cavalier large.",
         [
           "`r U r'` commence.",
           "`U R U' R'`",
@@ -589,7 +589,7 @@ export const topLessons = {
       ),
       teach(
         "lineRight",
-        "Il commence par le Sune à l'envers. À la fin, `F' U F` insère une paire, comme au niveau 2.",
+        "Il commence comme le Sune avec chaque mouvement dans l'autre sens. À la fin, `F' U F` insère une paire, comme au niveau 2.",
         ["`R' U' R U'`", "`R' U`", "`F' U F`, et `R` termine."]
       ),
       teach(
@@ -651,8 +651,8 @@ export const topLessons = {
     steps: [
       teach(
         "dotTwoSunes",
-        "Un Sune double, puis le Sune double dans l'autre sens. `r'` et `r'` au milieu font le `r2`.",
-        ["Le Sune double.", "Le Sune double, dans l'autre sens."]
+        "Un Sune large, puis le Sune large dans l'autre sens. `r'` et `r'` au milieu font le `r2`.",
+        ["Le Sune large.", "Le Sune large, dans l'autre sens."]
       ),
       teach(
         "dotDiagonal",

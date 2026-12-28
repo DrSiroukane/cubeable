@@ -324,7 +324,7 @@ export const bigLessons = {
       practice: {
         title: "Entraînement",
         text: [
-          "Tourne le cube ou le haut jusqu'à ce qu'une des deux arêtes soit devant. Puis fais `r2 F2 U2 r2 R2 U2 F2 r2`.",
+          "Tourne le cube ou le haut jusqu'à ce que les deux arêtes échangées soient devant et derrière. Puis fais `r2 F2 U2 r2 R2 U2 F2 r2`.",
         ],
       },
     },

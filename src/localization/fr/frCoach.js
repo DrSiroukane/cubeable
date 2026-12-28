@@ -398,7 +398,7 @@ export const coach = {
         },
         {
           title: "Cinq résolutions",
-          task: "Résous ta pyramide cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'appli le fait pour toi.",
+          task: "Résous ta pyramide cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'application le fait pour toi.",
           checks: [
             "Ils passent lentement d'une partie à la suivante, sans s'arrêter. Ça fait gagner plus de temps que des mains rapides.",
             "Ils veulent battre leur propre moyenne, et pas les autres.",
@@ -524,18 +524,18 @@ export const coach = {
       rounds: [
         {
           title: "Trois en ligne",
-          task: "Travaillez à deux, avec un Skewb résolu. L'un fait `L R L' R'`, `z2`, `R L R' L'`, et tourne tout le Skewb comme il veut. Maintenant, trois centres en ligne sont faux. L'autre tient celui du milieu devant, et en haut celui qui doit aller devant. Puis il fait les mêmes mouvements.",
+          task: "Travaillez à deux, avec un Skewb résolu. L'un fait `L R L' R'`, `z2`, `R L R' L'`, et tourne tout le Skewb comme il veut. Maintenant, trois centres en ligne sont mal placés. L'autre tient celui du milieu devant, et en haut celui qui doit aller devant. Puis il fait les mêmes mouvements.",
           checks: [
             "Ils comparent chaque centre avec les coins autour, jusqu'à ce qu'ils aient trouvé les trois.",
             "Ils se demandent : lequel des deux autres va devant ? Celui-là est en haut avant qu'ils commencent.",
           ],
-          help: "Le mauvais était en haut ? Alors les trois mêmes centres sont encore faux. Rien n'est perdu : ils regardent de nouveau, et refont les mouvements.",
+          help: "Le mauvais était en haut ? Alors les trois mêmes centres sont encore mal placés. Rien n'est perdu : ils regardent de nouveau, et refont les mouvements.",
         },
         {
-          title: "Quatre sont faux",
-          task: "Maintenant, l'un fait `R U L U' L' U' R' U` ou `L' U' R' U R U L U'`, et tourne un peu tout le Skewb, avec le blanc toujours en bas. L'autre cherche le seul bon centre des côtés, le tient comme il faut, et fait les mêmes mouvements.",
+          title: "Quatre sont mal placés",
+          task: "Maintenant, l'un fait `R U L U' L' U' R' U` ou `L' U' R' U R U L U'`, et tourne un peu tout le Skewb, avec le blanc toujours en bas. L'autre cherche le seul bon centre des côtés, le tient comme il faut, et le résout avec l'algorithme correspondant.",
           checks: [
-            "Ils comptent d'abord les centres faux : trois, ou quatre.",
+            "Ils comptent d'abord les centres mal placés : trois, ou quatre.",
             "Le bon centre est devant, avec le jaune à gauche. Ou il est à droite, avec le jaune derrière.",
           ],
           help: "Après un mélange, ça ne va pas ? Alors faites une fois les mouvements pour trois, avec en haut un centre qui va devant. Ensuite, un centre de plus est bon, et ils regardent de nouveau.",
@@ -557,7 +557,7 @@ export const coach = {
         },
         {
           title: "Cinq résolutions",
-          task: "Résous ton Skewb cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'appli le fait pour toi.",
+          task: "Résous ton Skewb cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'application le fait pour toi.",
           checks: [
             "Ils passent lentement d'une partie à la suivante, sans s'arrêter. Ça fait gagner plus de temps que des mains rapides.",
             "Ils veulent battre leur propre moyenne, et pas les autres.",
@@ -584,7 +584,7 @@ export const coach = {
           task: "Fais `/ (3,0) /` lentement, et dis chaque mouvement à voix haute. Puis reviens en arrière : `/ (-3,0) /`. Est-il de nouveau résolu ? Fais maintenant `/ (6,0)` trois fois, et regarde l'étage du milieu.",
           checks: [
             "Le premier nombre tourne l'étage du haut, et le deuxième celui du bas.",
-            "Personne ne force. Si `/` ne va pas, un coin est sur le chemin.",
+            "Personne ne force. Si `/` est bloqué, un coin est sur le chemin.",
           ],
           help: "Fais-les compter sur le puzzle : une arête a une largeur de un, un coin de deux, et les deux ensemble font un quart de tour. Pour l'étage du bas, ils basculent le puzzle vers l'arrière et le regardent d'en bas.",
         },
@@ -623,7 +623,7 @@ export const coach = {
           task: "Tourne deux coins blancs du haut vers la moitié droite, et deux coins jaunes du bas vers la moitié droite. Puis fais `(1,0) / (-1,0)`. Continue jusqu'à ce que tous les coins blancs soient en bas.",
           checks: [
             "Ils n'oublient jamais le petit tour `(1,0)` avant le premier `/`.",
-            "Entre les deux, ils ne tournent les étages que par quarts de tour.",
+            "Entre les deux, ils ne tournent les étages que par quarts de tour (3) ou demi-tours (6).",
           ],
           help: "La forme est cassée ? Alors il manquait le petit tour. Un `/` de plus, et le cube est revenu. Commencez ensuite par `(1,0)`.",
         },
@@ -647,7 +647,7 @@ export const coach = {
           task: "Cherche deux coins avec la même couleur sur leur côté, et tiens-les derrière. Les deux autres du haut sont faux ? Alors fais `/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)`. C'est en bas ? Alors `/ (3,-3) / (0,-3) / (0,3) / (-3,0) / (0,3) / (0,-3)`.",
           checks: [
             "Ils regardent les quatre côtés d'un étage avant de commencer.",
-            "Ils ne tournent que par quarts de tour : la forme ne peut donc pas se casser.",
+            "Ils ne tournent que par quarts de tour : la forme redevient donc toujours un cube à la fin.",
           ],
           help: "Aucun coin ne va avec son voisin ? Alors on fait les mouvements une fois, de n'importe quel côté, et on regarde de nouveau. Si quelqu'un se perd, on refait descendre les pièces blanches et on recommence cette partie.",
         },
@@ -707,7 +707,7 @@ export const coach = {
       rounds: [
         {
           title: "Compter, puis choisir",
-          task: "Travaillez à deux, avec un Square-1 résolu. L'un fait `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` ou `(1,0) / (5,-1) / (-5,1) / (5,0)`, et tourne un peu les étages. L'autre compte les arêtes fausses, les tient comme il faut, et fait les mêmes mouvements.",
+          task: "Travaillez à deux, avec un Square-1 résolu. L'un fait `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` ou `(1,0) / (5,-1) / (-5,1) / (5,0)`, et tourne un peu les étages. L'autre compte les arêtes mal placées, les tient comme il faut, et le résout avec l'algorithme correspondant.",
           checks: [
             "Ils tournent chaque étage jusqu'à ce que ses coins aillent bien, et comptent seulement ensuite.",
             "Deux voisines sont devant et à droite. Deux arêtes face à face sont devant et derrière.",
@@ -740,7 +740,7 @@ export const coach = {
         },
         {
           title: "Cinq résolutions",
-          task: "Résous ton Square-1 cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'appli le fait pour toi.",
+          task: "Résous ton Square-1 cinq fois, et note chaque temps. Laisse de côté le meilleur et le moins bon. La moyenne des trois autres est ton Ao5. Le chronomètre de l'application le fait pour toi.",
           checks: [
             "Ils passent lentement d'une partie à la suivante, sans s'arrêter. Ça fait gagner plus de temps que des mains rapides.",
             "Ils veulent battre leur propre moyenne, et pas les autres.",

@@ -257,7 +257,7 @@ export const hugeLessons = {
         title: "Exchange two outer parts",
         text: [
           "`u' R U R' F R' F' R u`",
-          "You know this one from the 4x4. It exchanges the upper part on the left and the lower part on the right. The rest of the right edge turns over.",
+          "You know this one from the 4x4. It exchanges the upper part on the left and the lower part on the right, and flips the middle of the right edge.",
           "Here the upper part on the left is green and orange. The lower part on the right is green and red. So both edges get complete.",
         ],
         notes: [

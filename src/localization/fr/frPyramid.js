@@ -67,9 +67,9 @@ export const pyramidExplanations = {
   pyraFlipTwo: () =>
     "Deux arêtes sont retournées. Tiens-les à gauche et à droite de la face avant, avec l'arête finie derrière. Puis fais `R' L R L' U L' U' L`.",
   pyraRoundRight: () =>
-    "Dans la rangée du haut, aucune arête n'a la couleur du centre à côté d'elle, et la face avant ressemble au côté droit. Les trois arêtes tournent en rond : `R U R' U R U R'`.",
+    "Dans la rangée du haut, aucune arête n'a la couleur du centre à côté d'elle, et les deux autocollants d'arête devant ont la couleur du côté droit. Les trois arêtes tournent en cycle : `R U R' U R U R'`.",
   pyraRoundLeft: () =>
-    "Dans la rangée du haut, aucune arête n'a la couleur du centre à côté d'elle, et la face avant ressemble au côté gauche. Les trois arêtes tournent en rond : `R U' R' U' R U' R'`.",
+    "Dans la rangée du haut, aucune arête n'a la couleur du centre à côté d'elle, et les deux autocollants d'arête devant ont la couleur du côté gauche. Les trois arêtes tournent en cycle : `R U' R' U' R U' R'`.",
   pyraMixedRight: () =>
     "Sur deux côtés, l'arête de droite a la même couleur que le centre à côté d'elle. Tiens ces deux côtés devant et à droite. Puis fais `R' L' U' L U R`.",
   pyraMixedLeft: () =>
@@ -287,7 +287,7 @@ export const pyramidLessons = {
         ],
       },
       stuck: {
-        title: "Déjà en bas, mais fausse ?",
+        title: "Déjà en bas, mais mal placée ?",
         text: [
           "Parfois, une arête jaune est déjà en bas, mais retournée ou au mauvais endroit. Tiens-la devant et fais `R U' R'`. Ça la fait remonter.",
           "Puis mets-la en place comme les autres.",
@@ -430,7 +430,7 @@ export const pyramidLessons = {
     },
   },
   pyraRound: {
-    title: "Dernières arêtes : les trois tournent en rond",
+    title: "Dernières arêtes : les trois tournent en cycle",
     steps: {
       idea: {
         title: "Un seul regard au lieu de deux étapes",
@@ -451,7 +451,7 @@ export const pyramidLessons = {
       roundRight: {
         title: "Aucune ne va, l'avant ressemble au côté droit",
         text: [
-          "Aucune arête n'a la couleur de son centre, et les deux autocollants d'arête devant ont la couleur du côté droit. Les trois arêtes doivent seulement tourner en rond : `R U R' U R U R'`.",
+          "Aucune arête n'a la couleur de son centre, et les deux autocollants d'arête devant ont la couleur du côté droit. Les trois arêtes doivent seulement tourner en cycle : `R U R' U R U R'`.",
           "Tu connais déjà ces mouvements. N'importe quel côté peut être devant, car les trois se ressemblent.",
         ],
         notes: [
@@ -498,7 +498,7 @@ export const pyramidLessons = {
       own: {
         title: "Deux côtés avec une bonne arête",
         text: [
-          "Maintenant, les arêtes doivent tourner en rond, et deux d'entre elles sont aussi retournées. La rangée du haut le montre tout de suite.",
+          "Maintenant, les arêtes doivent tourner en cycle, et deux d'entre elles sont aussi retournées. La rangée du haut le montre tout de suite.",
           "Ici, deux côtés ont une arête de la même couleur que le centre à côté : du vert sur le côté vert, et du bleu sur le côté bleu. Les deux fois, c'est l'arête de droite.",
           "Sur le côté rouge, aucune arête ne va.",
         ],
@@ -565,7 +565,7 @@ export const pyramidLessons = {
         title: "Comment choisir",
         text: [
           "Tourne d'abord le haut jusqu'à ce que son centre soit bon. Puis cherche les bonnes arêtes dans la rangée du haut, de tous les côtés.",
-          "Aucune : les trois tournent en rond. La face avant te dit dans quel sens.",
+          "Aucune : les trois tournent en cycle. La face avant te dit dans quel sens.",
           "Deux, toutes les deux à droite : commence par `R'`. Toutes les deux à gauche : commence par `L`. Une de chaque : retournes-en deux.",
           "Essaie ici. Quel cas est-ce ? Deux bonnes arêtes, toutes les deux à gauche.",
         ],

@@ -65,9 +65,9 @@ export const pyramidExplanations = {
   pyraFlipTwo: () =>
     "Two edges are flipped. Hold them on the left and on the right of the front, with the finished edge at the back. Then do `R' L R L' U L' U' L`.",
   pyraRoundRight: () =>
-    "In the upper row, no edge has the colour of the centre beside it, and the front looks like the right side. All three edges go round: `R U R' U R U R'`.",
+    "In the upper row, no edge has the colour of the centre beside it, and both front edge stickers have the colour of the right side. All three edges cycle round: `R U R' U R U R'`.",
   pyraRoundLeft: () =>
-    "In the upper row, no edge has the colour of the centre beside it, and the front looks like the left side. All three edges go round: `R U' R' U' R U' R'`.",
+    "In the upper row, no edge has the colour of the centre beside it, and both front edge stickers have the colour of the left side. All three edges cycle round: `R U' R' U' R U' R'`.",
   pyraMixedRight: () =>
     "On two sides, the right edge has the same colour as the centre beside it. Hold these two in front and on the right. Then do `R' L' U' L U R`.",
   pyraMixedLeft: () =>
@@ -572,7 +572,7 @@ export const pyramidLessons = {
       mixed: {
         title: "Practise: random pyramids",
         text: [
-          "The yellow side is done. Finish the pyramid with one algorithm. The algorithm trainer has these cases with a clock.",
+          "The yellow side is done. Finish the pyramid with one algorithm. The algorithm trainer has these cases with a timer.",
         ],
       },
     },

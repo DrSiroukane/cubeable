@@ -210,7 +210,7 @@ export const blindUi = {
       corners: "Now the corners",
     },
     solvedCounts: (halves, corners) =>
-      `You did it! Letters for the wings: ${halves}. Letters for the corners: ${corners}. After an odd number comes the parity algorithm.`,
+      `You did it! Letters for the wings: ${halves}. Letters for the corners (and middle edges): ${corners}. After an odd number comes the parity algorithm.`,
     repairHalves: "Parity: wings",
     repairMiddle: "Parity: middle",
     repairCorners: "Parity: corners",
@@ -268,7 +268,7 @@ export const blindExplanations = {
       isTurnFirst
         ? `the turn \`${turn}\`, the fetch \`${fetch}\`,`
         : `the fetch \`${fetch}\`, the turn \`${turn}\`,`,
-      before ? "and undo all three." : "and undo both.",
+      before ? "and undo both, then undo the setup." : "and undo both.",
     ]
       .filter(Boolean)
       .join(" "),
@@ -2349,7 +2349,7 @@ export const blindLessons = {
         title: "When the buffer is yellow",
         text: [
           "Here the sticker at {A} is yellow, so it is at home already. But not everything is right yet. Then begin at any wrong place, first at one on top: {C} is green. So the letters are {C} and then {J}.",
-          "At {J} there is a yellow one. The whole top is right now, but on the left {E} is still orange. So write {E}. The orange one belongs at {O}, and the red one there goes back to {E}. So you write {C}, {J}, {E}, {O}, {E}.",
+          "At {J} there is a yellow one. Because {C} is on top, the yellow piece from the buffer solved it immediately, so you do not write {C} again. The whole top is right now, but on the left {E} is still orange. So write {E}. The orange one belongs at {O}, and the red one there goes back to {E}—unlike {C}, {E} only held yellow temporarily, so you write {E} again at the end of its cycle. So you write {C}, {J}, {E}, {O}, {E}.",
           "Never begin at a place with a yellow sticker. You would only exchange yellow with yellow.",
         ],
       },
@@ -2805,9 +2805,9 @@ export const blindLessons = {
           "`M` turns like the left side, and `E` like the bottom. On a real 5x5, turn three layers together, and then two back: `3r r'` is `M'`, and `3u u'` is `E'`.",
         ],
         notes: [
-          "`M`: the layer in the middle, like `L`.",
+          "`M`: the vertical middle layer (between left and right), like `L`.",
           "`M'` takes it back.",
-          "`E`: the layer in the middle, like `D`.",
+          "`E`: the horizontal middle layer (between top and bottom), like `D`.",
           "`E'` takes it back.",
         ],
       },

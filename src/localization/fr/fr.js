@@ -117,12 +117,12 @@ export const ui = {
   turnModes: {
     faces: "Seulement les faces, le milieu est bloqué",
     layers: "Toutes les couches, le milieu aussi",
-    wide: "Deux couches ensemble : R fait r, qui s'écrit aussi Rw",
+    wide: "Deux couches ensemble : glisser sur une face en tourne deux (r, aussi écrit Rw)",
   },
   bigTurnModes: {
     layers:
       "Toutes les couches. Celle qui est à côté d'une face entraîne cette face",
-    wide: "Deux couches ensemble : R fait r, qui s'écrit aussi Rw",
+    wide: "Deux couches ensemble : glisser sur une face en tourne deux (r, aussi écrit Rw)",
   },
   lockedHints: {
     faces: "Le milieu est bloqué. Touche le cadenas pour l'ouvrir.",
@@ -157,7 +157,7 @@ export const ui = {
     skewb: "Perdu avec ton vrai Skewb ?",
     square1: "Perdu avec ton vrai Square-1 ?",
   },
-  withoutHint: "Bravo ! Essaie maintenant un autre cube sans la lumière.",
+  withoutHint: "Bravo ! Essaie maintenant un autre cube sans l'indice.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
     label: "Résolu sans aide",
@@ -168,7 +168,7 @@ export const ui = {
   memory: {
     wrong: "Pas celui-là. Annule-le et essaies-en un autre.",
     again: "Encore une fois",
-    withoutHint: "Bravo ! Maintenant encore une fois, sans la lumière.",
+    withoutHint: "Bravo ! Maintenant encore une fois, sans l'indice.",
     places: (count, total) => `${count} mouvements justes sur ${total}`,
   },
   question: {
@@ -201,7 +201,7 @@ export const ui = {
   play: "Lecture",
   pause: "Pause",
   moves: "Mouvements",
-  times: (number, total) => `Fois ${number} sur ${total}`,
+  times: (number, total) => `Répétition ${number} sur ${total}`,
   blind: blindUi,
   algorithms: {
     rightHand: "La main droite",
@@ -289,9 +289,9 @@ export const ui = {
     R: "Face de droite",
     F: "Face avant",
     B: "Face arrière",
-    M: "Tranche du milieu, entre la gauche et la droite",
-    E: "Tranche du milieu, entre le haut et le bas",
-    S: "Tranche du milieu, entre l'avant et l'arrière",
+    M: "Tranche du milieu, entre la gauche et la droite (comme L)",
+    E: "Tranche du milieu, entre le haut et le bas (comme D)",
+    S: "Tranche du milieu, entre l'avant et l'arrière (comme F)",
     x: "Le cube entier, comme R",
     y: "Le cube entier, comme U",
     z: "Le cube entier, comme F",
@@ -305,7 +305,7 @@ export const ui = {
     "2L": "La deuxième couche en partant de la gauche",
     "2U": "La deuxième couche en partant du haut",
     "2D": "La deuxième couche en partant du bas",
-    "2F": "La deuxième couche en partant du devant",
+    "2F": "La deuxième couche en partant de l'avant",
   },
   clockwise: (layer) => `${layer}, sens des aiguilles d'une montre`,
   counterClockwise: (layer) =>
@@ -393,9 +393,9 @@ export const app = {
       "Google Drive est connecté. La première sauvegarde viendra après ton premier exercice.",
     howOften: "À quel rythme ?",
     every: {
-      daily: "Jour",
-      weekly: "Semaine",
-      monthly: "Mois",
+      daily: "Chaque jour",
+      weekly: "Chaque semaine",
+      monthly: "Chaque mois",
       never: "Jamais",
     },
     due: {
@@ -413,7 +413,7 @@ export const app = {
     thisDevice: "De cet appareil",
     otherDevice: "D'un autre appareil",
     contents: (numSteps, numSolves) =>
-      `Étapes finies : ${numSteps} · Cubes chronométrés : ${numSolves}`,
+      `Étapes finies : ${numSteps} · Résolutions chronométrées : ${numSolves}`,
     disconnect: "Déconnecter Google Drive",
     confirmDisconnect:
       "Déconnecter Google Drive ? L'application ne fera plus de sauvegardes. Celles que tu as restent dans ton Google Drive.",
@@ -477,14 +477,14 @@ export const app = {
     sound: "Un petit clic à chaque mouvement",
     signs: "Signes sur les autocollants",
     offOn: { off: "Non", on: "Oui" },
-    wideLetters: "Un tour de deux couches s'écrit",
+    wideLetters: "Un mouvement de deux couches s'écrit",
     others: "Autocollants qui ne comptent pas encore",
     othersLooks: {
       grey: "Gris dans les leçons",
-      dim: "Toujours en couleurs sombres",
+      dim: "Toujours en couleurs atténuées",
     },
     othersWhileSolving:
-      "Quand tu résous un cube entier, ils sont toujours en couleurs sombres, pour qu'il ressemble à un vrai.",
+      "Quand tu résous un cube entier, ils sont toujours en couleurs atténuées, pour qu'il ressemble à un vrai.",
   },
   backToMenu: "Retour au menu",
   tabs: {
@@ -779,11 +779,14 @@ export const trainer = {
     "hugeYauRest/frontToLeft": "Celle de devant va à gauche",
     "hugeYauRest/opposite": "Côtés opposés",
     "hugeYauRest/neighbours": "Voisines",
-    "pyraEdges/roundRight": "Aucune bonne arête, l'avant comme le côté droit",
-    "pyraEdges/roundLeft": "Aucune bonne arête, l'avant comme le côté gauche",
-    "pyraEdges/mixedRight": "Deux bonnes arêtes, toutes les deux à droite",
-    "pyraEdges/mixedLeft": "Deux bonnes arêtes, toutes les deux à gauche",
-    "pyraEdges/flip": "Une bonne arête à gauche, une à droite",
+    "pyraEdges/roundRight":
+      "Aucun autocollant assorti, l'avant comme le côté droit",
+    "pyraEdges/roundLeft":
+      "Aucun autocollant assorti, l'avant comme le côté gauche",
+    "pyraEdges/mixedRight":
+      "Deux autocollants assortis, tous les deux à droite",
+    "pyraEdges/mixedLeft": "Deux autocollants assortis, tous les deux à gauche",
+    "pyraEdges/flip": "Un autocollant assorti à gauche, un à droite",
     "skewbTwist/four": "Les quatre mal orientés",
     "skewbTwist/two": "Deux mal orientés",
     "skewbFive/overTop": "Trois en ligne, par le haut",
@@ -898,7 +901,7 @@ export const own = {
   confirmClear: "Effacer toutes les couleurs de ce cube ?",
   nextSide: "Face suivante",
   solve: "Résoudre",
-  solving: "Je réfléchis…",
+  solving: "Recherche d'une solution…",
   problems: {
     title: "Quelque chose ne va pas encore",
     empty: "Il manque encore la couleur de certains autocollants.",
@@ -909,7 +912,7 @@ export const own = {
     twice:
       "Deux des pièces marquées ont les mêmes couleurs, mais chaque pièce n'existe qu'une fois. Compare-les encore avec ton cube. Si une face entière est tournée, touche « Tourner cette face ».",
     twistedCorner:
-      "Toutes les pièces sont là, mais un coin est tordu, et aucun mouvement ne peut faire ça. Compare encore les coins avec ton cube. S'ils sont justes, quelqu'un a tordu un coin à la main. Tords n'importe quel coin, et corrige ses couleurs ici. Si ça ne va toujours pas, tords-le encore une fois.",
+      "Toutes les pièces sont là, mais un coin est mal orienté d'une façon qu'aucun mouvement ne peut produire. Compare encore les coins avec ton cube. S'ils sont justes, quelqu'un a fait pivoter un coin à la main. Fais pivoter n'importe quel coin sur lui-même, et corrige ses couleurs ici. Si ça ne va toujours pas, fais-le pivoter encore une fois dans le même sens.",
     flippedEdge:
       "Toutes les pièces sont là, mais une arête est à l'envers, et aucun mouvement ne peut faire ça. Compare encore les arêtes avec ton cube. Si elles sont justes, quelqu'un a démonté le cube. Sors n'importe quelle arête, retourne-la, et corrige ses couleurs ici.",
     swappedPieces:
@@ -1074,7 +1077,7 @@ export const timer = {
     typed: "saisi à la main",
     correct: "Corriger cette résolution",
     penalties:
-      "+2 : on ajoute deux secondes, car il manquait un tour à la fin ou l'inspection a duré trop longtemps. DNF veut dire « did not finish », pas terminé : tu as arrêté avant la fin de la résolution.",
+      "+2 : on ajoute deux secondes s'il manque un seul mouvement pour finir, ou si l'inspection a duré entre 15 et 17 secondes. DNF (« Did Not Finish », pas terminé) : il manque plus d'un mouvement, ou l'inspection a dépassé 17 secondes.",
     mix: "Le mélange",
     noMix: "Le mélange de cette résolution n'a pas été gardé.",
     show: "Montre-moi comment le résoudre",
@@ -1135,8 +1138,8 @@ export const timer = {
     },
     layer: {
       count: (count) =>
-        `La face blanche peut être finie en ${plural(count, "mouvement", "mouvements")}, avec les bonnes couleurs autour. Tu vois comment ?`,
-      done: "La face blanche est déjà finie !",
+        `L'étage blanc peut être fini en ${plural(count, "mouvement", "mouvements")}. Tu vois comment ?`,
+      done: "L'étage blanc est déjà fini !",
     },
     big: (size) =>
       `Sur un ${size}x${size}, commence par le centre blanc : rassemble ses ${(size - 2) ** 2} pièces blanches sur une face.`,
@@ -1198,7 +1201,7 @@ export const timer = {
         `Écris ou colle le mélange pour un ${size}x${size}. Tiens le cube avec le blanc en haut et le vert devant.`,
       label: "Le mélange",
       wrong: (part, isBig) =>
-        `« ${part} » n'est pas un mouvement de ce cube. Utilise les lettres U, D, L, R, F et B${isBig ? ", aussi avec w pour deux étages" : ""}, suivies de ' ou de 2.`,
+        `« ${part} » n'est pas un mouvement de ce cube. Utilise les lettres U, D, L, R, F et B${isBig ? ", aussi avec w pour deux couches" : ""}, suivies de ' ou de 2.`,
       use: "Utiliser ce mélange",
     },
     time: {
@@ -1615,7 +1618,7 @@ export const lessons = {
       corners: {
         title: "Les coins ont trois couleurs",
         text: [
-          "Un coin est à la pointe du cube, et il a trois autocollants. Il y a 8 coins.",
+          "Un coin est à un sommet du cube, là où trois faces se rejoignent, et il a trois autocollants. Il y a 8 coins.",
           "Chaque coin a aussi une place finale : là où les trois faces de ses couleurs se rejoignent. Il peut aussi y être dans le mauvais sens. Alors il est mal orienté.",
           "Un coin n'échange sa place qu'avec des coins, et une arête qu'avec des arêtes.",
         ],
@@ -2184,12 +2187,12 @@ export const lessons = {
         title: "Deux coins mal orientés",
         text: [
           "Tiens un coin mal orienté devant à droite. Répète `R' D' R D` jusqu'à ce que son autocollant jaune soit en haut.",
-          "Pense à un ascenseur : un tour fait descendre le coin, et le suivant le fait remonter. Il faut deux tours si le jaune regarde à droite, et quatre s'il est face à toi.",
+          "Pense à un ascenseur : une répétition fait descendre le coin, et la suivante le fait remonter. Il faut deux répétitions si le jaune regarde à droite, et quatre s'il est face à toi.",
         ],
         notes: [
-          "Deux tours, et le jaune est en haut. Le reste a l'air cassé : continue.",
+          "Deux répétitions, et le jaune est en haut. Le reste a l'air cassé : continue.",
           "Tourne seulement le haut, pour amener le prochain coin mal orienté.",
-          "Celui-ci demande quatre tours. Les étages du bas sont réparés.",
+          "Celui-ci demande quatre répétitions. Les étages du bas sont réparés.",
           "Remets le haut. Résolu !",
         ],
       },
@@ -2238,7 +2241,7 @@ export const lessons = {
         text: [
           "Tu connais maintenant toutes les étapes. Voici un cube mélangé : résous-le du début à la fin.",
           "La liste montre les étapes terminées. Une coche peut disparaître au milieu d'une séquence et revenir à la fin.",
-          "Cette façon de résoudre le cube s'appelle la méthode débutant, ou couche par couche. En anglais, c'est “layer by layer”.",
+          "Cette façon de résoudre le cube s'appelle la méthode débutant, ou étage par étage (aussi appelée « couche par couche », ou « layer by layer » en anglais).",
         ],
       },
     },
@@ -2611,7 +2614,7 @@ export const lessons = {
           "`F R U' R' U'`",
           "`R U R' F'`",
           "Les quatre mouvements que tu connais.",
-          "La même fin que le T : `R' F R F'`.",
+          "Comme la fin du T, mais avec une seule couche `R'` : `R' F R F'`.",
         ],
       },
       practice: {

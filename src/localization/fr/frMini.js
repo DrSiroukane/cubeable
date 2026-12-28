@@ -215,12 +215,12 @@ export const miniLessons = {
         title: "Deux coins mal orientés",
         text: [
           "Tiens un coin mal orienté devant à droite. Répète `R' D' R D` jusqu'à ce que son autocollant jaune soit en haut.",
-          "Il faut deux tours si le jaune regarde à droite, et quatre s'il est face à toi.",
+          "Il faut deux répétitions si le jaune regarde à droite, et quatre s'il est face à toi.",
         ],
         notes: [
-          "Deux tours, et le jaune est en haut. L'étage blanc a l'air cassé : continue.",
+          "Deux répétitions, et le jaune est en haut. L'étage blanc a l'air cassé : continue.",
           "Tourne seulement le haut, pour amener le prochain coin mal orienté.",
-          "Celui-ci demande quatre tours. L'étage blanc est réparé.",
+          "Celui-ci demande quatre répétitions. L'étage blanc est réparé.",
           "Remets le haut. Résolu !",
         ],
       },

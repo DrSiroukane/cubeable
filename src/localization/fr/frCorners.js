@@ -453,7 +453,7 @@ export const cornerLessons = {
       ]),
       teach(
         "suneLightsFirst",
-        "Cette fois, les phares dans l'autre sens viennent en premier, et la fin d'un Antisune à l'envers suit.",
+        "Cette fois, les phares dans l'autre sens viennent en premier, et la fin d'un Antisune dans l'autre sens suit.",
         ["Le début des phares, dans l'autre sens.", "`R' D R2`", "`U R' U R`"]
       ),
       teach(

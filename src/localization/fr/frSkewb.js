@@ -57,13 +57,13 @@ export const skewbExplanations = {
   skewbTwistFour: () =>
     "Aucun autocollant jaune des coins n'est en haut : les quatre sont donc mal orientés. Le blanc reste en bas. Tiens à gauche le côté qui a deux autocollants jaunes, et fais `R U' R' B`. Puis `x` remet le blanc en bas.",
   skewbTwistTwo: () =>
-    "Deux coins ont du jaune en haut, et les deux autres sont mal orientés. Le blanc reste en bas. Tiens-le pour que les deux autocollants jaunes de ceux-là te regardent. Puis fais deux fois `R U' R' B` et `x`.",
+    "Deux coins ont du jaune en haut, et les deux autres sont mal orientés. Le blanc reste en bas. Tiens-le pour que les deux autocollants jaunes de ceux-là soient tournés vers toi. Puis fais `R U' R' B` suivi de `x`, deux fois.",
   skewbRow: () =>
-    "Les trois centres faux sont en ligne autour du Skewb. Tiens devant celui du milieu de la ligne, et en haut celui qui doit aller devant. Alors `L R L' R'`, `z2`, `R L R' L'` finit tout.",
+    "Les trois centres mal placés sont en ligne autour du Skewb. Tiens devant celui du milieu de la ligne, et en haut celui qui doit aller devant. Alors `L R L' R'`, `z2`, `R L R' L'` finit tout.",
   skewbSwapFront: () =>
-    "Un centre des côtés est bon, et quatre centres sont faux. Tiens le bon devant, avec le centre jaune à gauche. Alors `R U L U' L' U' R' U` finit tout.",
+    "Un centre des côtés est bon, et quatre centres sont mal placés. Tiens le bon devant, avec le centre jaune à gauche. Alors `R U L U' L' U' R' U` finit tout.",
   skewbSwapRight: () =>
-    "Un centre des côtés est bon, et quatre centres sont faux. Tiens le bon à droite, avec le centre jaune derrière. Alors `L' U' R' U R U L U'` finit tout.",
+    "Un centre des côtés est bon, et quatre centres sont mal placés. Tiens le bon à droite, avec le centre jaune derrière. Alors `L' U' R' U R U L U'` finit tout.",
   skewbSwapTwice: () =>
     "Un centre des côtés est bon, et le centre jaune est à l'opposé. Ici, il faut deux algorithmes. Tiens le bon devant et fais `R U L U' L' U' R' U`. Le jaune est alors juste à côté de lui, et un seul autre finit tout.",
   skewbOpposite: () =>
@@ -222,7 +222,7 @@ export const skewbLessons = {
       find: {
         title: "Quel coin va là ?",
         text: [
-          "Tiens un emplacement vide en bas devant, là où le coin est pointé vers toi. Les coins blancs finis à côté de lui montrent les couleurs qu'il lui faut.",
+          "Tiens un emplacement vide en bas devant, juste en dessous du coin pointé vers toi. Les coins blancs finis à côté de lui montrent les couleurs qu'il lui faut.",
           "Ici, la face avant doit être verte et le côté droit orange. Il faut donc le coin avec du blanc, du vert et de l'orange.",
           "Trouve-le : il est en haut à gauche, et son autocollant blanc est devant.",
         ],
@@ -271,7 +271,7 @@ export const skewbLessons = {
         ],
       },
       stuck: {
-        title: "Déjà en bas, mais faux ?",
+        title: "Déjà en bas, mais mal placé ?",
         text: [
           "Parfois, le coin est déjà en bas, mais mal orienté ou au mauvais endroit. Tiens-le devant. Blanc devant : `R U' R'` le fait sortir. Blanc à droite : c'est `L' U L`.",
           "Ensuite, fais-le entrer comme n'importe quel coin.",
@@ -505,7 +505,7 @@ export const skewbLessons = {
         title: "Deux sont mal orientés : deux fois",
         text: [
           "Deux coins ont du jaune en haut. Ils sont déjà bons, et les deux autres sont mal orientés.",
-          "Tiens-le pour que les deux autocollants jaunes de ceux-là te regardent : un devant à gauche, et un sur le côté droit vers l'arrière. Puis fais deux fois la même chose.",
+          "Tiens-le pour que les deux autocollants jaunes de ceux-là soient tournés vers toi : un devant à gauche, et un sur le côté droit vers l'arrière. Puis fais deux fois la même chose.",
         ],
         notes: [
           "`R U' R' B` : la première fois.",
@@ -529,8 +529,8 @@ export const skewbLessons = {
       practice: {
         title: "Entraînement : une ou deux fois ?",
         text: [
-          "Aucun jaune en haut : tiens à gauche le côté avec deux autocollants jaunes, et fais une fois `R U' R' B`.",
-          "Deux coins avec du jaune en haut : tiens-le pour que les deux autres autocollants jaunes te regardent, et fais deux fois `R U' R' B` et `x`.",
+          "Aucun jaune en haut : tiens à gauche le côté avec deux autocollants jaunes, et fais une fois `R U' R' B` suivi de `x`.",
+          "Deux coins avec du jaune en haut : tiens-le pour que les deux autres autocollants jaunes soient tournés vers toi, et fais `R U' R' B` suivi de `x`, deux fois.",
         ],
       },
       mixed: {
@@ -547,15 +547,15 @@ export const skewbLessons = {
       idea: {
         title: "Cinq centres d'un coup",
         text: [
-          "Tous les coins sont bons. Cinq centres peuvent encore être faux : le jaune et les 4 des côtés. Les cubeurs les appellent L5C, les cinq derniers centres (last 5 centres).",
+          "Tous les coins sont bons. Cinq centres peuvent encore être mal placés : le jaune et les 4 des côtés. Les cubeurs les appellent L5C, les cinq derniers centres (last 5 centres).",
           "Jusqu'ici, le centre jaune passait en premier. C'était un algorithme de trop. Regarde donc les cinq en même temps.",
-          "Compare chaque centre avec les coins autour de lui. Ici, le côté droit et le côté gauche sont bons. Les trois faux sont en ligne : devant, en haut, derrière.",
+          "Compare chaque centre avec les coins autour de lui. Ici, le côté droit et le côté gauche sont bons. Les trois mal placés sont en ligne : devant, en haut, derrière.",
         ],
       },
       overTop: {
         title: "La ligne passe par le haut",
         text: [
-          "Tu connais les mouvements : `L R L' R'`, `z2`, `R L R' L'`. Ils finissent trois centres faux dès qu'ils sont en ligne. Seule la façon de le tenir est nouvelle.",
+          "Tu connais les mouvements : `L R L' R'`, `z2`, `R L R' L'`. Ils finissent trois centres mal placés dès qu'ils sont en ligne. Seule la façon de le tenir est nouvelle.",
           "Tiens devant celui du milieu de la ligne, et en haut le centre qui doit aller devant. Ici, celui du milieu est en haut, et `x'` l'amène donc devant.",
         ],
         notes: [
@@ -568,7 +568,7 @@ export const skewbLessons = {
       aroundRight: {
         title: "La ligne fait le tour des côtés",
         text: [
-          "Maintenant, le centre jaune est bon, et les trois faux sont à gauche, devant et à droite. Celui du milieu est déjà devant.",
+          "Maintenant, le centre jaune est bon, et les trois mal placés sont à gauche, devant et à droite. Celui du milieu est déjà devant.",
           "Lequel va devant : celui de gauche ou celui de droite ? Ici, c'est celui de gauche. Amène-le donc en haut avec `z`.",
         ],
         notes: [
@@ -594,7 +594,7 @@ export const skewbLessons = {
       practice: {
         title: "Entraînement : trois en ligne",
         text: [
-          "Trouve les trois centres faux. Tiens devant celui du milieu, et en haut celui qui doit aller devant.",
+          "Trouve les trois centres mal placés. Tiens devant celui du milieu, et en haut celui qui doit aller devant.",
           "Puis `L R L' R'`, `z2`, `R L R' L'`.",
         ],
       },
@@ -606,7 +606,7 @@ export const skewbLessons = {
       one: {
         title: "Un seul côté est bon",
         text: [
-          "Ici, un seul des cinq est bon : le centre vert, devant. Les quatre autres sont faux.",
+          "Ici, un seul des cinq est bon : le centre vert, devant. Les quatre autres sont mal placés.",
           "Ils échangent seulement leurs places deux par deux : celui du haut avec celui de gauche, et celui de droite avec celui de derrière. Un nouvel algorithme fait les deux d'un coup.",
         ],
       },
@@ -639,7 +639,7 @@ export const skewbLessons = {
       others: {
         title: "Tout le reste : deux algorithmes",
         text: [
-          "Ici, les trois centres faux ne sont pas en ligne. Ils touchent tous le coin qui est pointé vers toi.",
+          "Ici, les trois centres mal placés ne sont pas en ligne. Ils touchent tous le coin qui est pointé vers toi.",
           "Alors fais une fois les mouvements que tu connais : `L R L' R'`, `z2`, `R L R' L'`. Tiens-le pour que le centre du haut soit celui qui va devant. Ensuite, un centre de plus est bon, et tu regardes de nouveau.",
           "Ça aide aussi quand aucun centre des côtés n'est bon.",
         ],
@@ -647,7 +647,7 @@ export const skewbLessons = {
           "Le centre de droite va devant : `z'` l'amène donc en haut.",
           "`L R L' R'` : les quatre premiers.",
           "`z2` : comme une roue.",
-          "`R L R' L'` : l'avant est bon maintenant. Regarde de nouveau : les trois faux sont en ligne, avec celui du milieu à droite.",
+          "`R L R' L'` : l'avant est bon maintenant. Regarde de nouveau : les trois mal placés sont en ligne, avec celui du milieu à droite.",
           "`y` amène devant celui du milieu. Celui du haut va là.",
           "`L R L' R'` : les quatre premiers.",
           "`z2` : comme une roue.",
@@ -657,7 +657,7 @@ export const skewbLessons = {
       decide: {
         title: "Comment décider",
         text: [
-          "Compte les centres faux. Trois en ligne : celui du milieu devant, et en haut celui qui doit aller devant.",
+          "Compte les centres mal placés. Trois en ligne : celui du milieu devant, et en haut celui qui doit aller devant.",
           "Quatre, et le jaune est juste à côté du seul bon : `R U L U' L' U' R' U` ou `L' U' R' U R U L U'`.",
           "Quatre, et le jaune est à l'opposé du seul bon : tiens le bon devant, fais `R U L U' L' U' R' U`, et regarde de nouveau.",
           "Tout le reste : amène un centre à sa place finale, et regarde de nouveau.",
@@ -667,7 +667,7 @@ export const skewbLessons = {
       practice: {
         title: "Entraînement : un seul algorithme",
         text: [
-          "Chacun de ces cas demande un seul algorithme. Trois faux ou quatre faux ? Puis trouve comment le tenir.",
+          "Chacun de ces cas demande un seul algorithme. Trois mal placés ou quatre mal placés ? Puis trouve comment le tenir.",
           "Tu en as oublié un ? « Montre-moi » n'est pas une honte.",
         ],
       },
@@ -726,7 +726,7 @@ export const ownSkewb = {
     otherColours:
       "Sur ton Skewb, d'autres couleurs sont opposées que sur le modèle habituel. L'application ne connaît encore que celui-là : le jaune opposé au blanc, le vert au bleu, l'orange au rouge. Si le tien est comme ça, compare encore chaque face.",
     twistedCorner:
-      "Toutes les pièces sont là, mais un des coins marqués est mal orienté, et aucun mouvement ne peut faire ça. Compare-les encore avec ton Skewb. S'ils sont justes, quelqu'un a tordu un coin à la main. Tords n'importe lequel des coins marqués, et corrige ses couleurs ici. Si ça ne va toujours pas, tords-le encore une fois.",
+      "Toutes les pièces sont là, mais un des coins marqués est mal orienté, et aucun mouvement ne peut faire ça. Compare-les encore avec ton Skewb. S'ils sont justes, quelqu'un a pivoté un coin à la main. Pivote n'importe lequel des coins marqués, et corrige ses couleurs ici. Si ça ne va toujours pas, pivote-le encore une fois dans le même sens.",
     swappedPieces:
       "Toutes les pièces sont là, mais certaines ont échangé leurs places, et aucun mouvement ne peut faire ça. Compare encore chaque face avec ton Skewb. Si tout est juste, quelqu'un l'a démonté et remonté autrement.",
   },

@@ -534,7 +534,7 @@ export const coach = {
         },
         {
           title: "Four are wrong",
-          task: "Now one of you does `R U L U' L' U' R' U` or `L' U' R' U R U L U'`, and turns the whole Skewb a little, with white still below. The other one looks for the only right centre on the sides, holds it right, and does the same moves.",
+          task: "Now one of you does `R U L U' L' U' R' U` or `L' U' R' U R U L U'`, and turns the whole Skewb a little, with white still below. The other one looks for the only right centre on the sides, holds it right, and solves it with the matching algorithm.",
           checks: [
             "They count the wrong centres first: three, or four.",
             "The right centre is in front, with yellow on the left. Or it is on the right, with yellow at the back.",
@@ -624,7 +624,7 @@ export const coach = {
           task: "Turn two white corners on top to the right half, and two yellow ones below to the right half. Then do `(1,0) / (-1,0)`. Go on until all the white corners are below.",
           checks: [
             "They never forget the small turn `(1,0)` before the first `/`.",
-            "In between, they turn the layers only by quarter turns.",
+            "In between, they turn the layers only by quarter turns (3) or half turns (6).",
           ],
           help: "Did the shape break? Then there was no small turn. Do `/` once more, and the cube is back. Then begin with `(1,0)`.",
         },
@@ -648,7 +648,7 @@ export const coach = {
           task: "Look for two corners with the same colour on their side, and hold them at the back. Is the other pair on top wrong? Then do `/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)`. Is it below? Then `/ (3,-3) / (0,-3) / (0,3) / (-3,0) / (0,3) / (0,-3)`.",
           checks: [
             "They look at all four sides of a layer before they begin.",
-            "They turn only by quarter turns, so the shape cannot break.",
+            "They turn only by quarter turns, so the shape always comes back to a cube at the end.",
           ],
           help: "No two corners fit together? Then do the moves once, from any side, and look again. If somebody loses the way, bring the white pieces down again and start this part once more.",
         },
@@ -708,7 +708,7 @@ export const coach = {
       rounds: [
         {
           title: "Count, and then choose",
-          task: "Work in pairs, with a solved Square-1. One of you does `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` or `(1,0) / (5,-1) / (-5,1) / (5,0)`, and turns the layers a little. The other one counts the wrong edges, holds them right, and does the same moves.",
+          task: "Work in pairs, with a solved Square-1. One of you does `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` or `(1,0) / (5,-1) / (-5,1) / (5,0)`, and turns the layers a little. The other one counts the wrong edges, holds them right, and solves it with the matching algorithm.",
           checks: [
             "They turn each layer until its corners match, and only then they count.",
             "Two neighbours are in front and on the right. Two across from each other are in front and at the back.",

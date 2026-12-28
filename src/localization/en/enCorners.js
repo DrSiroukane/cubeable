@@ -450,7 +450,7 @@ export const cornerLessons = {
       ]),
       teach(
         "suneLightsFirst",
-        "This time the headlights the other way come first, and the end of a backwards Antisune follows.",
+        "This time the headlights the other way come first, and the end of an Antisune the other way follows.",
         [
           "The start of the headlights, the other way.",
           "`R' D R2`",

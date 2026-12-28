@@ -57,7 +57,7 @@ export const skewbExplanations = {
   skewbTwistFour: () =>
     "No yellow sticker of the corners is on top, so all four are twisted. White stays below. Hold the side with two yellow stickers on the left, and do `R U' R' B`. Then `x` brings white below again.",
   skewbTwistTwo: () =>
-    "Two corners have yellow on top, and the two others are twisted. White stays below. Hold it so that both yellow stickers of those look at you. Then do `R U' R' B` and `x` twice.",
+    "Two corners have yellow on top, and the two others are twisted. White stays below. Hold it so that both yellow stickers of those face you. Then do `R U' R' B` followed by `x`, twice.",
   skewbRow: () =>
     "The three wrong centres are in a row around the Skewb. Hold the one in the middle of the row in front, and on top the one that belongs there. Then `L R L' R'`, `z2`, `R L R' L'` finishes everything.",
   skewbSwapFront: () =>
@@ -125,7 +125,7 @@ export const skewbLessons = {
       letters: {
         title: "Four letters, four halves",
         text: [
-          "Every move turns half of the Skewb around one corner. The other half stays in your hand, also the corner that points at you.",
+          "Every move turns half of the Skewb around one corner. The other half stays in your hand, including the corner that points at you.",
           "Look straight at the corner of the move. The letter alone turns it clockwise, like the hands of a clock. With a `'` it turns the other way.",
           "These are the letters of competitions. They name corners here, and not sides.",
         ],
@@ -216,7 +216,7 @@ export const skewbLessons = {
       find: {
         title: "Which corner goes there?",
         text: [
-          "Hold a gap below in front, where the corner points at you. The finished white corners beside it show the colours that it needs.",
+          "Hold a gap below in front, directly below the corner that points at you. The finished white corners beside it show the colours that it needs.",
           "Here the front must be green and the right side orange. So this gap needs the corner with white, green and orange.",
           "Find it: it is on top at the left, and its white sticker is in front.",
         ],
@@ -523,8 +523,8 @@ export const skewbLessons = {
       practice: {
         title: "Practise: once or twice?",
         text: [
-          "No yellow on top: hold the side with two yellow stickers on the left, and do `R U' R' B` once.",
-          "Two with yellow on top: hold it so that the two other yellow stickers look at you, and do `R U' R' B` and `x` twice.",
+          "No yellow on top: hold the side with two yellow stickers on the left, and do `R U' R' B` followed by `x` once.",
+          "Two with yellow on top: hold it so that the two other yellow stickers face you, and do `R U' R' B` followed by `x`, twice.",
         ],
       },
       mixed: {
@@ -668,7 +668,7 @@ export const skewbLessons = {
       mixed: {
         title: "Practise: random centres",
         text: [
-          "All corners are right. Finish the five centres with one or two algorithms. The algorithm trainer has these cases with a clock.",
+          "All corners are right. Finish the five centres with one or two algorithms. The algorithm trainer has these cases with a timer.",
         ],
       },
     },
@@ -718,9 +718,9 @@ export const ownSkewb = {
     twice:
       "Two of the marked pieces have the same colours, but there is only one of each piece. Compare them with your Skewb again.",
     otherColours:
-      "On your Skewb, other colours are opposite each other than on the usual one. The app only knows the usual one yet: yellow opposite white, green opposite blue, orange opposite red. If yours is like that, compare each side with it again.",
+      "On your Skewb, other colours are opposite each other than on the usual one. The app so far only supports the standard scheme: yellow opposite white, green opposite blue, orange opposite red. If yours is like that, compare each side with it again.",
     twistedCorner:
-      "All the pieces are there, but one of the marked corners is twisted, and no turn can do that. Compare them with your Skewb again. If they are right, somebody has twisted a corner by hand. Twist any of the marked ones, and correct its colours here. If it still does not fit, twist it once more.",
+      "All the pieces are there, but one of the marked corners is twisted, and no turn can do that. Compare them with your Skewb again. If they are right, somebody has twisted a corner by hand. Twist any of the marked ones, and correct its colours here. If it still does not fit, twist it once more in the same direction.",
     swappedPieces:
       "All the pieces are there, but some of them have changed places, and no turn can do that. Compare each side with your Skewb again. If all is right, somebody has taken it apart and put it together in another way.",
   },

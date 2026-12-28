@@ -166,8 +166,8 @@ export const blindUi = {
     centres: "Le cube est couvert. Écris d'abord les lettres des centres.",
     halves: "Écris maintenant les lettres des demi-arêtes.",
     solvedCounts: (halves, corners) =>
-      `Tu as réussi ! Lettres des demi-arêtes : ${halves}. Lettres des coins : ${corners}. Après un nombre impair vient la parité.`,
-    repairHalves: "Parité : demi-arêtes",
+      `Tu as réussi ! Lettres des wings : ${halves}. Lettres des coins : ${corners}. Après un nombre impair vient la parité.`,
+    repairHalves: "Parité : wings",
     repairCorners: "Parité : coins",
   },
 
@@ -206,8 +206,8 @@ export const blindUi = {
       corners: "Maintenant les coins",
     },
     solvedCounts: (halves, corners) =>
-      `Tu as réussi ! Lettres des demi-arêtes : ${halves}. Lettres des coins : ${corners}. Après un nombre impair vient la parité.`,
-    repairHalves: "Parité : demi-arêtes",
+      `Tu as réussi ! Lettres des wings : ${halves}. Lettres des coins (et arêtes du milieu) : ${corners}. Après un nombre impair vient l'algorithme de parité.`,
+    repairHalves: "Parité : wings",
     repairMiddle: "Parité : milieu",
     repairCorners: "Parité : coins",
   },
@@ -229,7 +229,7 @@ const STARTS = {
 
 export const blindExplanations = {
   oddLetters: ({ count }) =>
-    `Lettres des arêtes : ${count}. C'est un nombre impair, donc la parité vient maintenant, avant les coins.`,
+    `Lettres des arêtes : ${count}. C'est un nombre impair, donc l'algorithme de parité vient maintenant, avant les coins.`,
   holdForLetters: () =>
     "Retourne d'abord tout le cube, avec le jaune en haut et le vert devant. Les lettres ne vont que si tu le tiens comme ça.",
   middleLetter: ({ letter, moved, reason }) =>
@@ -264,9 +264,9 @@ export const blindExplanations = {
       `{${one}} et {${other}} :`,
       before ? `\`${before}\` est le setup. Puis` : "",
       isTurnFirst
-        ? `le tour \`${turn}\`, la pêche \`${fetch}\`,`
-        : `la pêche \`${fetch}\`, le tour \`${turn}\`,`,
-      before ? "et défais les trois." : "et défais les deux.",
+        ? `le tour \`${turn}\`, l'insertion \`${fetch}\`,`
+        : `l'insertion \`${fetch}\`, le tour \`${turn}\`,`,
+      before ? "défais les deux, puis défais le setup." : "et défais les deux.",
     ]
       .filter(Boolean)
       .join(" "),
@@ -415,9 +415,9 @@ export const blindLessons = {
         ],
       },
       others: {
-        title: "Le derrière et le bas",
+        title: "L'arrière et le bas",
         text: [
-          "Le derrière a les lettres {Q} à {T}. Regarde-le comme si tu étais debout derrière le cube.",
+          "L'arrière a les lettres {Q} à {T}. Regarde-le comme si tu étais debout derrière le cube.",
           "Le bas a les lettres {U} à {X}. Regarde-le par en dessous, avec le vert en haut : {U} et {V} sont à côté du vert.",
         ],
       },
@@ -843,7 +843,7 @@ export const blindLessons = {
       rule: {
         title: "Seulement la gauche et le bas",
         text: [
-          "Pour l'aller, utilise seulement `L`, `l`, `D` et `d`. Ils ne bougent jamais le buffer en {B}, ni les deux coins à côté d'elle.",
+          "Pour l'aller, utilise seulement `L`, `l`, `D` et `d`. Ils ne bougent jamais le buffer en {B}, ni les deux coins à côté de lui.",
           "Tu n'as donc pas de liste à apprendre. Regarde ta lettre, et cherche comment elle arrive en {D}. Si tu oublies de revenir, tout ce qui suit est faux, alors dis-le dans ta tête : aller, échanger, revenir.",
         ],
         notes: [
@@ -1381,23 +1381,23 @@ export const blindLessons = {
         ],
       },
       watch: {
-        title: "Le tour et la pêche",
+        title: "Le tour et l'insertion",
         text: [
-          "L'algorithme pour {C} et {G} n'a que deux parties. Le tour est un seul mouvement : il amène le buffer de {A} à {C}. La pêche, c'est trois mouvements : elle va chercher le coin en {G} et le monte en {C}.",
-          "Fais les deux parties, puis défais-les toutes les deux, dans le même ordre. Tout revient, sauf nos trois coins. Les cubeurs appellent ça un commutateur.",
+          "L'algorithme pour {C} et {G} n'a que deux parties. Le tour est un seul mouvement : il amène le buffer de {A} à {C}. L'insertion, c'est trois mouvements : elle va chercher le coin en {G} et le monte en {C}.",
+          "Fais les deux parties, puis défais-les toutes les deux, dans le même ordre. Tout revient, sauf nos trois coins. Les cubeurs appellent ça un commutateur, le tour l'interchange, et les trois mouvements l'insertion.",
         ],
         notes: [
           "Le tour : `U2` amène le buffer en {C}, là où il doit aller.",
-          "La pêche : `R' D R` monte le coin de {G} en {C}. Le buffer attend en bas.",
-          "Défais le tour : `U2` amène le coin pêché en {A}, là où il doit aller.",
-          "Défais la pêche : `R' D' R` remet le buffer en {C}, et le dernier coin en {G}. Résolu !",
+          "L'insertion : `R' D R` monte le coin de {G} en {C}. Le buffer attend en bas.",
+          "Défais le tour : `U2` amène le coin inséré en {A}, là où il doit aller.",
+          "Défais l'insertion : `R' D' R` remet le buffer en {C}, et le dernier coin en {G}. Résolu !",
         ],
       },
       first: {
         title: "Essaie toi-même",
         text: [
           "Fais les mouvements écrits ci-dessous. Après chaque partie, arrête-toi et regarde : quel coin a bougé, et vers où ?",
-          "Fais-le plusieurs fois. Seul le mouvement au milieu de la pêche change.",
+          "Fais-le plusieurs fois. Seul le mouvement au milieu de l'insertion change.",
         ],
       },
     },
@@ -1406,67 +1406,67 @@ export const blindLessons = {
     title: "La première lettre est en haut",
     steps: {
       right: {
-        title: "Pêcher par la droite",
+        title: "Insérer par la droite",
         text: [
-          "La première lettre est {C}, donc le tour est `U2`. La deuxième lettre te dit quoi pêcher. Par le côté droit, la pêche est `R'`, puis le bas, puis `R`.",
+          "La première lettre est {C}, donc le tour est `U2`. La deuxième lettre te dit quoi insérer. Par le côté droit, l'insertion est `R'`, puis le bas, puis `R`.",
           "C'est le bas qui fait la différence : `D` apporte {G}, `D'` apporte {P}, et `D2` apporte {S}. Ici, c'est {S}.",
         ],
         notes: [
           "Le tour : `U2` amène le buffer en {C}.",
-          "La pêche : `R' D2 R` monte le coin de {S} en {C}.",
+          "L'insertion : `R' D2 R` monte le coin de {S} en {C}.",
           "Défais le tour.",
-          "Défais la pêche, et les trois sont résolus.",
+          "Défais l'insertion, et les trois sont résolus.",
         ],
       },
       front: {
-        title: "Pêcher par devant",
+        title: "Insérer par devant",
         text: [
           "Tu peux aussi passer par le côté de devant : `F`, puis le bas, puis `F'`. `D` apporte {K}, `D'` apporte {T}, et `D2` apporte {H}. Ici, c'est {K}.",
         ],
         notes: [
           "Le tour : `U2` amène le buffer en {C}.",
-          "La pêche : `F D F'` monte le coin de {K} en {C}.",
+          "L'insertion : `F D F'` monte le coin de {K} en {C}.",
           "Défais le tour.",
-          "Défais la pêche, et les trois sont résolus.",
+          "Défais l'insertion, et les trois sont résolus.",
         ],
       },
       corner: {
         title: "Entraînement : d'abord C",
         text: [
-          "Ici, la première lettre est toujours {C}. Lis la deuxième sur l'autocollant à la place {C}. Fais le tour, puis demande-toi : je pêche par la droite ou par devant ?",
-          "Pas besoin de retenir une liste. Essaie, et regarde : est-ce le bon coin qui est monté ? Sinon, défais la pêche et essaies-en une autre.",
+          "Ici, la première lettre est toujours {C}. Lis la deuxième sur l'autocollant à la place {C}. Fais le tour, puis demande-toi : j'insère par la droite ou par devant ?",
+          "Pas besoin de retenir une liste. Essaie, et regarde : est-ce le bon coin qui est monté ? Sinon, défais l'insertion et essaies-en une autre.",
         ],
       },
       others: {
         title: "D'abord B ou D",
         text: [
-          "Pour {B}, le tour est `U`, et pour {D}, c'est `U'` : toujours celui qui y amène le buffer. Puis pêche vers cette place, par un de ses deux côtés.",
-          "Vers {B}, tu pêches avec `R` par la droite ou avec `B'` par derrière. Vers {D}, tu pêches avec `L` par la gauche ou avec `F'` par devant. Voici {B} et {O}.",
+          "Pour {B}, le tour est `U`, et pour {D}, c'est `U'` : toujours celui qui y amène le buffer. Puis insère vers cette place, par un de ses deux côtés.",
+          "Vers {B}, tu insères avec `R` par la droite ou avec `B'` par derrière. Vers {D}, tu insères avec `L` par la gauche ou avec `F'` par devant. Voici {B} et {O}.",
         ],
         notes: [
           "Le tour : `U` amène le buffer en {B}.",
-          "La pêche : `R D R'` monte le coin de {O} en {B}.",
+          "L'insertion : `R D R'` monte le coin de {O} en {B}.",
           "Défais le tour : `U'`.",
-          "Défais la pêche, et les trois sont résolus.",
+          "Défais l'insertion, et les trois sont résolus.",
         ],
       },
       home: {
-        title: "Pêcher vers A",
+        title: "Insérer vers A",
         text: [
-          "Deux coins ne peuvent pas monter en {C} en trois mouvements : {L} et {O}. Pêche-les donc vers {A}. Alors la pêche vient en premier, et le tour en deuxième.",
+          "Deux coins ne peuvent pas monter en {C} en trois mouvements : {L} et {O}. Insère-les donc vers {A}. Alors l'insertion vient en premier, et le tour en deuxième.",
           "Le tour va maintenant de la première lettre vers {A} : `U'` pour {B}, `U2` pour {C}, et `U` pour {D}. Tu en as besoin pour {B} avec {P} ou {S}, et pour {D} avec {H} ou {K}.",
         ],
         notes: [
-          "La pêche : `B D' B'` monte le coin de {L} en {A}. Le buffer attend en bas.",
+          "L'insertion : `B D' B'` monte le coin de {L} en {A}. Le buffer attend en bas.",
           "Le tour : `U2` amène le coin de {C} en {A}.",
-          "Défais la pêche : `B D B'` descend ce coin en {L}, là où il doit aller.",
+          "Défais l'insertion : `B D B'` descend ce coin en {L}, là où il doit aller.",
           "Défais le tour : `U2` amène le buffer en {C}. Résolu !",
         ],
       },
       practice: {
         title: "Entraînement : 24 paires",
         text: [
-          "Maintenant, la première lettre peut être {B}, {C} ou {D}. Lis les deux lettres avant de tourner quoi que ce soit. Si le deuxième coin ne peut pas venir à la première lettre, pêche-le vers {A}.",
+          "Maintenant, la première lettre peut être {B}, {C} ou {D}. Lis les deux lettres avant de tourner quoi que ce soit. Si le deuxième coin ne peut pas venir à la première lettre, insère-le vers {A}.",
         ],
       },
     },
@@ -1477,13 +1477,13 @@ export const blindLessons = {
       turned: {
         title: "D'abord G, puis C",
         text: [
-          "Maintenant, les lettres sont {G} et {C}. Les trois mêmes coins changent de place, mais dans l'autre sens. Fais donc les deux mêmes parties dans l'autre ordre : ici, d'abord la pêche, puis le tour.",
+          "Maintenant, les lettres sont {G} et {C}. Les trois mêmes coins changent de place, mais dans l'autre sens. Fais donc les deux mêmes parties dans l'autre ordre : ici, d'abord l'insertion, puis le tour.",
           "Ça marche pour toutes les paires. Si tu connais {C} et {G}, tu connais aussi {G} et {C}.",
         ],
         notes: [
-          "La pêche que tu connais : `R' D R`.",
+          "L'insertion que tu connais : `R' D R`.",
           "Le tour que tu connais : `U2`.",
-          "Défais la pêche.",
+          "Défais l'insertion.",
           "Défais le tour, et les trois sont résolus.",
         ],
       },
@@ -1509,39 +1509,39 @@ export const blindLessons = {
         text: [
           "Le haut peut amener le buffer en {B}, {C} et {D}. Mais le côté gauche et l'arrière peuvent aussi l'emmener. Le côté gauche l'amène en {I} avec `L`, en {U} avec `L2`, et en {S} avec `L'`.",
           "L'arrière l'amène en {H} avec `B`, en {W} avec `B2`, et en {N} avec `B'`. Neuf lettres sont donc à un seul tour de {A}.",
-          "Une de tes deux lettres est parmi ces neuf ? Alors tu connais le tour, et le reste est une pêche.",
+          "Une de tes deux lettres est parmi ces neuf ? Alors tu connais le tour, et le reste est une insertion.",
         ],
       },
       left: {
         title: "Le tour est à gauche",
         text: [
-          "Avant, le tour était en haut, et le milieu de la pêche était en bas. Ils sont toujours sur des côtés opposés. Si le tour est à gauche, le milieu de la pêche est donc à droite.",
-          "Voici {I} et {J}. Le tour est `L`, et la pêche est `U' R' U`.",
+          "Avant, le tour était en haut, et le milieu de l'insertion était en bas. Ils sont toujours sur des côtés opposés. Si le tour est à gauche, le milieu de l'insertion est donc à droite.",
+          "Voici {I} et {J}. Le tour est `L`, et l'insertion est `U' R' U`.",
         ],
         notes: [
           "Le tour : `L` amène le buffer en {I}.",
-          "La pêche : `U' R' U` amène le coin de {J} en {I}.",
+          "L'insertion : `U' R' U` amène le coin de {J} en {I}.",
           "Défais le tour : `L'`.",
-          "Défais la pêche, et les trois sont résolus.",
+          "Défais l'insertion, et les trois sont résolus.",
         ],
       },
       back: {
         title: "Le tour est derrière",
         text: [
-          "Si le tour est derrière, le milieu de la pêche est devant. Voici {N} et {D}. Le tour est `B'`, et la pêche est `R' F R`.",
+          "Si le tour est derrière, le milieu de l'insertion est devant. Voici {N} et {D}. Le tour est `B'`, et l'insertion est `R' F R`.",
           "On voit mal ce qui se passe derrière. Fais un peu glisser le cube pendant que tu l'apprends.",
         ],
         notes: [
           "Le tour : `B'` amène le buffer en {N}.",
-          "La pêche : `R' F R` amène le coin de {D} en {N}.",
+          "L'insertion : `R' F R` amène le coin de {D} en {N}.",
           "Défais le tour : `B`.",
-          "Défais la pêche, et les trois sont résolus.",
+          "Défais l'insertion, et les trois sont résolus.",
         ],
       },
       practice: {
         title: "Entraînement : gauche et arrière",
         text: [
-          "Lis les deux lettres. Laquelle est près de {A} ? Prends le tour qui y amène le buffer. Puis cherche la pêche, avec son milieu du côté opposé.",
+          "Lis les deux lettres. Laquelle est près de {A} ? Prends le tour qui y amène le buffer. Puis cherche l'insertion, avec son milieu du côté opposé.",
           "Si la lettre proche est la deuxième, échange les deux parties. Tu es bloqué ? L'ampoule montre le mouvement suivant.",
         ],
       },
@@ -1553,14 +1553,14 @@ export const blindLessons = {
       between: {
         title: "D'une lettre à l'autre",
         text: [
-          "{G} et {K} sont toutes les deux loin de {A}. Mais un seul tour amène {G} en {K} : c'est `D`. C'est donc lui le tour, et cette fois tu pêches le buffer.",
+          "{G} et {K} sont toutes les deux loin de {A}. Mais un seul tour amène {G} en {K} : c'est `D`. C'est donc lui le tour, et cette fois tu insères le buffer.",
           "Regarde donc toujours les trois places : {A}, la première lettre et la deuxième lettre. Y a-t-il un seul tour entre deux d'entre elles ?",
         ],
         notes: [
           "Le tour : `D` amène le coin de {G} en {K}, là où il doit aller.",
-          "La pêche : `R U2 R'` descend le buffer en {K}.",
+          "L'insertion : `R U2 R'` descend le buffer en {K}.",
           "Défais le tour : `D'` amène le buffer en {G}, là où il doit aller.",
-          "Défais la pêche, et les trois sont résolus.",
+          "Défais l'insertion, et les trois sont résolus.",
         ],
       },
       before: {
@@ -1572,9 +1572,9 @@ export const blindLessons = {
         notes: [
           "`F` est le setup : maintenant, les lettres sont {C} et {G}.",
           "Le tour : `U2`.",
-          "La pêche : `R' D R`.",
+          "L'insertion : `R' D R`.",
           "Défais le tour.",
-          "Défais la pêche.",
+          "Défais l'insertion.",
           "`F'` défait le premier mouvement, et tout est résolu.",
         ],
       },
@@ -1610,7 +1610,7 @@ export const blindLessons = {
       same: {
         title: "Deux lettres du même coin",
         text: [
-          "Parfois, les deux lettres d'un mot sont celles du même coin. Voici {C} et {J} : le coin est à sa place, mais mal tourné. Ce ne sont pas trois coins, donc il n'y a ni tour ni pêche.",
+          "Parfois, les deux lettres d'un mot sont celles du même coin. Voici {C} et {J} : le coin est à sa place, mais mal tourné. Ce ne sont pas trois coins, donc il n'y a ni tour ni insertion.",
           "Résous les deux lettres à l'ancienne façon, l'une après l'autre.",
         ],
         notes: [
@@ -1633,7 +1633,7 @@ export const blindLessons = {
       turns: {
         title: "Tourne-le toi-même, sans le voir",
         text: [
-          "Regarde les quatre lettres, et trouve le tour et la pêche des deux mots avant de couvrir le cube. Puis fais-les de mémoire.",
+          "Regarde les quatre lettres, et trouve le tour et l'insertion des deux mots avant de couvrir le cube. Puis fais-les de mémoire.",
           "Si tu ne trouves pas une paire, résous ses lettres à l'ancienne façon. Les deux façons vont ensemble.",
         ],
       },
@@ -1670,7 +1670,7 @@ export const blindLessons = {
         title: "Avec un vrai 3x3",
         text: [
           "N'attends pas de connaître toutes les paires. Résous les mots que tu connais à la nouvelle façon, et les autres à l'ancienne, lettre par lettre. Les deux vont ensemble dans une même résolution.",
-          "Pendant que tu retiens les coins, pense déjà au tour et à la pêche de chaque mot. Tes mains sauront alors quoi faire quand tes yeux seront fermés.",
+          "Pendant que tu retiens les coins, pense déjà au tour et à l'insertion de chaque mot. Tes mains sauront alors quoi faire quand tes yeux seront fermés.",
           "Ça n'a pas marché ? Si exactement trois coins sont faux, une paire est partie dans le mauvais sens. Si presque tout est mélangé, une partie n'a pas été défaite.",
         ],
       },
@@ -1686,7 +1686,7 @@ export const blindLessons = {
         title: "Et après ?",
         text: [
           "Très peu de cubeurs savent ce que tu sais maintenant. Donne-toi des mois pour les paires, pas des jours.",
-          "La même idée marche aussi pour les arêtes : un tour, une pêche, et défaire les deux. C'est le niveau suivant.",
+          "La même idée marche aussi pour les arêtes : un tour, une insertion, et défaire les deux. C'est le niveau suivant.",
         ],
       },
     },
@@ -1698,54 +1698,54 @@ export const blindLessons = {
         title: "Environ 9 mouvements pour deux lettres",
         text: [
           "Avec M2, la plupart des lettres des arêtes demandent 7 mouvements. Maintenant, un seul algorithme d'environ 9 mouvements résout deux lettres à la fois, comme pour les coins. Les cubeurs l'appellent 3-style pour les arêtes.",
-          "L'idée est la même qu'avant : un tour, une pêche, puis défaire les deux. Si c'est nouveau pour toi, commence par le niveau sur les deux coins.",
+          "L'idée est la même qu'avant : un tour, une insertion, puis défaire les deux. Si c'est nouveau pour toi, commence par le niveau sur les deux coins.",
           "Le buffer est toujours {U}, comme avec M2. Tu n'as pas besoin de ce niveau pour résoudre un cube sans regarder. Il sert à raccourcir tes résolutions.",
         ],
       },
       watch: {
         title: "Le tour est M2",
         text: [
-          "Les lettres sont {A} et {J}. Le tour est `M2`, car il amène le buffer de {U} à {A}. La pêche amène l'arête de {J} en {A}.",
-          "Tu connais cette pêche : `U R U'`, ce sont les mouvements que tu fais pour {J} avec M2. Si la première lettre est {A}, tu connais donc déjà presque toutes les pêches.",
+          "Les lettres sont {A} et {J}. Le tour est `M2`, car il amène le buffer de {U} à {A}. L'insertion amène l'arête de {J} en {A}.",
+          "Tu connais cette insertion : `U R U'`, ce sont les mouvements que tu fais pour {J} avec M2. Si la première lettre est {A}, tu connais donc déjà presque toutes les insertions.",
         ],
         notes: [
-          "Le tour : `M2` amène le buffer en {A}, là où elle doit aller.",
-          "La pêche : `U R U'` amène l'arête de {J} en {A}. Le buffer attend à droite.",
-          "Défais le tour : `M2` descend l'arête pêchée en {U}, là où elle doit aller.",
-          "Défais la pêche : `U R' U'` remet le buffer en {A}, et la dernière arête en {J}. Résolu !",
+          "Le tour : `M2` amène le buffer en {A}, là où il doit aller.",
+          "L'insertion : `U R U'` amène l'arête de {J} en {A}. Le buffer attend à droite.",
+          "Défais le tour : `M2` descend l'arête insérée en {U}, là où elle doit aller.",
+          "Défais l'insertion : `U R' U'` remet le buffer en {A}, et la dernière arête en {J}. Résolu !",
         ],
       },
       first: {
         title: "Essaie toi-même",
         text: [
           "Fais les mouvements écrits ci-dessous. Après chaque partie, arrête-toi et regarde : quelle arête a bougé, et vers où ?",
-          "Fais-le plusieurs fois. Seul le mouvement au milieu de la pêche change.",
+          "Fais-le plusieurs fois. Seul le mouvement au milieu de l'insertion change.",
         ],
       },
       practice: {
         title: "Entraînement : d'abord A",
         text: [
           "Ici, la première lettre est toujours {A}, donc tu commences toujours par `M2`. La deuxième lettre est sur l'autocollant à la place {A}.",
-          "Pêche cette arête avec les mouvements que tu fais pour sa lettre avec M2. Puis défais les deux parties.",
+          "Insère cette arête avec les mouvements que tu fais pour sa lettre avec M2. Puis défais les deux parties.",
         ],
       },
       turned: {
         title: "D'abord J, puis A",
         text: [
-          "Maintenant, les lettres sont {J} et {A}. Fais les deux mêmes parties dans l'autre ordre : d'abord la pêche, puis le tour.",
+          "Maintenant, les lettres sont {J} et {A}. Fais les deux mêmes parties dans l'autre ordre : d'abord l'insertion, puis le tour.",
           "Regarde tous les mouvements ensemble : ce sont exactement ceux que tu faisais avec M2, lettre par lettre ! Tu as donc toujours résolu comme ça les mots qui finissent par {A}.",
         ],
         notes: [
-          "La pêche que tu connais : `U R U'`.",
+          "L'insertion que tu connais : `U R U'`.",
           "Le tour que tu connais : `M2`.",
-          "Défais la pêche.",
+          "Défais l'insertion.",
           "Défais le tour, et les trois sont résolues.",
         ],
       },
       both: {
         title: "Entraînement : les deux sens",
         text: [
-          "Maintenant, {A} peut être la première lettre ou la deuxième. Si c'est la première, commence par le tour. Si c'est la deuxième, commence par la pêche.",
+          "Maintenant, {A} peut être la première lettre ou la deuxième. Si c'est la première, commence par le tour. Si c'est la deuxième, commence par l'insertion.",
         ],
       },
     },
@@ -1757,19 +1757,19 @@ export const blindLessons = {
         title: "Trois lettres dans la couche du milieu",
         text: [
           "La couche du milieu peut amener le buffer à trois places : en {A} avec `M2`, en {I} avec `M'`, et en {S} avec `M`. {I} est devant, en haut. {S} est derrière, en bas.",
-          "La deuxième lettre est à gauche ou à droite. La pêche se fait donc seulement avec les côtés extérieurs, et la couche du milieu est le tour.",
+          "La deuxième lettre est à gauche ou à droite. L'insertion se fait donc seulement avec les côtés extérieurs, et la couche du milieu est le tour.",
         ],
       },
       front: {
-        title: "Pêcher vers I",
+        title: "Insérer vers I",
         text: [
-          "Le tour est `M'`. Voici {I} et {N}, et la pêche est `U' R' U` : le haut amène la place {I} sur le côté droit, `R'` y met l'arête, et le haut la ramène.",
+          "Le tour est `M'`. Voici {I} et {N}, et l'insertion est `U' R' U` : le haut amène la place {I} sur le côté droit, `R'` y met l'arête, et le haut la ramène.",
         ],
         notes: [
           "Le tour : `M'` monte le buffer en {I}.",
-          "La pêche : `U' R' U` amène l'arête de {N} en {I}.",
+          "L'insertion : `U' R' U` amène l'arête de {N} en {I}.",
           "Défais le tour : `M` descend cette arête en {U}.",
-          "Défais la pêche, et les trois sont résolues.",
+          "Défais l'insertion, et les trois sont résolues.",
         ],
       },
       frontRule: {
@@ -1783,20 +1783,20 @@ export const blindLessons = {
         title: "Entraînement : d'abord I",
         text: [
           "Ici, la première lettre est toujours {I}, donc tu commences par `M'`. Puis demande-toi : est-ce le haut ou l'avant qui amène la place {I} sur le côté ?",
-          "Pas besoin de retenir une liste. Essaie, et regarde : est-ce la bonne arête qui est venue ? Sinon, défais la pêche et essaies-en une autre.",
+          "Pas besoin de retenir une liste. Essaie, et regarde : est-ce la bonne arête qui est venue ? Sinon, défais l'insertion et essaies-en une autre.",
         ],
       },
       back: {
-        title: "Pêcher vers S",
+        title: "Insérer vers S",
         text: [
           "Maintenant, le tour est `M`, et le buffer va en {S}, derrière en bas. Tout est comme avec {I}, mais le bas fait le travail du haut, et l'arrière fait celui de l'avant.",
-          "Voici {S} et {N}, et la pêche est `D' R D`.",
+          "Voici {S} et {N}, et l'insertion est `D' R D`.",
         ],
         notes: [
           "Le tour : `M` amène le buffer derrière, en {S}.",
-          "La pêche : `D' R D` amène l'arête de {N} en {S}.",
+          "L'insertion : `D' R D` amène l'arête de {N} en {S}.",
           "Défais le tour : `M'` amène cette arête en {U}.",
-          "Défais la pêche, et les trois sont résolues.",
+          "Défais l'insertion, et les trois sont résolues.",
         ],
       },
       backRule: {
@@ -1815,7 +1815,7 @@ export const blindLessons = {
       both: {
         title: "Entraînement : A, I et S",
         text: [
-          "Une des deux lettres est {A}, {I} ou {S}, et elle peut être la première ou la deuxième. Elle te dit quel est le tour. Si c'est la deuxième, la pêche vient en premier.",
+          "Une des deux lettres est {A}, {I} ou {S}, et elle peut être la première ou la deuxième. Elle te dit quel est le tour. Si c'est la deuxième, l'insertion vient en premier.",
         ],
       },
     },
@@ -1828,32 +1828,32 @@ export const blindLessons = {
         text: [
           "L'avant peut aussi emmener le buffer : en {F} avec `F`, en {C} avec `F2`, et en {P} avec `F'`.",
           "Le bas l'amène en {V} avec `D`, en {W} avec `D2`, et en {X} avec `D'`. Avec {A}, {I} et {S}, neuf lettres sont maintenant à un seul tour de {U}.",
-          "Avant, la couche du milieu était le tour. Ici, elle est dans la pêche.",
+          "Avant, la couche du milieu était le tour. Ici, elle est dans l'insertion.",
         ],
       },
       front: {
         title: "Par la couche du milieu",
         text: [
-          "Voici {C} et {G}. Le tour est `F2`. La pêche se fait en trois temps : un côté amène l'arête dans la couche du milieu, la couche du milieu l'emmène plus loin, et le côté revient.",
-          "La pêche est donc `D M' D'` : `D` amène {G} devant, et `M'` le monte en {C}.",
+          "Voici {C} et {G}. Le tour est `F2`. L'insertion se fait en trois temps : un côté amène l'arête dans la couche du milieu, la couche du milieu l'emmène plus loin, et le côté revient.",
+          "L'insertion est donc `D M' D'` : `D` amène {G} devant, et `M'` le monte en {C}.",
         ],
         notes: [
           "Le tour : `F2` monte le buffer en {C}.",
-          "La pêche : `D M' D'` amène l'arête de {G} en {C}. Le buffer attend en haut, derrière.",
+          "L'insertion : `D M' D'` amène l'arête de {G} en {C}. Le buffer attend en haut, derrière.",
           "Défais le tour : `F2` descend cette arête en {U}.",
-          "Défais la pêche, et les trois sont résolues.",
+          "Défais l'insertion, et les trois sont résolues.",
         ],
       },
       home: {
-        title: "Pêcher vers U",
+        title: "Insérer vers U",
         text: [
-          "Pour {F} et {P}, pêche vers {U}. Alors la pêche vient en premier, et le tour va de la première lettre vers {U} : c'est `F'` pour {F}, et `F` pour {P}. Voici {F} et {B}.",
+          "Pour {F} et {P}, insère vers {U}. Alors l'insertion vient en premier, et le tour va de la première lettre vers {U} : c'est `F'` pour {F}, et `F` pour {P}. Voici {F} et {B}.",
           "Le haut apporte {B}, {D}, {E} et {M} : `U` ou `U'`, puis la couche du milieu, puis le haut revient. Pour {R}, {T} et {W} derrière, la couche du milieu passe d'abord : `M B M'` apporte {R}.",
         ],
         notes: [
-          "La pêche : `U' M2 U` amène l'arête de {B} en {U}. Le buffer attend en haut.",
+          "L'insertion : `U' M2 U` amène l'arête de {B} en {U}. Le buffer attend en haut.",
           "Le tour : `F'` amène l'arête de {F} en {U}.",
-          "Défais la pêche : `U' M2 U` amène cette arête en {B}, là où elle doit aller.",
+          "Défais l'insertion : `U' M2 U` amène cette arête en {B}, là où elle doit aller.",
           "Défais le tour : `F` amène le buffer en {F}. Résolu !",
         ],
       },
@@ -1861,26 +1861,26 @@ export const blindLessons = {
         title: "Entraînement : d'abord C, F ou P",
         text: [
           "Ici, le tour est devant. Trouve l'arête de la deuxième lettre, et demande-toi : quel côté l'amène dans la couche du milieu ?",
-          "Pour {C}, tu peux pêcher vers {C} ou vers {U}. Si tu pêches vers {C}, le tour vient en premier. Si tu pêches vers {U}, c'est la pêche.",
+          "Pour {C}, tu peux insérer vers {C} ou vers {U}. Si tu insères vers {C}, le tour vient en premier. Si tu insères vers {U}, c'est l'insertion.",
         ],
       },
       below: {
         title: "Le tour est en bas",
         text: [
-          "Voici {X} et {M}. Le tour est `D`, de {X} vers {U}. La pêche vient en premier, et la couche du milieu y passe d'abord : `M' U M`.",
+          "Voici {X} et {M}. Le tour est `D`, de {X} vers {U}. L'insertion vient en premier, et la couche du milieu y passe d'abord : `M' U M`.",
           "Pour {V} et {X}, c'est comme ça que le haut apporte {E} et {M}. L'arrière apporte {H}, {N}, {R} et {T} comme tu le connais : `B` ou `B'`, la couche du milieu, puis encore l'arrière.",
         ],
         notes: [
-          "La pêche : `M' U M` amène l'arête de {M} en {U}. Le buffer attend en haut.",
+          "L'insertion : `M' U M` amène l'arête de {M} en {U}. Le buffer attend en haut.",
           "Le tour : `D` amène l'arête de {X} en {U}.",
-          "Défais la pêche : `M' U' M` amène cette arête en {M}, là où elle doit aller.",
+          "Défais l'insertion : `M' U' M` amène cette arête en {M}, là où elle doit aller.",
           "Défais le tour : `D'` amène le buffer en {X}. Résolu !",
         ],
       },
       belowPractice: {
         title: "Entraînement : d'abord V, W ou X",
         text: [
-          "Ici, le tour est en bas. Pour {W}, c'est `D2`, et tu peux pêcher vers {W} ou vers {U}. Tu es bloqué ? L'ampoule montre le mouvement suivant.",
+          "Ici, le tour est en bas. Pour {W}, c'est `D2`, et tu peux insérer vers {W} ou vers {U}. Tu es bloqué ? L'ampoule montre le mouvement suivant.",
         ],
       },
       both: {
@@ -1897,13 +1897,13 @@ export const blindLessons = {
       between: {
         title: "D'une lettre à l'autre",
         text: [
-          "{M} et {O} sont toutes les deux loin de {U}. Mais un seul tour amène {M} en {O} : c'est `R2`. C'est donc lui le tour, et cette fois tu pêches le buffer.",
+          "{M} et {O} sont toutes les deux loin de {U}. Mais un seul tour amène {M} en {O} : c'est `R2`. C'est donc lui le tour, et cette fois tu insères le buffer.",
           "Regarde donc toujours les trois places : {U}, la première lettre et la deuxième lettre. Y a-t-il un seul tour entre deux d'entre elles ?",
         ],
         notes: [
-          "La pêche : `U M' U'` amène le buffer en {M}, là où elle doit aller.",
+          "L'insertion : `U M' U'` amène le buffer en {M}, là où il doit aller.",
           "Le tour : `R2` l'emmène en {O}, et l'arête de {O} vient en {M}.",
-          "Défais la pêche : `U M U'` amène cette arête en {U}, là où elle doit aller.",
+          "Défais l'insertion : `U M U'` amène cette arête en {U}, là où elle doit aller.",
           "Défais le tour : `R2` remet le buffer en {M}, et la dernière arête en {O}. Résolu !",
         ],
       },
@@ -1916,9 +1916,9 @@ export const blindLessons = {
         notes: [
           "`U'` est le setup : maintenant, les lettres sont {I} et {J}.",
           "Le tour : `M'`.",
-          "La pêche : `D F' D'`.",
+          "L'insertion : `D F' D'`.",
           "Défais le tour.",
-          "Défais la pêche.",
+          "Défais l'insertion.",
           "`U` défait le premier mouvement, et tout est résolu.",
         ],
       },
@@ -1943,7 +1943,7 @@ export const blindLessons = {
       same: {
         title: "Deux lettres de la même arête",
         text: [
-          "Parfois, les deux lettres d'un mot sont celles de la même arête. Voici {J} et {P} : l'arête est à sa place, mais retournée. Ce ne sont pas trois arêtes, donc il n'y a ni tour ni pêche.",
+          "Parfois, les deux lettres d'un mot sont celles de la même arête. Voici {J} et {P} : l'arête est à sa place, mais retournée. Ce ne sont pas trois arêtes, donc il n'y a ni tour ni insertion.",
           "Résous les deux lettres avec M2, l'une après l'autre.",
         ],
         notes: [
@@ -1966,7 +1966,7 @@ export const blindLessons = {
       turns: {
         title: "Tourne-le toi-même, sans le voir",
         text: [
-          "Regarde les quatre lettres, et trouve le tour et la pêche des deux mots avant de couvrir le cube. Puis fais-les de mémoire.",
+          "Regarde les quatre lettres, et trouve le tour et l'insertion des deux mots avant de couvrir le cube. Puis fais-les de mémoire.",
           "Si tu ne trouves pas une paire, résous ses lettres avec M2. Les deux façons vont ensemble.",
         ],
       },
@@ -2004,7 +2004,7 @@ export const blindLessons = {
         title: "Avec un vrai 3x3",
         text: [
           "Commence par les mots qui contiennent {A}, car tu les connais de M2. Résous tous les autres lettre par lettre, jusqu'à ce que tu les connaisses. Les deux façons vont ensemble dans une même résolution.",
-          "Pendant que tu retiens les arêtes, pense déjà au tour et à la pêche de chaque mot.",
+          "Pendant que tu retiens les arêtes, pense déjà au tour et à l'insertion de chaque mot.",
           "Ça n'a pas marché ? Si exactement trois arêtes sont fausses, une paire est partie dans le mauvais sens. Si les centres sont faux aussi, un tour de la couche du milieu n'a pas été défait.",
         ],
       },
@@ -2155,7 +2155,7 @@ export const blindLessons = {
         title: "Deux derrière : H et N",
         text: [
           "Voici {H}, derrière à gauche : `L B L' B'`. {N}, derrière à droite, c'est `R' B' R B`.",
-          "C'est la même idée qu'avant, avec le derrière à la place du haut.",
+          "C'est la même idée qu'avant, avec l'arrière à la place du haut.",
         ],
         notes: [
           "`L B L' B'` amène {H} au point d'échange.",
@@ -2351,7 +2351,7 @@ export const blindLessons = {
         title: "Quand le buffer est jaune",
         text: [
           "Ici, l'autocollant en {A} est jaune, il est donc déjà chez lui. Mais tout n'est pas encore bon. Commence alors à n'importe quelle place fausse, d'abord à une du haut : {C} est verte. Les lettres sont donc {C}, puis {J}.",
-          "En {J}, il y en a un jaune. Tout le haut est bon maintenant, mais à gauche {E} est encore orange. Écris donc {E}. L'orange doit aller en {O}, et le rouge qui s'y trouve revient en {E}. Tu écris donc {C}, {J}, {E}, {O}, {E}.",
+          "En {J}, il y en a un jaune. Comme {C} est en haut, la pièce jaune du buffer l'a résolue tout de suite : tu n'écris donc pas {C} une deuxième fois. Tout le haut est bon maintenant, mais à gauche {E} est encore orange. Écris donc {E}. L'orange doit aller en {O}, et le rouge qui s'y trouve revient en {E} — contrairement à {C}, {E} ne garde le jaune que provisoirement, donc tu réécris {E} à la fin de son cycle. Tu écris donc {C}, {J}, {E}, {O}, {E}.",
           "Ne commence jamais à une place avec un autocollant jaune. Tu échangerais seulement du jaune avec du jaune.",
         ],
       },
@@ -2807,9 +2807,9 @@ export const blindLessons = {
           "`M` tourne comme le côté gauche, et `E` comme le dessous. Sur un vrai 5x5, tourne trois couches ensemble, puis deux en arrière : `3r r'` donne `M'`, et `3u u'` donne `E'`.",
         ],
         notes: [
-          "`M` : la couche du milieu, comme `L`.",
+          "`M` : la tranche verticale du milieu (entre gauche et droite), comme `L`.",
           "`M'` la ramène.",
-          "`E` : la couche du milieu, comme `D`.",
+          "`E` : la tranche horizontale du milieu (entre haut et bas), comme `D`.",
           "`E'` la ramène.",
         ],
       },
@@ -3000,12 +3000,12 @@ export const blindLessons = {
     },
   },
   blindHugeHalves: {
-    title: "Les demi-arêtes d'un 5x5",
+    title: "Les wings d'un 5x5",
     steps: {
       same: {
         title: "Les parties extérieures d'une arête",
         text: [
-          "Une arête d'un 5x5 a trois parties. Les deux parties extérieures sont des demi-arêtes, comme sur un 4x4. Celle du milieu, c'est pour la leçon suivante.",
+          "Une arête d'un 5x5 a trois parties. Les deux parties extérieures sont des wings (ailes), comme sur un 4x4. Celle du milieu, c'est pour la leçon suivante.",
           "Les lettres sont les mêmes aussi : en tournant autour d'un côté comme une horloge, la lettre est sur la dernière partie de l'arête. L'échange est `2R2`, et il laisse les parties du milieu tranquilles.",
         ],
       },

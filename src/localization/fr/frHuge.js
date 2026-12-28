@@ -254,7 +254,7 @@ export const hugeLessons = {
         title: "Échanger deux parties extérieures",
         text: [
           "`u' R U R' F R' F' R u`",
-          "Tu le connais du 4x4. Il échange la partie du haut à gauche et la partie du bas à droite. Le reste de l'arête de droite se retourne.",
+          "Tu le connais du 4x4. Il échange la partie du haut à gauche et la partie du bas à droite, et retourne le milieu de l'arête de droite.",
           "Ici, la partie du haut à gauche est vert et orange. La partie du bas à droite est vert et rouge. Les deux arêtes se complètent donc.",
         ],
         notes: [

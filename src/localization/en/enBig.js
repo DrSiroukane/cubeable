@@ -326,7 +326,7 @@ export const bigLessons = {
       practice: {
         title: "Practise",
         text: [
-          "Turn the cube or the top until one of the two edges is in front. Then do `r2 F2 U2 r2 R2 U2 F2 r2`.",
+          "Turn the cube or the top until the two swapped edges are in front and at the back. Then do `r2 F2 U2 r2 R2 U2 F2 r2`.",
         ],
       },
     },

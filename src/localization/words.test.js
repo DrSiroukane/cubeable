@@ -108,14 +108,19 @@ const getLetters = (text) => text.match(/\{[^}]*\}/g) ?? [];
 // Here every language makes its own words of them.
 const WITH_OWN_LETTERS = "lessons.blindMemory.steps.words";
 
-const getNumbers = (text) =>
+const getNumbers = (text, ignored = []) =>
   (
     text
       .split("`")
       .filter((_, index) => index % 2 === 0)
       .join(" ")
       .match(/\d+/g) ?? []
-  ).sort();
+  )
+    .filter((number) => !ignored.includes(number))
+    .sort();
+
+// French spells "1" as "un/une" and Arabic uses grammatical singular and dual for 1 and 2.
+const IGNORED_COUNTS = { fr: ["1"], ar: ["1", "2"] };
 
 describe.each(OTHERS)("the words in %s", (language) => {
   const load = async () => {
@@ -135,11 +140,12 @@ describe.each(OTHERS)("the words in %s", (language) => {
   it("have the same moves and numbers", async () => {
     const { english, texts } = await load();
     const translated = new Map(texts);
+    const ignored = IGNORED_COUNTS[language] ?? [];
     const wrong = english.filter(([path, text]) => {
       const other = translated.get(path);
       return (
         getMoves(other).join() !== getMoves(text).join() ||
-        getNumbers(other).join() !== getNumbers(text).join()
+        getNumbers(other, ignored).join() !== getNumbers(text, ignored).join()
       );
     });
     expect(

@@ -2149,7 +2149,7 @@ describe("lessons", () => {
     expect(getLitPieces()).toEqual([]);
 
     // The next cube has to be solved without the light, unless it is needed.
-    expect(screen.getByText(/another one without the light/)).toBeVisible();
+    expect(screen.getByText(/another one without the hint/)).toBeVisible();
     click("Try another");
     await wait(100);
     expect(getLitPieces()).toEqual([]);
@@ -3294,7 +3294,9 @@ describe("blindfolded course", () => {
     expect(
       screen.getByRole("heading", { name: /^C and [A-X]$/ })
     ).toBeVisible();
-    expect(screen.getByText(/, and undo both/)).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-note] [aria-live="polite"]').textContent
+    ).toMatch(/, and undo both/);
   });
 
   it("has a card of its own for the pairs of edges", async () => {
@@ -3320,7 +3322,9 @@ describe("blindfolded course", () => {
     expect(
       screen.getByRole("heading", { name: /^A and [A-X]$/ })
     ).toBeVisible();
-    expect(screen.getByText(/, and undo both/)).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-note] [aria-live="polite"]').textContent
+    ).toMatch(/, and undo both/);
   });
 
   it("shows the moves for two letters of edges", async () => {

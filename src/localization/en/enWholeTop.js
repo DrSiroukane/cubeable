@@ -176,7 +176,7 @@ export const topCases = {
     hold: "The yellow L is at the back and on the left, and both corners in front are yellow too. The other two corners show yellow at the back.",
   },
   suneBackCross: {
-    title: "Backwards Sune and cross",
+    title: "Sune the other way and cross",
     hold: "The yellow L is in front and on the left, and both corners at the back are yellow too. The other two corners show yellow in front.",
   },
   awkwardFront: {
@@ -268,7 +268,7 @@ export const topLessons = {
       ),
       teach(
         "tFrontBack",
-        "The four moves, and then a short end. It is also the start of the T from Level 2, with another last move.",
+        "The four moves, and then a short end. It is like the T from Level 2 (`r U R' U' r' F R F'`), but turning one layer (`R`, `R'`) instead of two (`r`, `r'`).",
         [
           FOUR,
           "The end: `R' F R F'`. You will see these four again in many cases.",
@@ -413,12 +413,12 @@ export const topLessons = {
       ),
       teach(
         "fishTwoTs",
-        "These are your two Ts, one after the other. The first one ends with `F'` and the second one starts with `F`, so you can leave both out.",
+        "Do the second T (`R U R' U' R' F R F'`) followed by the first T (`F R U R' U' F'`). Where they meet, `F'` and `F` cancel out, so you can drop both.",
         [
           FOUR,
-          "The second T goes on, but without its `F'`. The `R2` is already the start of the next four moves.",
+          "The rest of `R U R' U' R' F R F'`, without its `F'`. The `R2` is already the start of the next four moves.",
           "The rest of the four moves.",
-          "`F'` ends the first T.",
+          "`F'` ends `F R U R' U' F'`.",
         ]
       ),
       teach(
@@ -572,7 +572,7 @@ export const topLessons = {
       ),
       teach(
         "lineRight",
-        "It starts with the backwards Sune. At the end, `F' U F` puts a pair in, like in Level 2.",
+        "It starts like the Sune with every turn the other way. At the end, `F' U F` puts a pair in, like in Level 2.",
         ["`R' U' R U'`", "`R' U`", "`F' U F`, and `R` ends."]
       ),
       teach(

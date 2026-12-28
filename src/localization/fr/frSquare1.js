@@ -112,7 +112,7 @@ const quiz = {
   ],
 };
 
-const SAME_END = "`/ (-4,1)` : il ne reste que 1 étape.";
+const SAME_END = "`/ (-4,1)` : il ne reste qu'une étape.";
 const LAST_QUARTER = "`/ (3,0) /` : un cube !";
 
 export const square1Lessons = {
@@ -207,7 +207,7 @@ export const square1Lessons = {
         ],
       },
       sizes: {
-        title: "C'est loin, 1 ?",
+        title: "Combien vaut 1 ?",
         text: [
           "1, c'est la largeur d'une arête, et 2, la largeur d'un coin. Une arête et un coin ensemble font 3, un quart de tour.",
           "Tu n'as pas besoin de beaucoup compter : tourne jusqu'à ce que les pièces soient où tu les veux, et que la coupe soit libre.",
@@ -467,7 +467,7 @@ export const square1Lessons = {
       one: {
         title: "Seulement 1 est en haut",
         text: [
-          "Fais-en 2 et 2. Tiens 2 coins jaunes en haut à droite, et en bas à droite le coin jaune avec un coin blanc.",
+          "Fais-en 2 et 2. Tiens 2 coins jaunes en haut à droite, et en bas à droite le coin jaune avec un coin blanc, en plaçant le coin blanc du bas à l'opposé en diagonale de celui du haut pour qu'ils se retrouvent côte à côte.",
           "3 blancs sont en haut ? C'est pareil à l'envers : 2 blancs en haut à droite, et en bas à droite le blanc avec un jaune.",
         ],
         notes: [
@@ -594,7 +594,7 @@ export const square1Lessons = {
           "Fais `/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)`. Ce ne sont que des quarts de tour, alors va lentement et c'est facile.",
         ],
         notes: [
-          "`/ (3,-3) /` : les deux étages tournent, l'un contre l'autre.",
+          "`/ (3,-3) /` : les deux étages tournent, en sens inverse.",
           "`(3,0) / (-3,0) /` : l'étage du haut, aller et retour.",
           "`(0,3) / (-3,0) /` : celui du bas, puis celui du haut.",
           "`(3,0)` : le dernier quart de tour. Les 4 coins sont bons !",
@@ -628,7 +628,7 @@ export const square1Lessons = {
       practice: {
         title: "Entraînement",
         text: [
-          "Quel étage n'a que 1 paire ? Tourne la paire vers l'arrière.",
+          "Quel étage n'a qu'une paire ? Tourne la paire vers l'arrière.",
           "En haut : `/ (3,-3) / (3,0) / (-3,0) / (0,3) / (-3,0) / (3,0)`. En bas : `/ (3,-3) / (0,-3) / (0,3) / (-3,0) / (0,3) / (0,-3)`.",
         ],
       },
@@ -653,7 +653,7 @@ export const square1Lessons = {
         title: "Ce qui change de place",
         text: [
           "On utilise des mouvements qui échangent 2 paires d'arêtes à la fois : en haut celle de devant avec celle de droite, et en bas aussi.",
-          "Ici, ce sont justement celles-là qui sont fausses. Tourne donc d'abord chaque étage, jusqu'à ce que 2 voisines que tu veux échanger soient devant et à droite.",
+          "Ici, ce sont justement celles-là qui sont mal placées. Tourne donc d'abord chaque étage, jusqu'à ce que 2 voisines que tu veux échanger soient devant et à droite.",
         ],
       },
       swap: {
@@ -678,13 +678,13 @@ export const square1Lessons = {
           "Voici donc le plan : finis d'abord l'étage du bas, et ensuite celui du haut.",
         ],
         notes: [
-          "`(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` : maintenant, 2 arêtes du bas sont fausses. C'est normal.",
+          "`(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` : maintenant, 2 arêtes du bas sont mal placées. C'est normal.",
           "`(3,0)` : seul l'étage du haut tourne.",
           "`(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` : en bas, tout est de nouveau bon, et en haut aussi !",
         ],
       },
       last: {
-        title: "Seulement 2 sont fausses",
+        title: "Seulement 2 sont mal placées",
         text: [
           "Tout est bon, et seulement 2 voisines en haut sont échangées. Sur un cube normal, c'est impossible. Les cubeurs appellent cela la parité, et elle arrive environ une fois sur deux.",
           "Tiens les 2 arêtes devant et à droite. Cet algorithme est long, et personne n'attend que tu le saches par cœur. Suis-le ici, ou sur l'aide-mémoire.",
@@ -713,8 +713,8 @@ export const square1Lessons = {
       practice: {
         title: "Entraînement",
         text: [
-          "Quelles 2 voisines sont fausses ? Amène-les devant et à droite, en haut et en bas. Puis `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`.",
-          "Seulement 2 en haut sont fausses ? Alors c'est le long algorithme. « Montre-moi » le joue pour toi.",
+          "Quelles 2 voisines sont mal placées ? Amène-les devant et à droite, en haut et en bas. Puis `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`.",
+          "Seulement 2 en haut sont mal placées ? Alors c'est le long algorithme. « Montre-moi » le joue pour toi.",
         ],
       },
       mixed: {
@@ -859,7 +859,7 @@ export const square1Lessons = {
         ],
         notes: [
           "`(1,0)` et `/` : le petit tour.",
-          "`(3,-3)` et `/` : les deux étages tournent, l'un contre l'autre.",
+          "`(3,-3)` et `/` : les deux étages tournent, en sens inverse.",
           "`(-3,3)` et `/` : et les deux reviennent.",
           "`(-1,0)` : bien droit de nouveau. Tous les coins sont bons !",
         ],
@@ -933,17 +933,17 @@ export const square1Lessons = {
         ],
       },
       count: {
-        title: "Compte les arêtes fausses",
+        title: "Compte les arêtes mal placées",
         text: [
           "D'abord, tourne chaque étage dans ta tête, jusqu'à ce que ses coins aillent bien. Une arête est bonne quand elle est entre les deux coins qui ont sa couleur.",
-          "Compte maintenant combien d'arêtes sont fausses, en haut et en bas. Ici, il y en a deux dans les deux étages, et elles sont face à face : devant et derrière.",
+          "Compte maintenant combien d'arêtes sont mal placées, en haut et en bas. Ici, il y en a deux dans les deux étages, et elles sont face à face : devant et derrière.",
           "Deux et deux, ou trois et trois ? Alors un seul algorithme peut suffire.",
         ],
       },
       swap: {
         title: "Deux voisines dans les deux étages",
         text: [
-          "Celui-là, tu le connais. Tiens les arêtes fausses devant et à droite, en haut et en bas.",
+          "Celui-là, tu le connais. Tiens les arêtes mal placées devant et à droite, en haut et en bas.",
           "Puis fais `(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)`. Essaie maintenant sans pause.",
         ],
         notes: [
@@ -957,7 +957,7 @@ export const square1Lessons = {
       opposite: {
         title: "Deux face à face",
         text: [
-          "Les arêtes fausses sont face à face, en haut et en bas. Tiens-les devant et derrière.",
+          "Les arêtes mal placées sont face à face, en haut et en bas. Tiens-les devant et derrière.",
           "Puis fais `(1,0) / (5,-1) / (-5,1) / (5,0)`. C'est le plus court de tous.",
         ],
         notes: [
@@ -970,7 +970,7 @@ export const square1Lessons = {
       three: {
         title: "Trois dans les deux étages",
         text: [
-          "Dans les deux étages, trois arêtes sont fausses, et une est bonne. Tiens la bonne à gauche, en haut et en bas.",
+          "Dans les deux étages, trois arêtes sont mal placées, et une est bonne. Tiens la bonne à gauche, en haut et en bas.",
           "Regarde maintenant les arêtes de devant. Celle du haut doit aller derrière, et celle du bas doit aller à droite. Alors fais `(1,0) / (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)`.",
           "Il commence et finit comme le précédent. Si les arêtes de devant doivent aller ailleurs, commence par l'échange de deux voisines.",
         ],
@@ -986,11 +986,11 @@ export const square1Lessons = {
       others: {
         title: "Tout le reste",
         text: [
-          "Ici, les quatre arêtes du haut sont fausses, et deux en bas. Aucun algorithme ne fait ça en une fois.",
+          "Ici, les quatre arêtes du haut sont mal placées, et deux en bas. Aucun algorithme ne fait ça en une fois.",
           "Alors échange une fois des voisines, pour que plus d'arêtes soient bonnes qu'avant. Ensuite, recompte. Deux algorithmes suffisent presque toujours.",
         ],
         notes: [
-          "`(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` : maintenant, trois sont fausses en haut et trois en bas, et ça, tu connais.",
+          "`(1,-3) / (0,3) / (-1,-1) / (1,-2) / (-1,3)` : maintenant, trois sont mal placées en haut et trois en bas, et ça, tu connais.",
           "`(4,0)` : un quart de tour amène la bonne à gauche, et le petit tour est déjà dedans.",
           "`/ (5,-1) / (-3,0) / (1,1) / (-3,0) / (5,0)` : résolu !",
         ],
@@ -1066,7 +1066,7 @@ export const ownSquare1 = {
     },
     lower: {
       title: "Maintenant l'étage du bas",
-      text: "Bascule le puzzle en arrière, pour le voir d'en dessous. Commence en haut, à droite de la coupe, et fais encore le tour vers la droite.",
+      text: "Bascule le puzzle en arrière, pour le voir d'en dessous. Commence par le bord supérieur, à droite de la coupe, et fais encore le tour vers la droite.",
     },
     correct: {
       title: "Corrige cette pièce",

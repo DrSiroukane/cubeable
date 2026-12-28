@@ -262,7 +262,7 @@ export const hugeYauLessons = {
       swapped: {
         title: "Quand aucun échange n'aide",
         text: [
-          "Chacune des deux arêtes a une partie de l'autre, et ces deux parties sont en haut. Un échange prend toujours une partie du haut et une du bas, donc il ne peut pas aider.",
+          "Chacune des deux arêtes a une partie extérieure de l'autre, et les deux sont en haut. Retourner l'arête de droite ne règle rien non plus, car cela retourne aussi son milieu et déplace ses autres parties : c'est la parité d'arête.",
           "Dans la moitié des résolutions, deux parties sont échangées comme ça. Fais d'abord le long algorithme avec une de ces arêtes, puis échange.",
         ],
         notes: [
@@ -315,7 +315,7 @@ export const hugeYauLessons = {
         text: [
           "L'arête de devant va à gauche : `R2 U R U R' U' R' U' R' U R'`",
           "Toutes vont du côté opposé : `R2 U2 R U2 R2 U2 R2 U2 R U2 R2`",
-          "Des voisines changent de place : `R' U' R U' R U R U' R' U R U R2 U' R' U2`",
+          "Des voisines changent de place (tiens le cube pour que l'arête de devant aille à gauche) : `R' U' R U' R U R U' R' U R U R2 U' R' U2`",
           "Commence par les deux premiers. Avec eux, tu peux résoudre les autres aussi, en faisant deux algorithmes.",
         ],
       },

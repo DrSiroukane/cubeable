@@ -116,12 +116,12 @@ export const ui = {
   turnModes: {
     faces: "Faces only, the middle is locked",
     layers: "Any layer, also the middle",
-    wide: "Two layers together: R does r, which is also written Rw",
+    wide: "Two layers together: dragging an outer face turns two layers (r, also written Rw)",
   },
   // A 4x4 and a 5x5 have more layers.
   bigTurnModes: {
     layers: "Any layer. One that is next to a face takes that face along",
-    wide: "Two layers together: R does r, which is also written Rw",
+    wide: "Two layers together: dragging an outer face turns two layers (r, also written Rw)",
   },
   lockedHints: {
     faces: "The middle is locked. Tap the lock to open it.",
@@ -156,7 +156,7 @@ export const ui = {
     skewb: "Lost with your real Skewb?",
     square1: "Lost with your real Square-1?",
   },
-  withoutHint: "Well done! Now try another one without the light.",
+  withoutHint: "Well done! Now try another one without the hint.",
   // A whole cube that was solved without the light and without its moves.
   alone: {
     label: "Solved without help",
@@ -167,7 +167,7 @@ export const ui = {
   memory: {
     wrong: "Not that one. Take it back, and try another.",
     again: "Once more",
-    withoutHint: "Well done! Now once more, without the light.",
+    withoutHint: "Well done! Now once more, without the hint.",
     places: (count, total) => `${count} of ${total} moves are right`,
   },
   question: {
@@ -291,9 +291,9 @@ export const ui = {
     R: "Right face",
     F: "Front face",
     B: "Back face",
-    M: "Middle layer, between left and right",
-    E: "Middle layer, between top and bottom",
-    S: "Middle layer, between front and back",
+    M: "Middle layer, between left and right (like L)",
+    E: "Middle layer, between top and bottom (like D)",
+    S: "Middle layer, between front and back (like F)",
     x: "Whole cube, like R",
     y: "Whole cube, like U",
     z: "Whole cube, like F",
@@ -898,7 +898,7 @@ export const own = {
     twice:
       'Two of the marked pieces have the same colours, but there is only one of each piece. Compare them with your cube again. If a whole side is turned, tap "Turn this side".',
     twistedCorner:
-      "All the pieces are there, but one corner is twisted, and no turn can do that. Compare the corners with your cube again. If they are right, somebody has twisted a corner by hand. Twist any corner, and correct its colours here. If it still does not fit, twist it once more.",
+      "All the pieces are there, but one corner is twisted, and no turn can do that. Compare the corners with your cube again. If they are right, somebody has twisted a corner by hand. Twist any corner, and correct its colours here. If it still does not fit, twist it once more in the same direction.",
     flippedEdge:
       "All the pieces are there, but one edge is the wrong way round, and no turn can do that. Compare the edges with your cube again. If they are right, somebody has taken the cube apart. Take out any edge, turn it round, and correct its colours here.",
     swappedPieces:
@@ -1064,7 +1064,7 @@ export const timer = {
     typed: "typed in",
     correct: "Correct this solve",
     penalties:
-      "+2: two seconds are added, because one turn was missing at the end or the inspection took too long. DNF means “did not finish”: you stopped before it was solved.",
+      "+2: two seconds are added if the puzzle is one move away from solved, or if inspection took 15 to 17 seconds. DNF (“Did Not Finish”): the puzzle is more than one move away from solved, or inspection went over 17 seconds.",
     mix: "The scramble",
     noMix: "The scramble of this solve was not kept.",
     show: "Show me how to solve it",
@@ -1127,8 +1127,8 @@ export const timer = {
     },
     layer: {
       count: (count) =>
-        `The white side can be finished in ${count} ${count === 1 ? "move" : "moves"}, with the right colours around it. Do you see how?`,
-      done: "The white side is already finished!",
+        `The white layer can be finished in ${count} ${count === 1 ? "move" : "moves"}. Do you see how?`,
+      done: "The white layer is already finished!",
     },
     big: (size) =>
       `On a ${size}x${size}, begin with the white centre: bring its ${(size - 2) ** 2} white pieces together on one side.`,
@@ -1614,7 +1614,7 @@ export const lessons = {
       corners: {
         title: "Corners have three colours",
         text: [
-          "A corner is at the tip of the cube, and it has three stickers. There are 8 corners.",
+          "A corner sits where three faces meet, and it has three stickers. There are 8 corners.",
           "Each corner has one final place too: where the three faces of its colours meet. It can also be there the wrong way round. Then it is twisted.",
           "A corner only changes places with corners, and an edge only with edges.",
         ],
@@ -2604,7 +2604,7 @@ export const lessons = {
           "`F R U' R' U'`",
           "`R U R' F'`",
           "The four moves that you know.",
-          "The same end as the T: `R' F R F'`.",
+          "Like the end of the T, but with single-layer `R'`: `R' F R F'`.",
         ],
       },
       practice: {

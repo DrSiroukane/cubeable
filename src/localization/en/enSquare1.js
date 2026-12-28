@@ -199,7 +199,7 @@ export const square1Lessons = {
         title: "Turn the lower layer",
         text: [
           "The second number is for the lower layer.",
-          "Here too it is clockwise for who looks straight at it, so from below. From your side, the front goes to the right.",
+          "Here too it is clockwise when looking straight at it, so from below. From your side, the front goes to the right.",
           "Remember it by the front: a plain number moves it to the left on top, and to the right below.",
         ],
         notes: [
@@ -468,7 +468,7 @@ export const square1Lessons = {
       one: {
         title: "Only 1 is on top",
         text: [
-          "Make 2 and 2 out of it. Hold 2 yellow corners on top at the right, and below at the right the yellow one together with a white one.",
+          "Make 2 and 2 out of it. Hold 2 yellow corners on top at the right, and below at the right the yellow one together with a white one, placing the bottom white corner diagonally opposite the top white corner so they meet side by side.",
           "3 white ones are on top? It is the same upside down: 2 white ones on top at the right, and below at the right the white one together with a yellow one.",
         ],
         notes: [
@@ -577,7 +577,7 @@ export const square1Lessons = {
         title: "The goal",
         text: [
           "Now the colours on the sides count. In each layer the corners go to their final places.",
-          "You see that they are right when all neighbours have the same colour on the side between them. The sides of the edges are grey, as they come later.",
+          "You see that they are right when all neighbours have the same colour on the side they share. The sides of the edges are grey, as they come later.",
         ],
       },
       look: {
@@ -1019,7 +1019,7 @@ export const square1Lessons = {
       mixed: {
         title: "Practise: random edges",
         text: [
-          "All the corners are right. Finish the edges, and then turn the layers until they match the middle. The algorithm trainer has these cases with a clock.",
+          "All the corners are right. Finish the edges, and then turn the layers until they match the middle. The algorithm trainer has these cases with a timer.",
         ],
       },
     },
@@ -1066,7 +1066,7 @@ export const ownSquare1 = {
     },
     lower: {
       title: "Now the lower layer",
-      text: "Tip the puzzle back, so that you see it from below. Start above, on the right of the cut, and go around to the right again.",
+      text: "Tip the puzzle back, so that you see it from below. Start at the top edge, on the right of the cut, and go around to the right again.",
     },
     correct: {
       title: "Correct this piece",

@@ -80,7 +80,7 @@ export const makeQuestions = (nameColours) => {
     },
     hiddenClock: {
       ask: ({ move, letter }) =>
-        `Maintenant sans nombres. Imagine l'horloge sur la face \`${letter}\`, avec le 12 en haut. Touche l'arête où va le 12 avec \`${move}\`.`,
+        `Maintenant sans nombres. Imagine l'horloge sur la face \`${letter}\`, avec le 12 en haut quand tu la regardes bien en face. Touche l'arête où va le 12 avec \`${move}\`.`,
       right: ({ move }) => `Oui ! Avec \`${move}\`, ${sayHour(move)}.`,
       wrong: ({ letter }) =>
         `${WRONG_HOUR} Regarde \`${letter}\` bien en face.`,

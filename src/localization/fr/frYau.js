@@ -169,7 +169,7 @@ export const yauLessons = {
         title: "Entraînement : les quatre",
         text: [
           "Tiens le blanc à gauche avec `z`, et tourne `L` jusqu'à ce que le trou soit en haut. Puis construis les quatre centres dans le bon ordre.",
-          "Les centres doivent se suivre comme les arêtes blanches : vert, orange, bleu, rouge.",
+          "Chaque `x L` amène le centre suivant en haut, dans le même ordre que les arêtes blanches : vert, orange, bleu, rouge.",
         ],
       },
     },

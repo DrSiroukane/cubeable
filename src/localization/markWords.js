@@ -33,7 +33,7 @@ const WORDS = {
     },
     keyWords: {
       centre: "centres?(?: d['’]arête| de coin)?",
-      edge: "(?:demi-)?arêtes?(?: du milieu)?",
+      edge: "(?:demi-)?arêtes?(?: du milieu)?|wings?|ailes?",
       corner: "coins?",
       layer: "(?:étage|couche)s?",
       sticker: "autocollants?",
@@ -53,7 +53,7 @@ const WORDS = {
     },
     keyWords: {
       centre: "مراكز الزوايا|مراكز الحواف|مركز زاوية|مركز حافة|مركز|مراكز",
-      edge: "نصف حافة|أنصاف الحواف|حوافّ الوسط|حافة|حافت|حواف",
+      edge: "نصف حافة|أنصاف الحواف|حوافّ الوسط|أجنحة|جناح|حافة|حافت|حواف",
       corner: "زاوية|زاويت|زوايا",
       layer: "طبقة|طبقت|طبقات",
       sticker: "ملصق",

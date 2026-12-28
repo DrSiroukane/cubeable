@@ -170,7 +170,7 @@ export const yauLessons = {
         title: "Practise: all four",
         text: [
           "Hold white on the left with `z`, and turn `L` until the gap is on top. Then build the four centres in the right order.",
-          "The centres must follow each other like the white edges: green, orange, blue, red.",
+          "Each `x L` brings the next centre to the top in the same order as the white edges: green, orange, blue, red.",
         ],
       },
     },

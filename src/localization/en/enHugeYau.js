@@ -266,7 +266,7 @@ export const hugeYauLessons = {
       swapped: {
         title: "When no exchange helps",
         text: [
-          "Each of the two edges has one part of the other, and both of these parts are up. An exchange always takes one that is up and one that is down, so it cannot help.",
+          "Each of the two edges has one outer part of the other, and both are up. Turning the right edge over does not solve it either, because that flips its middle and moves its other parts: this is edge parity.",
           "In half of all solves two parts are swapped like this. First do the long algorithm with one of these edges, and then exchange.",
         ],
         notes: [
@@ -319,7 +319,7 @@ export const hugeYauLessons = {
         text: [
           "The edge in front belongs on the left: `R2 U R U R' U' R' U' R' U R'`",
           "All of them belong on the opposite side: `R2 U2 R U2 R2 U2 R2 U2 R U2 R2`",
-          "Neighbours change places: `R' U' R U' R U R U' R' U R U R2 U' R' U2`",
+          "Neighbours change places (hold it so the front edge belongs on the left): `R' U' R U' R U R U' R' U R U R2 U' R' U2`",
           "Start with the first two. With them you can solve the others too, if you do two of them.",
         ],
       },
