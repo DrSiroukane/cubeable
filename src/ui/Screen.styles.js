@@ -173,11 +173,22 @@ export const FIGURE_LINES = `
     stroke: #16202c;
     stroke-width: 0.1;
   }
+  path[data-dense="true"] {
+    stroke-width: 0.075;
+  }
+  /* Distinguish corner and edge cycles when both cross on the same top face. */
+  [data-layer="line"] path[data-piece-kind="corner"] {
+    fill: #1d4ed8;
+    stroke: #1d4ed8;
+  }
   /* Behind the arrows, so that they can be seen on any colour. */
   [data-layer="outline"] path {
     fill: #ffffff;
     stroke: #ffffff;
     stroke-width: 0.22;
+  }
+  [data-layer="outline"] path[data-dense="true"] {
+    stroke-width: 0.18;
   }
 `;
 

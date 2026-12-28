@@ -9,7 +9,7 @@ import { invertAlgorithm, makeCube } from "../../logic/moves3x3";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import CaseIcon from "../trainer/CaseIcon";
 import { isOwnShape } from "../trainer/useTrainerView";
-import { StyledGroup } from "./Sheet.styles";
+import { StyledGroup, StyledInfoCard } from "./Sheet.styles";
 import { findColours } from "./caseColours";
 import { getShortName } from "./sheets";
 import { getPlainTitle } from "../../localization/titles";
@@ -30,8 +30,8 @@ const Picture = ({ sheetCase }) => {
   return <FlatFigure figure={figure} />;
 };
 
-// The cases of one lesson, with a box to tick on paper.
-const CaseList = ({ group: { lessonId, cases } }) => (
+// The cases of one lesson, framed as cards with a corner box to tick on paper.
+const CaseList = ({ group: { lessonId, cases }, extraCard }) => (
   <StyledGroup data-group data-is-wide={cases[0].cubeSize === SQUARE1}>
     <h2>
       {getPlainTitle(lessonId)} <RealName>{getLessonName(lessonId)}</RealName>
@@ -51,6 +51,18 @@ const CaseList = ({ group: { lessonId, cases } }) => (
           </li>
         );
       })}
+      {extraCard && (
+        <StyledInfoCard as="li" data-info-card="true">
+          <h3>{extraCard.title}</h3>
+          <ul>
+            {extraCard.items.map((item) => (
+              <li key={item}>
+                <LessonText>{item}</LessonText>
+              </li>
+            ))}
+          </ul>
+        </StyledInfoCard>
+      )}
     </ul>
   </StyledGroup>
 );

@@ -5,6 +5,73 @@ export const sheet = {
   cube: "Le cube avant les mouvements",
   goal: "Terminé",
   goalBelow: "Terminé, vu d'en dessous",
+  notationKey: "Légende des mouvements",
+  goalTag: "Objectif",
+  goalBelowTag: "Objectif · dessous",
+  options: {
+    bwSymbols: "Symboles N&B",
+    inkSaver: "Éco encre",
+  },
+  triggers: {
+    label: "Séquences fréquentes",
+    hammer: "Le marteau",
+  },
+  callouts: {
+    watchOut: "Pas de panique",
+    stuck: "Bloqué ?",
+    tip: "Astuce mémoire",
+  },
+  stageCallouts: {
+    corners:
+      "Un coin coincé en bas ? Tiens-le devant à droite et fais `R U R' U'` une fois pour le remonter.",
+    yellowCross:
+      "Le sandwich enferme la main droite (`R U R' U'`) entre `F` et `F'`.",
+    twistCorners:
+      "Le cube semble mélangé en cours de route — c'est normal ! Termine toujours les 4 mouvements (`R' D' R D`) et ne tourne que `U` entre deux coins.",
+    miniTwist:
+      "Le cube semble mélangé en cours de route — c'est normal ! Termine toujours les 4 mouvements (`R' D' R D`) et ne tourne que `U` entre deux coins.",
+    shortCross:
+      "L'ordre vers la droite est toujours vert → orange → bleu → rouge. Place les 4 arêtes entre elles, puis aligne le bas une seule fois.",
+    skewbCorners:
+      "Les 3 étapes jaunes suivent le même rythme : 4 mouvements, demi-tour `z2`, puis les 4 mouvements à l'envers.",
+    sq1Star:
+      "Ne force jamais `/` — si ça bloque, un coin chevauche la coupe. Décale un étage de 1 pour aligner la fente.",
+    bigFlip:
+      "Les étages du bas semblent cassés au milieu et reviennent au dernier mouvement — termine toute la séquence.",
+  },
+  cards: {
+    bigParityTitle: "Repère rapide de parité 3x3",
+    bigParityItems: [
+      "1 ou 3 arêtes jaunes en haut → passe à l'étape 5 (parité OLL)",
+      "Seulement 2 coins ou 2 arêtes échangés → passe à l'étape 6 (parité PLL)",
+    ],
+    pyraGuideTitle: "Repérage en 3 secondes",
+    pyraGuideItems: [
+      "0 accord → compare l'avant au côté droit ou gauche (rangée du haut)",
+      "2 accords → les deux à droite ou les deux à gauche (milieu)",
+      "1 à gauche + 1 à droite → retournement opposé (en bas à gauche)",
+    ],
+    pllGuideTitle: "Repérage rapide",
+    pllGuideItems: [
+      "Repère d'abord les phares (2 coins assortis) et les blocs 2×1.",
+      "Flèches bleues = coins · Flèches sombres = arêtes.",
+    ],
+    sq1RimNote: "Contour coloré = pièces qui bougent",
+  },
+  tracker: {
+    title: "Ma progression",
+    firstSolve: "Première résolution seul :",
+    bestTime: "Meilleur temps :",
+    mastered: (total) => `Maîtrisés : ____ / ${total}`,
+    nextPrefix: "Étape suivante :",
+  },
+  letterNet: {
+    buffer: "Cadre plein = buffer",
+    swap: "Cercle pointillé = place d'échange",
+  },
+  footer: {
+    scan: "Leçons 3D interactives et entraîneur",
+  },
   pages: {
     firstLayers: "Les deux premiers étages",
     lastLayer: "Le dernier étage",

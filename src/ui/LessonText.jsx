@@ -52,10 +52,20 @@ const getSign = (part) => part?.text.match(SIGN_AT_START)?.[0] ?? "";
 const MarkedWords = ({ parts }) =>
   parts.map(({ text, isMoves, isLetter, colour, isKeyWord }, index) => {
     if (isMoves) {
-      return (
-        <code key={index} dir="ltr" data-is-long={isLongInRow(text)}>
+      const isLong = isLongInRow(text);
+      const sign = isLong ? "" : getSign(parts[index + 1]);
+      const code = (
+        <code dir="ltr" data-is-long={isLong}>
           <Moves>{text}</Moves>
         </code>
+      );
+      return sign ? (
+        <StyledLetterAndSign key={index}>
+          {code}
+          {sign}
+        </StyledLetterAndSign>
+      ) : (
+        <Fragment key={index}>{code}</Fragment>
       );
     }
     if (isLetter) {
@@ -74,9 +84,10 @@ const MarkedWords = ({ parts }) =>
       );
     }
     if (isKeyWord) return <strong key={index}>{text}</strong>;
-    return parts[index - 1]?.isLetter
-      ? text.slice(getSign({ text }).length)
-      : text;
+    const prev = parts[index - 1];
+    const hadBoundSign =
+      prev?.isLetter || (prev?.isMoves && !isLongInRow(prev.text));
+    return hadBoundSign ? text.slice(getSign({ text }).length) : text;
   });
 
 // Shows the parts between backticks as moves, and colours in their own colour.

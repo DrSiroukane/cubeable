@@ -5,20 +5,24 @@ import { getBlindWords } from "../blind/blindWords";
 import { lessons, sheet } from "../../localization/words";
 import { writeMoves } from "../../localization/wideLetters";
 import {
+  StyledEyebrow,
   StyledLetters,
   StyledLetterTable,
   StyledMainMoves,
+  StyledNetKey,
   StyledPairPictures,
   StyledPairs,
   StyledPlan,
+  StyledReferenceBox,
   StyledTrade,
 } from "./Sheet.styles";
 import CubePicture from "./CubePicture";
 import { findRareLetters } from "./letterSheets";
 
 // What to do from the beginning to the end, next to all the letters.
-const Plan = ({ letterKind, plan }) => {
+const Plan = ({ letterKind, plan, buffers, swaps }) => {
   const { mapText, mapTitle } = getBlindWords(letterKind);
+  const hasMarkers = buffers.length > 0 || swaps.length > 0;
   return (
     <StyledPlan>
       <ol>
@@ -29,9 +33,24 @@ const Plan = ({ letterKind, plan }) => {
         ))}
       </ol>
       <figure>
-        <LetterNet letterKind={letterKind} title={mapTitle} />
+        <LetterNet
+          letterKind={letterKind}
+          title={mapTitle}
+          buffers={buffers}
+          swaps={swaps}
+        />
         <figcaption>
           <LessonText>{mapText}</LessonText>
+          {hasMarkers && (
+            <StyledNetKey>
+              {buffers.length > 0 && (
+                <span data-kind="buffer">{sheet.letterNet.buffer}</span>
+              )}
+              {swaps.length > 0 && (
+                <span data-kind="swap">{sheet.letterNet.swap}</span>
+              )}
+            </StyledNetKey>
+          )}
         </figcaption>
       </figure>
     </StyledPlan>
@@ -127,22 +146,28 @@ const PairSection = ({ section, title }) => {
   const { start, repair, pairs } = section;
   const { blind } = sheet;
   return (
-    <StyledLetterTable data-group>
+    <StyledLetterTable data-group data-is-pairs="true">
       <h2>{title}</h2>
       <p>
         <LessonText>{blind.pairs.start(start)}</LessonText>{" "}
         <LessonText>{blind.pairs.table}</LessonText>
       </p>
       <StyledPairs>
-        {pairs.map(({ letters, ...pair }, index) => (
-          <li
-            key={letters}
-            dir="ltr"
-            data-is-first={letters[0] !== pairs[index - 1]?.letters[0]}
-          >
-            <b>{letters}</b> <Pair {...pair} />
-          </li>
-        ))}
+        {pairs.map(({ letters, ...pair }, index) => {
+          const isFirst = letters[0] !== pairs[index - 1]?.letters[0];
+          return (
+            <Fragment key={letters}>
+              {isFirst && (
+                <li data-group-head="true" dir="ltr">
+                  {letters[0]}
+                </li>
+              )}
+              <li dir="ltr">
+                <b>{letters}</b> <Pair {...pair} />
+              </li>
+            </Fragment>
+          );
+        })}
       </StyledPairs>
       {repair && <LongMoves title={blind.repair} moves={repair} />}
     </StyledLetterTable>
@@ -204,6 +229,17 @@ const Section = ({ section, title }) => {
   );
 };
 
+const collectMarkers = (shown) => {
+  const sections = shown.pages.flatMap(({ sections: list = [] }) => list);
+  const buffers = sections
+    .filter(({ start }) => start)
+    .map(({ start, name }) => ({ letter: start, kind: name }));
+  const swaps = sections
+    .filter(({ spot }) => spot)
+    .map(({ spot, name }) => ({ letter: spot, kind: name }));
+  return { buffers, swaps };
+};
+
 const LetterPage = ({ shown, page, index }) => {
   const { letterKind, plan, pairsOf, examples, pictures } = shown;
   // Those of the corners of a 2x2 are the same as on a 3x3.
@@ -211,26 +247,35 @@ const LetterPage = ({ shown, page, index }) => {
   const rareLetters = findRareLetters(shown);
   const hasLegend = !pairsOf || rareLetters.length > 0;
   const AnySection = pairsOf ? PairSection : Section;
+  const { buffers, swaps } = collectMarkers(shown);
   return (
     <>
       {index === 0 && (
         <>
-          <Plan letterKind={letterKind} plan={plan} />
+          <Plan
+            letterKind={letterKind}
+            plan={plan}
+            buffers={buffers}
+            swaps={swaps}
+          />
           {hasLegend && (
-            <StyledLetters>
-              {!pairsOf && (
-                <li>
-                  <LessonText>{sheet.blind.table}</LessonText>
-                </li>
-              )}
-              {rareLetters.map((letter) => (
-                <li key={letter}>
-                  <LessonText>
-                    {`\`${letter}\` ${sheet.otherLetters[letter]}`}
-                  </LessonText>
-                </li>
-              ))}
-            </StyledLetters>
+            <StyledReferenceBox>
+              <StyledEyebrow>{sheet.notationKey}</StyledEyebrow>
+              <StyledLetters>
+                {!pairsOf && (
+                  <li>
+                    <LessonText>{sheet.blind.table}</LessonText>
+                  </li>
+                )}
+                {rareLetters.map((letter) => (
+                  <li key={letter}>
+                    <LessonText>
+                      {`\`${letter}\` ${sheet.otherLetters[letter]}`}
+                    </LessonText>
+                  </li>
+                ))}
+              </StyledLetters>
+            </StyledReferenceBox>
           )}
           {pairsOf && <PairGuide examples={examples} pictures={pictures} />}
         </>

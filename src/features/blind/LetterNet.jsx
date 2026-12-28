@@ -74,11 +74,31 @@ const findPlaces = (letterKind) => {
   return PLACES.edges;
 };
 
-// The letters on a solved cube that is folded open.
-const LetterNet = ({ letterKind, title }) => {
+// The letters on a solved cube that is folded open. buffers/swaps: optional lists of
+// { letter, kind } to ring on the net (e.g. buffer and swap spot on a cheat sheet).
+const isCornerCell = (top, left, size) =>
+  (top === 0 || top === size - 1) && (left === 0 || left === size - 1);
+
+const LetterNet = ({ letterKind, title, buffers = [], swaps = [] }) => {
   const rows = findPlaces(letterKind);
   const size = rows.length;
   const step = size + SPACE;
+  const hasBothTypes =
+    size >= 3 &&
+    rows.some((row, top) =>
+      row.some((index, left) => index !== null && isCornerCell(top, left, size))
+    ) &&
+    rows.some((row, top) =>
+      row.some(
+        (index, left) => index !== null && !isCornerCell(top, left, size)
+      )
+    );
+  const matches = (list, letter, isCorner) =>
+    list.some(
+      (item) =>
+        item.letter === letter &&
+        (item.kind === "corners" ? isCorner : !isCorner)
+    );
   return (
     <StyledMap
       viewBox={`-0.1 -0.1 ${4 * step + 0.1} ${3 * step + 0.1}`}
@@ -96,6 +116,12 @@ const LetterNet = ({ letterKind, title }) => {
                   (place) => place > 0 && place < size - 1
                 );
                 const isUnused = index === null && !isCentre;
+                const isCorner = isCornerCell(top, left, size);
+                const letter = index !== null ? letters[index] : null;
+                const isBuffer =
+                  letter !== null && matches(buffers, letter, isCorner);
+                const isSwap =
+                  letter !== null && matches(swaps, letter, isCorner);
                 return (
                   <g
                     key={`${top} ${left}`}
@@ -108,9 +134,51 @@ const LetterNet = ({ letterKind, title }) => {
                       fill={fill}
                       opacity={isUnused ? 0.3 : 1}
                     />
-                    {index !== null && (
-                      <text x="0.47" y="0.7" fill={ink}>
-                        {letters[index]}
+                    {hasBothTypes && index !== null && !isCorner && (
+                      <circle
+                        cx="0.47"
+                        cy="0.47"
+                        r="0.34"
+                        fill={
+                          ink === "#ffffff"
+                            ? "rgba(0,0,0,0.22)"
+                            : "rgba(22,32,44,0.1)"
+                        }
+                      />
+                    )}
+                    {isBuffer && (
+                      <rect
+                        x="0.06"
+                        y="0.06"
+                        width="0.82"
+                        height="0.82"
+                        rx="0.1"
+                        fill="none"
+                        stroke={ink === "#ffffff" ? "#ffffff" : "#16202c"}
+                        strokeWidth="0.1"
+                      />
+                    )}
+                    {isSwap && (
+                      <circle
+                        cx="0.47"
+                        cy="0.47"
+                        r="0.39"
+                        fill="none"
+                        stroke={ink === "#ffffff" ? "#ffffff" : "#16202c"}
+                        strokeWidth="0.08"
+                        strokeDasharray="0.14 0.08"
+                      />
+                    )}
+                    {letter !== null && (
+                      <text
+                        x="0.47"
+                        y="0.69"
+                        fill={ink}
+                        fontSize={
+                          hasBothTypes && !isCorner ? "0.52px" : undefined
+                        }
+                      >
+                        {letter}
                       </text>
                     )}
                   </g>

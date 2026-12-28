@@ -30,19 +30,26 @@ const getBox = ({ face, column, row }, size) => {
 const HEAD = 0.36;
 const GAP = 0.05;
 
+const isCornerPlace = ({ column, row }, size) =>
+  (column === 0 || column === size - 1) && (row === 0 || row === size - 1);
+
 // The heads stop a bit before the middle of a square, as two arrows can meet there.
-const Arrow = ({ from, to, isDouble }) => {
+const Arrow = ({ from, to, isDouble, pieceKind, isDense }) => {
   const [x1, y1, x2, y2] = [
     from.column + 0.5,
     from.row + 0.5,
     to.column + 0.5,
     to.row + 0.5,
   ];
-  const length = Math.hypot(x2 - x1, y2 - y1) - 2 * GAP;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const dist = Math.hypot(dx, dy);
+  const gap = isDense ? 0.08 : GAP;
+  const length = dist - 2 * gap;
   // Between two edges next to each other there is little room.
-  const head = Math.min(HEAD, 0.4 * length);
+  const head = Math.min(isDense ? 0.28 : HEAD, 0.4 * length);
   const width = 0.55 * head;
-  const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
   const start = isDouble
     ? `M${head},${-width} L0,0 L${head},${width} Z M${head},0`
     : "M0,0";
@@ -50,7 +57,9 @@ const Arrow = ({ from, to, isDouble }) => {
   return (
     <path
       data-arrow={isDouble ? "double" : "single"}
-      transform={`translate(${x1} ${y1}) rotate(${angle}) translate(${GAP} 0)`}
+      data-piece-kind={pieceKind}
+      data-dense={isDense || undefined}
+      transform={`translate(${x1} ${y1}) rotate(${angle}) translate(${gap} 0)`}
       d={`${start} H${end} M${end},${-width} L${length},0 L${end},${width} Z`}
     />
   );
@@ -75,51 +84,63 @@ const Tick = ({ column, row }) => (
 
 // The top layer from above. figure: from findFigure. kept: the places of the pieces that
 // get a tick.
-const FlatFigure = ({ figure: { size, stickers, arrows }, kept = [] }) => (
-  <svg
-    viewBox={`-0.4 -0.4 ${size + 0.8} ${size + 0.8}`}
-    role="img"
-    aria-label={ui.topFromAbove}
-  >
-    {stickers.map((sticker) => {
-      const { name, face, letter } = sticker;
-      const isPale = letter === "U" && arrows.length > 0;
-      return (
-        <rect
-          key={name + face}
-          data-sticker={letter ?? "hidden"}
-          rx={0.08}
-          {...getBox(sticker, size)}
-          fill={
-            isPale ? PALE_YELLOW : (FIGURE_COLOURS[letter] ?? FIGURE_HIDDEN)
-          }
-        />
-      );
-    })}
-    {stickers.map((sticker) => {
-      const { x, y, width, height } = getBox(sticker, size);
-      return (
-        <Sign
-          key={sticker.name + sticker.face}
-          letter={sticker.letter}
-          x={x + width / 2}
-          y={y + height / 2}
-          // Bigger than the bars at the sides, to be seen at all.
-          size={Math.max(0.7, Math.min(width, height))}
-        />
-      );
-    })}
-    {["outline", "line"].map((layer) => (
-      <g key={layer} data-layer={layer}>
-        {arrows.map((arrow) => (
-          <Arrow key={arrow.place} {...arrow} />
-        ))}
-      </g>
-    ))}
-    {kept.map((place) => (
-      <Tick key={`${place.column}${place.row}`} {...place} />
-    ))}
-  </svg>
-);
+const FlatFigure = ({ figure: { size, stickers, arrows }, kept = [] }) => {
+  const kinds = arrows.map(({ from }) =>
+    isCornerPlace(from, size) ? "corner" : "edge"
+  );
+  const hasMixed = kinds.includes("corner") && kinds.includes("edge");
+  const isDense = arrows.length >= 6;
+  return (
+    <svg
+      viewBox={`-0.4 -0.4 ${size + 0.8} ${size + 0.8}`}
+      role="img"
+      aria-label={ui.topFromAbove}
+    >
+      {stickers.map((sticker) => {
+        const { name, face, letter } = sticker;
+        const isPale = letter === "U" && arrows.length > 0;
+        return (
+          <rect
+            key={name + face}
+            data-sticker={letter ?? "hidden"}
+            rx={0.08}
+            {...getBox(sticker, size)}
+            fill={
+              isPale ? PALE_YELLOW : (FIGURE_COLOURS[letter] ?? FIGURE_HIDDEN)
+            }
+          />
+        );
+      })}
+      {stickers.map((sticker) => {
+        const { x, y, width, height } = getBox(sticker, size);
+        return (
+          <Sign
+            key={sticker.name + sticker.face}
+            letter={sticker.letter}
+            x={x + width / 2}
+            y={y + height / 2}
+            // Bigger than the bars at the sides, to be seen at all.
+            size={Math.max(0.7, Math.min(width, height))}
+          />
+        );
+      })}
+      {["outline", "line"].map((layer) => (
+        <g key={layer} data-layer={layer}>
+          {arrows.map((arrow, index) => (
+            <Arrow
+              key={arrow.place}
+              {...arrow}
+              pieceKind={hasMixed ? kinds[index] : undefined}
+              isDense={isDense}
+            />
+          ))}
+        </g>
+      ))}
+      {kept.map((place) => (
+        <Tick key={`${place.column}${place.row}`} {...place} />
+      ))}
+    </svg>
+  );
+};
 
 export default FlatFigure;

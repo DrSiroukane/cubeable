@@ -1,5 +1,6 @@
 // All the cheat sheets. Those of the beginner methods have stages with instructions. The
 // others are lists of cases, with the pictures and the moves of the trainer.
+import { splitAlgorithm } from "../../lessons/algorithmParts.js";
 import {
   PYRAMID_FAST_LEVEL,
   PYRAMID_LEVEL,
@@ -52,8 +53,8 @@ const LISTS = [
     level: 4,
     pages: [
       ["yellowFace", "fourMoves", "wideSunes"],
-      ["twoCrosses", "fish", "fourForOne", "wAndC", "cornersDone"],
-      ["knightMoves", "noCorners", "awkward", "lastDots"],
+      ["twoCrosses", "fish", "fourForOne", "wAndC", "knightMoves"],
+      ["cornersDone", "noCorners", "awkward", "lastDots"],
     ],
   },
   {
@@ -226,4 +227,31 @@ export const findOtherLetters = ({ letters, pages, puzzle }) => {
     .map(({ algorithm }) => algorithm)
     .join(" ");
   return OTHER_LETTERS.filter((letter) => used.includes(letter));
+};
+
+// The coloured move triggers that appear anywhere on a sheet, in display order.
+const TRIGGER_ORDER = ["rightHand", "leftHand", "hammer", "lift"];
+
+const collectMoves = ({ pages }) =>
+  pages.flatMap((page) => [
+    ...(page.stages ?? []).flatMap(({ moves, cases }) => [
+      moves,
+      ...cases.map((one) => one.moves),
+    ]),
+    ...(page.groups ?? []).flatMap(({ cases }) =>
+      cases.map(({ algorithm }) => algorithm)
+    ),
+    ...(page.sections ?? []).flatMap(({ swap, repair }) => [swap, repair]),
+  ]);
+
+export const findSheetTriggers = (shown) => {
+  if (shown.puzzle === SQUARE1) return [];
+  const found = new Set(
+    collectMoves(shown)
+      .filter(Boolean)
+      .flatMap((moves) => splitAlgorithm(moves))
+      .map(({ colour }) => colour)
+      .filter(Boolean)
+  );
+  return TRIGGER_ORDER.filter((colour) => found.has(colour));
 };

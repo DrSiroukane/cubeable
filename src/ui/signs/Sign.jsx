@@ -1,15 +1,24 @@
-import { useSyncExternalStore } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import { getAppearance, subscribeToAppearance } from "../appearance";
 import { SIGNS, getSignPath } from "./shapes";
+
+const ForceSignsContext = createContext(false);
+
+export const ForceSignsProvider = ({ value, children }) => (
+  <ForceSignsContext.Provider value={value}>
+    {children}
+  </ForceSignsContext.Provider>
+);
 
 // The sign of a colour in the middle of a drawn sticker, if the user wants signs.
 // letter: the colour, or nothing if there is none. x, y and size are of the sticker.
 export const Sign = ({ letter, x, y, size }) => {
+  const forced = useContext(ForceSignsContext);
   const { hasSigns } = useSyncExternalStore(
     subscribeToAppearance,
     getAppearance
   );
-  if (!hasSigns || !SIGNS[letter]) return null;
+  if ((!hasSigns && !forced) || !SIGNS[letter]) return null;
   return (
     <path
       data-sign={SIGNS[letter].colour}

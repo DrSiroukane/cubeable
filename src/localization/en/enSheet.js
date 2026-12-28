@@ -6,6 +6,73 @@ export const sheet = {
   cube: "The cube before the moves",
   goal: "Done",
   goalBelow: "Done, seen from below",
+  notationKey: "Notation key",
+  goalTag: "Goal",
+  goalBelowTag: "Goal · bottom",
+  options: {
+    bwSymbols: "B&W symbols",
+    inkSaver: "Ink-saver",
+  },
+  triggers: {
+    label: "Repeated triggers",
+    hammer: "Sledgehammer",
+  },
+  callouts: {
+    watchOut: "Don't panic",
+    stuck: "Stuck?",
+    tip: "Memory hook",
+  },
+  stageCallouts: {
+    corners:
+      "Corner stuck at the bottom? Hold it in front on the right and do `R U R' U'` once to pop it back to the top.",
+    yellowCross:
+      "The sandwich wraps the right hand (`R U R' U'`) between `F` and `F'`.",
+    twistCorners:
+      "The cube looks scrambled mid-stage — that is normal! Always finish all 4 moves (`R' D' R D`) and turn only `U` between corners.",
+    miniTwist:
+      "The cube looks scrambled mid-stage — that is normal! Always finish all 4 moves (`R' D' R D`) and turn only `U` between corners.",
+    shortCross:
+      "Side order going right is always green → orange → blue → red. Place all 4 edges relative to each other, then align the bottom once.",
+    skewbCorners:
+      "All 3 yellow stages share one rhythm: 4 moves, half-turn `z2`, then the 4 moves backwards.",
+    sq1Star:
+      "Never force `/` — if it catches, a corner crosses the cut. Nudge one layer by 1 until the seam aligns.",
+    bigFlip:
+      "The lower layers look broken mid-algorithm and restore on the final turn — finish every move.",
+  },
+  cards: {
+    bigParityTitle: "3x3 Parity Quick-Check",
+    bigParityItems: [
+      "1 or 3 yellow edges on top → jump to Stage 5 (OLL parity)",
+      "Only 2 corners or 2 edges swapped → jump to Stage 6 (PLL parity)",
+    ],
+    pyraGuideTitle: "3-Second Recognition",
+    pyraGuideItems: [
+      "0 matches → compare front to right or left side (top row)",
+      "2 matches → both on right or both on left (middle row)",
+      "1 left + 1 right → opposite flip (bottom left)",
+    ],
+    pllGuideTitle: "Fast Recognition",
+    pllGuideItems: [
+      "Spot headlights (2 matching corners) and 2×1 blocks first.",
+      "Blue arrows = corners · Dark arrows = edges.",
+    ],
+    sq1RimNote: "Highlighted rim = pieces that move",
+  },
+  tracker: {
+    title: "My Solve Checklist",
+    firstSolve: "First solo solve:",
+    bestTime: "Best time:",
+    mastered: (total) => `Mastered: ____ / ${total}`,
+    nextPrefix: "Next step:",
+  },
+  letterNet: {
+    buffer: "Solid frame = buffer",
+    swap: "Dashed circle = swap spot",
+  },
+  footer: {
+    scan: "Interactive 3D lessons & trainer",
+  },
   pages: {
     firstLayers: "The first two layers",
     lastLayer: "The last layer",

@@ -1,18 +1,25 @@
 import { useEffect, useMemo, useState } from "react";
 import { Global, css } from "@emotion/react";
-import { Print as PrintIcon } from "@mui/icons-material";
-import { Button, TextField } from "@mui/material";
+import {
+  Contrast as SymbolsIcon,
+  FormatColorReset as InkSaverIcon,
+  Print as PrintIcon,
+} from "@mui/icons-material";
+import { Button, Chip, TextField } from "@mui/material";
 import FlatFigure from "../../ui/FlatFigure";
 import LessonText from "../../ui/LessonText";
+import PuzzleIcon from "../../ui/PuzzleIcon";
+import { ForceSignsProvider } from "../../ui/signs/Sign";
 import TopBar from "../../ui/TopBar";
 import { getBlindWords } from "../blind/blindWords";
 import { getCoaching } from "../coach/coaching";
 import { SESSIONS } from "../coach/sessions";
 import RealName from "../../ui/RealName";
 import { findFigure } from "../../lessons/caseFigure";
-import { getSizeOfPuzzle, STEPS } from "../../lessons/lessons";
+import { BLIND_PUZZLES, getSizeOfPuzzle, STEPS } from "../../lessons/lessons";
 import { getProgress } from "../../lessons/progress";
 import { getLevelName } from "../../lessons/realNames";
+import { TOPICS } from "../../lessons/topics";
 import {
   app,
   lessons as lessonTexts,
@@ -35,26 +42,46 @@ import {
 import CaseList from "./CaseList";
 import CubePicture from "./CubePicture";
 import LetterPage from "./LetterPage";
+import { makeQrCode } from "./qrCode";
 import Square1Key from "./Square1Key";
 import {
+  StyledBlankLine,
+  StyledCallout,
   StyledCases,
+  StyledEyebrow,
   StyledGoal,
+  StyledHeaderBrand,
+  StyledHeaderMeta,
+  StyledHeaderRight,
+  StyledInfoCard,
   StyledKey,
   StyledLegend,
   StyledLetters,
   StyledMainMoves,
+  StyledMasteryPill,
   StyledPage,
+  StyledPageBadge,
+  StyledPageFooter,
   StyledPageHeader,
+  StyledPrintOptions,
   StyledPrintRow,
+  StyledQrBlock,
+  StyledReferenceBox,
+  StyledRimSwatch,
   StyledSheetScreen,
+  StyledStageHeading,
+  StyledTracker,
+  StyledTriggerStrip,
 } from "./Sheet.styles";
 import { findKept } from "./sheetStages";
-import { findOtherLetters, getSheetsOf } from "./sheets";
+import { findOtherLetters, findSheetTriggers, getSheetsOf } from "./sheets";
 import { getPlainTitle } from "../../localization/titles";
+
+const SITE_URL = "https://drsiroukane.github.io/cubeable/";
 
 const PAGE = css`
   @page {
-    margin: 8mm 11mm;
+    margin: 8mm 10mm;
   }
 
   @media print {
@@ -67,6 +94,44 @@ const PAGE = css`
   }
 `;
 
+const STAGE_CALLOUT_KINDS = {
+  corners: "stuck",
+  yellowCross: "tip",
+  twistCorners: "watchOut",
+  miniTwist: "watchOut",
+  shortCross: "tip",
+  skewbCorners: "tip",
+  sq1Star: "watchOut",
+  bigFlip: "watchOut",
+};
+
+const TRIGGER_EXAMPLES = {
+  rightHand: "R U R' U'",
+  leftHand: "L' U' L U",
+  hammer: "R' F R F'",
+  lift: "R' D' R D",
+};
+
+const getPuzzleAccent = (puzzle) => {
+  if (BLIND_PUZZLES.includes(puzzle)) return "blind";
+  if (puzzle === PYRAMID) return "pyraminx";
+  if (puzzle === SKEWB) return "skewb";
+  if (puzzle === SQUARE1) return "square1";
+  if (puzzle === 4 || puzzle === 5) return "big";
+  return "cube";
+};
+
+const getPuzzleUrl = (puzzle) => {
+  if (BLIND_PUZZLES.includes(puzzle)) return `${SITE_URL}blindfolded/`;
+  const topic = Object.entries(TOPICS).find(([, one]) => one.puzzle === puzzle);
+  return topic ? `${SITE_URL}${topic[0]}/` : SITE_URL;
+};
+
+const splitNumberedTitle = (title) => {
+  const match = title.match(/^(\d+)\.\s+(.+)$/);
+  return match ? { number: match[1], text: match[2] } : { text: title };
+};
+
 const Moves = ({ children }) => <LessonText>{`\`${children}\``}</LessonText>;
 
 const MainMoves = ({ moves, name }) => (
@@ -75,6 +140,23 @@ const MainMoves = ({ moves, name }) => (
     {name && <small>{ui.algorithms[name]}</small>}
   </StyledMainMoves>
 );
+
+const TriggerStrip = ({ triggers }) => {
+  if (triggers.length === 0) return null;
+  const getLabel = (id) =>
+    id === "hammer" ? sheet.triggers.hammer : ui.algorithms[id];
+  return (
+    <StyledTriggerStrip>
+      <strong>{sheet.triggers.label}:</strong>
+      {triggers.map((id) => (
+        <span key={id}>
+          <Moves>{TRIGGER_EXAMPLES[id]}</Moves>
+          <span>{getLabel(id)}</span>
+        </span>
+      ))}
+    </StyledTriggerStrip>
+  );
+};
 
 // lit: the names of the pieces that matter.
 const Square1Case = ({ sheetCase, ...props }) => {
@@ -161,7 +243,8 @@ const Case = ({ stage, sheetCase, text }) => {
 };
 
 const Goal = ({ goal, size }) => {
-  const text = goal.isBelow ? sheet.goalBelow : sheet.goal;
+  const label = goal.isBelow ? sheet.goalBelow : sheet.goal;
+  const tag = goal.isBelow ? sheet.goalBelowTag : sheet.goalTag;
   return (
     <StyledGoal>
       {size === PYRAMID ? (
@@ -169,37 +252,58 @@ const Goal = ({ goal, size }) => {
           setup={goal.setup}
           shown={goal.shown}
           view={goal.isBelow ? "below" : "above"}
-          label={text}
+          label={label}
         />
       ) : size === SKEWB ? (
-        <SkewbPicture setup={goal.setup} shown={goal.shown} label={text} />
+        <SkewbPicture setup={goal.setup} shown={goal.shown} label={label} />
       ) : size === SQUARE1 ? (
-        <Square1Case sheetCase={goal} hasCut={false} label={text} />
+        <Square1Case sheetCase={goal} hasCut={false} label={label} />
       ) : (
         <CubePicture
           setup={goal.setup}
           shown={goal.shown}
           isLeft={goal.isLeft}
           size={size}
-          label={text}
+          label={label}
         />
       )}
-      <figcaption>{text}</figcaption>
+      <figcaption>✓ {tag}</figcaption>
     </StyledGoal>
+  );
+};
+
+const StageCallout = ({ stageId }) => {
+  const kind = STAGE_CALLOUT_KINDS[stageId];
+  const text = sheet.stageCallouts[stageId];
+  if (!kind || !text) return null;
+  return (
+    <StyledCallout data-kind={kind}>
+      <strong>{sheet.callouts[kind]}:</strong>
+      <LessonText>{text}</LessonText>
+    </StyledCallout>
   );
 };
 
 const Stage = ({ stage, title }) => {
   const { cases, points } = sheet.stages[stage.id];
+  const { number, text: cleanTitle } = splitNumberedTitle(title);
   // Moves with a name are long, so they are not below a small picture.
   const mainMoves = [stage, ...stage.cases.filter(({ name }) => name)].filter(
     ({ moves }) => moves
   );
+  const showBigParityCard = stage.id === "bigRest" && stage.cases.length === 0;
   return (
     <section data-layout={stage.layout}>
       <Goal goal={stage.goal} size={stage.size} />
       <div>
-        <h2>{title}</h2>
+        <StyledStageHeading aria-label={number ? title : undefined}>
+          {number && (
+            <span aria-hidden="true" dir="ltr">
+              {number}
+            </span>
+          )}
+          {cleanTitle}
+        </StyledStageHeading>
         {mainMoves.map(({ moves, name }) => (
           <MainMoves key={moves} moves={moves} name={name} />
         ))}
@@ -210,17 +314,31 @@ const Stage = ({ stage, title }) => {
             </li>
           ))}
         </ul>
+        <StageCallout stageId={stage.id} />
       </div>
-      <StyledCases data-is-square={stage.cases.length === 4}>
-        {stage.cases.map((sheetCase) => (
-          <Case
-            key={sheetCase.id}
-            stage={stage}
-            sheetCase={sheetCase}
-            text={cases[sheetCase.id]}
-          />
-        ))}
-      </StyledCases>
+      {showBigParityCard ? (
+        <StyledInfoCard>
+          <h3>{sheet.cards.bigParityTitle}</h3>
+          <ul>
+            {sheet.cards.bigParityItems.map((item) => (
+              <li key={item}>
+                <LessonText>{item}</LessonText>
+              </li>
+            ))}
+          </ul>
+        </StyledInfoCard>
+      ) : (
+        <StyledCases data-is-square={stage.cases.length === 4}>
+          {stage.cases.map((sheetCase) => (
+            <Case
+              key={sheetCase.id}
+              stage={stage}
+              sheetCase={sheetCase}
+              text={cases[sheetCase.id]}
+            />
+          ))}
+        </StyledCases>
+      )}
     </section>
   );
 };
@@ -358,13 +476,16 @@ const Letters = ({ shown }) => {
   );
 };
 
-const Legend = ({ texts }) => (
+const Legend = ({ texts, showRimSwatch }) => (
   <StyledLegend>
     {texts.map((text) => (
       <p key={text}>
         <LessonText>{text}</LessonText>
       </p>
     ))}
+    {showRimSwatch && (
+      <StyledRimSwatch>{sheet.cards.sq1RimNote}</StyledRimSwatch>
+    )}
   </StyledLegend>
 );
 
@@ -376,49 +497,150 @@ const KeyOf = ({ puzzle, size }) => {
   return <Own size={size} />;
 };
 
-const StagePage = ({ shown, page, index }) => (
+const StagePage = ({ shown, page, index, triggers }) => {
+  const showVisualKey = index === 0 && !shown.isList && !shown.letters;
+  const showLetterBar = index === 0 && shown.letters;
+  return (
+    <>
+      {showVisualKey && (
+        <StyledReferenceBox>
+          <StyledEyebrow>{sheet.notationKey}</StyledEyebrow>
+          <KeyOf puzzle={shown.puzzle} size={page.stages[0].size} />
+          <TriggerStrip triggers={triggers} />
+        </StyledReferenceBox>
+      )}
+      <Legend
+        texts={[
+          ...sheet.legends[page.id],
+          ...(hasOpenSide(page) ? [sheet.openSide] : []),
+        ]}
+        showRimSwatch={page.id === "square1Colours"}
+      />
+      {showLetterBar && (
+        <StyledReferenceBox>
+          <StyledEyebrow>{sheet.notationKey}</StyledEyebrow>
+          <Letters shown={shown} />
+          <TriggerStrip triggers={triggers} />
+        </StyledReferenceBox>
+      )}
+      {page.stages.map((stage) => (
+        <Stage
+          key={stage.id}
+          stage={stage}
+          title={
+            shown.isList ? getPlainTitle(stage.id) : lessonTexts[stage.id].title
+          }
+        />
+      ))}
+    </>
+  );
+};
+
+const getExtraCard = (sheetId, lessonId) => {
+  if (sheetId === "pyraFast" && lessonId === "pyraEdges") {
+    return {
+      title: sheet.cards.pyraGuideTitle,
+      items: sheet.cards.pyraGuideItems,
+    };
+  }
+  if (sheetId === "lastPieces" && lessonId === "lastCorners") {
+    return {
+      title: sheet.cards.pllGuideTitle,
+      items: sheet.cards.pllGuideItems,
+    };
+  }
+  return null;
+};
+
+const ListPage = ({ shown, page, index, triggers }) => (
   <>
-    {index === 0 && !shown.isList && !shown.letters && (
-      <KeyOf puzzle={shown.puzzle} size={page.stages[0].size} />
+    {shown.pages.findIndex(({ groups }) => groups) === index && (
+      <>
+        <Legend texts={sheet.lists[shown.id]} />
+        <StyledReferenceBox>
+          <StyledEyebrow>{sheet.notationKey}</StyledEyebrow>
+          <Letters shown={shown} />
+          <TriggerStrip triggers={triggers} />
+        </StyledReferenceBox>
+      </>
     )}
-    <Legend
-      texts={[
-        ...sheet.legends[page.id],
-        ...(hasOpenSide(page) ? [sheet.openSide] : []),
-      ]}
-    />
-    {index === 0 && shown.letters && <Letters shown={shown} />}
-    {page.stages.map((stage) => (
-      <Stage
-        key={stage.id}
-        stage={stage}
-        title={
-          shown.isList ? getPlainTitle(stage.id) : lessonTexts[stage.id].title
-        }
+    {page.groups.map((group) => (
+      <CaseList
+        key={group.lessonId}
+        group={group}
+        extraCard={getExtraCard(shown.id, group.lessonId)}
       />
     ))}
   </>
 );
 
-const ListPage = ({ shown, page, index }) => (
-  <>
-    {shown.pages.findIndex(({ groups }) => groups) === index && (
-      <>
-        <Legend texts={sheet.lists[shown.id]} />
-        <Letters shown={shown} />
-      </>
-    )}
-    {page.groups.map((group) => (
-      <CaseList key={group.lessonId} group={group} />
-    ))}
-  </>
-);
+const SolveTracker = ({ shown, nextSheet }) => {
+  const allStages = shown.pages.flatMap(({ stages = [] }) => stages);
+  if (allStages.length === 0 || shown.isList || shown.isDense) return null;
+  return (
+    <StyledTracker data-on-paper>
+      <header>
+        <h3>{sheet.tracker.title}</h3>
+        {nextSheet && (
+          <small>
+            {sheet.tracker.nextPrefix} <b>{getTitle(nextSheet)}</b>
+          </small>
+        )}
+      </header>
+      <ul>
+        {allStages.map((stage) => (
+          <li key={stage.id}>{lessonTexts[stage.id].title}</li>
+        ))}
+      </ul>
+      <footer>
+        <span>
+          {sheet.tracker.firstSolve}
+          <StyledBlankLine />
+        </span>
+        <span>
+          {sheet.tracker.bestTime}
+          <StyledBlankLine />
+        </span>
+      </footer>
+    </StyledTracker>
+  );
+};
+
+const PageFooter = ({ shown, showQr }) => {
+  const url = getPuzzleUrl(shown.puzzle);
+  const qr = useMemo(() => (showQr ? makeQrCode(url) : null), [showQr, url]);
+  return (
+    <StyledPageFooter>
+      <div>
+        <strong>{app.name}</strong>
+        <span>{getTitle(shown)}</span>
+        <span dir="ltr">{url.replace(/^https?:\/\//, "")}</span>
+      </div>
+      {qr && (
+        <StyledQrBlock>
+          <span>{sheet.footer.scan}</span>
+          <svg
+            viewBox={`0 0 ${qr.size} ${qr.size}`}
+            shapeRendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path d={qr.path} fill="#141e2e" />
+          </svg>
+        </StyledQrBlock>
+      )}
+    </StyledPageFooter>
+  );
+};
 
 // With few cases, all of them are bigger, and with very few even more.
 const MAX_FOR_BIG = 14;
 const MAX_FOR_HUGE = 6;
 
 const countCases = ({ groups }) => groups.flatMap(({ cases }) => cases).length;
+
+const countTotalCases = ({ pages }) =>
+  pages.flatMap(({ groups = [] }) => groups).flatMap(({ cases }) => cases)
+    .length;
 
 // The sheets for solving blindfolded have the words of several levels.
 const getTitle = ({ puzzle, level, letterKind }) =>
@@ -428,29 +650,61 @@ const getName = ({ level, name, letterKind, pairsOf }) =>
     ? `${name} – ${getBlindWords(letterKind).kinds[pairsOf]}`
     : (name ?? getLevelName(level));
 
-const Page = ({ shown, page, index }) => {
+const Page = ({ shown, page, index, triggers, inkSaver, nextSheet }) => {
   const { isList, isDense, letterKind, pages } = shown;
   const isListPage = Boolean(page.groups);
   const hasBoxes = isListPage || page.sections?.some(({ pairs }) => pairs);
+  const isLastPage = index === pages.length - 1;
+  const totalCases = isListPage ? countTotalCases(shown) : 0;
   const Title = index === 0 ? "h1" : "p";
   return (
     <StyledPage
+      data-accent={getPuzzleAccent(shown.puzzle)}
+      data-ink-saver={inkSaver || undefined}
       data-is-roomy={isListPage && countCases(page) <= MAX_FOR_BIG}
       data-has-few={isListPage && countCases(page) <= MAX_FOR_HUGE}
       data-is-dense={isDense || (isList && !isListPage)}
     >
       <StyledPageHeader>
-        <Title>{getTitle(shown)}</Title>
-        <RealName>{getName(shown)}</RealName>
-        {hasBoxes && <span data-on-paper>{sheet.tick}</span>}
-        {page.stages && <span>{sheet.pages[page.id]}</span>}
-        <span dir="ltr">
-          {index + 1} / {pages.length}
-        </span>
+        <StyledHeaderBrand>
+          <span>
+            <PuzzleIcon puzzle={shown.puzzle} />
+          </span>
+          <div>
+            <Title>{getTitle(shown)}</Title>
+            <StyledHeaderMeta>
+              <RealName>{getName(shown)}</RealName>
+              {page.stages && <span>{sheet.pages[page.id]}</span>}
+              {hasBoxes && <span data-on-paper>{sheet.tick}</span>}
+            </StyledHeaderMeta>
+          </div>
+        </StyledHeaderBrand>
+        <StyledHeaderRight>
+          {totalCases > 0 &&
+            index === pages.findIndex(({ groups }) => groups) && (
+              <StyledMasteryPill data-on-paper>
+                {sheet.tracker.mastered(totalCases)}
+              </StyledMasteryPill>
+            )}
+          <StyledPageBadge dir="ltr">
+            {index + 1} / {pages.length}
+          </StyledPageBadge>
+        </StyledHeaderRight>
       </StyledPageHeader>
-      {isListPage && <ListPage shown={shown} page={page} index={index} />}
-      {page.stages && <StagePage shown={shown} page={page} index={index} />}
+      {isListPage && (
+        <ListPage shown={shown} page={page} index={index} triggers={triggers} />
+      )}
+      {page.stages && (
+        <StagePage
+          shown={shown}
+          page={page}
+          index={index}
+          triggers={triggers}
+        />
+      )}
       {letterKind && <LetterPage shown={shown} page={page} index={index} />}
+      {isLastPage && <SolveTracker shown={shown} nextSheet={nextSheet} />}
+      <PageFooter shown={shown} showQr={isLastPage} />
     </StyledPage>
   );
 };
@@ -491,6 +745,8 @@ const useTitle = (title) => {
 // the learner is.
 const SheetScreen = ({ puzzle, onBack }) => {
   const sheets = getSheetsOf(puzzle);
+  const [bwSymbols, setBwSymbols] = useState(false);
+  const [inkSaver, setInkSaver] = useState(false);
   const [sheetId, setSheetId] = useState(() => {
     // A class starts with the first one, wherever the coach is, or with that of the
     // session.
@@ -502,7 +758,10 @@ const SheetScreen = ({ puzzle, onBack }) => {
       levels.includes(lesson?.level);
     return (sheets.find(isFor) ?? sheets[0]).id;
   });
-  const shown = sheets.find(({ id }) => id === sheetId);
+  const sheetIndex = sheets.findIndex(({ id }) => id === sheetId);
+  const shown = sheets[sheetIndex];
+  const nextSheet = sheets[sheetIndex + 1];
+  const triggers = useMemo(() => findSheetTriggers(shown), [shown]);
   // Several sheets for solving blindfolded have the same title.
   useTitle(
     shown.letterKind
@@ -518,6 +777,24 @@ const SheetScreen = ({ puzzle, onBack }) => {
           {sheets.length > 1 && (
             <SheetPicker sheets={sheets} shown={shown} onChoose={setSheetId} />
           )}
+          <StyledPrintOptions>
+            <Chip
+              icon={<SymbolsIcon />}
+              label={sheet.options.bwSymbols}
+              variant={bwSymbols ? "filled" : "outlined"}
+              color={bwSymbols ? "primary" : "default"}
+              onClick={() => setBwSymbols((was) => !was)}
+              aria-pressed={bwSymbols}
+            />
+            <Chip
+              icon={<InkSaverIcon />}
+              label={sheet.options.inkSaver}
+              variant={inkSaver ? "filled" : "outlined"}
+              color={inkSaver ? "primary" : "default"}
+              onClick={() => setInkSaver((was) => !was)}
+              aria-pressed={inkSaver}
+            />
+          </StyledPrintOptions>
           <Button
             variant="contained"
             startIcon={<PrintIcon />}
@@ -527,16 +804,21 @@ const SheetScreen = ({ puzzle, onBack }) => {
             {sheet.print}
           </Button>
         </StyledPrintRow>
-        <main data-theme="light">
-          {shown.pages.map((page, index) => (
-            <Page
-              key={`${sheetId} ${page.id}`}
-              shown={shown}
-              page={page}
-              index={index}
-            />
-          ))}
-        </main>
+        <ForceSignsProvider value={bwSymbols}>
+          <main data-theme="light" data-signs={bwSymbols ? "true" : undefined}>
+            {shown.pages.map((page, index) => (
+              <Page
+                key={`${sheetId} ${page.id}`}
+                shown={shown}
+                page={page}
+                index={index}
+                triggers={triggers}
+                inkSaver={inkSaver}
+                nextSheet={nextSheet}
+              />
+            ))}
+          </main>
+        </ForceSignsProvider>
       </StyledSheetScreen>
     </TipsProvider>
   );

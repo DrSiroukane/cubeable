@@ -147,10 +147,13 @@ vi.mock("@mui/icons-material", async () => ({
   Check: (await import("@mui/icons-material/Check")).default,
   ChevronRight: (await import("@mui/icons-material/ChevronRight")).default,
   Close: (await import("@mui/icons-material/Close")).default,
+  Contrast: (await import("@mui/icons-material/Contrast")).default,
   Description: (await import("@mui/icons-material/Description")).default,
   EmojiEvents: (await import("@mui/icons-material/EmojiEvents")).default,
   ExpandMore: (await import("@mui/icons-material/ExpandMore")).default,
   FitnessCenter: (await import("@mui/icons-material/FitnessCenter")).default,
+  FormatColorReset: (await import("@mui/icons-material/FormatColorReset"))
+    .default,
   Fullscreen: (await import("@mui/icons-material/Fullscreen")).default,
   FullscreenExit: (await import("@mui/icons-material/FullscreenExit")).default,
   Keyboard: (await import("@mui/icons-material/Keyboard")).default,
@@ -5746,7 +5749,10 @@ describe("cheat sheet", () => {
   const getHeadings = () =>
     screen
       .getAllByRole("heading", { level: 2 })
-      .map(({ firstChild }) => firstChild.textContent);
+      .map(
+        (heading) =>
+          heading.getAttribute("aria-label") ?? heading.firstChild.textContent
+      );
 
   it("writes turns of two layers as chosen, but not the tips", async () => {
     window.localStorage.setItem(

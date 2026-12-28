@@ -9,7 +9,14 @@ import { TRAINER_CASES } from "../trainer/trainerCases";
 import { findColours } from "./caseColours";
 import { drawCube } from "./drawCube";
 import { OPEN_SIDES } from "./openSides";
-import { SHEETS, findOtherLetters, getSheetsOf, getShortName } from "./sheets";
+import { makeQrCode } from "./qrCode";
+import {
+  SHEETS,
+  findOtherLetters,
+  findSheetTriggers,
+  getSheetsOf,
+  getShortName,
+} from "./sheets";
 
 const LISTS = SHEETS.filter(({ isList }) => isList);
 const METHODS = SHEETS.filter(
@@ -212,5 +219,37 @@ describe("the pictures of the cases", () => {
       )?.letter;
     expect(find(0)).toBeTruthy();
     expect(find(0)).toBe(find(1));
+  });
+});
+
+describe("the trigger legend and QR codes", () => {
+  it("finds the coloured triggers used on a sheet in display order", () => {
+    const beginner = SHEETS.find(({ id }) => id === "beginner");
+    expect(findSheetTriggers(beginner)).toEqual(["rightHand", "lift"]);
+    const pll = SHEETS.find(({ id }) => id === "lastPieces");
+    expect(findSheetTriggers(pll)).toEqual(["rightHand", "leftHand", "hammer"]);
+    const sq1 = SHEETS.find(({ id }) => id === "square1Beginner");
+    expect(findSheetTriggers(sq1)).toEqual([]);
+  });
+
+  it("builds a valid QR matrix with finder and timing patterns for puzzle URLs", () => {
+    const { size, path, matrix } = makeQrCode(
+      "https://drsiroukane.github.io/cubeable/3x3/"
+    );
+    expect(size).toBe(29);
+    expect(path.length).toBeGreaterThan(200);
+    // Top-left 7x7 finder corners and centre.
+    expect(matrix[0][0]).toBe(1);
+    expect(matrix[0][6]).toBe(1);
+    expect(matrix[6][0]).toBe(1);
+    expect(matrix[3][3]).toBe(1);
+    expect(matrix[1][1]).toBe(0);
+    // Separator around top-left finder.
+    expect(matrix[7][0]).toBe(0);
+    expect(matrix[0][7]).toBe(0);
+    // Alternating timing pattern along row 6.
+    expect(matrix[6][8]).toBe(1);
+    expect(matrix[6][9]).toBe(0);
+    expect(matrix[6][10]).toBe(1);
   });
 });

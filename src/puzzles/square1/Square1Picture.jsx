@@ -6,7 +6,7 @@ import { drawCut, drawLayer, drawMiddle, drawTurn } from "./drawSquare1";
 import { makeCube, readState } from "./square1Moves";
 
 const DARK = "#1b1f26";
-const LIT = "#ff40ff";
+const LIT = "#b0127a";
 
 // The tip of a corner that stands out is this far away from the middle.
 const SIZE = 1.95;
@@ -50,14 +50,20 @@ const Layer = ({ pieces, layer, shown, lit, hasCut, hasTurn }) => {
       {drawings
         .filter(({ id }) => lit?.includes(id))
         .map(({ name, body }) => (
-          <polygon
-            key={name}
-            data-lit={name}
-            points={body}
-            fill="none"
-            stroke={LIT}
-            strokeWidth={0.11}
-          />
+          <g key={name} data-lit={name}>
+            <polygon
+              points={body}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth={0.2}
+            />
+            <polygon
+              points={body}
+              fill="none"
+              stroke={LIT}
+              strokeWidth={0.11}
+            />
+          </g>
         ))}
       {hasCut && (
         <line
@@ -134,6 +140,7 @@ const Square1Picture = ({
       viewBox={[-SIZE, -SIZE, width, height]
         .map((value) => value.toFixed(2))
         .join(" ")}
+      data-is-wide={(isBoth && isWide) || undefined}
       {...(label
         ? { role: "img", "aria-label": label }
         : { "aria-hidden": true })}
