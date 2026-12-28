@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/cubeable/favicon.ico" sizes="any" />
+    <link rel="icon" href="/cubeable/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/cubeable/apple-touch-icon.png" />
+    <link rel="manifest" href="/cubeable/manifest.webmanifest" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>Cube solver for your own scrambled cube | Cubeable</title>
+    <meta name="description" content="Enter the colours of your own cube, and see in 3D how to solve it, step by step. From 2x2 to 5x5, also for the Pyraminx, the Skewb and the Square-1." />
+    <link rel="canonical" href="https://drsiroukane.github.io/cubeable/solver/" />
+    <link rel="alternate" hreflang="en" href="https://drsiroukane.github.io/cubeable/solver/" title="Cube solver for your own scrambled cube | Cubeable" />
+    <link rel="alternate" hreflang="fr" href="https://drsiroukane.github.io/cubeable/fr/solver/" title="Solveur pour ton propre cube mélangé | Cubeable" />
+    <link rel="alternate" hreflang="ar" href="https://drsiroukane.github.io/cubeable/ar/solver/" title="حلّ مكعبك المخلوط من ألوانه | Cubeable" />
+    <link rel="alternate" hreflang="x-default" href="https://drsiroukane.github.io/cubeable/solver/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubeable" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="Cube solver for your own scrambled cube | Cubeable" />
+    <meta property="og:description" content="Enter the colours of your own cube, and see in 3D how to solve it, step by step. From 2x2 to 5x5, also for the Pyraminx, the Skewb and the Square-1." />
+    <meta property="og:url" content="https://drsiroukane.github.io/cubeable/solver/" />
+    <meta property="og:image" content="https://drsiroukane.github.io/cubeable/share-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cubeable","description":"Enter the colours of your own cube, and see in 3D how to solve it, step by step. From 2x2 to 5x5, also for the Pyraminx, the Skewb and the Square-1.","url":"https://drsiroukane.github.io/cubeable/solver/","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script>
+    <script>
+      // The same as in src/ui/appearance.js, before anything is shown.
+      try {
+        const saved = localStorage.getItem("rubiks-cube-appearance");
+        const { theme } = JSON.parse(saved) ?? {};
+        const isLight =
+          theme === "light" ||
+          (theme === "system" &&
+            matchMedia("(prefers-color-scheme: light)").matches);
+        document.documentElement.dataset.theme = isLight ? "light" : "dark";
+      } catch {
+        // Then it stays dark.
+      }
+    </script>
+    <style>html,body{overscroll-behavior:none;background-color:#0b0e14;margin:0;padding:0}[data-theme=light],[data-theme=light] body{background-color:#f4f6fa}button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#loading{text-align:center;color:#f3f6fb;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:16px;font:700 20px system-ui,sans-serif;display:flex;position:fixed;inset:0}[data-theme=light] #loading{color:#0f172a}#loading svg{width:72px;height:72px}#loading p{margin:0}#loading rect{opacity:.25;animation:1.4s ease-in-out infinite loading}@keyframes loading{50%{opacity:1}}@media (prefers-reduced-motion:reduce){#loading rect{opacity:1;animation:none}}#react-container:not(:empty)~#loading{display:none}</style>
+    <script type="module" crossorigin src="/cubeable/assets/index-BOKmB5AS.js"></script>
+    <link rel="stylesheet" crossorigin href="/cubeable/assets/index-BNE6WC4P.css">
+  </head>
+
+  <body>
+    <noscript>
+      <style>#loading{display:none}</style>
+      <h1>Cube solver for your own scrambled cube | Cubeable</h1>
+      <p>Enter the colours of your own cube, and see in 3D how to solve it, step by step. From 2x2 to 5x5, also for the Pyraminx, the Skewb and the Square-1.</p>
+      <p>This app needs JavaScript. Please switch it on in your browser.</p>
+      <ul><li><a href="/cubeable/">Cubeable: learn to solve the Rubik’s Cube, step by step</a></li><li><a href="/cubeable/3x3/">How to solve a 3x3 cube, from beginner to CFOP | Cubeable</a></li><li><a href="/cubeable/2x2/">How to solve a 2x2 cube, step by step | Cubeable</a></li><li><a href="/cubeable/pyraminx/">How to solve a Pyraminx, step by step | Cubeable</a></li><li><a href="/cubeable/skewb/">How to solve a Skewb, step by step | Cubeable</a></li><li><a href="/cubeable/square-1/">How to solve a Square-1, step by step | Cubeable</a></li><li><a href="/cubeable/4x4/">How to solve a 4x4 cube, step by step | Cubeable</a></li><li><a href="/cubeable/5x5/">How to solve a 5x5 cube, step by step | Cubeable</a></li><li><a href="/cubeable/blindfolded/">Learn to solve a cube blindfolded, step by step | Cubeable</a></li><li><a href="/cubeable/timer/">Cube timer with scrambles and averages | Cubeable</a></li></ul>
+    </noscript>
+    <div id="react-container"></div>
+    <div id="loading">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <rect
+          x="2"
+          y="2"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#ffeb00"
+          style="animation-delay: 300ms"
+        />
+        <rect
+          x="34"
+          y="2"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#008a00"
+          style="animation-delay: 420ms"
+        />
+        <rect
+          x="66"
+          y="2"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#0a5cff"
+          style="animation-delay: 540ms"
+        />
+        <rect
+          x="2"
+          y="34"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#ff2020"
+          style="animation-delay: 420ms"
+        />
+        <rect
+          x="34"
+          y="34"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#ffeb00"
+          style="animation-delay: 540ms"
+        />
+        <rect
+          x="66"
+          y="34"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#008a00"
+          style="animation-delay: 660ms"
+        />
+        <rect
+          x="2"
+          y="66"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#ff8c00"
+          style="animation-delay: 540ms"
+        />
+        <rect
+          x="34"
+          y="66"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#ff2020"
+          style="animation-delay: 660ms"
+        />
+        <rect
+          x="66"
+          y="66"
+          width="28"
+          height="28"
+          rx="5"
+          fill="#ffeb00"
+          style="animation-delay: 780ms"
+        />
+      </svg>
+      <p></p>
+    </div>
+    <script>((pages) => {
+	let saved;
+	try {
+		saved = JSON.parse(localStorage.getItem("rubiks-cube-language"))?.language;
+	} catch {}
+	const language = [saved, ...location.pathname.split("/")].concat(navigator.languages.map((code) => code.slice(0, 2).toLowerCase())).find((code) => Object.hasOwn(pages, code)) ?? "en";
+	const { title, short, isRightToLeft, files } = pages[language];
+	document.documentElement.lang = language;
+	document.documentElement.dir = isRightToLeft ? "rtl" : "ltr";
+	document.title = title;
+	document.querySelector("#loading p").textContent = short;
+	for (const href of files) {
+		const link = document.createElement("link");
+		Object.assign(link, {
+			rel: "modulepreload",
+			href
+		});
+		document.head.append(link);
+	}
+})({"en":{"title":"Cube solver for your own scrambled cube | Cubeable","short":"Learn to solve the cube","isRightToLeft":false,"files":["/cubeable/assets/en-CEWan9H-.js"]},"fr":{"title":"Solveur pour ton propre cube mélangé | Cubeable","short":"Apprends à résoudre le cube","isRightToLeft":false,"files":["/cubeable/assets/fr-7PCW8-Ed.js"]},"ar":{"title":"حلّ مكعبك المخلوط من ألوانه | Cubeable","short":"تعلّم حلّ المكعب","isRightToLeft":true,"files":["/cubeable/assets/ar-CX9fUdnN.js","/cubeable/assets/rightToLeft-B2xmfgSb.js"]}});</script>
+  </body>
+</html>
