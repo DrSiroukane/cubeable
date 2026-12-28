@@ -1,9 +1,9 @@
-import{Au as e,Do as t,K as n,Oo as r,Ou as i,P as a,Pi as o,Ui as s,Wi as c,bt as l,on as u}from"./index-B5oG2jhx.js";var d=e(i(),1),f=d.createContext(!1),p=f.Provider,m=()=>{let e=d.useContext(f);return t=>l(t,{hasTips:e})},h=r.span`
+import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu as l,yu as u}from"./index-kM5jbuma.js";var d=e(r(),1),f=d.createContext(!1),p=f.Provider,m=()=>{let e=d.useContext(f);return t=>s(t,{hasTips:e})},h=u.span`
   &[data-colour] {
-    ${a}
+    ${i}
     color: var(--part);
   }
-`,g=r.b`
+`,g=u.b`
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -15,9 +15,9 @@ import{Au as e,Do as t,K as n,Oo as r,Ou as i,P as a,Pi as o,Ui as s,Wi as c,bt 
   color: #ffffff;
   font-size: 0.9em;
   line-height: 1;
-`,_=r.span`
+`,_=u.span`
   white-space: nowrap;
-`,v=r.div`
+`,v=u.div`
   line-height: 1.5;
 
   p {
@@ -178,7 +178,7 @@ import{Au as e,Do as t,K as n,Oo as r,Ou as i,P as a,Pi as o,Ui as s,Wi as c,bt 
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-`,y=r.div`
+`,y=u.div`
   border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
@@ -200,7 +200,7 @@ import{Au as e,Do as t,K as n,Oo as r,Ou as i,P as a,Pi as o,Ui as s,Wi as c,bt 
     border-inline-start-color: var(--bad);
     background: var(--bad-soft);
   }
-`,b=r.ol`
+`,b=u.ol`
   list-style: none;
   margin: 0.25rem 0 0;
   padding: 0.625rem 0.75rem;
@@ -219,4 +219,4 @@ import{Au as e,Do as t,K as n,Oo as r,Ou as i,P as a,Pi as o,Ui as s,Wi as c,bt 
   li[data-done="false"] {
     opacity: 0.65;
   }
-`,x=t(),S=({children:e})=>{let t=m(),n=u(e);return n.every(({notations:e})=>e.length===1)?t(e):e.includes(`(`)?n.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):n.map(({start:e,notations:r,times:i,colour:a},o)=>{let s=t(r.join(` `)),c=r.length>1&&n.length>1;return x.jsxs(d.Fragment,{children:[o>0&&` `,x.jsx(h,{"data-colour":a,children:c?`(${s})`:s}),i>1&&`×${i}`]},e)})},C=e=>e.length>(e.includes(`(`)?24:36)||void 0,w=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,T=e=>e?.text.match(w)?.[0]??``,E=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>{if(n){let n=C(t),r=n?``:T(e[o+1]),i=x.jsx(`code`,{dir:`ltr`,"data-is-long":n,children:x.jsx(S,{children:t})});return r?x.jsxs(_,{children:[i,r]},o):x.jsx(d.Fragment,{children:i},o)}if(r)return x.jsxs(_,{children:[x.jsx(g,{children:t}),T(e[o+1])]},o);if(i)return x.jsx(`b`,{"data-colour":i,children:t},o);if(a)return x.jsx(`strong`,{children:t},o);let s=e[o-1];return s?.isLetter||s?.isMoves&&!C(s.text)?t.slice(T({text:t}).length):t}),D=({children:e})=>x.jsx(E,{parts:c(e,o)}),O=({texts:e})=>s(e,o).map((e,t)=>x.jsx(`p`,{children:x.jsx(E,{parts:e})},t));export{b as a,y as i,D as n,p as o,v as r,m as s,O as t};
+`,x=l(),S=({children:e})=>{let t=m(),n=c(e);return n.every(({notations:e})=>e.length===1)?t(e):e.includes(`(`)?n.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):n.map(({start:e,notations:r,times:i,colour:a},o)=>{let s=t(r.join(` `)),c=r.length>1&&n.length>1;return x.jsxs(d.Fragment,{children:[o>0&&` `,x.jsx(h,{"data-colour":a,children:c?`(${s})`:s}),i>1&&`×${i}`]},e)})},C=e=>e.length>(e.includes(`(`)?24:36)||void 0,w=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,T=e=>e?.text.match(w)?.[0]??``,E=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>{if(n){let n=C(t),r=n?``:T(e[o+1]),i=x.jsx(`code`,{dir:`ltr`,"data-is-long":n,children:x.jsx(S,{children:t})});return r?x.jsxs(_,{children:[i,r]},o):x.jsx(d.Fragment,{children:i},o)}if(r)return x.jsxs(_,{children:[x.jsx(g,{children:t}),T(e[o+1])]},o);if(i)return x.jsx(`b`,{"data-colour":i,children:t},o);if(a)return x.jsx(`strong`,{children:t},o);let s=e[o-1];return s?.isLetter||s?.isMoves&&!C(s.text)?t.slice(T({text:t}).length):t}),D=({children:e})=>x.jsx(E,{parts:o(e,t)}),O=({texts:e})=>a(e,t).map((e,t)=>x.jsx(`p`,{children:x.jsx(E,{parts:e})},t));export{b as a,y as i,D as n,p as o,v as r,m as s,O as t};
