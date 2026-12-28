@@ -176,6 +176,10 @@ export const sheet = {
   },
   // For the sheets with a table of letters.
   blind: {
+    // Instead of the name of the level.
+    names: { blindT: "T method" },
+    // Whose idea it is.
+    credits: { blindT: "Worked out by DrSiroukane" },
     plan: {
       holdCorner:
         "Hold the cube with the white, blue and red corner below, at the back on the left, with white facing down. It stays like this until the end.",
@@ -189,6 +193,8 @@ export const sheet = {
       solveMini: "For every letter: go there, make the swap, and go back.",
       solveWhole:
         "Remember the corners first, and then the edges. Solve them the other way round: the edges, the parity algorithm if their number is odd, and then the corners.",
+      solveT:
+        "Remember the corners first, and then the edges. Solve them the other way round: the edges, the T perm once more if their number is odd, and then the corners.",
       solveBig:
         "Remember the corners, the wings, and then the centres. Solve them the other way round: the centres, the wings, and then the corners.",
       solveHuge:
@@ -221,6 +227,8 @@ export const sheet = {
     places: (start, spot) =>
       `The buffer is {${start}}, and the swap spot is {${spot}}.`,
     notes: {
+      tCorners:
+        "The swap is the same as for the edges. When it comes, {C} and the two edges that it moves too must be in their places.",
       centres:
         "The colour only tells you the side. Write a letter of that side where this colour is still missing. Is the buffer yellow too early? Go on at any wrong place, first on top.",
       edgeCentres: "They follow the same rules as the corner centres.",

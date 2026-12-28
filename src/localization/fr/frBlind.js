@@ -158,6 +158,12 @@ export const blindUi = {
     swapCorners: "Échange coins",
   },
 
+  bothT: {
+    swapT: "T perm",
+    solvedOdd: (count) =>
+      `Tu as réussi ! Lettres des arêtes : ${count}. Nombre impair : il faut encore une T perm.`,
+  },
+
   big: {
     mapText:
       "Les coins, les demi-arêtes et les centres ont les mêmes lettres. Celles de chaque sorte tournent autour du côté comme une horloge.",
@@ -230,6 +236,8 @@ const STARTS = {
 export const blindExplanations = {
   oddLetters: ({ count }) =>
     `Lettres des arêtes : ${count}. C'est un nombre impair, donc l'algorithme de parité vient maintenant, avant les coins.`,
+  oddLettersT: ({ count }) =>
+    `Lettres des arêtes : ${count}. C'est un nombre impair, donc la T perm vient encore une fois maintenant, avant les coins.`,
   holdForLetters: () =>
     "Retourne d'abord tout le cube, avec le jaune en haut et le vert devant. Les lettres ne vont que si tu le tiens comme ça.",
   middleLetter: ({ letter, moved, reason }) =>
@@ -1081,7 +1089,212 @@ export const blindLessons = {
         text: [
           "Tu as résolu un vrai 3x3 sans regarder ? Bravo ! Très peu de gens savent le faire.",
           "Deviens maintenant plus rapide avec ce que tu connais. Un cube par jour aide plus qu'une nouvelle méthode. Si deux lettres donnent toujours le même mot pour toi, tu les retiens beaucoup plus vite.",
-          "Tu es curieux ? Le niveau suivant, « les arêtes plus vite », enseigne M2, où les arêtes demandent moins de mouvements. Ensuite vient 3-style, au niveau « deux coins à la fois » : là, un seul algorithme résout deux lettres. Tu n'en as pas besoin, mais beaucoup de cubeurs les adorent.",
+          "Tu es curieux ? Le niveau suivant, « la méthode T », ne demande qu'un seul algorithme pour les arêtes, les coins et la parité. Puis « les arêtes plus vite » enseigne M2, où les arêtes demandent moins de mouvements. Ensuite vient 3-style, au niveau « deux coins à la fois » : là, un seul algorithme résout deux lettres. Tu n'en as pas besoin, mais beaucoup de cubeurs les adorent.",
+        ],
+      },
+    },
+  },
+  blindTMeet: {
+    title: "Un seul algorithme pour tout",
+    steps: {
+      idea: {
+        title: "Pourquoi la méthode T ?",
+        text: [
+          "Jusqu'ici, il te faut trois longs algorithmes les yeux fermés : l'échange des arêtes, l'échange des coins et la parité. Avec la méthode T, un seul suffit pour les trois : la T perm.",
+          "Cette méthode vient de DrSiroukane, qui fait cette appli. Elle a été trouvée sans aucun tutoriel, juste en comprenant trois choses : l'échange, le setup, et le retour. Quand tu les as comprises, tu peux aussi créer ta propre méthode.",
+          "Tu te sers déjà de la T perm pour échanger les arêtes. Rien ne change donc pour les arêtes : les mêmes lettres, le même buffer, les mêmes tours.",
+          "Seuls les coins sont nouveaux. Ils ont un autre buffer et un autre point d'échange. La moitié de leurs lettres ne demandent qu'un ou deux tours.",
+          "C'est toujours l'idée d'Old Pochmann : une lettre, une pièce. Elle ne demande pas moins de mouvements, mais il y a moins à retenir.",
+        ],
+      },
+      swap: {
+        title: "Ce que la T perm échange",
+        text: [
+          "Ce cube était résolu, puis la T perm a été faite une fois. Regarde les deux coins du haut, à droite : {B}, qui était derrière, est maintenant devant, et {C}, qui était devant, est maintenant derrière.",
+          "Deux arêtes ont changé de place aussi, celle de droite et celle de gauche. Avec les lettres des arêtes, ce sont {B} et {D}, comme tu le sais.",
+          "La T perm échange donc toujours deux coins et deux arêtes ensemble. Pour les arêtes, tu en utilises une moitié, et maintenant tu utilises l'autre pour les coins : {C} est le nouveau buffer, et {B} est le nouveau point d'échange.",
+        ],
+      },
+      memory: {
+        title: "De mémoire : la T perm",
+        text: [
+          "Tout a besoin de cet algorithme maintenant, alors fais-le sans lire les mouvements. Bloqué ? L'ampoule montre le suivant.",
+        ],
+      },
+      guided: {
+        title: "Le buffer est C",
+        text: [
+          "Chaque autocollant garde sa lettre. Mais maintenant, tu commences en {C}, en haut devant à droite. Ce coin porte aussi {M} et {J}, ces lettres ne sont donc pas sur les touches.",
+          "Lis la lettre sur le coin qui s'allume, et écris-la. Puis va à la place qui a cette lettre, comme avant.",
+        ],
+      },
+      write: {
+        title: "Entraînement : suivre les coins",
+        text: [
+          "Maintenant, seules les couleurs t'aident. Commence en {C}. Si tu reviens trop tôt au buffer, continue avec une lettre de n'importe quel coin faux.",
+        ],
+      },
+    },
+  },
+  blindTCorners: {
+    title: "Amener le coin en B",
+    steps: {
+      one: {
+        title: "Un tour de l'arrière",
+        text: [
+          "Ça marche comme toujours : amène la place de ta lettre au point d'échange, fais l'échange, et reviens. Voici {O}, en bas derrière à droite. `B` fait monter sa place en {B}.",
+          "Trois lettres n'ont besoin que de l'arrière : {O} demande `B`, {E} demande `B'`, et {X} demande `B2`. Et {B} y est déjà.",
+        ],
+        notes: [
+          "`B` amène la place {O} au point d'échange.",
+          "L'échange, maintenant avec la T perm, y met le bon coin.",
+          "`B'` revient en arrière, et ce coin est résolu.",
+        ],
+      },
+      two: {
+        title: "D'abord le bas, puis l'arrière",
+        text: [
+          "Voici {K}, en bas devant. Tourne le bas jusqu'à ce que son coin soit derrière, puis l'arrière le fait monter : `D B`.",
+          "{G} et {S} marchent de la même façon : `D2 B` et `D' B`. Les lettres du dessous demandent un demi-tour de l'arrière : {U} demande `D' B2`, {V} demande `D2 B2`, et {W} demande `D B2`.",
+        ],
+        notes: [
+          "`D` et `B` amènent la place {K} au point d'échange.",
+          "L'échange, comme toujours.",
+          "`B'` et `D'` remettent tout en place.",
+        ],
+      },
+      rule: {
+        title: "Ce qui doit rester à sa place",
+        text: [
+          "La T perm échange deux arêtes en même temps que les coins : celle du haut à droite, et celle du haut à gauche. Avant l'échange, trois pièces doivent donc être à leur place : le buffer {C} et ces deux arêtes.",
+          "L'arrière et le bas ne bougent jamais aucune des trois. Tu peux donc les tourner comme tu veux, et ça suffit pour la plupart des lettres.",
+        ],
+        notes: [
+          "`B` ne bouge aucune des trois.",
+          "`D` non plus. Tous les autres côtés en bougeraient une.",
+        ],
+      },
+      easy: {
+        title: "Entraînement : une lettre facile",
+        text: [
+          "Lis la lettre de l'autocollant qui est à la place {C}. Amène cette place en {B}, fais l'échange, et reviens.",
+          "Le bouton en dessous fait tout l'échange pour toi : tu peux donc penser aux tours d'avant et d'après.",
+        ],
+      },
+      three: {
+        title: "L'arrière, le bas, l'arrière",
+        text: [
+          "Voici {A}, en haut derrière à gauche. L'arrière seul ne peut pas amener cet autocollant au point d'échange. Alors `B2` le descend, `D` le déplace, et `B2` le fait monter.",
+          "Quatre autres lettres demandent les mêmes trois parties : {N} demande `B' D B2`, {Q} demande `B2 D' B`, {R} demande `B D' B`, et {T} demande `B' D' B`.",
+        ],
+        notes: [
+          "`B2 D B2` amène la place {A} au point d'échange.",
+          "L'échange, comme toujours.",
+          "`B2 D' B2` remet tout en place.",
+        ],
+      },
+      right: {
+        title: "Emprunter le côté droit",
+        text: [
+          "Le côté droit porte le buffer et l'une des deux arêtes. Mais tu peux l'emprunter : tourne-le, tourne le bas, et ramène le côté droit. Les deux sont alors de nouveau à leur place avant l'échange.",
+          "Voici {H}, en bas derrière à gauche : `R D' R'`. {L} demande `R D2 R'`. Et pour {P}, tourne d'abord `D2`, puis fais comme pour {H}.",
+        ],
+        notes: [
+          "`R` fait de la place, `D'` amène la place {H}, et `R'` la porte au point d'échange.",
+          "L'échange, comme toujours.",
+          "`R D R'` remet tout en place.",
+        ],
+      },
+      front: {
+        title: "Et enfin le devant",
+        text: [
+          "Il ne reste plus qu'un coin, en haut devant à gauche. Seul le devant peut aller le chercher, mais il bougerait le buffer. Le côté droit passe donc en premier, et écarte le buffer.",
+          "Voici {D} : `R2 F2 R2`. {F} demande `R F2 D R'`, et {I} demande `R F' D2 R'`.",
+        ],
+        notes: [
+          "`R2` écarte le buffer, `F2` va chercher la place {D}, et `R2` l'amène au point d'échange.",
+          "L'échange, comme toujours.",
+          "`R2 F2 R2` remet tout en place.",
+        ],
+      },
+      practice: {
+        title: "Entraînement : n'importe quelle lettre",
+        text: [
+          "Maintenant, ça peut être n'importe quelle lettre. Si tu oublies de revenir, tout ce qui suit est faux, alors dis-le dans ta tête : aller, échanger, revenir.",
+        ],
+      },
+    },
+  },
+  blindTSolve: {
+    title: "Tous les coins",
+    steps: {
+      short: {
+        title: "Un court : quatre lettres",
+        text: [
+          "Suis les lettres à partir de {C}, retiens-les, et couvre le cube. Puis écris-les de mémoire.",
+        ],
+      },
+      full: {
+        title: "N'importe quel cube",
+        text: [
+          "Maintenant, les coins sont mélangés n'importe comment. Il faut souvent 7 ou 8 lettres.",
+        ],
+      },
+      turns: {
+        title: "Tourne-le toi-même, sans le voir",
+        text: [
+          "Retiens les quatre lettres, couvre le cube, et fais toi-même les tours de chaque lettre. Le bouton fait l'échange. Quand tous les coins sont bons, les couleurs reviennent.",
+        ],
+      },
+    },
+  },
+  blindTWhole: {
+    title: "Un 3x3 entier avec la méthode T",
+    steps: {
+      watch: {
+        title: "Parité : encore une T perm",
+        text: [
+          "Après un nombre impair de lettres pour les arêtes, les coins {B} et {C} sont encore échangés. Tu connais l'algorithme qui les échange. Fais donc encore une fois la T perm, sans aucun tour avant.",
+          "Elle vient au même moment qu'avant : après la dernière arête, et avant le premier coin. Deux arêtes sont alors échangées, mais les coins ont aussi un nombre impair de lettres, et ils les remettent.",
+        ],
+        notes: [
+          "{L} : la dernière arête va à sa place. Mais les coins {B} et {C} ont changé de place.",
+          "Encore une T perm : ces deux coins sont revenus, et maintenant deux arêtes du haut sont échangées.",
+          "{O} : le coin va à sa place, et son échange remet les deux arêtes. Résolu !",
+        ],
+      },
+      practice: {
+        title: "Entraînement : arête, T perm, coin",
+        text: [
+          "Une seule lettre pour les arêtes, et une pour les coins. Lis la première sur l'autocollant à la place d'arête {B}, et la deuxième sur l'autocollant à la place de coin {C}.",
+          "Avec l'arête : aller, échanger, revenir. Puis vient encore une T perm, et ensuite le coin. Un seul bouton suffit, car c'est toujours le même algorithme.",
+        ],
+      },
+      full: {
+        title: "N'importe quel cube",
+        text: [
+          "Maintenant, le cube est mélangé n'importe comment. Suis les coins à partir de {C}, puis les arêtes à partir de {B}. Quand tu les écris, les arêtes viennent d'abord, comme quand tu résous.",
+        ],
+      },
+      turns: {
+        title: "Tourne-le toi-même, sans le voir",
+        text: [
+          "Retiens les quatre lettres, et couvre le cube. Puis résous les arêtes, fais encore une T perm si leur nombre est impair, et résous les coins. Quand tout le cube est résolu, les couleurs reviennent.",
+        ],
+      },
+      real: {
+        title: "Avec un vrai 3x3",
+        text: [
+          "Mélange ton cube, et tiens-le avec le jaune en haut et le vert devant jusqu'à la fin. Suis les coins à partir de {C}, puis les arêtes à partir de {B}, et compte les lettres des arêtes.",
+          "Ferme les yeux : les arêtes, encore une T perm si leur nombre est impair, les coins.",
+          "Ça n'a pas marché ? Regarde ce qui reste. Si seulement deux coins et deux arêtes sont faux, tu as oublié la T perm entre les deux. Si presque tout est mélangé, un de tes tours n'est pas revenu en arrière.",
+        ],
+      },
+      next: {
+        title: "Et après ?",
+        text: [
+          "Tu sais maintenant résoudre un cube entier avec un seul algorithme. Sers-t'en jusqu'à ne plus devoir penser aux tours.",
+          "Tu veux moins de mouvements ? Le niveau suivant, « les arêtes plus vite », enseigne M2. Là, les coins repartent de {A}, avec l'échange d'avant.",
         ],
       },
     },

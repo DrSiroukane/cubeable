@@ -5,6 +5,7 @@ import {
   BIG_HALF_REPAIR,
   M2_REPAIR,
   ODD_REPAIR,
+  SWAP_RIGHT_CORNERS,
 } from "../../solvers/algorithms.js";
 import { USED_LETTERS } from "../../lessons/blindCases.js";
 import {
@@ -48,6 +49,15 @@ const SHEETS = {
     pages: [["edges", "corners"]],
     plan: ["holdCentres", "follow", "loop", "remember", "solveWhole"],
     repairs: { edges: ODD_REPAIR },
+  },
+  blindT: {
+    puzzle: "blind3",
+    level: 34,
+    levels: [34],
+    letterKind: "bothT",
+    pages: [["edges", "corners"]],
+    plan: ["holdCentres", "follow", "loop", "remember", "solveT"],
+    repairs: { edges: SWAP_RIGHT_CORNERS },
   },
   blindM2: {
     puzzle: "blind3",

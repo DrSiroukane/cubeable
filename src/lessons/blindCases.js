@@ -1,12 +1,17 @@
 // Cubes for the exercises with letters.
 import { invertAlgorithm, makeCube } from "../logic/moves3x3.js";
-import { M2_REPAIR, ODD_REPAIR } from "../solvers/algorithms.js";
+import {
+  M2_REPAIR,
+  ODD_REPAIR,
+  SWAP_RIGHT_CORNERS,
+} from "../solvers/algorithms.js";
 import { big, huge } from "../solvers/bigCube.js";
 import { getMovesOfWholeBig } from "../solvers/blindBigSolver.js";
 import {
   ALL_LETTERS,
   LETTER_SETS,
   getFirstKind,
+  getKindsOfWhole,
   isWhole,
 } from "../solvers/blindLetters.js";
 import {
@@ -30,6 +35,7 @@ export const USED_LETTERS = {
   corners: findUsedLetters("corners"),
   edges: findUsedLetters("edges"),
   m2: findUsedLetters("m2"),
+  tCorners: findUsedLetters("tCorners"),
   halves: findUsedLetters("halves"),
   centres: findUsedLetters("centres"),
   edgeCentres: findUsedLetters("edgeCentres"),
@@ -41,12 +47,18 @@ const MAX_LETTERS = {
   corners: 8,
   edges: 12,
   m2: 12,
+  tCorners: 8,
   halves: 22,
   centres: 20,
   edgeCentres: 20,
 };
 
-const REPAIRS = { edges: ODD_REPAIR, m2: M2_REPAIR };
+// After an odd number of letters for the edges.
+const REPAIRS = {
+  both: ODD_REPAIR,
+  bothM2: M2_REPAIR,
+  bothT: SWAP_RIGHT_CORNERS,
+};
 
 const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -90,16 +102,26 @@ const mix = (stage) =>
 const isGoodLength = (kind, { length }) =>
   length > 0 && length <= MAX_LETTERS[kind];
 
+// With the T method, the letter D of the edges is nothing but the T perm. As the last one, it
+// looks like the T perm for parity, so the help could not know which of them comes next.
+const pickEdges = (letterKind, edgeKind, count) => {
+  for (;;) {
+    const letters = pickLetters(edgeKind, count);
+    if (letterKind !== "bothT" || letters.at(-1) !== "D") return letters;
+  }
+};
+
 // Both kinds of pieces, and so also both kinds of letters: { edges, corners }.
-const makeWholeCase = (edgeKind, count) => {
+const makeWholeCase = (letterKind, count) => {
+  const { edges: edgeKind, corners: cornerKind } = getKindsOfWhole(letterKind);
   if (count) {
     const counts = pickRandom([count].flat());
-    const edges = pickLetters(edgeKind, counts.edges);
-    const corners = pickLetters("corners", counts.corners);
+    const edges = pickEdges(letterKind, edgeKind, counts.edges);
+    const corners = pickLetters(cornerKind, counts.corners);
     const moves = [
       getMovesOfLetters(edges, edgeKind),
-      ...(isOdd(edges) ? [REPAIRS[edgeKind]] : []),
-      getMovesOfLetters(corners, "corners"),
+      ...(isOdd(edges) ? [REPAIRS[letterKind]] : []),
+      getMovesOfLetters(corners, cornerKind),
     ];
     const setup = invertAlgorithm(moves.join(" "));
     return { setup, solution: "", letters: { edges, corners } };
@@ -107,11 +129,11 @@ const makeWholeCase = (edgeKind, count) => {
   for (;;) {
     const setup = mix("blindOdd");
     const cube = makeCube(setup);
-    const [edges, corners] = [edgeKind, "corners"].map((kind) => {
+    const [edges, corners] = [edgeKind, cornerKind].map((kind) => {
       const { readLetters, findLetters } = LETTER_SETS[kind];
       return findLetters(readLetters(cube));
     });
-    if (isGoodLength(edgeKind, edges) && isGoodLength("corners", corners)) {
+    if (isGoodLength(edgeKind, edges) && isGoodLength(cornerKind, corners)) {
       return { setup, solution: "", letters: { edges, corners } };
     }
   }
@@ -182,7 +204,7 @@ const makeWholeHugeCase = (count) => {
     centres: pickLettersOfParts("centres", count?.centres, {}),
     edgeCentres: pickLettersOfParts("edgeCentres", count?.edgeCentres, {}),
     halves: pickLettersOfParts("halves", count?.halves, {}),
-    ...makeWholeCase("m2", count).letters,
+    ...makeWholeCase("bothM2", count).letters,
   };
   const setup = huge.invertAlgorithm(getMovesOfWholeBig(letters, "huge"));
   return { setup, solution: "", letters };
@@ -203,7 +225,7 @@ export const makeBlindCase = ({ task, count, minLoops = 1, lesson }) => {
   if (task === "find") return { setup: "", solution: "" };
   if (letterKind === "big") return makeWholeBigCase(count);
   if (letterKind === "huge") return makeWholeHugeCase(count);
-  if (isWhole(letterKind)) return makeWholeCase(kind, count);
+  if (isWhole(letterKind)) return makeWholeCase(letterKind, count);
   if (["halves", "centres", "edgeCentres"].includes(kind)) {
     return makePartsCase(kind, count, minLoops);
   }

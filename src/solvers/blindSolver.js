@@ -43,6 +43,35 @@ const WAYS = {
       X: "D F'",
     },
   },
+  // The T method: the corners with the same algorithm as the edges. It also swaps the edges
+  // on top on the right and on the left. These turns leave both of them and the start alone.
+  tCorners: {
+    stage: "blindCorners",
+    swap: SWAP_RIGHT_CORNERS,
+    turns: {
+      A: "B2 D B2",
+      B: "",
+      D: "R2 F2 R2",
+      E: "B'",
+      F: "R F2 D R'",
+      G: "D2 B",
+      H: "R D' R'",
+      I: "R F' D2 R'",
+      K: "D B",
+      L: "R D2 R'",
+      N: "B' D B2",
+      O: "B",
+      P: "D2 R D' R'",
+      Q: "B2 D' B",
+      R: "B D' B",
+      S: "D' B",
+      T: "B' D' B",
+      U: "D' B2",
+      V: "D2 B2",
+      W: "D B2",
+      X: "B2",
+    },
+  },
   // The algorithm of Level 2 also swaps two corners on the right side. These turns do
   // not move them either, so it swaps them back with the next letter.
   edges: {
@@ -332,18 +361,33 @@ export const solveKind = (
     });
 };
 
-// After an odd number of letters for the edges. The corners have an odd number too.
-const makeRepair = (count) => ({
+// What comes after an odd number of letters for the edges, when the corners have an odd
+// number too. With the T method, it is the T perm once more. note: why it comes, and the
+// pieces that it exchanges.
+const WHOLE_WAYS = {
+  both: {
+    cornerKind: "corners",
+    repair: ODD_REPAIR,
+    note: { id: "oddLetters", pieces: ["UFR", "URB", "UB", "UL"] },
+  },
+  bothT: {
+    cornerKind: "tCorners",
+    repair: SWAP_RIGHT_CORNERS,
+    note: { id: "oddLettersT", pieces: ["UFR", "URB", "UR", "UL"] },
+  },
+};
+
+const makeRepair = ({ repair, note }, count) => ({
   stage: "blindOdd",
-  note: { id: "oddLetters", count, pieces: ["UFR", "URB", "UB", "UL"] },
-  moves: ODD_REPAIR,
+  note: { ...note, count },
+  moves: repair,
 });
 
 // After the repair, two edges are exchanged until all the corners are done. So they do
 // not need any letters.
-const areEdgesRepaired = (view) => {
+const areEdgesRepaired = (view, cornerKind = "corners") => {
   const { readLetters, readLettersInView } = LETTER_SETS.edges;
-  const expected = readLetters(makeCube(CORNER_SWAP));
+  const expected = readLetters(makeCube(BLIND_WAYS[cornerKind].swap));
   const state = readLettersInView(view);
   return ALL_LETTERS.every((letter) => state[letter] === expected[letter]);
 };
@@ -357,26 +401,27 @@ const areSame = (view, other) =>
 
 // When the edges are done, nothing on the cube says that they had an odd number. But the
 // learner remembers the corners as they were at the start, so the repair comes first.
-const findMissingRepair = (view, startView) => {
+const findMissingRepair = (way, view, startView) => {
   if (!startView) return [];
   const parts = solveKind("edges", startView);
   const isNext =
     isOdd(parts) && areSame(view, turnStickers(startView, getMoves(parts)));
-  return isNext ? [makeRepair(parts.length)] : [];
+  return isNext ? [makeRepair(way, parts.length)] : [];
 };
 
 // First the edges, and then the corners.
-const solveWhole = (view, letters, startView) => {
+const solveWhole = (way) => (view, letters, startView) => {
+  const { cornerKind } = way;
   const edgeParts =
-    !letters && areEdgesRepaired(view)
+    !letters && areEdgesRepaired(view, cornerKind)
       ? []
       : solveKind("edges", view, letters?.edges);
-  if (isOdd(edgeParts)) edgeParts.push(makeRepair(edgeParts.length));
+  if (isOdd(edgeParts)) edgeParts.push(makeRepair(way, edgeParts.length));
   if (edgeParts.length === 0) {
-    edgeParts.push(...findMissingRepair(view, startView));
+    edgeParts.push(...findMissingRepair(way, view, startView));
   }
   const next = turnStickers(view, getMoves(edgeParts));
-  return [...edgeParts, ...solveKind("corners", next, letters?.corners)];
+  return [...edgeParts, ...solveKind(cornerKind, next, letters?.corners)];
 };
 
 // Two letters with one algorithm bring the middle layer back themselves.
@@ -526,7 +571,12 @@ export const solveBlindEdges = makeSolver((view, letters) =>
   solveKind("edges", view, letters)
 );
 // Here the letters are { edges, corners }.
-export const solveBlindWhole = makeSolver(solveWhole);
+export const solveBlindWhole = makeSolver(solveWhole(WHOLE_WAYS.both));
+
+export const solveBlindT = makeSolver((view, letters) =>
+  solveKind("tCorners", view, letters)
+);
+export const solveBlindWholeT = makeSolver(solveWhole(WHOLE_WAYS.bothT));
 
 export const solveBlindM2 = makeSolver(
   (view, letters) => solveM2(view, letters),

@@ -175,6 +175,10 @@ export const sheet = {
   },
   // For the sheets with a table of letters.
   blind: {
+    // Instead of the name of the level.
+    names: { blindT: "Méthode T" },
+    // Whose idea it is.
+    credits: { blindT: "Trouvée par DrSiroukane" },
     plan: {
       holdCorner:
         "Tiens le cube avec le coin blanc, bleu et rouge en bas, derrière à gauche, le blanc vers le bas. Il reste ainsi jusqu'à la fin.",
@@ -188,6 +192,8 @@ export const sheet = {
       solveMini: "Pour chaque lettre : vas-y, fais l'échange, et reviens.",
       solveWhole:
         "Retiens d'abord les coins, puis les arêtes. Résous-les dans l'autre sens : les arêtes, la parité si leur nombre est impair, puis les coins.",
+      solveT:
+        "Retiens d'abord les coins, puis les arêtes. Résous-les dans l'autre sens : les arêtes, encore une T perm si leur nombre est impair, puis les coins.",
       solveBig:
         "Retiens les coins, les demi-arêtes, puis les centres. Résous-les dans l'autre sens : les centres, les demi-arêtes, puis les coins.",
       solveHuge:
@@ -220,6 +226,8 @@ export const sheet = {
     places: (start, spot) =>
       `Le buffer est {${start}}, et la place d'échange est {${spot}}.`,
     notes: {
+      tCorners:
+        "L'échange est le même que pour les arêtes. Quand il vient, {C} et les deux arêtes qu'il bouge aussi doivent être à leur place.",
       centres:
         "La couleur te dit seulement le côté. Écris une lettre de ce côté où cette couleur manque encore. Le buffer est jaune trop tôt ? Continue à n'importe quelle place mal placée, d'abord en haut.",
       edgeCentres: "Ils suivent les mêmes règles que les centres de coin.",

@@ -495,6 +495,8 @@ export const StyledHeading = styled.header`
 export const StyledSettings = styled.div`
   padding: 0.75rem 1.25rem calc(1.75rem + env(safe-area-inset-bottom));
   display: grid;
+  /* Never wider than the screen, whatever is in it. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.125rem;
 
   header {
@@ -515,9 +517,11 @@ export const StyledSettings = styled.div`
   }
 `;
 
-// A sticker of each colour, to see what the signs look like.
+// A sticker of each colour, to see what the signs look like. The second row has those that
+// only the Megaminx has.
 export const StyledSignSample = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, auto);
   justify-content: center;
   gap: 0.5rem;
   margin-top: -0.375rem;

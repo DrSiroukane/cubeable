@@ -54,6 +54,7 @@ import { BLIND_CENTRE_LESSONS } from "./blindCentreLessons.js";
 import { BLIND_HALF_LESSONS } from "./blindHalfLessons.js";
 import { BLIND_HUGE_LESSONS } from "./blindHugeLessons.js";
 import { BLIND_PAIR_LESSONS } from "./blindPairLessons.js";
+import { BLIND_T_LESSONS } from "./blindTLessons.js";
 import { big, getBigCube, huge } from "../solvers/bigCube.js";
 import { solveBig } from "../solvers/bigSolver.js";
 import { solveYau } from "../solvers/yauSolver.js";
@@ -156,7 +157,8 @@ import {
 // showPauses tells the user how long they stopped between two moves.
 //
 // letterKind: whether the letters of a lesson are those of the "corners" or of the "edges"
-// of a 3x3, or "both". With "m2" and "bothM2", the edges begin at another place. "halves"
+// of a 3x3, or "both". With "m2" and "bothM2", the edges begin at another place, and with
+// "tCorners" and "bothT" the corners do. "halves"
 // are the half edges of a 4x4, "centres" its centres, and "big" is all of it. "edgeCentres" are the
 // centre pieces of a 5x5 next to an edge, "middleEdges" are the middle of its edges, and "huge" is all of a 5x5. The lessons
 // about a 2x2 do not have it. places: the letters of the pieces of a 4x4 that light up while
@@ -296,13 +298,13 @@ export const PUZZLE_LEVELS = {
   5: [8, 11],
   ...forEachOther(({ levels }) => levels),
   blind2: [13, 14],
-  blind3: [15, 16, 17, 18, 19, 20],
+  blind3: [15, 16, 17, 34, 18, 19, 20],
   blind4: [21, 22, 23],
   blind5: [24, 25],
 };
 
 // Nobody has to do these, so a cube is finished without them.
-const EXTRA_LEVELS = [10, 12, 18, 19, 20];
+const EXTRA_LEVELS = [10, 12, 18, 19, 20, 34];
 
 export const isExtra = ({ level }) => EXTRA_LEVELS.includes(level);
 
@@ -2264,6 +2266,7 @@ export const LESSONS = [
   ...BLIND_EDGE_LESSONS,
   ...BLIND_SURPRISES,
   ...BLIND_WHOLE_LESSONS,
+  ...BLIND_T_LESSONS,
   ...BLIND_M2_LESSONS,
   ...BLIND_PAIR_LESSONS,
   ...BLIND_EDGE_PAIR_LESSONS,
@@ -2309,6 +2312,7 @@ const LESSONS_WITH_MIDDLE = [
   "blindOdd",
   "blindPlan",
   "blindWhole",
+  "blindTWhole",
   // And those about M2, which are found by their letters.
   ...Object.keys(TOP_PACKS).slice(
     Object.values(TOP_PACKS).findIndex((pack) =>

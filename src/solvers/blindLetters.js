@@ -193,13 +193,16 @@ const CORNER_SIDES = {
   D: ["DLF", "DFR", "DRB", "DBL"],
 };
 
+const CORNERS = {
+  sides: CORNER_SIDES,
+  pieces: ["AER", "BQN", "CMJ", "DIF", "GLU", "HXS", "KPV", "OTW"],
+};
+
 export const LETTER_SETS = {
-  corners: makeLetters({
-    sides: CORNER_SIDES,
-    pieces: ["AER", "BQN", "CMJ", "DIF", "GLU", "HXS", "KPV", "OTW"],
-    start: "A",
-  }),
+  corners: makeLetters({ ...CORNERS, start: "A" }),
   edges: makeLetters({ ...EDGES, start: "B" }),
+  // The corners with the T perm: the same letters, but they start in front on the right.
+  tCorners: makeLetters({ ...CORNERS, start: "C" }),
   // The faster way for the edges, by Stefan Pochmann too. It only starts elsewhere.
   m2: makeLetters({ ...EDGES, start: "U" }),
   // The same for the middle parts of the edges of a 5x5.
@@ -234,6 +237,7 @@ export const LETTER_SETS = {
 const KINDS_OF_WHOLE = {
   both: { edges: "edges", corners: "corners" },
   bothM2: { edges: "m2", corners: "corners" },
+  bothT: { edges: "edges", corners: "tCorners" },
   big: { centres: "centres", halves: "halves", corners: "corners" },
   huge: {
     centres: "centres",

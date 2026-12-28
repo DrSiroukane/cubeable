@@ -161,6 +161,13 @@ export const blindUi = {
     swapCorners: "Swap corners",
   },
 
+  // The T method has one algorithm for everything.
+  bothT: {
+    swapT: "T perm",
+    solvedOdd: (count) =>
+      `You did it! Letters for the edges: ${count}. An odd number, so the T perm comes once more.`,
+  },
+
   // And for a whole 4x4.
   big: {
     mapText:
@@ -228,6 +235,8 @@ const REASONS = {
 export const blindExplanations = {
   oddLetters: ({ count }) =>
     `Letters for the edges: ${count}. That is an odd number, so the parity algorithm comes now, before the corners.`,
+  oddLettersT: ({ count }) =>
+    `Letters for the edges: ${count}. That is an odd number, so the T perm comes once more now, before the corners.`,
   holdForLetters: () =>
     "Turn the whole cube back first, with yellow on top and green in front. The letters only fit when you hold it like that.",
   // With M2, for the edges that are in the middle layer.
@@ -1079,7 +1088,212 @@ export const blindLessons = {
         text: [
           "Have you solved a real 3x3 without looking? Well done! Very few people can do that.",
           "Now get quicker with what you know. One cube every day helps more than a new method. If two letters always make the same word for you, you remember them much faster.",
-          "Are you curious? The next level, Faster edges, teaches M2, where the edges need fewer moves. After that comes 3-style, in the level Two corners at once: there, one algorithm solves two letters. You do not need them, but many cubers love them.",
+          "Are you curious? The next level, The T method, needs only one algorithm for edges, corners and parity. Then Faster edges teaches M2, where the edges need fewer moves. After that comes 3-style, in the level Two corners at once: there, one algorithm solves two letters. You do not need them, but many cubers love them.",
+        ],
+      },
+    },
+  },
+  blindTMeet: {
+    title: "One algorithm for everything",
+    steps: {
+      idea: {
+        title: "Why the T method?",
+        text: [
+          "So far, you need three long algorithms with your eyes closed: the swap for the edges, the swap for the corners, and the parity algorithm. With the T method, one is enough for all three: the T perm.",
+          "This method comes from DrSiroukane, who makes this app. It was worked out without any tutorial, only by understanding three things: the swap, the setup, and the way back. When you understand them, you can make a method of your own too.",
+          "You already use the T perm to swap the edges. So nothing changes for the edges: the same letters, the same buffer, the same turns.",
+          "Only the corners are new. They get another buffer and another swap spot. Half of their letters need only one or two turns.",
+          "It is still the idea of Old Pochmann: one letter, one piece. It does not need fewer moves, but there is less to remember.",
+        ],
+      },
+      swap: {
+        title: "What the T perm swaps",
+        text: [
+          "This cube was solved, and then the T perm was made once. Look at the two corners on top on the right: {B} from the back is now in front, and {C} from the front is now at the back.",
+          "Two edges have changed places too, the one on the right and the one on the left. With the letters of the edges, they are {B} and {D}, as you know.",
+          "So the T perm always swaps two corners and two edges together. For the edges you use one half of it, and now you use the other half for the corners: {C} is the new buffer, and {B} is the new swap spot.",
+        ],
+      },
+      memory: {
+        title: "From memory: the T perm",
+        text: [
+          "Everything needs this algorithm now, so make it without reading the moves. Stuck? The light bulb shows the next one.",
+        ],
+      },
+      guided: {
+        title: "The buffer is C",
+        text: [
+          "Every sticker keeps its letter. But now you begin at {C}, on top in front on the right. That corner also has {M} and {J}, so these letters are not on the keys.",
+          "Read the letter on the corner that lights up, and write it. Then go to the place with that letter, as before.",
+        ],
+      },
+      write: {
+        title: "Practise: follow the corners",
+        text: [
+          "Now only the colours help you. Begin at {C}. If you come back to the buffer too early, go on with a letter of any wrong corner.",
+        ],
+      },
+    },
+  },
+  blindTCorners: {
+    title: "Bring the corner to B",
+    steps: {
+      one: {
+        title: "One turn of the back",
+        text: [
+          "It works as always: bring the place of your letter to the swap spot, make the swap, and go back. This is {O}, below at the back on the right. `B` brings its place up to {B}.",
+          "Three letters only need the back: {O} needs `B`, {E} needs `B'`, and {X} needs `B2`. And {B} is already there.",
+        ],
+        notes: [
+          "`B` brings the place of {O} to the swap spot.",
+          "The swap, now with the T perm, puts the right corner in.",
+          "`B'` goes back, and that corner is solved.",
+        ],
+      },
+      two: {
+        title: "First the bottom, then the back",
+        text: [
+          "This is {K}, below in front. Turn the bottom until its corner is at the back, and then the back brings it up: `D B`.",
+          "{G} and {S} work in the same way: `D2 B` and `D' B`. The letters on the bottom need half a turn of the back: {U} needs `D' B2`, {V} needs `D2 B2`, and {W} needs `D B2`.",
+        ],
+        notes: [
+          "`D` and `B` bring the place of {K} to the swap spot.",
+          "The swap, as always.",
+          "`B'` and `D'` take everything back.",
+        ],
+      },
+      rule: {
+        title: "What must stay where it is",
+        text: [
+          "The T perm swaps two edges along with the corners: the one on top on the right, and the one on top on the left. So before the swap, three pieces must be in their places: the buffer {C} and these two edges.",
+          "The back and the bottom never move any of the three. So you can turn them as you like, and that is enough for most letters.",
+        ],
+        notes: [
+          "`B` moves none of the three.",
+          "`D` does not either. All the other sides would move one of them.",
+        ],
+      },
+      easy: {
+        title: "Practise: one easy letter",
+        text: [
+          "Read the letter on the sticker in the place of {C}. Bring that place to {B}, make the swap, and go back.",
+          "The button below makes the whole swap for you, so you can think about the turns before and after it.",
+        ],
+      },
+      three: {
+        title: "The back, the bottom, the back",
+        text: [
+          "This is {A}, on top at the back on the left. The back alone cannot bring this sticker to the swap spot. So `B2` takes it down, `D` moves it on, and `B2` brings it up.",
+          "Four more letters need the same three parts: {N} needs `B' D B2`, {Q} needs `B2 D' B`, {R} needs `B D' B`, and {T} needs `B' D' B`.",
+        ],
+        notes: [
+          "`B2 D B2` brings the place of {A} to the swap spot.",
+          "The swap, as always.",
+          "`B2 D' B2` takes everything back.",
+        ],
+      },
+      right: {
+        title: "Borrow the right side",
+        text: [
+          "The right side holds the buffer and one of the two edges. But you may borrow it: turn it, turn the bottom, and turn the right side back. Then both are in their places again before the swap.",
+          "This is {H}, below at the back on the left: `R D' R'`. {L} needs `R D2 R'`. And for {P}, first turn `D2`, and then do what you do for {H}.",
+        ],
+        notes: [
+          "`R` makes room, `D'` brings the place of {H}, and `R'` takes it to the swap spot.",
+          "The swap, as always.",
+          "`R D R'` takes everything back.",
+        ],
+      },
+      front: {
+        title: "And then the front",
+        text: [
+          "Now only one corner is left, on top in front on the left. Only the front can fetch it, but the front would move the buffer. So the right side goes first, and takes the buffer out of the way.",
+          "This is {D}: `R2 F2 R2`. {F} needs `R F2 D R'`, and {I} needs `R F' D2 R'`.",
+        ],
+        notes: [
+          "`R2` takes the buffer away, `F2` fetches the place of {D}, and `R2` brings it to the swap spot.",
+          "The swap, as always.",
+          "`R2 F2 R2` takes everything back.",
+        ],
+      },
+      practice: {
+        title: "Practise: any letter",
+        text: [
+          "Now it can be any letter. If you forget to go back, everything after it is wrong, so say it in your head: there, swap, back.",
+        ],
+      },
+    },
+  },
+  blindTSolve: {
+    title: "All the corners",
+    steps: {
+      short: {
+        title: "A short one: four letters",
+        text: [
+          "Follow the letters from {C}, remember them, and cover the cube. Then write them from memory.",
+        ],
+      },
+      full: {
+        title: "Any cube",
+        text: [
+          "Now the corners are scrambled in any way. That often takes 7 or 8 letters.",
+        ],
+      },
+      turns: {
+        title: "Turn it yourself, without seeing it",
+        text: [
+          "Remember the four letters, cover the cube, and make the turns for each letter yourself. The button makes the swap. When all the corners are right, the colours come back.",
+        ],
+      },
+    },
+  },
+  blindTWhole: {
+    title: "A whole 3x3 with the T method",
+    steps: {
+      watch: {
+        title: "Parity: the T perm once more",
+        text: [
+          "After an odd number of letters for the edges, the corners {B} and {C} are still exchanged. You know the algorithm that swaps them. So make the T perm once more, without any turns before it.",
+          "It comes at the same moment as before: after the last edge, and before the first corner. Two edges are exchanged then, but the corners have an odd number of letters too, so they put them back.",
+        ],
+        notes: [
+          "{L}: the last edge goes to its place. But the corners {B} and {C} have changed places.",
+          "The T perm once more: these two corners are back, and now two edges on top are exchanged.",
+          "{O}: the corner goes to its place, and its swap puts the two edges back. Solved!",
+        ],
+      },
+      practice: {
+        title: "Practise: edge, T perm, corner",
+        text: [
+          "Only one letter for the edges, and one for the corners. Read the first on the sticker in the edge place {B}, and the second on the sticker in the corner place {C}.",
+          "Go there, swap and go back with the edge. Then comes the T perm once more, and then the corner. One button is enough, as it is always the same algorithm.",
+        ],
+      },
+      full: {
+        title: "Any cube",
+        text: [
+          "Now the cube is scrambled in any way. Follow the corners from {C}, and then the edges from {B}. When you write them, the edges come first, as when you solve.",
+        ],
+      },
+      turns: {
+        title: "Turn it yourself, without seeing it",
+        text: [
+          "Remember the four letters, and cover the cube. Then solve the edges, make the T perm once more if their number is odd, and solve the corners. When the whole cube is solved, the colours come back.",
+        ],
+      },
+      real: {
+        title: "With a real 3x3",
+        text: [
+          "Scramble your cube, and hold it with yellow on top and green in front until the end. Follow the corners from {C}, then the edges from {B}, and count the letters of the edges.",
+          "Close your eyes: the edges, the T perm once more if their number is odd, the corners.",
+          "Did it go wrong? Look at what is left. If only two corners and two edges are wrong, you forgot the T perm in between. If almost everything is scrambled, one of your turns did not go back.",
+        ],
+      },
+      next: {
+        title: "What comes next",
+        text: [
+          "Now you can solve a whole cube with one algorithm. Use it until you no longer have to think about the turns.",
+          "Do you want fewer moves? The next level, Faster edges, teaches M2. There, the corners begin at {A} again, with the swap from before.",
         ],
       },
     },

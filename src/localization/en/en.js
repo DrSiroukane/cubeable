@@ -104,6 +104,7 @@ export const ui = {
     "Square-1: Solve faster",
     "Megaminx: Your first solve",
     "Megaminx: Solve faster",
+    "Blindfolded: The T method",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,

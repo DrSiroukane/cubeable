@@ -106,6 +106,7 @@ export const ui = {
     "Square-1: حلّ أسرع",
     "Megaminx: أول حلّ لك",
     "Megaminx: حلّ أسرع",
+    "دون نظر: طريقة T",
   ],
   language: "اللغة",
   step: (number, total) => `الخطوة ${number} من ${total}`,

@@ -1,7 +1,7 @@
 // All the cheat sheets. Those of the beginner methods have stages with instructions. The
 // others are lists of cases, with the pictures and the moves of the trainer.
 import { splitAlgorithm } from "../../lessons/algorithmParts.js";
-import { BLIND_PUZZLES } from "../../lessons/lessons.js";
+import { BLIND_PUZZLES, LEVELS } from "../../lessons/lessons.js";
 import { TOPICS } from "../../lessons/topics.js";
 import { getLanguage } from "../../localization/words.js";
 import {
@@ -229,7 +229,7 @@ export const SHEET_PUZZLES = [...new Set(SHEETS.map(({ puzzle }) => puzzle))];
 
 export const getSheetsOf = (puzzle) =>
   SHEETS.filter((sheet) => sheet.puzzle === puzzle).sort(
-    (one, other) => one.level - other.level
+    (one, other) => LEVELS.indexOf(one.level) - LEVELS.indexOf(other.level)
   );
 
 // What cubers call the cases whose names in the app only say what they look like.

@@ -667,10 +667,10 @@ const countTotalCases = ({ pages }) =>
 // The sheets for solving blindfolded have the words of several levels.
 const getTitle = ({ puzzle, level, letterKind }) =>
   letterKind ? app.blindPuzzle(getSizeOfPuzzle(puzzle)) : ui.levels[level];
-const getName = ({ level, name, letterKind, pairsOf }) =>
+const getName = ({ id, level, name, letterKind, pairsOf }) =>
   pairsOf
     ? `${name} – ${getBlindWords(letterKind).kinds[pairsOf]}`
-    : (name ?? getLevelName(level));
+    : (sheet.blind.names[id] ?? name ?? getLevelName(level));
 
 const Page = ({ shown, page, index, triggers, inkSaver, nextSheet }) => {
   const { isList, isDense, isRoomy, letterKind, pages } = shown;
@@ -695,7 +695,13 @@ const Page = ({ shown, page, index, triggers, inkSaver, nextSheet }) => {
           <div>
             <Title>{getTitle(shown)}</Title>
             <StyledHeaderMeta>
-              <RealName>{getName(shown)}</RealName>
+              <RealName>
+                {/* Some are in the language of the page. */}
+                <bdi>{getName(shown)}</bdi>
+              </RealName>
+              {sheet.blind.credits[shown.id] && (
+                <span>{sheet.blind.credits[shown.id]}</span>
+              )}
               {page.stages && <span>{sheet.pages[page.id]}</span>}
               {hasBoxes && <span data-on-paper>{sheet.tick}</span>}
             </StyledHeaderMeta>

@@ -35,6 +35,7 @@ const LEVEL_NAMES = {
   31: "Vandenbergh",
   32: "Layer by layer",
   33: "F2L, S2L, 4-look LL",
+  34: "T perm",
 };
 
 // Only where it says more than the name of the level.

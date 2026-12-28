@@ -69,6 +69,7 @@ const PLACES = {
 };
 
 const findPlaces = (letterKind) => {
+  if (letterKind === "tCorners") return PLACES.corners;
   if (PLACES[letterKind]) return PLACES[letterKind];
   if (isWhole(letterKind)) return PLACES.both;
   return PLACES.edges;

@@ -2988,7 +2988,7 @@ describe("blindfolded course", () => {
     const normal = getSection("3x3 blindfolded");
     expect(small.getByText("Show all 8 lessons")).toBeInTheDocument();
     expect(small.queryByText(hint)).toBeNull();
-    expect(normal.getByText("Show all 27 lessons")).toBeInTheDocument();
+    expect(normal.getByText("Show all 31 lessons")).toBeInTheDocument();
     expect(normal.getByText(hint)).toBeInTheDocument();
     act(() =>
       LESSONS.filter(({ level }) => PUZZLE_LEVELS.blind2.includes(level))
@@ -6276,6 +6276,7 @@ describe("cheat sheets for solving blindfolded", () => {
     const picker = screen.getByLabelText("Which sheet");
     expect([...picker.options].map(({ text }) => text)).toEqual([
       "3x3 blindfolded (Old Pochmann)",
+      "3x3 blindfolded (T method)",
       "3x3 blindfolded (M2)",
       "3x3 blindfolded (3-style – Corners)",
       "3x3 blindfolded (3-style – Edges)",
@@ -6293,6 +6294,14 @@ describe("cheat sheets for solving blindfolded", () => {
     expect(screen.getByText(/trade their moves/)).toBeInTheDocument();
     // Each of them gives a PDF its own name.
     expect(document.title).toBe("3x3 blindfolded (M2)");
+
+    // The T method, with the corners from C to B.
+    fireEvent.change(picker, { target: { value: "blindT" } });
+    expect(getNames()).toEqual(["Edges", "Corners"]);
+    expect(screen.getByText("B2 D B2")).toBeInTheDocument();
+    expect(screen.getByText(/the T perm once more/)).toBeInTheDocument();
+    expect(screen.getByText("Worked out by DrSiroukane")).toBeInTheDocument();
+    expect(document.title).toBe("3x3 blindfolded (T method)");
 
     // The pairs of letters, each algorithm once.
     fireEvent.change(picker, { target: { value: "blindCornerPairs" } });
