@@ -1,4 +1,4 @@
-import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";var o=a.div`
+import{J as e,Uc as t,Wc as n,Y as r,ot as i,zu as a}from"./index-BCwxH-4j.js";var o=a.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -22,7 +22,7 @@ import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";v
   }
 
   /* Everything has to fit on a phone, down to the button for the next scramble. */
-  ${t} {
+  ${r} {
     grid-template-rows: auto auto minmax(8rem, 1fr) auto auto;
     padding-top: 0.25rem;
     gap: 0.5rem;
@@ -33,7 +33,7 @@ import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";v
     gap: 1rem;
   }
 
-  ${i} {
+  ${t} {
     max-width: 90rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 2.25rem;
@@ -64,7 +64,7 @@ import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";v
   box-shadow: var(--shadow-card);
 
   /* The moves need the whole width there. */
-  ${t} {
+  ${r} {
     padding: 0;
     border: 0;
     background: none;
@@ -113,7 +113,7 @@ import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";v
     inset-inline-end: 0;
   }
 
-  ${i} {
+  ${t} {
     height: clamp(8rem, 26vh, 16rem);
   }
 
@@ -177,13 +177,13 @@ import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";v
     font-variant-numeric: tabular-nums;
   }
 
-  ${i} {
+  ${t} {
     [role="timer"] {
       font-size: clamp(5rem, 13vw, 13.5rem);
     }
   }
 
-  ${r} {
+  ${i} {
     [data-keyboard] {
       display: none;
     }
@@ -285,7 +285,7 @@ import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";v
     }
   }
 
-  ${t} {
+  ${r} {
     padding: 0.125rem 0.5rem;
 
     th,
