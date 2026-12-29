@@ -2,13 +2,23 @@ import { useEffect, useMemo, useState } from "react";
 import { Global, css } from "@emotion/react";
 import {
   Contrast as SymbolsIcon,
+  Palette as HoldIcon,
   FormatColorReset as InkSaverIcon,
   Print as PrintIcon,
 } from "@mui/icons-material";
-import { Button, Chip, TextField } from "@mui/material";
+import {
+  Button,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  TextField,
+} from "@mui/material";
 import FlatFigure from "../../ui/FlatFigure";
 import LessonText from "../../ui/LessonText";
 import PuzzleIcon from "../../ui/PuzzleIcon";
+import HoldPicker from "../../ui/HoldPicker";
+import HoldProvider from "../../ui/HoldProvider";
 import { ForceSignsProvider } from "../../ui/signs/Sign";
 import TopBar from "../../ui/TopBar";
 import { getBlindWords } from "../blind/blindWords";
@@ -758,6 +768,37 @@ const SheetPicker = ({ sheets, shown, onChoose }) => (
   </TextField>
 );
 
+// The sheets for solving blindfolded can have the colours of the learner.
+const HoldChip = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const words = ui.blind;
+  return (
+    <>
+      <Chip
+        icon={<HoldIcon />}
+        label={words.hold.open}
+        variant="outlined"
+        aria-haspopup="dialog"
+        onClick={() => setIsOpen(true)}
+      />
+      <Dialog
+        open={isOpen}
+        fullWidth
+        maxWidth="xs"
+        aria-label={words.hold.title}
+        onClose={() => setIsOpen(false)}
+      >
+        <DialogContent>
+          <HoldPicker />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setIsOpen(false)}>{words.close}</Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+};
+
 // A browser takes the title of the page as the name of the PDF.
 const useTitle = (title) => {
   useEffect(() => {
@@ -829,6 +870,7 @@ const SheetScreen = ({ puzzle, onBack }) => {
               onClick={() => setInkSaver((was) => !was)}
               aria-pressed={inkSaver}
             />
+            {shown.letterKind && <HoldChip />}
           </StyledPrintOptions>
           <Button
             variant="contained"
@@ -839,21 +881,26 @@ const SheetScreen = ({ puzzle, onBack }) => {
             {sheet.print}
           </Button>
         </StyledPrintRow>
-        <ForceSignsProvider value={bwSymbols}>
-          <main data-theme="light" data-signs={bwSymbols ? "true" : undefined}>
-            {shown.pages.map((page, index) => (
-              <Page
-                key={`${sheetId} ${page.id}`}
-                shown={shown}
-                page={page}
-                index={index}
-                triggers={triggers}
-                inkSaver={inkSaver}
-                nextSheet={nextSheet}
-              />
-            ))}
-          </main>
-        </ForceSignsProvider>
+        <HoldProvider isBlind={Boolean(shown.letterKind)}>
+          <ForceSignsProvider value={bwSymbols}>
+            <main
+              data-theme="light"
+              data-signs={bwSymbols ? "true" : undefined}
+            >
+              {shown.pages.map((page, index) => (
+                <Page
+                  key={`${sheetId} ${page.id}`}
+                  shown={shown}
+                  page={page}
+                  index={index}
+                  triggers={triggers}
+                  inkSaver={inkSaver}
+                  nextSheet={nextSheet}
+                />
+              ))}
+            </main>
+          </ForceSignsProvider>
+        </HoldProvider>
       </StyledSheetScreen>
     </TipsProvider>
   );

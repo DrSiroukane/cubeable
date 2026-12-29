@@ -93,7 +93,10 @@ const makeMarks = ({ before = "", after = "", colours, keyWords }) => ({
 });
 
 export const MARKS = Object.fromEntries(
-  Object.entries(WORDS).map(([language, words]) => [language, makeMarks(words)])
+  Object.entries(WORDS).map(([language, words]) => [
+    language,
+    { language, ...makeMarks(words) },
+  ])
 );
 
 const markPart = (part, { pattern, isColour }, seen) => {

@@ -1,15 +1,25 @@
 import { LETTER_SETS, isWhole } from "../../solvers/blindLetters";
+import { useHoldColours } from "../../ui/useHoldColours";
 import { StyledMap } from "./Blind.styles";
 
-// Where each side is when the cube is folded open, and its colours.
+// Where each side is when the cube is folded open.
 const SIDES = [
-  { face: "U", x: 1, y: 0, fill: "#ffe500", ink: "#16202c" },
-  { face: "L", x: 0, y: 1, fill: "#d01f1f", ink: "#ffffff" },
-  { face: "F", x: 1, y: 1, fill: "#0a7d27", ink: "#ffffff" },
-  { face: "R", x: 2, y: 1, fill: "#ff9a1f", ink: "#16202c" },
-  { face: "B", x: 3, y: 1, fill: "#1450d8", ink: "#ffffff" },
-  { face: "D", x: 1, y: 2, fill: "#ffffff", ink: "#16202c" },
+  { face: "U", x: 1, y: 0 },
+  { face: "L", x: 0, y: 1 },
+  { face: "F", x: 1, y: 1 },
+  { face: "R", x: 2, y: 1 },
+  { face: "B", x: 3, y: 1 },
+  { face: "D", x: 1, y: 2 },
 ];
+// The usual colour of each side, with that of the letters on it.
+const COLOURS = {
+  U: { fill: "#ffe500", ink: "#16202c" },
+  L: { fill: "#d01f1f", ink: "#ffffff" },
+  F: { fill: "#0a7d27", ink: "#ffffff" },
+  R: { fill: "#ff9a1f", ink: "#16202c" },
+  B: { fill: "#1450d8", ink: "#ffffff" },
+  D: { fill: "#ffffff", ink: "#16202c" },
+};
 const SPACE = 0.12;
 
 // The stickers of a side, row by row: the places of its letters, which go round like a
@@ -81,6 +91,7 @@ const isCornerCell = (top, left, size) =>
   (top === 0 || top === size - 1) && (left === 0 || left === size - 1);
 
 const LetterNet = ({ letterKind, title, buffers = [], swaps = [] }) => {
+  const holdColours = useHoldColours();
   const rows = findPlaces(letterKind);
   const size = rows.length;
   const step = size + SPACE;
@@ -106,7 +117,8 @@ const LetterNet = ({ letterKind, title, buffers = [], swaps = [] }) => {
       role="img"
       aria-label={title}
     >
-      {SIDES.map(({ face, x, y, fill, ink }) => {
+      {SIDES.map(({ face, x, y }) => {
+        const { fill, ink } = COLOURS[holdColours?.[face] ?? face];
         // They are the same for the corners and for the edges.
         const letters = LETTER_SETS.corners.getLettersOfSide(face);
         return (

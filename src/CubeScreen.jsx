@@ -7,6 +7,9 @@ import {
 } from "react";
 import { Button, Stack, Typography } from "@mui/material";
 import { FocusButton } from "./cube/FocusButton";
+import { BLIND_PUZZLES } from "./lessons/lessons";
+import HoldProvider from "./ui/HoldProvider";
+import { useHoldColours } from "./ui/useHoldColours";
 import LessonPanel from "./features/lessons/LessonPanel";
 import MovePlayer from "./features/solve/MovePlayer";
 import MoveStep from "./cube/MoveStep";
@@ -27,6 +30,8 @@ import TrainerPanel from "./features/trainer/TrainerPanel";
 import { useTrainerView } from "./features/trainer/useTrainerView";
 import { FreeTurnMode } from "./cube/TurnMode";
 import { TipsProvider } from "./localization/useWriteMoves";
+
+const USUAL_COLOURS = { U: "U", R: "R", F: "F", D: "D", L: "L", B: "B" };
 
 const getLayout = (playerEnabled, hasSidePanel, isCoach) => {
   if (isCoach) return "coach";
@@ -66,6 +71,19 @@ const CubeControls = ({
     )}
   </>
 );
+
+// The colours of the learner on the cube, for solving blindfolded.
+const HoldOnCube = ({ threeAppActions }) => {
+  const colours = useHoldColours();
+  const hadColours = useRef(false);
+  useEffect(() => {
+    // A review can go on with a case that is not about it. Other puzzles have no such sides.
+    if (!colours && !hadColours.current) return;
+    hadColours.current = true;
+    threeAppActions.setSideColours(colours ?? USUAL_COLOURS);
+  }, [threeAppActions, colours]);
+  return null;
+};
 
 // givenSetup: the moves that mix the cube, to solve it at once.
 const CubeView = ({
@@ -189,50 +207,56 @@ const CubeView = ({
 
   // A presentation says itself which lesson it is about.
   const title = app.screens[screenId]?.title;
+  const isBlind =
+    BLIND_PUZZLES.includes(puzzle) ||
+    Boolean(trainer?.view?.trainerCase.letterKind);
 
   return (
-    <TipsProvider value={options.cubeSize === PYRAMID}>
-      <StyledScreen
-        data-layout={getLayout(options.playerEnabled, hasSidePanel, isCoach)}
-      >
-        <div id="visualisation-container" ref={containerRef} />
-        {threeAppActions ? (
-          <ThreeAppActionsProvider threeAppActions={threeAppActions}>
-            {options.playerEnabled && <SideButton />}
-            {showLessons && (
-              <LessonPanel
-                puzzle={puzzle}
-                onBack={backToMainMenu}
-                onOpenOwnCube={onOpenOwnCube}
-              />
-            )}
-            {isCoach && (
-              <CoachPanel
-                puzzle={puzzle}
-                session={session}
-                startRound={startRound}
-                onBack={backToMainMenu}
-              />
-            )}
-            {trainer && (
-              <TrainerPanel trainer={trainer} onBack={backToMainMenu} />
-            )}
-            {!hasSidePanel && (
-              <CubeControls
-                title={title}
-                options={options}
-                showSettings={showSettings}
-                isOwnCube={givenSetup !== undefined && !isReplay}
-                isReplay={isReplay}
-                backToMainMenu={backToMainMenu}
-              />
-            )}
-          </ThreeAppActionsProvider>
-        ) : (
-          <TopBar title={title} onBack={backToMainMenu} />
-        )}
-      </StyledScreen>
-    </TipsProvider>
+    <HoldProvider isBlind={isBlind}>
+      <TipsProvider value={options.cubeSize === PYRAMID}>
+        <StyledScreen
+          data-layout={getLayout(options.playerEnabled, hasSidePanel, isCoach)}
+        >
+          <div id="visualisation-container" ref={containerRef} />
+          {threeAppActions ? (
+            <ThreeAppActionsProvider threeAppActions={threeAppActions}>
+              <HoldOnCube threeAppActions={threeAppActions} />
+              {options.playerEnabled && <SideButton />}
+              {showLessons && (
+                <LessonPanel
+                  puzzle={puzzle}
+                  onBack={backToMainMenu}
+                  onOpenOwnCube={onOpenOwnCube}
+                />
+              )}
+              {isCoach && (
+                <CoachPanel
+                  puzzle={puzzle}
+                  session={session}
+                  startRound={startRound}
+                  onBack={backToMainMenu}
+                />
+              )}
+              {trainer && (
+                <TrainerPanel trainer={trainer} onBack={backToMainMenu} />
+              )}
+              {!hasSidePanel && (
+                <CubeControls
+                  title={title}
+                  options={options}
+                  showSettings={showSettings}
+                  isOwnCube={givenSetup !== undefined && !isReplay}
+                  isReplay={isReplay}
+                  backToMainMenu={backToMainMenu}
+                />
+              )}
+            </ThreeAppActionsProvider>
+          ) : (
+            <TopBar title={title} onBack={backToMainMenu} />
+          )}
+        </StyledScreen>
+      </TipsProvider>
+    </HoldProvider>
   );
 };
 

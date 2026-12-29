@@ -169,6 +169,7 @@ vi.mock("@mui/icons-material", async () => ({
   Lightbulb: (await import("@mui/icons-material/Lightbulb")).default,
   LightbulbOutlined: (await import("@mui/icons-material/LightbulbOutlined"))
     .default,
+  Palette: (await import("@mui/icons-material/Palette")).default,
   Lock: (await import("@mui/icons-material/Lock")).default,
   Print: (await import("@mui/icons-material/Print")).default,
   PhotoCamera: (await import("@mui/icons-material/PhotoCamera")).default,
@@ -3100,6 +3101,52 @@ describe("blindfolded course", () => {
     2 * TURNING_TIME
   );
 
+  it("takes the colours of the learner", async () => {
+    // The colour of the centre on top, which is in the middle of its layer.
+    const getTop = () => {
+      const howHigh = ({ position: { x, y, z } }) =>
+        y - Math.abs(x) - Math.abs(z);
+      const [{ geometry }] = findPieces().sort(
+        (one, other) => howHigh(other) - howHigh(one)
+      );
+      const { array } = geometry.getAttribute("color");
+      const colours = Array.from({ length: array.length / 3 }, (_, i) =>
+        [...array.slice(3 * i, 3 * i + 3)].map((value) => value > 0.4)
+      );
+      return colours.map(String).filter((colour) => colour.includes("true"))[0];
+    };
+    await openStep("blindEdgeNames", 1);
+    expect(getTop()).toBe("true,true,false");
+    click("Letters");
+    const dialog = within(screen.getByRole("dialog"));
+    const choose = (row, name) =>
+      fireEvent.click(
+        within(dialog.getByRole("group", { name: row })).getByRole("button", {
+          name,
+        })
+      );
+    expect(screen.getByRole("dialog").textContent).toContain(
+      "Yellow is on top and green is in front."
+    );
+    choose("On top", "White");
+    choose("In front", "Red");
+    expect(screen.getByRole("dialog").textContent).toContain(
+      "White is on top and red is in front."
+    );
+    // What is on top or below cannot be in front.
+    const fronts = within(dialog.getByRole("group", { name: "In front" }));
+    expect(fronts.getAllByRole("button")).toHaveLength(4);
+    expect(getTop()).toBe("true,true,true");
+    // The other lessons and cubes stay as they are.
+    click("Close");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await goBack();
+    openTab("Solve");
+    fireEvent.click(screen.getByText("3x3 cube"));
+    await wait(100);
+    expect(getTop()).toBe("true,true,false");
+  });
+
   it("goes on with the edges of a 3x3", async () => {
     const letters = await openStep("blindEdgeFollow", 4);
     expect(countPieces()).toBe(NUM_PIECES[3]);
@@ -3108,7 +3155,11 @@ describe("blindfolded course", () => {
     click("Write the letters");
     expect(screen.queryByLabelText("Write B")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Write A")).toBeInTheDocument();
+    // Those of the buffer keep their places, and say why nobody writes them.
+    fireEvent.click(screen.getByLabelText("B is on the buffer"));
+    expect(screen.getByText(/never written/).textContent).toContain("B M");
     write(letters);
+    expect(screen.queryByText(/never written/)).not.toBeInTheDocument();
     expect(getMessage()).toMatch(/^All right!.* edges/);
     expect(isTicked("blindEdgeFollow/colours")).toBe(true);
     click("Watch the edges get solved");
@@ -6266,7 +6317,7 @@ describe("cheat sheet", () => {
 });
 
 describe("cheat sheets for solving blindfolded", () => {
-  it("have the letters, the plan, and the turns for every letter", () => {
+  it("have the letters, the plan, and the turns for every letter", async () => {
     openApp();
     // After those of the 3x3, 2x2, pyramid, Skewb, Square-1, Megaminx, 4x4 and 5x5, and of
     // the 2x2 blindfolded.
@@ -6301,6 +6352,22 @@ describe("cheat sheets for solving blindfolded", () => {
     expect(screen.getByText("B2 D B2")).toBeInTheDocument();
     expect(screen.getByText(/the T perm once more/)).toBeInTheDocument();
     expect(screen.getByText("Worked out by DrSiroukane")).toBeInTheDocument();
+    // With the colours of the reader.
+    const getPlan = () => document.querySelector("main ol li").textContent;
+    expect(getPlan()).toMatch(/yellow centre on top and the green one/);
+    fireEvent.click(screen.getByRole("button", { name: "Your colours" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "On top" })).getByRole(
+        "button",
+        {
+          name: "Blue",
+        }
+      )
+    );
+    // Green is below then, so it cannot be in front any more.
+    expect(getPlan()).toMatch(/blue centre on top and the yellow one/);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.title).toBe("3x3 blindfolded (T method)");
 
     // The pairs of letters, each algorithm once.

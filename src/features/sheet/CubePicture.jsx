@@ -3,6 +3,7 @@ import {
   FIGURE_HIDDEN,
   PAGE_COLOURS,
 } from "../../ui/figureColours";
+import { useHoldColours } from "../../ui/useHoldColours";
 import { Sign } from "../../ui/signs/Sign";
 import { drawCube, findMiddle, getRightArrow } from "./drawCube";
 
@@ -67,7 +68,7 @@ const Letter = ({ letter, x, y, isOutside }) => (
   </>
 );
 
-const Page = ({ page, size }) => (
+const Page = ({ page, size, getColour }) => (
   <g data-page={page.face}>
     <polygon
       points={write(page.points)}
@@ -79,13 +80,19 @@ const Page = ({ page, size }) => (
       <polygon
         key={key}
         points={write(points)}
-        fill={FIGURE_COLOURS[letter] ?? PAGE_COLOURS.hidden}
+        fill={FIGURE_COLOURS[getColour(letter)] ?? PAGE_COLOURS.hidden}
         stroke={letter ? DARK : "none"}
         strokeWidth={0.06}
       />
     ))}
     {page.stickers.map(({ key, letter, centre: [x, y] }) => (
-      <Sign key={key} letter={letter} x={x} y={y} size={2.1 / size} />
+      <Sign
+        key={key}
+        letter={getColour(letter)}
+        x={x}
+        y={y}
+        size={2.1 / size}
+      />
     ))}
   </g>
 );
@@ -124,6 +131,8 @@ const CubePicture = ({
     open,
   });
   const view = findView(pages);
+  const holdColours = useHoldColours();
+  const getColour = (letter) => holdColours?.[letter] ?? letter;
   return (
     <svg
       viewBox={
@@ -138,7 +147,7 @@ const CubePicture = ({
       strokeLinejoin="round"
     >
       {pages.map((page) => (
-        <Page key={page.key} page={page} size={size} />
+        <Page key={page.key} page={page} size={size} getColour={getColour} />
       ))}
       {sides.map(({ key, points }) => (
         <polygon
@@ -154,12 +163,18 @@ const CubePicture = ({
           key={key}
           data-sticker={letter ?? "hidden"}
           points={write(points)}
-          fill={FIGURE_COLOURS[letter] ?? FIGURE_HIDDEN}
+          fill={FIGURE_COLOURS[getColour(letter)] ?? FIGURE_HIDDEN}
         />
       ))}
       {!hasLetters &&
         stickers.map(({ key, letter, centre: [x, y] }) => (
-          <Sign key={key} letter={letter} x={x} y={y} size={2.1 / size} />
+          <Sign
+            key={key}
+            letter={getColour(letter)}
+            x={x}
+            y={y}
+            size={2.1 / size}
+          />
         ))}
       {hasLetters &&
         SEEN_SIDES.map((side) => {

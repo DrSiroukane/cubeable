@@ -5,9 +5,11 @@ import {
   StyledPartOfText,
 } from "./LessonPanel.styles";
 import { splitAlgorithm } from "../lessons/algorithmParts";
+import { changeColours } from "../localization/holdWords";
 import { markParagraphs, markWords } from "../localization/markWords";
 import { marks } from "../localization/words";
 import { useWriteMoves } from "../localization/useWriteMoves";
+import { useHoldColours } from "./useHoldColours";
 
 // Longer algorithms get brackets, to be easier to remember.
 const Moves = ({ children }) => {
@@ -91,17 +93,27 @@ const MarkedWords = ({ parts }) =>
     return hadBoundSign ? text.slice(getSign({ text }).length) : text;
   });
 
+// About solving blindfolded, the texts name the colours of the learner.
+const useColours = () => {
+  const colours = useHoldColours();
+  return (text) =>
+    colours ? changeColours(text, colours, marks.language) : text;
+};
+
 // Shows the parts between backticks as moves, and colours in their own colour.
-const LessonText = ({ children }) => (
-  <MarkedWords parts={markWords(children, marks)} />
-);
+const LessonText = ({ children }) => {
+  const change = useColours();
+  return <MarkedWords parts={markWords(change(children), marks)} />;
+};
 
 // The words of a step, which also has the words to learn in bold.
-export const LessonParagraphs = ({ texts }) =>
-  markParagraphs(texts, marks).map((parts, index) => (
+export const LessonParagraphs = ({ texts }) => {
+  const change = useColours();
+  return markParagraphs(texts.map(change), marks).map((parts, index) => (
     <p key={index}>
       <MarkedWords parts={parts} />
     </p>
   ));
+};
 
 export default LessonText;

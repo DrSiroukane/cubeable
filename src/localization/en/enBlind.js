@@ -9,8 +9,21 @@ export const blindUi = {
     "Each side starts at its top left and goes round like a clock. Yellow is on top and green is in front.",
   close: "Close",
 
+  // Which colour is on top and in front.
+  hold: {
+    open: "Your colours",
+    title: "How do you hold your cube blindfolded?",
+    top: "On top",
+    front: "In front",
+    help: "The letters stay in their places. The cube, the texts and the cheat sheets for solving blindfolded take your colours.",
+  },
+
   keys: "Letters to write",
   key: (letter) => `Write ${letter}`,
+  bufferKey: (letter) => `${letter} is on the buffer`,
+  // Below the keys, when one of the buffer is tapped.
+  bufferLetters: (letters) =>
+    `On the buffer, so never written: ${letters}. If a sticker belongs there, the cycle ends. Go on with any wrong piece.`,
   written: (letters) => `Your letters: ${letters}`,
   remove: "Remove the last letter",
   showLetter: "Show the next letter",
@@ -30,6 +43,8 @@ export const blindUi = {
   notThere: (place) =>
     `Not there. The colour of the sticker at {${place}} is the side where it belongs. The other two colours of its corner tell you the place.`,
   readAgain: "Not that one. Read the letter on the corner that lights up.",
+  endOfLoop: (place, letter) =>
+    `The sticker at {${place}} belongs to the buffer, at {${letter}}. So this cycle ends: go on with a letter of any wrong corner.`,
   newLoop:
     "The buffer is here, but other corners are still wrong. Write a letter of any wrong corner.",
   alreadyRight: "That corner is already right. Choose one that is still wrong.",
@@ -76,6 +91,8 @@ export const blindUi = {
     notThere: (place) =>
       `Not there. The colour of the sticker at {${place}} is the side where it belongs. The other colour of its edge tells you the place.`,
     readAgain: "Not that one. Read the letter on the edge that lights up.",
+    endOfLoop: (place, letter) =>
+      `The sticker at {${place}} belongs to the buffer, at {${letter}}. So this cycle ends: go on with a letter of any wrong edge.`,
     newLoop:
       "The buffer is here, but other edges are still wrong. Write a letter of any wrong edge.",
     alreadyRight: "That edge is already right. Choose one that is still wrong.",
@@ -95,6 +112,8 @@ export const blindUi = {
     notThere: (place) =>
       `Not there. The colour of the sticker at {${place}} is the side where it belongs. The other colour of its wing tells you the edge.`,
     readAgain: "Not that one. Read the letter on the wing that lights up.",
+    endOfLoop: (place, letter) =>
+      `The sticker at {${place}} belongs at {${letter}}, the buffer. So this cycle ends: go on with the letter of any wrong wing.`,
     newLoop:
       "The buffer is here, but others are still wrong. Write the letter of any wrong wing.",
     alreadyRight: "That wing is already right. Choose one that is still wrong.",
@@ -409,6 +428,7 @@ export const blindLessons = {
         text: [
           "Hold the cube with the white, blue and red corner below, at the back on the left. White faces down. Here it is the only one with colours.",
           "A 2x2 has no centres, so this corner tells you where all the colours belong: white below and yellow on top, blue at the back and green in front, red on the left and orange on the right.",
+          "Do you hold your cube another way? Tap “Letters” above, and choose the colours for the top and the front. The whole course follows you then.",
         ],
       },
       top: {
@@ -479,7 +499,7 @@ export const blindLessons = {
         title: "Write them yourself",
         text: [
           "One corner lights up, and one of its stickers has its letter. Write that letter. Then the light goes to the place with that letter, and there you read the next one.",
-          "{A}, {E} and {R} are not on the keys. They belong to the buffer, and there you stop.",
+          "{A}, {E} and {R} are grey on the keys. They belong to the buffer, and there you stop.",
         ],
       },
       colours: {
@@ -679,6 +699,7 @@ export const blindLessons = {
         text: [
           "A 3x3 has corners, which you know from the 2x2, and also edges. In this level you solve only the edges, so the corners are grey.",
           "Hold it with the yellow centre on top and the green one in front. The centres never move, so they always tell you where a colour belongs.",
+          "Do you hold your cube another way? Tap “Letters” above, and choose the colours for the top and the front. The whole course follows you then.",
         ],
       },
       sides: {
@@ -724,7 +745,7 @@ export const blindLessons = {
         title: "Write them yourself",
         text: [
           "One edge lights up, and one of its stickers has its letter. Write it. Then the light goes to the place with that letter.",
-          "{B} and {M} are not on the keys, as they belong to the buffer.",
+          "{B} and {M} are grey on the keys, as they belong to the buffer.",
         ],
       },
       colours: {
@@ -1123,7 +1144,7 @@ export const blindLessons = {
       guided: {
         title: "The buffer is C",
         text: [
-          "Every sticker keeps its letter. But now you begin at {C}, on top in front on the right. That corner also has {M} and {J}, so these letters are not on the keys.",
+          "Every sticker keeps its letter. But now you begin at {C}, on top in front on the right. That corner also has {M} and {J}, so these three are grey on the keys. You never write them.",
           "Read the letter on the corner that lights up, and write it. Then go to the place with that letter, as before.",
         ],
       },
@@ -1322,7 +1343,7 @@ export const blindLessons = {
       guided: {
         title: "The buffer is U",
         text: [
-          "Every sticker keeps its letter. But now you begin at the white and green edge, below in front. It has {U} and {K}, so these two are not on the keys. {U} is on the bottom, so drag the cube to see it.",
+          "Every sticker keeps its letter. But now you begin at the white and green edge, below in front. It has {U} and {K}, so these two are grey on the keys. {U} is on the bottom, so drag the cube to see it.",
           "Read the letter on the edge that lights up, and write it. Then go to the place with that letter, as before.",
         ],
       },
@@ -2291,7 +2312,7 @@ export const blindLessons = {
         title: "Write them yourself",
         text: [
           "A wing lights up and shows its letter. Write it. Then the light goes to the place with that letter.",
-          "Only {U} is missing on the keys, as the buffer has just one letter now.",
+          "Only {U} is grey on the keys, as the buffer has just one letter now.",
         ],
       },
       write: {
@@ -2560,7 +2581,7 @@ export const blindLessons = {
         ],
       },
       yellow: {
-        title: "When the buffer is yellow",
+        title: "When the buffer is right too early",
         text: [
           "Here the sticker at {A} is yellow, so it is at home already. But not everything is right yet. Then begin at any wrong place, first at one on top: {C} is green. So the letters are {C} and then {J}.",
           "At {J} there is a yellow one. Because {C} is on top, the yellow piece from the buffer solved it immediately, so you do not write {C} again. The whole top is right now, but on the left {E} is still orange. So write {E}. The orange one belongs at {O}, and the red one there goes back to {E}—unlike {C}, {E} only held yellow temporarily, so you write {E} again at the end of its cycle. So you write {C}, {J}, {E}, {O}, {E}.",
@@ -2577,7 +2598,7 @@ export const blindLessons = {
         title: "Write them yourself",
         text: [
           "A centre piece lights up. Look at its colour, and write a letter of that side where this colour is still missing. Then the light goes to that place.",
-          "Only {A} is missing on the keys, as it is the buffer.",
+          "Only {A} is grey on the keys, as it is the buffer.",
         ],
       },
       write: {

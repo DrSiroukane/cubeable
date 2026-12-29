@@ -120,6 +120,7 @@ const LetterTask = ({
   const message = getMessage({
     words,
     letterSet,
+    cube,
     task,
     stage,
     letters,

@@ -1,8 +1,14 @@
+import { useState } from "react";
 import { IconButton } from "@mui/material";
 import { StyledMove } from "../../ui/MovePlayer.styles";
 import { ALL_LETTERS, LETTER_SETS } from "../../solvers/blindLetters";
 import { ui } from "../../localization/words";
-import { StyledLetterKeys, StyledWritten } from "./Blind.styles";
+import {
+  StyledBufferNote,
+  StyledLetterKeys,
+  StyledWritten,
+} from "./Blind.styles";
+import LessonText from "../../ui/LessonText";
 
 const inPairs = (items) =>
   items.flatMap((item, index) =>
@@ -34,31 +40,52 @@ export const Written = ({ letters, isOpen, markOf }) => {
   );
 };
 
-// A key for every letter that can be written: not those of the start piece.
+// A key for every letter. Those of the start piece are never written. They keep their places,
+// so that nobody misses them, and say why when they are tapped.
 export const LetterKeys = ({ letterKind, onWrite }) => {
-  const letters = ALL_LETTERS.filter(
-    (letter) => !LETTER_SETS[letterKind].isOfStart(letter)
-  );
+  const [isAsked, setIsAsked] = useState(false);
+  const { isOfStart } = LETTER_SETS[letterKind];
+  const ofBuffer = ALL_LETTERS.filter(isOfStart);
+  const write = (letter) => {
+    setIsAsked(isOfStart(letter));
+    if (!isOfStart(letter)) onWrite(letter);
+  };
   return (
-    <StyledLetterKeys
-      role="group"
-      dir="ltr"
-      aria-label={ui.blind.keys}
-      data-columns={Math.ceil(letters.length / 3)}
-      data-wide-columns={Math.ceil(letters.length / 2)}
-      data-instead-of-words
-    >
-      {letters.map((letter) => (
-        <StyledMove
-          key={letter}
-          type="button"
-          aria-label={ui.blind.key(letter)}
-          onClick={() => onWrite(letter)}
-        >
-          {letter}
-        </StyledMove>
-      ))}
-    </StyledLetterKeys>
+    <>
+      <StyledLetterKeys
+        role="group"
+        dir="ltr"
+        aria-label={ui.blind.keys}
+        data-columns={ALL_LETTERS.length / 3}
+        data-wide-columns={ALL_LETTERS.length / 2}
+        data-instead-of-words
+      >
+        {ALL_LETTERS.map((letter) => (
+          <StyledMove
+            key={letter}
+            type="button"
+            data-buffer={isOfStart(letter) || undefined}
+            aria-label={
+              isOfStart(letter)
+                ? ui.blind.bufferKey(letter)
+                : ui.blind.key(letter)
+            }
+            onClick={() => write(letter)}
+          >
+            {letter}
+          </StyledMove>
+        ))}
+      </StyledLetterKeys>
+      {isAsked && (
+        <StyledBufferNote role="status">
+          <LessonText>
+            {ui.blind.bufferLetters(
+              ofBuffer.map((letter) => `{${letter}}`).join(" ")
+            )}
+          </LessonText>
+        </StyledBufferNote>
+      )}
+    </>
   );
 };
 

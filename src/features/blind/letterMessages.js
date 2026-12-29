@@ -1,7 +1,14 @@
 // What the learner has to do now, or what was wrong.
 export const getMessage = ({
   words,
-  letterSet: { START_LETTER, isNewLoop },
+  letterSet: {
+    START_LETTER,
+    isNewLoop,
+    isOfStart,
+    readLetters,
+    hasOnlyColours,
+  },
+  cube,
   task,
   stage,
   letters,
@@ -34,8 +41,16 @@ export const getMessage = ({
       ? words.wrongLoop(numRight + 1)
       : words.wrongLetter(numRight + 1, letters[numRight], nextLetters[0]);
   }
-  if (isNewLoop(state)) return isWrong ? words.alreadyRight : words.newLoop;
   const place = letters.at(-1) ?? START_LETTER;
+  if (isNewLoop(state)) {
+    if (isWrong) return words.alreadyRight;
+    // Why there is no letter to write for the sticker that the learner is looking at. At the
+    // end of a later loop, that is the one where it began.
+    const letter = !hasOnlyColours && readLetters(cube)[place];
+    return letter && letter !== place && isOfStart(letter)
+      ? words.endOfLoop(place, letter)
+      : words.newLoop;
+  }
   if (isWrong) return isGuided ? words.readAgain : words.notThere(place);
   return letters.length > 0 ? words.next(place) : words.first(place);
 };

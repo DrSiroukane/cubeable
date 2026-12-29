@@ -36,6 +36,7 @@ import {
   getWideLetters,
   subscribeToWideLetters,
 } from "../../localization/wideLetters";
+import HoldPicker from "../../ui/HoldPicker";
 import { useIsWide } from "../../ui/wide";
 import { StyledSettings, StyledSignSample } from "../../ui/Home.styles";
 
@@ -186,6 +187,7 @@ const AppearanceButton = () => {
           <Typography variant="body2" color="text.secondary">
             {words.othersWhileSolving}
           </Typography>
+          <HoldPicker />
         </StyledSettings>
       </Drawer>
     </>

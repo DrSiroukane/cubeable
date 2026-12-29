@@ -159,6 +159,7 @@ This is everything that it saves. A new one needs a line here, and a test asks f
 | `rubiks-cube-turn-keys`    | `src/cube/useTurnKeys.js`                | Whether the keys that turn the cube are open             | Yes                         |
 | `rubiks-cube-watching`     | `src/cube/watching.js`                   | How to watch the moves of the app: speed, light, pauses  | Yes                         |
 | `rubiks-cube-hand`         | `src/features/own/hand.js`               | The hand that holds the phone for the camera             | Yes                         |
+| `rubiks-cube-hold`         | `src/ui/hold.js`                         | The colours on top and in front, blindfolded             | Yes                         |
 | `rubiks-cube-coach`        | `src/features/coach/coaching.js`         | Whether the app is used by a coach                       | Yes                         |
 | `rubiks-cube-challenge`    | `src/features/timer/challenge.js`        | The challenge of a friend that is open                   | No, only for a moment       |
 | `rubiks-cube-drive`        | `src/features/backup/driveBackup.js`     | How often to back up to Google Drive, and the last time  | No, it is about this device |

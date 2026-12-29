@@ -1091,6 +1091,17 @@ const threeApp = ({
     if (globals.pieceGeometry) paintPieces();
   };
 
+  // Other colours on the sides of a cube: { U: "D", ... } if white is on top.
+  const setSideColours = (colours) => {
+    const table = Object.entries(colours).map(([side, colour]) => [
+      side,
+      PLAYER_COLOR_TABLE[colour],
+    ]);
+    if (table.every(([side, color]) => colorTable[side] === color)) return;
+    Object.assign(colorTable, addDimColors(Object.fromEntries(table)));
+    if (globals.pieceGeometry) paintPieces();
+  };
+
   // Gives some pieces a coloured rim, and leaves the others as they are: { id: "right" }.
   const setMarks = (marks) => {
     globals.marks = marks;
@@ -1882,6 +1893,7 @@ const threeApp = ({
     showCase,
     setFocus,
     setDimColours,
+    setSideColours,
     setMarks,
     setClock,
     setLetters,

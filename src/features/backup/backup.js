@@ -51,6 +51,7 @@ const SETTINGS = [
   "rubiks-cube-appearance",
   "rubiks-cube-coach",
   "rubiks-cube-hand",
+  "rubiks-cube-hold",
   "rubiks-cube-language",
   "rubiks-cube-methods",
   "rubiks-cube-turn-keys",

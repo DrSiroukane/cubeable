@@ -147,6 +147,13 @@ export const StyledLetterKeys = styled(StyledTurnButtons)`
       border-radius: 1.25rem;
       font-weight: 700;
     }
+    /* The letters of the buffer are there, but nobody writes them. */
+    button[data-buffer] {
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      box-shadow: none;
+      color: var(--text-muted);
+    }
     /* Where several of them can be chosen. */
     button[aria-pressed="true"] {
       background: var(--accent);
@@ -166,4 +173,12 @@ export const StyledLetterKeys = styled(StyledTurnButtons)`
       }
     }
   }
+`;
+
+// Why some of the keys are never written.
+export const StyledBufferNote = styled.p`
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
 `;

@@ -7,8 +7,19 @@ export const blindUi = {
     "Chaque côté commence en haut à gauche et tourne comme une horloge. Le jaune est en haut et le vert est devant.",
   close: "Fermer",
 
+  hold: {
+    open: "Tes couleurs",
+    title: "Comment tiens-tu ton cube à l'aveugle ?",
+    top: "En haut",
+    front: "Devant",
+    help: "Les lettres restent à leur place. Le cube, les textes et les feuilles pour résoudre à l'aveugle prennent tes couleurs.",
+  },
+
   keys: "Lettres à écrire",
   key: (letter) => `Écrire ${letter}`,
+  bufferKey: (letter) => `${letter} est au buffer`,
+  bufferLetters: (letters) =>
+    `Au buffer, donc jamais écrites : ${letters}. Si un autocollant va là, le cycle est fini. Continue avec n'importe quelle pièce fausse.`,
   written: (letters) => `Tes lettres : ${letters}`,
   remove: "Effacer la dernière lettre",
   showLetter: "Montrer la lettre suivante",
@@ -27,6 +38,8 @@ export const blindUi = {
   notThere: (place) =>
     `Pas là. La couleur de l'autocollant en {${place}} est le côté où il doit aller. Les deux autres couleurs de son coin te disent l'endroit.`,
   readAgain: "Pas celle-là. Lis la lettre sur le coin qui s'allume.",
+  endOfLoop: (place, letter) =>
+    `L'autocollant en {${place}} va au buffer, en {${letter}}. Ce cycle est donc fini : continue avec une lettre de n'importe quel coin faux.`,
   newLoop:
     "Le buffer est ici, mais d'autres coins sont encore faux. Écris une lettre de n'importe quel coin faux.",
   alreadyRight: "Ce coin est déjà bon. Choisis-en un qui est encore faux.",
@@ -71,6 +84,8 @@ export const blindUi = {
     notThere: (place) =>
       `Pas là. La couleur de l'autocollant en {${place}} est le côté où il doit aller. L'autre couleur de son arête te dit l'endroit.`,
     readAgain: "Pas celle-là. Lis la lettre sur l'arête qui s'allume.",
+    endOfLoop: (place, letter) =>
+      `L'autocollant en {${place}} va au buffer, en {${letter}}. Ce cycle est donc fini : continue avec une lettre de n'importe quelle arête fausse.`,
     newLoop:
       "Le buffer est ici, mais d'autres arêtes sont encore fausses. Écris une lettre de n'importe quelle arête fausse.",
     alreadyRight:
@@ -90,6 +105,8 @@ export const blindUi = {
     notThere: (place) =>
       `Pas là. La couleur de l'autocollant en {${place}} est le côté où il doit aller. L'autre couleur de sa demi-arête te dit l'arête.`,
     readAgain: "Pas celle-là. Lis la lettre sur la demi-arête qui s'allume.",
+    endOfLoop: (place, letter) =>
+      `L'autocollant en {${place}} va en {${letter}}, le buffer. Ce cycle est donc fini : continue avec la lettre de n'importe quelle demi-arête fausse.`,
     newLoop:
       "Le buffer est ici, mais d'autres sont encore fausses. Écris la lettre de n'importe quelle demi-arête fausse.",
     alreadyRight:
@@ -406,6 +423,7 @@ export const blindLessons = {
         text: [
           "Tiens le cube avec le coin blanc, bleu et rouge en bas, derrière à gauche. Le blanc regarde en bas. Ici, c'est le seul coin en couleurs.",
           "Un 2x2 n'a pas de centres, c'est donc ce coin qui te dit où vont toutes les couleurs : le blanc en bas et le jaune en haut, le bleu derrière et le vert devant, le rouge à gauche et l'orange à droite.",
+          "Tu tiens ton cube autrement ? Touche « Lettres » en haut, et choisis les couleurs du haut et du devant. Tout le cours s'adapte alors à toi.",
         ],
       },
       top: {
@@ -476,7 +494,7 @@ export const blindLessons = {
         title: "Écris-les toi-même",
         text: [
           "Un coin s'allume, et un de ses autocollants a sa lettre. Écris cette lettre. Puis la lumière va à la place de cette lettre, et tu y lis la suivante.",
-          "{A}, {E} et {R} ne sont pas sur les touches. Elles sont au buffer, et c'est là que tu t'arrêtes.",
+          "{A}, {E} et {R} sont en gris sur les touches. Elles sont au buffer, et c'est là que tu t'arrêtes.",
         ],
       },
       colours: {
@@ -678,6 +696,7 @@ export const blindLessons = {
         text: [
           "Un 3x3 a des coins, que tu connais du 2x2, et aussi des arêtes. À ce niveau, tu ne résous que les arêtes, c'est pourquoi les coins sont gris.",
           "Tiens-le avec le centre jaune en haut et le vert devant. Les centres ne bougent jamais, ils te disent donc toujours où va une couleur.",
+          "Tu tiens ton cube autrement ? Touche « Lettres » en haut, et choisis les couleurs du haut et du devant. Tout le cours s'adapte alors à toi.",
         ],
       },
       sides: {
@@ -723,7 +742,7 @@ export const blindLessons = {
         title: "Écris-les toi-même",
         text: [
           "Une arête s'allume, et un de ses autocollants a sa lettre. Écris-la. Puis la lumière va à la place de cette lettre.",
-          "{B} et {M} ne sont pas sur les touches, car elles sont au buffer.",
+          "{B} et {M} sont en gris sur les touches, car elles sont au buffer.",
         ],
       },
       colours: {
@@ -1124,7 +1143,7 @@ export const blindLessons = {
       guided: {
         title: "Le buffer est C",
         text: [
-          "Chaque autocollant garde sa lettre. Mais maintenant, tu commences en {C}, en haut devant à droite. Ce coin porte aussi {M} et {J}, ces lettres ne sont donc pas sur les touches.",
+          "Chaque autocollant garde sa lettre. Mais maintenant, tu commences en {C}, en haut devant à droite. Ce coin porte aussi {M} et {J}, ces trois lettres sont donc en gris sur les touches. Tu ne les écris jamais.",
           "Lis la lettre sur le coin qui s'allume, et écris-la. Puis va à la place qui a cette lettre, comme avant.",
         ],
       },
@@ -1323,7 +1342,7 @@ export const blindLessons = {
       guided: {
         title: "Le buffer est U",
         text: [
-          "Chaque autocollant garde sa lettre. Mais maintenant, tu commences à l'arête blanche et verte, en bas devant. Elle a {U} et {K}, donc ces deux lettres ne sont pas sur les touches. {U} est sur le dessous, alors fais glisser le cube pour la voir.",
+          "Chaque autocollant garde sa lettre. Mais maintenant, tu commences à l'arête blanche et verte, en bas devant. Elle a {U} et {K}, donc ces deux lettres sont en gris sur les touches. {U} est sur le dessous, alors fais glisser le cube pour la voir.",
           "Lis la lettre sur l'arête qui s'allume, et écris-la. Puis va à la place qui a cette lettre, comme avant.",
         ],
       },
@@ -2292,7 +2311,7 @@ export const blindLessons = {
         title: "Écris-les toi-même",
         text: [
           "Une demi-arête s'allume et montre sa lettre. Écris-la. Puis la lumière va à la place de cette lettre.",
-          "Seule {U} manque sur les touches, car le buffer n'a plus qu'une lettre.",
+          "Seule {U} est en gris sur les touches, car le buffer n'a plus qu'une lettre.",
         ],
       },
       write: {
@@ -2548,7 +2567,7 @@ export const blindLessons = {
       chain: {
         title: "Le buffer est A",
         text: [
-          "{A} est en haut, derrière à gauche. L'autocollant qui est là est rouge, il doit donc aller sur le côté gauche. Là, seule {E} n'est pas encore rouge. C'est ta première lettre.",
+          "{A} est en haut, derrière à gauche. L'autocollant qui est là est rouge, il doit donc aller sur le côté gauche. Là, seule {E} n'est pas encore rouge\u2060. C'est ta première lettre.",
           "En {E}, il y en a un vert. Devant, seule {J} n'est pas verte. En {J}, il y en a un orange, et à droite seule {O} est fausse. En {O}, il y en a un bleu, et derrière seule {S} est fausse.",
           "En {S}, tu en trouves un jaune. Il doit aller en haut, là où est le buffer, et rien d'autre n'est faux. Tu t'arrêtes donc. Les lettres sont {E}, {J}, {O}, {S}.",
         ],
@@ -2556,15 +2575,15 @@ export const blindLessons = {
       choose: {
         title: "Tu peux choisir",
         text: [
-          "L'autocollant en {A} est encore rouge. Mais maintenant, deux places à gauche ne sont pas rouges : {E} et {G}. Prends celle que tu veux. Les deux chemins mènent à la fin.",
-          "Une seule chose compte : ne va jamais à une place qui a déjà sa propre couleur. Ici, {F} et {H} sont rouges, elles sont donc finies.",
+          "L'autocollant en {A} est encore rouge. Mais maintenant, deux places à gauche ne sont pas rouges\u2060 : {E} et {G}. Prends celle que tu veux. Les deux chemins mènent à la fin.",
+          "Une seule chose compte : ne va jamais à une place qui a déjà sa propre couleur. Ici, {F} et {H} sont rouges\u2060, elles sont donc finies.",
         ],
       },
       yellow: {
-        title: "Quand le buffer est jaune",
+        title: "Quand le buffer est bon trop tôt",
         text: [
           "Ici, l'autocollant en {A} est jaune, il est donc déjà chez lui. Mais tout n'est pas encore bon. Commence alors à n'importe quelle place fausse, d'abord à une du haut : {C} est verte. Les lettres sont donc {C}, puis {J}.",
-          "En {J}, il y en a un jaune. Comme {C} est en haut, la pièce jaune du buffer l'a résolue tout de suite : tu n'écris donc pas {C} une deuxième fois. Tout le haut est bon maintenant, mais à gauche {E} est encore orange. Écris donc {E}. L'orange doit aller en {O}, et le rouge qui s'y trouve revient en {E} — contrairement à {C}, {E} ne garde le jaune que provisoirement, donc tu réécris {E} à la fin de son cycle. Tu écris donc {C}, {J}, {E}, {O}, {E}.",
+          "En {J}, il y en a un jaune. Comme {C} est en haut, la pièce jaune\u2060 du buffer l'a résolue tout de suite : tu n'écris donc pas {C} une deuxième fois. Tout le haut est bon maintenant, mais à gauche {E} est encore orange\u2060. Écris donc {E}. L'orange doit aller en {O}, et le rouge qui s'y trouve revient en {E} — contrairement à {C}, {E} ne garde le jaune que provisoirement, donc tu réécris {E} à la fin de son cycle. Tu écris donc {C}, {J}, {E}, {O}, {E}.",
           "Ne commence jamais à une place avec un autocollant jaune. Tu échangerais seulement du jaune avec du jaune.",
         ],
       },
@@ -2578,7 +2597,7 @@ export const blindLessons = {
         title: "Écris-les toi-même",
         text: [
           "Une pièce de centre s'allume. Regarde sa couleur, et écris une lettre de ce côté où cette couleur manque encore. Puis la lumière va à cette place.",
-          "Seule {A} manque sur les touches, car c'est le buffer.",
+          "Seule {A} est en gris sur les touches, car c'est le buffer.",
         ],
       },
       write: {
@@ -2710,7 +2729,7 @@ export const blindLessons = {
       below: {
         title: "Le bas : V, U, W, X",
         text: [
-          "{V} est juste en dessous du point d'échange. `2R2 D' 2R2 D 2R2` la fait monter sans toucher aux autres pièces jaunes.",
+          "{V} est juste en dessous du point d'échange. `2R2 D' 2R2 D 2R2` la fait monter sans toucher aux autres pièces jaunes\u2060.",
           "Les autres tournent d'abord à la place de {V} : `D` pour {U}, `D'` pour {W}, `D2` pour {X}. Puis fais les mêmes mouvements, et tout à la fin ramène le bas.",
         ],
         notes: [

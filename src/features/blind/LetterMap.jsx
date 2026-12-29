@@ -5,8 +5,10 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Divider,
 } from "@mui/material";
 import { StyledLessonText } from "../../ui/LessonPanel.styles";
+import HoldPicker from "../../ui/HoldPicker";
 import LessonText from "../../ui/LessonText";
 import LetterNet from "./LetterNet";
 import { getBlindWords } from "./blindWords";
@@ -35,6 +37,8 @@ const LetterMap = ({ letterKind = "mini" }) => {
               <LessonText>{words.mapText}</LessonText>
             </p>
           </StyledLessonText>
+          <Divider sx={{ my: 2 }} />
+          <HoldPicker />
         </DialogContent>
         <DialogActions>
           <Button onClick={close}>{words.close}</Button>
