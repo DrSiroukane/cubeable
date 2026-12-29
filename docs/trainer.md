@@ -51,6 +51,14 @@ Clearing your progress on the **Me** tab also clears the reviews.
 
 The pairs of 3-style, for solving blindfolded, have cards of their own: one for the 378 pairs of corners, and one for the 440 pairs of edges. Each is there as soon as the learner opens the first lesson about it. The pairs are chosen by their first letters, which are 18 or 20 pairs each. At most five of them are being learned at a time, the easy ones first: another one comes when a pair has reached level 2. They take part in the daily review like all the other cases, once they were solved in their trainer without help.
 
+## Setup moves
+
+For solving a 3x3 blindfolded, a card on the Practise tab trains the turns before and after the swap, one letter at a time. It is there as soon as the learner opens a lesson that explains the setup moves. There are three sets: the edges, the corners with the T method, and the corners with Old Pochmann. The learner makes the setup, one button makes the whole swap, and then the learner undoes the setup.
+
+Any setup that works is right, not only the one of the lessons. `getSetupProgress` in `setupProgress.js` looks at the turns before the swap, and finds out whether the cube would be solved after undoing them. If not, the exercise says so right after the swap.
+
+The letters with the shortest setups come first, with at most five new ones at a time, or only the letters that the learner chooses. The letter at the swap spot has no case, as it needs no setup. The letters have levels and take part in the daily review, in the same way as the pairs.
+
 ## Files
 
 | File                                     | Contents                                          |
@@ -65,3 +73,5 @@ The pairs of 3-style, for solving blindfolded, have cards of their own: one for 
 | `src/features/trainer/ReviewCard.jsx`    | The card on the Learn tab                         |
 | `src/features/trainer/TrainerCard.jsx`   | The card on the Practise tab, to choose the cases |
 | `src/features/trainer/PairCard.jsx`      | The cards for the pairs of letters                |
+| `src/features/trainer/SetupCard.jsx`     | The card for the setup moves                      |
+| `src/features/trainer/SetupSteps.jsx`    | The three parts of a letter, with the swap button |

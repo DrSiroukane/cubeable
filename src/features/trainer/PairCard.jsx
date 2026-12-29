@@ -1,9 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { Button, Card, CardContent, Typography } from "@mui/material";
-import { StyledMove } from "../../ui/MovePlayer.styles";
-import { StyledLetterKeys } from "../blind/Blind.styles";
 import { ALL_LETTERS, LETTER_SETS, hasEdges } from "../../solvers/blindLetters";
 import { trainer } from "../../localization/words";
+import LetterKeys from "./LetterKeys";
 import { PAIR_CASES, isPairLearned } from "./trainerCases";
 import {
   chooseFirstLetters,
@@ -11,40 +10,6 @@ import {
   getTrainerState,
   subscribeToTrainer,
 } from "./trainerResults";
-
-const FirstLetters = ({ letterKind, chosen }) => (
-  <StyledLetterKeys
-    role="group"
-    dir="ltr"
-    aria-label={trainer.pairs.firstLetters}
-    data-columns={hasEdges(letterKind) ? 8 : 7}
-  >
-    {ALL_LETTERS.filter(
-      (letter) => !LETTER_SETS[letterKind].isOfStart(letter)
-    ).map((letter) => {
-      const isChosen = chosen.includes(letter);
-      return (
-        <StyledMove
-          key={letter}
-          type="button"
-          aria-pressed={isChosen}
-          onClick={() => {
-            // Read again, as two quick taps can come before a render.
-            const current = getFirstLetters(letterKind);
-            chooseFirstLetters(
-              letterKind,
-              current.includes(letter)
-                ? current.replace(letter, "")
-                : current + letter
-            );
-          }}
-        >
-          {letter}
-        </StyledMove>
-      );
-    })}
-  </StyledLetterKeys>
-);
 
 // Two letters at once, for those who solve blindfolded.
 const PairCard = ({ letterKind, onStart }) => {
@@ -66,7 +31,16 @@ const PairCard = ({ letterKind, onStart }) => {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
           {trainer.pairs.intros[letterKind]}
         </Typography>
-        <FirstLetters letterKind={letterKind} chosen={chosen} />
+        <LetterKeys
+          label={trainer.pairs.firstLetters}
+          columns={hasEdges(letterKind) ? 8 : 7}
+          letters={ALL_LETTERS.filter(
+            (letter) => !LETTER_SETS[letterKind].isOfStart(letter)
+          )}
+          chosen={chosen}
+          getChosen={() => getFirstLetters(letterKind)}
+          onChange={(letters) => chooseFirstLetters(letterKind, letters)}
+        />
         <Typography variant="body2" color="text.secondary" sx={{ my: 1.5 }}>
           {trainer.pairs.learned(numLearned, pairs.length)}
         </Typography>

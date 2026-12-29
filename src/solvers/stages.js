@@ -560,7 +560,8 @@ export const FAST_MINI_STAGES = [
 export const BLIND_STAGES = [
   {
     id: "blindCorners",
-    shown: ALL_CORNERS,
+    // A 2x2 has no centres, but the corners of a 3x3 belong to them.
+    shown: CENTRES_AND_CORNERS,
     isReached: amongCorners(areSolved(ALL_CORNERS)),
     mixers: ["R", "R'", "R2", "U", "U'", "U2", "F", "F'", "F2"],
   },

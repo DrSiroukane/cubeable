@@ -23,8 +23,13 @@ import {
 import { solveBig } from "../../solvers/bigSolver.js";
 import { getAllPairs, getPairMoves } from "../../solvers/blindPairs.js";
 import {
+  BLIND_WAYS,
+  getLetterMoves,
+  solveBlind,
   solveBlindEdgePairs,
+  solveBlindEdges,
   solveBlindPairs,
+  solveBlindT,
 } from "../../solvers/blindSolver.js";
 import {
   solveFast,
@@ -188,7 +193,38 @@ export const PAIR_CASES = PAIR_KINDS.flatMap((letterKind) =>
   }))
 );
 
-export const ALL_CASES = [...BASIC_CASES, ...TRAINER_CASES, ...PAIR_CASES];
+// One letter of a 3x3 at a time, to learn the setup moves. A button makes the swap.
+export const SETUP_KINDS = ["edges", "tCorners", "corners"];
+
+const countMoves = (moves) => moves.split(" ").length;
+
+// The letters with the shortest setups come first. The one that is already at the swap spot
+// needs none.
+const getSetupLetters = (letterKind) => {
+  const { turns } = BLIND_WAYS[letterKind];
+  return Object.keys(turns)
+    .filter((letter) => turns[letter])
+    .sort((one, other) => countMoves(turns[one]) - countMoves(turns[other]));
+};
+
+export const SETUP_CASES = SETUP_KINDS.flatMap((letterKind) =>
+  getSetupLetters(letterKind).map((letter) => ({
+    id: `setup/${letterKind}/${letter}`,
+    stageId: BLIND_WAYS[letterKind].stage,
+    cubeSize: 3,
+    isSetup: true,
+    letterKind,
+    letters: letter,
+    algorithm: getLetterMoves(letter, letterKind),
+  }))
+);
+
+export const ALL_CASES = [
+  ...BASIC_CASES,
+  ...TRAINER_CASES,
+  ...PAIR_CASES,
+  ...SETUP_CASES,
+];
 
 // The sets that are split into the packs of the lessons.
 const SET_PACKS = {
@@ -303,18 +339,35 @@ const LEARNED_LEVEL = 2;
 
 export const isPairLearned = (result) => result?.level >= LEARNED_LEVEL;
 
-// The pairs of these first letters that come up now: those that were trained before, and
-// a few new ones as soon as others are learned.
-export const findPairsToTrain = (letterKind, firstLetters, results) => {
-  const ids = PAIR_CASES.filter(
-    (pair) =>
-      pair.letterKind === letterKind && firstLetters.includes(pair.letters[0])
-  ).map(({ id }) => id);
+// Those that were trained before, and a few new ones as soon as others are learned.
+const limitNew = (cases, results) => {
+  const ids = cases.map(({ id }) => id);
   const started = ids.filter((id) => results[id]);
   const learning = started.filter((id) => !isPairLearned(results[id]));
   const numNew = Math.max(0, MAX_NEW_PAIRS - learning.length);
   return [...started, ...ids.filter((id) => !results[id]).slice(0, numNew)];
 };
+
+// The pairs of these first letters that come up now.
+export const findPairsToTrain = (letterKind, firstLetters, results) =>
+  limitNew(
+    PAIR_CASES.filter(
+      (pair) =>
+        pair.letterKind === letterKind && firstLetters.includes(pair.letters[0])
+    ),
+    results
+  );
+
+// Without any letters, all of them count.
+export const getSetupCases = (letterKind, chosenLetters = "") =>
+  SETUP_CASES.filter(
+    (setupCase) =>
+      setupCase.letterKind === letterKind &&
+      (chosenLetters === "" || chosenLetters.includes(setupCase.letters))
+  );
+
+export const findSetupsToTrain = (letterKind, chosenLetters, results) =>
+  limitNew(getSetupCases(letterKind, chosenLetters), results);
 
 const SOLVERS = {
   lastPieces: solveSmoothly,
@@ -345,6 +398,11 @@ const SOLVERS = {
 };
 
 const PAIR_SOLVERS = { corners: solveBlindPairs, m2: solveBlindEdgePairs };
+const SETUP_SOLVERS = {
+  edges: solveBlindEdges,
+  tCorners: solveBlindT,
+  corners: solveBlind,
+};
 
 // Both layers of a Square-1 turn alone, and it is always held in the same way.
 const BOTH_LAYERS = [0, 3, 6, -3].flatMap((upper) =>
@@ -382,6 +440,8 @@ const TURNS = {
   minxLastEdges: MINX_HOLDS_ON_TABLE,
   // The letters are only right when the cube is held like this.
   blindOdd: [""],
+  blindEdges: [""],
+  blindCorners: [""],
 };
 
 // The other four centres are built with white on the left.
@@ -417,10 +477,11 @@ export const getSetups = (trainerCase) => {
 
 // Mixes the cube so that this case is left, seen from any side.
 export const makeTrainerCube = (trainerCase, random = Math.random) => {
-  const { stageId, cubeSize, letterKind, step } = trainerCase;
+  const { stageId, cubeSize, letterKind, isSetup, step } = trainerCase;
   if (step) return makeBasicCube(trainerCase);
+  const letterSolvers = isSetup ? SETUP_SOLVERS : PAIR_SOLVERS;
   const setup = pickRandom(getSetups(trainerCase), random);
-  const solve = PAIR_SOLVERS[letterKind] ?? SOLVERS[stageId] ?? solveFast;
+  const solve = letterSolvers[letterKind] ?? SOLVERS[stageId] ?? solveFast;
   const parts = solve(getMovesOfSize(cubeSize).makeCube(setup), stageId);
   return {
     setup,

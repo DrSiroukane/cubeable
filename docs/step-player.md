@@ -35,7 +35,7 @@ The exercises and the trainer have the same button as soon as it is your turn. T
 
 The 4×4 and the 5×5 have only the last two, as nobody can solve them with the faces alone. With the open lock, a swipe on the layer next to a face takes that face along: it does `r`, and not the inner layer alone. The middle layer of a 5×5 turns alone. The rules are in `src/cube/turnModes.js`.
 
-In a lesson you can swipe when it is your turn. While you watch the moves, dragging only looks around.
+In a lesson you can swipe when it is your turn, also on a covered cube. While you watch the moves, or before you cover the cube, dragging only looks around.
 
 ### `r` or `Rw`
 

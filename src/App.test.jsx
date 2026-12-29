@@ -3297,6 +3297,87 @@ describe("blindfolded course", () => {
     2 * TURNING_TIME
   );
 
+  it("turns the covered cube with a finger too, but not before", async () => {
+    mockSize();
+    await openStep("blindTSolve", 3);
+    await wait(900);
+    await swipe(255, 210, 0, -50);
+    click("Cover the cube");
+    await wait(100);
+    // The swipe before the cover only looked around.
+    expect(
+      screen.getByRole("button", { name: "Previous move" })
+    ).toBeDisabled();
+    await swipe(255, 210, 0, -50);
+    expect(screen.getByLabelText("Moves").textContent).not.toBe("");
+    // It is still the same cube, and still covered.
+    expect(getGreyPieces()).toHaveLength(NUM_PIECES[3]);
+  });
+
+  it("keeps the colours of the centres while a corner lights up", async () => {
+    const letters = await openStep("blindTMeet", 4);
+    click("Write the letters");
+    write(letters);
+    click("Watch the corners get solved");
+    await waitFor(() => expect(getLitPieces().length).toBeGreaterThan(0));
+    const centres = makeCube("")
+      .filter(({ x, y, z }) => Math.abs(x) + Math.abs(y) + Math.abs(z) === 1)
+      .map(({ id }) => id);
+    expect(centres).toHaveLength(6);
+    // Only the edges are grey.
+    const grey = getGreyPieces();
+    expect(centres.filter((id) => grey.includes(id))).toEqual([]);
+    expect(grey.length).toBeGreaterThanOrEqual(12);
+  });
+
+  it("trains the setup moves, with a button for the swap", async () => {
+    openApp("?animationSpeed=100");
+    openTab("Practise");
+    expect(screen.queryByText(/^Setup moves/)).not.toBeInTheDocument();
+    act(() => markStepDone("blindTCorners/one"));
+    expect(screen.getByText(/0 of 21 letters learned/)).toBeInTheDocument();
+    click("Corners: T method");
+    expect(screen.getByText(/0 of 20 letters learned/)).toBeInTheDocument();
+    const keys = within(screen.getByLabelText("Letters to train"));
+    // The buffer and the swap spot need no setup.
+    expect(keys.queryByText("C")).toBeNull();
+    expect(keys.queryByText("B")).toBeNull();
+    fireEvent.click(keys.getByText("O"));
+    expect(screen.getByText("0 of 1 letters learned")).toBeInTheDocument();
+    click("Train the setup moves");
+    await wait(300);
+    expect(
+      screen.getByRole("heading", { name: "Letter O" })
+    ).toBeInTheDocument();
+    const getPart = () =>
+      screen.getByLabelText("Three parts").querySelector("[aria-current=step]")
+        .textContent;
+    expect(getPart()).toBe("Setup");
+
+    // The other way round is wrong, and the app says so.
+    typeMoves("B'");
+    click("T perm");
+    await waitFor(() => expect(getPart()).toBe("Undo setup"), {
+      timeout: TURNING_TIME,
+    });
+    expect(screen.getByText(/^That setup does not work/)).toBeInTheDocument();
+    click("Restart");
+    await waitFor(() => expect(getPart()).toBe("Setup"));
+
+    typeMoves("B");
+    click("T perm");
+    typeMoves("B'");
+    await waitFor(
+      () =>
+        expect(
+          JSON.parse(window.localStorage.getItem("rubiks-cube-trainer"))
+            .results["setup/tCorners/O"]?.level
+        ).toBe(1),
+      { timeout: TURNING_TIME }
+    );
+    expect(screen.queryByText(/^That setup does not work/)).toBeNull();
+  }, 60_000);
+
   it("takes the colours of the learner", async () => {
     // The colour of the centre on top, which is in the middle of its layer.
     const getTop = () => {

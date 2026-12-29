@@ -38,6 +38,7 @@ export const SCREENS = [
   { id: "review", cubeSize: 3, hasPlayer: true, trainerSource: "review" },
   { id: "pairs", cubeSize: 3, hasPlayer: true, trainerSource: "corners" },
   { id: "edgePairs", cubeSize: 3, hasPlayer: true, trainerSource: "m2" },
+  { id: "setups", cubeSize: 3, hasPlayer: true, trainerSource: "setups" },
   { id: "timer" },
   { id: "times" },
   // How to solve the mix of one of the times.

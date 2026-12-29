@@ -884,6 +884,7 @@ export const blindLessons = {
         title: "Entraînement : n'importe quelle lettre",
         text: [
           "Maintenant, ça peut être n'importe quelle lettre. Si elle est difficile, change-la d'abord en une lettre que tu connais.",
+          "Dans l'onglet Pratiquer, il y a maintenant une carte pour ça : les setups. Elle te donne une lettre après l'autre, pour les arêtes et pour les coins.",
         ],
       },
     },
@@ -1240,6 +1241,7 @@ export const blindLessons = {
         title: "Entraînement : n'importe quelle lettre",
         text: [
           "Maintenant, ça peut être n'importe quelle lettre. Si tu oublies de revenir, tout ce qui suit est faux, alors dis-le dans ta tête : aller, échanger, revenir.",
+          "Dans l'onglet Pratiquer, il y a maintenant une carte pour ça : les setups. Elle te donne une lettre après l'autre, pour les arêtes et pour les coins.",
         ],
       },
     },

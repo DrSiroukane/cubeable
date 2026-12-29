@@ -20,6 +20,7 @@ import TopBar from "../../ui/TopBar";
 import TurnButtons from "../../cube/TurnButtons";
 import TurnKeysButton from "../../cube/TurnKeysButton";
 import { PracticeTurnMode } from "../../cube/TurnMode";
+import { BLIND_EDGE_LAYERS } from "../../cube/layers";
 import LetterMap from "../blind/LetterMap";
 import { useThreeAppActions } from "../../context";
 import { markPracticeDay } from "../../storage/practiceDays";
@@ -47,6 +48,8 @@ import { usePauses } from "../../cube/usePauses";
 import { usePlayer } from "../../cube/usePlayer";
 import { getWatchingSpeed } from "../../cube/watching";
 import ReviewDone from "./ReviewDone";
+import SetupSteps from "./SetupSteps";
+import { getSwapSpot } from "./setupProgress";
 import { getBasicName } from "./basicCases";
 import { saveForgotten, saveReviewed } from "./reviews";
 import { createStopwatch, formatTime } from "../../cube/stopwatch";
@@ -66,16 +69,24 @@ const EXTRA_TURNS = 4;
 const FAST = 150;
 
 const getTitle = (source) =>
-  ({ chosen: trainer.title, review: review.title })[source] ??
-  trainer.pairs.titles[source];
+  ({
+    chosen: trainer.title,
+    review: review.title,
+    setups: trainer.setups.shortTitle,
+  })[source] ?? trainer.pairs.titles[source];
 
-const getTexts = ({ id, stageId, letters, letterKind, step }) => {
+const getTexts = ({ id, stageId, letters, letterKind, isSetup, step }) => {
   if (step) {
     const { title, text } = lessonTexts[step.lesson.id].steps[step.id];
     // One of two is asked for by its name.
     return step.cases.length > 1
       ? { name: ui.algorithms[getBasicName(id)] }
       : { name: title, task: text[0] };
+  }
+  if (isSetup) {
+    const name = trainer.setups.name(letters);
+    const task = trainer.setups.task(letters, getSwapSpot(letterKind));
+    return { name, goal: name, task };
   }
   if (letters) {
     return {
@@ -112,12 +123,17 @@ const CasePanel = ({ view, setView, source, onBack }) => {
   const [clock, setClock] = useState({ time: 0 });
   const [result, setResult] = useState(null);
   const { trainerCase, isShowingMoves, hadHelp } = view;
-  const { id, stageId, cubeSize, letterKind, step } = trainerCase;
+  const { id, stageId, cubeSize, letterKind, isSetup, step } = trainerCase;
   const isBig = cubeSize > 3;
   // The corners never need the middle layer.
   const hasMiddle = letterKind
     ? hasEdges(letterKind)
     : needsMiddle({ id: stageId });
+  const findLayers = () => {
+    if (isBig) return getLayersOfStage(stageId);
+    if (isSetup && hasMiddle) return BLIND_EDGE_LAYERS;
+    return getHandLayers({ id: stageId });
+  };
   const isReview = source === "review";
   const texts = getTexts(trainerCase);
   // Letters only fit when the cube is held in one way. And on a pyramid or a Skewb, two
@@ -197,6 +213,16 @@ const CasePanel = ({ view, setView, source, onBack }) => {
   // The clock goes on, so that starting again is not a way to win time.
   const restart = () => threeAppActions.seek(0);
 
+  const turnButtons = !isShowingMoves && !isDone && keys.isOpen && (
+    <TurnButtons
+      isNarrow
+      hasFastLayers={!step && (!letterKind || hasMiddle)}
+      turnMode={settings.turnMode}
+      cubeSize={cubeSize}
+      layers={findLayers()}
+    />
+  );
+
   return (
     <>
       <TopBar
@@ -236,7 +262,12 @@ const CasePanel = ({ view, setView, source, onBack }) => {
             <Typography
               role="timer"
               aria-label={trainer.time}
-              sx={{ fontSize: "2.5rem", lineHeight: 1.1, textAlign: "center" }}
+              sx={{
+                // There, the letter is more important than the time.
+                fontSize: isSetup ? "1.5rem" : "2.5rem",
+                lineHeight: 1.1,
+                textAlign: "center",
+              }}
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               {formatTime(time)}
@@ -245,7 +276,7 @@ const CasePanel = ({ view, setView, source, onBack }) => {
           <Typography variant="h6" component="h2" sx={{ textAlign: "center" }}>
             {isDone || hadHelp || step ? texts.name : texts.goal}
           </Typography>
-          {hadHelp && !isDone && !step && (
+          {hadHelp && !isDone && !step && !isSetup && (
             <Typography sx={{ textAlign: "center" }}>{texts.goal}</Typography>
           )}
           {texts.task && !isDone && !isShowingMoves && (
@@ -285,18 +316,17 @@ const CasePanel = ({ view, setView, source, onBack }) => {
               isOneRow={!isShowingMoves}
             />
           )}
-          {!isShowingMoves && !isDone && keys.isOpen && (
-            <TurnButtons
-              isNarrow
-              hasFastLayers={!step && (!letterKind || hasMiddle)}
-              turnMode={settings.turnMode}
-              cubeSize={cubeSize}
-              layers={
-                isBig
-                  ? getLayersOfStage(stageId)
-                  : getHandLayers({ id: stageId })
-              }
-            />
+          {isSetup && !isShowingMoves ? (
+            <SetupSteps
+              trainerCase={trainerCase}
+              setup={view.cube.setup}
+              playerState={playerState}
+              isDone={isDone}
+            >
+              {turnButtons}
+            </SetupSteps>
+          ) : (
+            turnButtons
           )}
           <StyledButtonRows>
             <StyledRow>

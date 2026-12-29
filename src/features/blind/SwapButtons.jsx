@@ -34,6 +34,7 @@ const SwapButtons = ({ letterKind = "corners", count, disabled }) => {
     ],
     // It is the same algorithm for everything.
     bothT: [{ text: words.swapT, moves: BLIND_WAYS.edges.swap }],
+    tCorners: [{ text: words.bothT.swapT, moves: BLIND_WAYS.tCorners.swap }],
     // M2 is only one key.
     bothM2: [
       { text: words.repair, moves: M2_REPAIR, isRepair: true },

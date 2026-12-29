@@ -5,12 +5,14 @@ import { getProgress } from "../../lessons/progress";
 import {
   ALL_CASES,
   findPairsToTrain,
+  findSetupsToTrain,
   makeTrainerCube,
   pickCase,
 } from "./trainerCases";
 import {
   getChosenCases,
   getFirstLetters,
+  getSetupLetters,
   getTrainerState,
 } from "./trainerResults";
 import { readDueCases } from "./useReviews";
@@ -35,6 +37,10 @@ const preferSameCube = (ids, previousCase) => {
 const FIND_CASES = {
   chosen: () => getChosenCases(getProgress().doneSteps),
   review: readDueCases,
+  setups: () => {
+    const { setupKind, results } = getTrainerState();
+    return findSetupsToTrain(setupKind, getSetupLetters(), results);
+  },
 };
 
 const findCases = (source) =>
@@ -59,8 +65,8 @@ export const makeView = (source, previousCase) => {
   };
 };
 
-// source: "chosen" for the cases that the learner chose, "review" for those of today, or
-// the kind of the letters for two of them at once.
+// source: "chosen" for the cases that the learner chose, "review" for those of today,
+// "setups" for one letter at a time, or the kind of the letters for two of them at once.
 export const useTrainerView = (source) => {
   const [view, setView] = useState(() => makeView(source));
   const [lastShape, setLastShape] = useState(null);

@@ -605,6 +605,10 @@ const threeApp = ({
     paintPieces();
   };
 
+  const setCanSwipe = (value) => {
+    globals.canSwipe = value;
+  };
+
   const setSigns = (value) => {
     stickerSigns.setOn(value);
     paintPieces();
@@ -1901,6 +1905,7 @@ const threeApp = ({
     setClock,
     setLetters,
     setCovered,
+    setCanSwipe,
     addTapListener,
     removeTapListener,
     setArrowsEnabled,

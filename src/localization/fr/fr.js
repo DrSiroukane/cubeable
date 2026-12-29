@@ -614,6 +614,7 @@ export const app = {
     review: { title: "Révision du jour" },
     pairs: { title: "Paires de lettres : coins" },
     edgePairs: { title: "Paires de lettres : arêtes" },
+    setups: { title: "Setups du 3x3 à l'aveugle" },
     own: {
       title: "Mon propre cube",
       details:
@@ -735,6 +736,34 @@ export const trainer = {
       corners: "Lis les deux lettres à partir de A, et résous-les en une fois.",
       m2: "Lis les deux lettres à partir de U, et résous-les en une fois.",
     },
+  },
+
+  setups: {
+    title: "Setups du 3x3 à l'aveugle",
+    shortTitle: "Les setups",
+    intro:
+      "Fais le setup, laisse le bouton faire l'échange, et défais le setup. Les setups courts viennent d'abord, avec cinq nouvelles lettres au plus à la fois.",
+    kind: "Pièces et méthode",
+    kinds: {
+      edges: "Arêtes",
+      tCorners: "Coins : méthode T",
+      corners: "Coins : Old Pochmann",
+    },
+    letters: "Lettres à travailler",
+    allLetters:
+      "Toutes les lettres viennent. Touches-en quelques-unes pour ne travailler que celles-là.",
+    learned: (count, total) =>
+      `${count} ${count > 1 ? "lettres apprises" : "lettre apprise"} sur ${total}`,
+    start: "S'entraîner aux setups",
+    name: (letter) => `Lettre ${letter}`,
+    task: (letter, spot) =>
+      `Amène {${letter}} en {${spot}}, fais l'échange, et reviens.`,
+    steps: "Trois parties",
+    before: "Setup",
+    swap: "Échange",
+    back: "Défaire le setup",
+    wrong: (letter, spot, buffer) =>
+      `Ce setup ne marche pas : {${letter}} n'était pas en {${spot}}, ou le buffer n'était pas en {${buffer}}. Appuie sur ↺ et réessaie.`,
   },
 
   goals: {

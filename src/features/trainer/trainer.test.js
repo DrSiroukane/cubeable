@@ -20,11 +20,13 @@ import { getBigStickers } from "./bigIcon.js";
 import { createStopwatch, formatTime } from "../../cube/stopwatch.js";
 import {
   PAIR_CASES,
+  SETUP_CASES,
   TRAINER_CASES,
   TRAINER_GROUPS,
   TRAINER_SETS,
   TRAINER_SIZES,
   findPairsToTrain,
+  findSetupsToTrain,
   getDefaultCases,
   makeTrainerCube,
   pickCase,
@@ -41,6 +43,8 @@ import {
   saveCleanSolve,
   saveNeededHelp,
 } from "./trainerResults.js";
+import { BLIND_WAYS } from "../../solvers/blindSolver.js";
+import { getSetupProgress, getSwapSpot } from "./setupProgress.js";
 
 beforeEach(() => window.localStorage.clear());
 
@@ -197,6 +201,69 @@ describe("pickCase", () => {
   });
 });
 
+describe("setup moves", () => {
+  const { makeCube } = getMovesOfSize(3);
+
+  it("have a case for every letter that needs a setup", () => {
+    const countOf = (kind) =>
+      SETUP_CASES.filter(({ letterKind }) => letterKind === kind).length;
+    // 24 letters without those of the buffer and the one at the swap spot.
+    expect(["edges", "tCorners", "corners"].map(countOf)).toEqual([21, 20, 20]);
+    for (const setupCase of SETUP_CASES) {
+      const { setup, solution, parts } = makeTrainerCube(setupCase);
+      expect(isGoalReached(setupCase.stageId, makeCube(setup))).toBe(false);
+      expect(solution).toBe(setupCase.algorithm);
+      expect(parts.map(({ note }) => note.letter)).toEqual([setupCase.letters]);
+      // The whole cube is solved, not only this kind of piece.
+      const end = makeCube(`${setup} ${solution}`);
+      expect(isGoalReached("blindOdd", end)).toBe(true);
+    }
+  });
+
+  it("begin with the short ones, and only have the chosen letters", () => {
+    expect(findSetupsToTrain("tCorners", "", {})).toEqual(
+      [..."EOXGK"].map((letter) => `setup/tCorners/${letter}`)
+    );
+    expect(findSetupsToTrain("edges", "AL", {})).toEqual([
+      "setup/edges/L",
+      "setup/edges/A",
+    ]);
+  });
+
+  it("say whether a setup works, once the swap is made", () => {
+    const setupCase = SETUP_CASES.find(({ id }) => id === "setup/tCorners/O");
+    const { setup } = makeTrainerCube(setupCase);
+    const swap = BLIND_WAYS.tCorners.swap.split(" ");
+    const read = (before, numSwapMoves = swap.length, after = "") => {
+      const notations = [before, ...swap, after].filter(Boolean).join(" ");
+      const made = [before, ...swap.slice(0, numSwapMoves), after];
+      return getSetupProgress(setupCase, setup, {
+        notations: notations.split(" "),
+        position: made.filter(Boolean).join(" ").split(" ").length,
+      });
+    };
+    expect(
+      getSetupProgress(setupCase, setup, { notations: ["B"], position: 1 })
+    ).toEqual({ part: "setup", isWrong: false });
+    expect(read("B", 3)).toEqual({ part: "swap", isWrong: false });
+    expect(read("B")).toEqual({ part: "back", isWrong: false });
+    // A detour that gets there too.
+    expect(read("D B2 B'").isWrong).toBe(true);
+    expect(read("B2 B'").isWrong).toBe(false);
+    expect(read("B'").isWrong).toBe(true);
+    expect(read("").isWrong).toBe(true);
+    // The first swap was wrong, the same swap took it back, and now it is right.
+    expect(read(`B' ${swap.join(" ")} ${swap.join(" ")} B B`).isWrong).toBe(
+      false
+    );
+    expect(["edges", "tCorners", "corners"].map(getSwapSpot)).toEqual([
+      "D",
+      "B",
+      "P",
+    ]);
+  });
+});
+
 describe("pairs of letters", () => {
   const idsOf = (letters, kind = "corners") =>
     PAIR_CASES.filter(
@@ -272,6 +339,8 @@ describe("results", () => {
       cubeSize: 3,
       chosenCases: { 3: [id] },
       firstLetters: {},
+      setupKind: "edges",
+      setupLetters: {},
       results: {},
     });
   });
@@ -303,12 +372,15 @@ describe("results", () => {
     '{"cubeSize":7,"chosenCases":{"2":5,"9":[],"pyramid":["pyraEdges/flip"]}}',
     '{"results":{"yellowFace/sune":{"level":99,"best":"x"}}}',
     '{"firstLetters":{"corners":"12","centres":"A"}}',
+    '{"setupKind":"m2","setupLetters":{"edges":"ab","m2":"A"}}',
   ])("ignore damaged data: %s", (text) => {
     window.localStorage.setItem("rubiks-cube-trainer", text);
     expect(getTrainerState()).toEqual({
       cubeSize: 3,
       chosenCases: {},
       firstLetters: {},
+      setupKind: "edges",
+      setupLetters: {},
       results: {},
     });
   });

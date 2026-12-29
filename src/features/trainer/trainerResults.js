@@ -2,14 +2,22 @@
 import { createSavedState } from "../../storage/savedState.js";
 import {
   MAX_LEVEL,
+  SETUP_KINDS,
   TRAINER_SIZES,
   getDefaultCases,
   isOfSize,
 } from "./trainerCases.js";
 
 // The cube to train, and the chosen cases of each cube. Pairs of letters are chosen by
-// their first letters, for each kind of piece.
-const EMPTY = { cubeSize: 3, chosenCases: {}, firstLetters: {}, results: {} };
+// their first letters, for each kind of piece. The setup moves have one kind at a time.
+const EMPTY = {
+  cubeSize: 3,
+  chosenCases: {},
+  firstLetters: {},
+  setupKind: SETUP_KINDS[0],
+  setupLetters: {},
+  results: {},
+};
 const FIRST_LETTERS = { corners: "C", m2: "A" };
 
 const isObject = (value) => typeof value === "object" && value !== null;
@@ -35,20 +43,29 @@ const parseChosenCases = (chosenCases) =>
       .map(([size, ids]) => [size, ids.filter(isOfSize(size))])
   );
 
-const parseFirstLetters = (firstLetters) =>
+const parseLetters = (lettersByKind, kinds) =>
   Object.fromEntries(
-    Object.entries(isObject(firstLetters) ? firstLetters : {}).filter(
-      ([kind, letters]) => kind in FIRST_LETTERS && /^[A-X]*$/.test(letters)
+    Object.entries(isObject(lettersByKind) ? lettersByKind : {}).filter(
+      ([kind, letters]) => kinds.includes(kind) && /^[A-X]*$/.test(letters)
     )
   );
 
 const { get, save, subscribe, clean } = createSavedState(
   "rubiks-cube-trainer",
   EMPTY,
-  ({ cubeSize, chosenCases, firstLetters, results }) => ({
+  ({
+    cubeSize,
+    chosenCases,
+    firstLetters,
+    setupKind,
+    setupLetters,
+    results,
+  }) => ({
     cubeSize: TRAINER_SIZES.includes(cubeSize) ? cubeSize : EMPTY.cubeSize,
     chosenCases: parseChosenCases(chosenCases),
-    firstLetters: parseFirstLetters(firstLetters),
+    firstLetters: parseLetters(firstLetters, Object.keys(FIRST_LETTERS)),
+    setupKind: SETUP_KINDS.includes(setupKind) ? setupKind : EMPTY.setupKind,
+    setupLetters: parseLetters(setupLetters, SETUP_KINDS),
     results: Object.fromEntries(
       Object.entries(isObject(results) ? results : {}).filter(([, result]) =>
         isResult(result)
@@ -84,6 +101,16 @@ export const chooseFirstLetters = (letterKind, letters) =>
     firstLetters: { ...get().firstLetters, [letterKind]: letters },
   });
 
+export const chooseSetupKind = (setupKind) => save({ ...get(), setupKind });
+
+// Nothing means all of them.
+export const getSetupLetters = () => get().setupLetters[get().setupKind] ?? "";
+
+export const chooseSetupLetters = (letters) => {
+  const { setupKind, setupLetters } = get();
+  save({ ...get(), setupLetters: { ...setupLetters, [setupKind]: letters } });
+};
+
 const saveResult = (id, result) =>
   save({ ...get(), results: { ...get().results, [id]: result } });
 
@@ -106,7 +133,8 @@ export const saveNeededHelp = (id) =>
 // From a file. The better level and the better time count.
 export const addSavedTrainerState = (value) => {
   const saved = clean(value);
-  const { chosenCases, firstLetters, results, ...current } = get();
+  const { chosenCases, firstLetters, setupLetters, results, ...current } =
+    get();
   const joined = { ...results };
   for (const [id, { level, best }] of Object.entries(saved.results)) {
     const old = getResult(id);
@@ -120,6 +148,7 @@ export const addSavedTrainerState = (value) => {
     ...current,
     chosenCases: { ...saved.chosenCases, ...chosenCases },
     firstLetters: { ...saved.firstLetters, ...firstLetters },
+    setupLetters: { ...saved.setupLetters, ...setupLetters },
     results: joined,
   });
 };

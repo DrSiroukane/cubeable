@@ -885,6 +885,7 @@ export const blindLessons = {
         title: "Practise: any letter",
         text: [
           "Now it can be any letter. If it is a hard one, first change it into one that you know.",
+          "On the Practise tab, there is a card now for this: Setup moves. It gives you one letter after the other, for the edges and for the corners.",
         ],
       },
     },
@@ -1241,6 +1242,7 @@ export const blindLessons = {
         title: "Practise: any letter",
         text: [
           "Now it can be any letter. If you forget to go back, everything after it is wrong, so say it in your head: there, swap, back.",
+          "On the Practise tab, there is a card now for this: Setup moves. It gives you one letter after the other, for the edges and for the corners.",
         ],
       },
     },

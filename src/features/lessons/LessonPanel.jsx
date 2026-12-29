@@ -83,6 +83,7 @@ import {
 } from "../../solvers/stages";
 import { canFocus, useHint, usePieceFocus } from "../../cube/usePieceFocus";
 import { usePracticeKeys } from "../../cube/useTurnKeys";
+import { BLIND_EDGE_LAYERS } from "../../cube/layers";
 import {
   FRONT_LEVELS,
   findStartMode,
@@ -210,7 +211,6 @@ const StageList = ({ cube, stages }) => {
 };
 
 // The turns that lead to the swap spot, and those of the swap.
-const BLIND_EDGE_LAYERS = "UDLRFBldMy";
 const INNER_LAYERS = {
   halves: [..."UDLRFB", "2R", "2L"],
   centres: ["U", "D", "2U", "2D", "2R", "2F"],
@@ -292,14 +292,19 @@ const LessonPanel = ({ puzzle, onBack, onOpenOwnCube }) => {
     view,
     step,
     isYourTurn,
-    // Only look around while watching, so that a swipe cannot spoil the moves.
+    // Only look around while watching, so that a swipe cannot spoil the moves. The same
+    // until the cube is covered.
     canSwipe: isYourTurn && !step.hasCover,
   });
 
   const isCovered = isYourTurn && coveredView === view && !isDone;
+  const canTurnCovered = isYourTurn && !isBeforeCover;
   useEffect(() => {
-    if (step.hasCover) threeAppActions.setCovered(isCovered);
-  }, [threeAppActions, view, step, isCovered]);
+    if (!step.hasCover) return;
+    threeAppActions.setCovered(isCovered);
+    // Not in showCase, as that would start the cube again.
+    threeAppActions.setCanSwipe(canTurnCovered);
+  }, [threeAppActions, view, step, isCovered, canTurnCovered]);
 
   const [taskDoneView, setTaskDoneView] = useState(null);
   const isTaskDone = isTask && taskDoneView === view;

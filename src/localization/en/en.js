@@ -604,6 +604,7 @@ export const app = {
     review: { title: "Daily review" },
     pairs: { title: "Pairs of letters: corners" },
     edgePairs: { title: "Pairs of letters: edges" },
+    setups: { title: "Setup moves for 3x3 blindfolded" },
     own: {
       title: "My own cube",
       details:
@@ -723,6 +724,33 @@ export const trainer = {
       corners: "Read the two letters from A, and solve both at once.",
       m2: "Read the two letters from U, and solve both at once.",
     },
+  },
+
+  // One letter at a time: the setup, the swap, and the way back.
+  setups: {
+    title: "Setup moves for 3x3 blindfolded",
+    shortTitle: "Setup moves",
+    intro:
+      "Make the setup, let the button do the swap, and undo the setup. The short setups come first, with at most five new letters at a time.",
+    kind: "Pieces and method",
+    kinds: {
+      edges: "Edges",
+      tCorners: "Corners: T method",
+      corners: "Corners: Old Pochmann",
+    },
+    letters: "Letters to train",
+    allLetters: "All letters come. Tap some to train only those.",
+    learned: (count, total) => `${count} of ${total} letters learned`,
+    start: "Train the setup moves",
+    name: (letter) => `Letter ${letter}`,
+    task: (letter, spot) =>
+      `Bring {${letter}} to {${spot}}, make the swap, and go back.`,
+    steps: "Three parts",
+    before: "Setup",
+    swap: "Swap",
+    back: "Undo setup",
+    wrong: (letter, spot, buffer) =>
+      `That setup does not work: {${letter}} was not at {${spot}}, or the buffer was not at {${buffer}}. Press ↺ and try again.`,
   },
 
   goals: {

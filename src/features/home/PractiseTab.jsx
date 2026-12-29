@@ -5,6 +5,7 @@ import { EXERCISES, STEPS, getPuzzle } from "../../lessons/lessons";
 import { getProgress, subscribeToProgress } from "../../lessons/progress";
 import TimerCard from "../timer/TimerCard";
 import PairCard from "../trainer/PairCard";
+import SetupCard from "../trainer/SetupCard";
 import TrainerCard from "../trainer/TrainerCard";
 import { chooseCubeSize } from "../trainer/trainerResults";
 import { StyledCards } from "../../ui/Home.styles";
@@ -25,6 +26,9 @@ const PAIR_CARDS = [
   { letterKind: "m2", screen: "edgePairs", lessons: "blindEdgePair" },
 ];
 
+// The lessons about a 3x3 that explain the setup moves.
+const SETUP_LESSONS = ["blindEdges/", "blindBigCorners/", "blindTCorners/"];
+
 // Every exercise of the lessons, to go straight to one of them.
 const PractiseTab = ({ onOpenScreen, onOpenStep }) => {
   const { lastStep, doneSteps } = useSyncExternalStore(
@@ -38,6 +42,9 @@ const PractiseTab = ({ onOpenScreen, onOpenStep }) => {
     <>
       <StyledCards data-kind="tools">
         <TrainerCard onStart={() => onOpenScreen("trainer")} />
+        {SETUP_LESSONS.some((lesson) =>
+          doneSteps.some((key) => key.startsWith(lesson))
+        ) && <SetupCard onStart={() => onOpenScreen("setups")} />}
         {PAIR_CARDS.filter(({ lessons }) =>
           doneSteps.some((key) => key.startsWith(lessons))
         ).map(({ letterKind, screen }) => (

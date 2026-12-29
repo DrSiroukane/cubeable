@@ -589,6 +589,7 @@ export const app = {
     review: { title: "المراجعة اليومية" },
     pairs: { title: "أزواج الأحرف: الزوايا" },
     edgePairs: { title: "أزواج الأحرف: الحوافّ" },
+    setups: { title: "حركات setup لمكعب 3x3 دون نظر" },
     own: {
       title: "مكعبي أنا",
       details:
@@ -698,6 +699,31 @@ export const trainer = {
       corners: "اقرأ الحرفين بدءًا من A، وحلّهما معًا.",
       m2: "اقرأ الحرفين بدءًا من U، وحلّهما معًا.",
     },
+  },
+
+  setups: {
+    title: "حركات setup لمكعب 3x3 دون نظر",
+    shortTitle: "حركات setup",
+    intro:
+      "قم بحركات setup (التحضير)، ودع الزر يقوم بالتبديل، ثم ارجع بحركات setup. القصيرة تأتي أولًا، ولا يكون الجديد أكثر من خمسة أحرف في كل مرة.",
+    kind: "القطع والطريقة",
+    kinds: {
+      edges: "الحوافّ",
+      tCorners: "الزوايا: طريقة T",
+      corners: "الزوايا: Old Pochmann",
+    },
+    letters: "أحرف التدريب",
+    allLetters: "تأتي كل الأحرف. اضغط على بعضها لتتدرّب عليها وحدها.",
+    learned: (count, total) => `الأحرف التي تعلّمتها: ${count} من ${total}`,
+    start: "تدرّب على حركات setup",
+    name: (letter) => `الحرف ${letter}`,
+    task: (letter, spot) => `أحضر {${letter}} إلى {${spot}}، ثم بدّل، ثم ارجع.`,
+    steps: "ثلاثة أجزاء",
+    before: "setup",
+    swap: "التبديل",
+    back: "الرجوع",
+    wrong: (letter, spot, buffer) =>
+      `هذه الحركات لا تنفع: لم يكن {${letter}} عند {${spot}}، أو لم تكن قطعة البداية عند {${buffer}}. اضغط ↺ وحاول مرة أخرى.`,
   },
 
   goals: {
