@@ -1,4 +1,4 @@
-import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";var o=e.div`
+import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";var o=t.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -28,12 +28,12 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
     gap: 0.5rem;
   }
 
-  ${r} {
+  ${a} {
     padding: 1.25rem 1.5rem;
     gap: 1rem;
   }
 
-  ${a} {
+  ${r} {
     max-width: 90rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 2.25rem;
@@ -45,7 +45,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
       / minmax(0, 1fr) min(27.5rem, 40vw);
   }
 
-  ${t} {
+  ${e} {
     max-width: none;
     gap: 0.375rem 1rem;
     grid-template:
@@ -54,7 +54,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
       "buttons buttons buttons" auto
       / minmax(0, 7fr) minmax(0, 5fr) minmax(0, 10fr);
   }
-`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=e.div`
+`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=t.div`
   grid-area: scramble;
   text-align: center;
   padding: 0.625rem 0.875rem;
@@ -71,7 +71,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
     box-shadow: none;
   }
 
-  ${t} {
+  ${e} {
     min-height: 0;
     padding: 0.25rem 0.5rem;
     overflow-y: auto;
@@ -83,7 +83,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
       order: -1;
     }
   }
-`,l=e.div`
+`,l=t.div`
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.625rem;
@@ -101,7 +101,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
   .MuiButton-root {
     margin-inline-start: -0.5rem;
   }
-`,u=e.div`
+`,u=t.div`
   grid-area: picture;
   position: relative;
   height: clamp(5.5rem, 17vh, 11rem);
@@ -113,7 +113,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
     inset-inline-end: 0;
   }
 
-  ${a} {
+  ${r} {
     height: clamp(8rem, 26vh, 16rem);
   }
 
@@ -123,7 +123,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
     height: 100%;
   }
 
-  ${t} {
+  ${e} {
     align-self: center;
 
     /* Both layers of a Square-1 leave no corner free here. */
@@ -142,7 +142,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
       }
     }
   }
-`,d=e.div`
+`,d=t.div`
   grid-area: pad;
   min-width: 0;
   display: flex;
@@ -177,7 +177,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
     font-variant-numeric: tabular-nums;
   }
 
-  ${a} {
+  ${r} {
     [role="timer"] {
       font-size: clamp(5rem, 13vw, 13.5rem);
     }
@@ -214,7 +214,7 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
       visibility: visible;
     }
   }
-`,f=e.table`
+`,f=t.table`
   grid-area: results;
   position: relative;
   width: 100%;
@@ -294,11 +294,11 @@ import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";v
     }
   }
 
-  ${t} {
+  ${e} {
     font-size: 0.85rem;
     padding: 0.125rem 0.5rem;
   }
-`,p=e.div`
+`,p=t.div`
   grid-area: buttons;
 
   /* The way out of the inspection. On the screen even where the page scrolls. */

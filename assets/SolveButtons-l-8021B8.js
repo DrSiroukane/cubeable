@@ -1,4 +1,4 @@
-import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr as l,Qu as u,Tl as d,Un as f,Vn as p,Vr as m,Wn as h,Xi as g,Xu as ee,_ as te,_s as ne,ar as _,ca as v,d as y,dt as b,ei as x,ft as S,hc as C,ii as w,ks as T,ll as E,oc as D,pl as O,pt as k,qn as A,sl as j,tc as M,ti as N,ua as P,ui as F,wl as I,x as L,y as R,yu as z,zr as B,zs as V}from"./index-Bq-e5gM-.js";import{o as H}from"./Timer.styles-D5WOqeku.js";var U=u(ee(),1),W=r(),re=Object.values(P(.05)).flatMap(({at:e,stickers:t})=>t.map(({place:t,points:n})=>({spot:F(t),points:n,at:e.map(e=>e.toFixed(3)).join(` `)}))),G=({scramble:e,marked:n})=>{let r=U.useMemo(()=>S(e),[e]);return W.jsx(`svg`,{viewBox:v.join(` `),role:`img`,"aria-label":g.megaminx.picture,children:re.map(({spot:e,points:i,at:a})=>W.jsx(`polygon`,{transform:`translate(${a})`,points:i,fill:t[r[e]],stroke:`var(--sticker-line)`,strokeWidth:.03,strokeLinejoin:`round`,opacity:!n||n.includes(e)?1:.25},e))})},K={U:`#ffff00`,F:`#009a00`,L:`#e00000`,B:`#0050ff`},q=.15,J=1.5,Y={F:[[0,0],[-J,R],[J,R]],R:[[q,0],[J+q,R],[3+q,0]],L:[[-.15,0],[-3-q,0],[-J-q,R]],D:[[0,2*R+q],[-J,R+q],[J,R+q]]},X=Object.fromEntries(Object.entries(Y).map(([e,t])=>[e,L(t,.86)])),Z=2*(3+q),ie=`${-Z/2} -0.05 ${Z} ${2*R+q+.1}`,ae=s.flatMap(x),oe=({scramble:e,marked:t})=>{let n=U.useMemo(()=>w(D(e),_()),[e]);return W.jsx(`svg`,{viewBox:ie,role:`img`,"aria-label":g.pyramid.picture,children:ae.map(e=>W.jsx(`polygon`,{points:X[N(e)][l(e)].points,fill:K[n[e]],stroke:`var(--sticker-line)`,strokeWidth:.05,strokeLinejoin:`round`,opacity:!t||t.includes(e)?1:.25},e))})},se={U:`#ffff00`,D:`#ffffff`,F:`#009a00`,B:`#0050ff`,R:`#ff8c00`,L:`#e00000`},ce={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]},Q=3.15,le=`-0.1 -0.1 ${4*Q+.05} ${3*Q+.05}`,{stickers:ue}=te(.14),de=a.flatMap(m),et=({scramble:t,marked:n})=>{let r=U.useMemo(()=>k(t),[t]);return W.jsx(`svg`,{viewBox:le,role:`img`,"aria-label":g.skewb.picture,children:de.map(t=>{let[i,a]=ce[e(t)];return W.jsx(`polygon`,{transform:`translate(${i*Q} ${a*Q})`,points:ue[B(t)].points,fill:se[r[t]],stroke:`var(--sticker-line)`,strokeWidth:.06,strokeLinejoin:`round`,opacity:!n||n.includes(t)?1:.25},t)})})},tt=({scramble:e,marked:t})=>{let n=U.useMemo(()=>T(e),[e]);return W.jsx(y,{pieces:n,lit:t,label:g.square1.picture,isWide:!0,hasMiddle:!0})},nt={U:`#ffffff`,R:`#e00000`,F:`#009a00`,D:`#ffff00`,L:`#ff8c00`,B:`#0050ff`},rt=[[3,0],[6,3],[3,3],[3,6],[0,3],[9,3]],it=({cubeSize:e,scramble:t,marked:n})=>{let r=U.useMemo(()=>b(e,t),[e,t]),i=3/e;return W.jsx(`svg`,{viewBox:`-0.1 -0.1 12.4 9.3`,role:`img`,"aria-label":g.picture,children:r.flatMap((t,r)=>{let[a,o]=rt[r];return t.map((t,s)=>W.jsx(`rect`,{x:a*1.0266666666666666+s%e*i,y:o*1.0266666666666666+Math.floor(s/e)*i,width:.9*i,height:.9*i,rx:.1,stroke:`var(--sticker-line)`,strokeWidth:.06,fill:nt[t],opacity:!n||n.includes(`${r} ${s}`)?1:.25},`${r} ${s}`))})})},at={[M]:oe,[V]:et,[ne]:tt,[C]:G},ot=({cubeSize:e,...t})=>{let n=at[e];return n?W.jsx(n,{...t}):W.jsx(it,{cubeSize:e,...t})},st=o.div`
+import{Dl as e,E as t,El as n,Gn as r,Hr as i,Jn as a,Kn as o,Ll as s,Lu as c,Qi as l,Qu as u,Rr as d,Ru as f,Un as p,Ur as m,Vr as h,Vs as g,Xr as ee,Yn as te,_ as ne,_c as _,cc as v,d as y,dl as b,dt as x,ed as S,ei as C,fa as w,fi as T,ft as E,hl as D,js as O,ll as k,ni as A,oi as j,pt as M,qn as N,rc as P,ri as F,sr as I,ua as L,x as R,xu as z,y as B,ys as V}from"./index-jPcMY6Rc.js";import{o as H}from"./Timer.styles-fmUUSmGw.js";var U=S(u(),1),W=c(),re=Object.values(w(.05)).flatMap(({at:e,stickers:t})=>t.map(({place:t,points:n})=>({spot:T(t),points:n,at:e.map(e=>e.toFixed(3)).join(` `)}))),G=({scramble:e,marked:n})=>{let r=U.useMemo(()=>E(e),[e]);return W.jsx(`svg`,{viewBox:L.join(` `),role:`img`,"aria-label":l.megaminx.picture,children:re.map(({spot:e,points:i,at:a})=>W.jsx(`polygon`,{transform:`translate(${a})`,points:i,fill:t[r[e]],stroke:`var(--sticker-line)`,strokeWidth:.03,strokeLinejoin:`round`,opacity:!n||n.includes(e)?1:.25},e))})},K={U:`#ffff00`,F:`#009a00`,L:`#e00000`,B:`#0050ff`},q=.15,J=1.5,Y={F:[[0,0],[-J,B],[J,B]],R:[[q,0],[J+q,B],[3+q,0]],L:[[-.15,0],[-3-q,0],[-J-q,B]],D:[[0,2*B+q],[-J,B+q],[J,B+q]]},X=Object.fromEntries(Object.entries(Y).map(([e,t])=>[e,R(t,.86)])),Z=2*(3+q),ie=`${-Z/2} -0.05 ${Z} ${2*B+q+.1}`,ae=ee.flatMap(A),oe=({scramble:e,marked:t})=>{let n=U.useMemo(()=>j(v(e),I()),[e]);return W.jsx(`svg`,{viewBox:ie,role:`img`,"aria-label":l.pyramid.picture,children:ae.map(e=>W.jsx(`polygon`,{points:X[F(e)][C(e)].points,fill:K[n[e]],stroke:`var(--sticker-line)`,strokeWidth:.05,strokeLinejoin:`round`,opacity:!t||t.includes(e)?1:.25},e))})},se={U:`#ffff00`,D:`#ffffff`,F:`#009a00`,B:`#0050ff`,R:`#ff8c00`,L:`#e00000`},ce={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]},Q=3.15,le=`-0.1 -0.1 ${4*Q+.05} ${3*Q+.05}`,{stickers:ue}=ne(.14),de=d.flatMap(m),et=({scramble:e,marked:t})=>{let n=U.useMemo(()=>M(e),[e]);return W.jsx(`svg`,{viewBox:le,role:`img`,"aria-label":l.skewb.picture,children:de.map(e=>{let[r,a]=ce[i(e)];return W.jsx(`polygon`,{transform:`translate(${r*Q} ${a*Q})`,points:ue[h(e)].points,fill:se[n[e]],stroke:`var(--sticker-line)`,strokeWidth:.06,strokeLinejoin:`round`,opacity:!t||t.includes(e)?1:.25},e)})})},tt=({scramble:e,marked:t})=>{let n=U.useMemo(()=>O(e),[e]);return W.jsx(y,{pieces:n,lit:t,label:l.square1.picture,isWide:!0,hasMiddle:!0})},nt={U:`#ffffff`,R:`#e00000`,F:`#009a00`,D:`#ffff00`,L:`#ff8c00`,B:`#0050ff`},rt=[[3,0],[6,3],[3,3],[3,6],[0,3],[9,3]],it=({cubeSize:e,scramble:t,marked:n})=>{let r=U.useMemo(()=>x(e,t),[e,t]),i=3/e;return W.jsx(`svg`,{viewBox:`-0.1 -0.1 12.4 9.3`,role:`img`,"aria-label":l.picture,children:r.flatMap((t,r)=>{let[a,o]=rt[r];return t.map((t,s)=>W.jsx(`rect`,{x:a*1.0266666666666666+s%e*i,y:o*1.0266666666666666+Math.floor(s/e)*i,width:.9*i,height:.9*i,rx:.1,stroke:`var(--sticker-line)`,strokeWidth:.06,fill:nt[t],opacity:!n||n.includes(`${r} ${s}`)?1:.25},`${r} ${s}`))})})},at={[P]:oe,[g]:et,[V]:tt,[_]:G},ot=({cubeSize:e,...t})=>{let n=at[e];return n?W.jsx(n,{...t}):W.jsx(it,{cubeSize:e,...t})},st=f.div`
   grid-area: cube;
   min-height: 0;
   overflow-y: auto;
@@ -16,13 +16,13 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
       / minmax(0, 1fr);
   }
 
-  ${E} {
+  ${b} {
     > div {
       padding: 1.5rem 1.5rem 6rem;
     }
   }
 
-  ${j} {
+  ${k} {
     > div {
       max-width: 78rem;
       padding-inline: 2rem;
@@ -33,7 +33,7 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
         / min(25rem, 37vw) minmax(0, 1fr);
     }
   }
-`,ct=o.div`
+`,ct=f.div`
   grid-area: summary;
   display: flex;
   flex-direction: column;
@@ -58,11 +58,11 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
     margin-inline-start: -0.5rem;
   }
 
-  ${j} {
+  ${k} {
     position: sticky;
     top: 1.5rem;
   }
-`,$=o.div`
+`,$=f.div`
   grid-area: list;
   display: grid;
   gap: 1rem;
@@ -100,7 +100,7 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
     grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
     gap: 0.5rem;
   }
-`,lt=o.button`
+`,lt=f.button`
   box-sizing: border-box;
   width: 100%;
   min-height: 2.75rem;
@@ -140,7 +140,7 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-`,ut=o.div`
+`,ut=f.div`
   padding: 1rem 1.25rem calc(1.75rem + env(safe-area-inset-bottom));
   display: grid;
   gap: 0.875rem;
@@ -183,11 +183,11 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
     height: 100%;
   }
 
-  ${E} {
+  ${b} {
     padding: 1.25rem 1.5rem 2rem;
     gap: 1rem;
   }
-`,dt=o.section`
+`,dt=f.section`
   max-width: 32rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--border);
@@ -259,4 +259,4 @@ import{Br as e,E as t,Fl as n,Fu as r,Gn as i,Ir as a,Iu as o,Jr as s,Kn as c,Qr
     background: var(--chart-record);
     opacity: 1;
   }
-`,en=({label:e,isOpen:t,onClose:n,children:r})=>{let i=O();return W.jsx(d,{anchor:i?`right`:`bottom`,open:t,onClose:n,slotProps:{paper:{role:`dialog`,"aria-label":e,sx:i?{width:`26rem`}:{maxWidth:`40rem`,mx:`auto`,borderRadius:`1.5rem 1.5rem 0 0`}}},children:t&&W.jsx(ut,{children:r})})},tn=[5,12],nn=({solves:e,hasOlder:t=!1,onOpen:n})=>{let r=U.useMemo(()=>[{title:g.time,last:e.length>0?h(e.at(-1)):f(null),best:f(c(e))},...tn.map(t=>({title:g.averageOf(t),last:f(i(e,t)),best:f(A(e,t))}))],[e]);return W.jsxs(H,{children:[W.jsx(`thead`,{children:W.jsxs(`tr`,{children:[W.jsx(`th`,{scope:`col`,style:{textAlign:`start`},children:n&&(e.length>0||t)?W.jsxs(I,{component:`button`,type:`button`,onClick:n,children:[e.length>0?g.times.open(e.length):g.times.title,W.jsx(z,{fontSize:`small`,sx:{'[dir="rtl"] &':{transform:`scaleX(-1)`}}})]}):g.solves(e.length)}),W.jsx(`th`,{scope:`col`,children:g.last}),W.jsx(`th`,{scope:`col`,children:g.best})]})}),W.jsx(`tbody`,{children:r.map(({title:e,last:t,best:n})=>W.jsxs(`tr`,{children:[W.jsx(`th`,{scope:`row`,children:e}),W.jsx(`td`,{dir:`ltr`,children:t}),W.jsx(`td`,{dir:`ltr`,children:n})]},e))})]})},rn=({solve:e,label:t,onDelete:r})=>{let i=(t,r)=>W.jsx(n,{variant:e.penalty===t?`contained`:`text`,"aria-pressed":e.penalty===t,onClick:()=>p(e,t),children:r});return W.jsxs(`div`,{role:`group`,"aria-label":t,children:[i(`+2`,g.plusTwo),i(`DNF`,g.notSolved),W.jsx(n,{color:`error`,onClick:r,children:g.delete})]})};export{$ as a,st as c,dt as i,ot as l,nn as n,ct as o,en as r,lt as s,rn as t};
+`,en=({label:t,isOpen:n,onClose:r,children:i})=>{let a=D();return W.jsx(e,{anchor:a?`right`:`bottom`,open:n,onClose:r,slotProps:{paper:{role:`dialog`,"aria-label":t,sx:a?{width:`26rem`}:{maxWidth:`40rem`,mx:`auto`,borderRadius:`1.5rem 1.5rem 0 0`}}},children:n&&W.jsx(ut,{children:i})})},tn=[5,12],nn=({solves:e,hasOlder:t=!1,onOpen:i})=>{let s=U.useMemo(()=>[{title:l.time,last:e.length>0?o(e.at(-1)):r(null),best:r(a(e))},...tn.map(t=>({title:l.averageOf(t),last:r(N(e,t)),best:r(te(e,t))}))],[e]);return W.jsxs(H,{children:[W.jsx(`thead`,{children:W.jsxs(`tr`,{children:[W.jsx(`th`,{scope:`col`,style:{textAlign:`start`},children:i&&(e.length>0||t)?W.jsxs(n,{component:`button`,type:`button`,onClick:i,children:[e.length>0?l.times.open(e.length):l.times.title,W.jsx(z,{fontSize:`small`,sx:{'[dir="rtl"] &':{transform:`scaleX(-1)`}}})]}):l.solves(e.length)}),W.jsx(`th`,{scope:`col`,children:l.last}),W.jsx(`th`,{scope:`col`,children:l.best})]})}),W.jsx(`tbody`,{children:s.map(({title:e,last:t,best:n})=>W.jsxs(`tr`,{children:[W.jsx(`th`,{scope:`row`,children:e}),W.jsx(`td`,{dir:`ltr`,children:t}),W.jsx(`td`,{dir:`ltr`,children:n})]},e))})]})},rn=({solve:e,label:t,onDelete:n})=>{let r=(t,n)=>W.jsx(s,{variant:e.penalty===t?`contained`:`text`,"aria-pressed":e.penalty===t,onClick:()=>p(e,t),children:n});return W.jsxs(`div`,{role:`group`,"aria-label":t,children:[r(`+2`,l.plusTwo),r(`DNF`,l.notSolved),W.jsx(s,{color:`error`,onClick:n,children:l.delete})]})};export{$ as a,st as c,dt as i,ot as l,nn as n,ct as o,en as r,lt as s,rn as t};
