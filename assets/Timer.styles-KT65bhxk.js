@@ -1,4 +1,4 @@
-import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";var o=t.div`
+import{J as e,Y as t,dl as n,ot as r,ul as i,zu as a}from"./index-wot15IOZ.js";var o=a.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -22,18 +22,18 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
   }
 
   /* Everything has to fit on a phone, down to the button for the next scramble. */
-  ${n} {
+  ${t} {
     grid-template-rows: auto auto minmax(8rem, 1fr) auto auto;
     padding-top: 0.25rem;
     gap: 0.5rem;
   }
 
-  ${a} {
+  ${n} {
     padding: 1.25rem 1.5rem;
     gap: 1rem;
   }
 
-  ${r} {
+  ${i} {
     max-width: 90rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 2.25rem;
@@ -54,7 +54,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
       "buttons buttons buttons" auto
       / minmax(0, 7fr) minmax(0, 5fr) minmax(0, 10fr);
   }
-`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=t.div`
+`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=a.div`
   grid-area: scramble;
   text-align: center;
   padding: 0.625rem 0.875rem;
@@ -64,7 +64,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
   box-shadow: var(--shadow-card);
 
   /* The moves need the whole width there. */
-  ${n} {
+  ${t} {
     padding: 0;
     border: 0;
     background: none;
@@ -83,7 +83,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
       order: -1;
     }
   }
-`,l=t.div`
+`,l=a.div`
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.625rem;
@@ -101,7 +101,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
   .MuiButton-root {
     margin-inline-start: -0.5rem;
   }
-`,u=t.div`
+`,u=a.div`
   grid-area: picture;
   position: relative;
   height: clamp(5.5rem, 17vh, 11rem);
@@ -113,7 +113,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
     inset-inline-end: 0;
   }
 
-  ${r} {
+  ${i} {
     height: clamp(8rem, 26vh, 16rem);
   }
 
@@ -142,7 +142,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
       }
     }
   }
-`,d=t.div`
+`,d=a.div`
   grid-area: pad;
   min-width: 0;
   display: flex;
@@ -177,13 +177,13 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
     font-variant-numeric: tabular-nums;
   }
 
-  ${r} {
+  ${i} {
     [role="timer"] {
       font-size: clamp(5rem, 13vw, 13.5rem);
     }
   }
 
-  ${i} {
+  ${r} {
     [data-keyboard] {
       display: none;
     }
@@ -214,7 +214,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
       visibility: visible;
     }
   }
-`,f=t.table`
+`,f=a.table`
   grid-area: results;
   position: relative;
   width: 100%;
@@ -285,7 +285,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
     }
   }
 
-  ${n} {
+  ${t} {
     padding: 0.125rem 0.5rem;
 
     th,
@@ -298,7 +298,7 @@ import{J as e,Ru as t,Y as n,ll as r,ot as i,ul as a}from"./index-jPcMY6Rc.js";v
     font-size: 0.85rem;
     padding: 0.125rem 0.5rem;
   }
-`,p=t.div`
+`,p=a.div`
   grid-area: buttons;
 
   /* The way out of the inspection. On the screen even where the page scrolls. */
