@@ -12,6 +12,7 @@ import {
   hasPair,
 } from "../solvers/blindPairs.js";
 import {
+  getLetterMoves,
   makePairCase,
   solveBlindPairs,
   solveBlindWholePairs,
@@ -112,6 +113,14 @@ describe("the moves of a pair", () => {
 
 describe("what the lessons say about the pairs", () => {
   const getPart = (pair) => getPair(pair).fetch;
+
+  it("the old way takes up to as many moves for one letter as the text says", () => {
+    const lengths = ALL_LETTERS.filter((letter) => !"AER".includes(letter)).map(
+      (letter) => getLetterMoves(letter, "corners").split(" ").length
+    );
+    const [text] = lessons.blindPairMeet.steps.why.text;
+    expect(text).toContain(`up to ${Math.max(...lengths)} moves`);
+  });
 
   it("nine letters are one turn from A", () => {
     const TURNS = {

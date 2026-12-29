@@ -2705,7 +2705,7 @@ export const lessons = {
         title: "The middle layer",
         text: [
           "`M` turns the layer between left and right, in the same direction as `L`. Cubers call it the M slice.",
-          "On a real cube, push it from the back with your ring finger. The centres move too, but they come back.",
+          "On a real cube, `M'` is the easy direction: push the layer from behind with your ring finger. For `M2`, do it twice: with the ring finger, and then with the middle finger. The centres move too, but they come back.",
         ],
         notes: [
           "`M` turns the front down.",

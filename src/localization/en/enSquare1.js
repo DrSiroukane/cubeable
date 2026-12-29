@@ -468,8 +468,8 @@ export const square1Lessons = {
       one: {
         title: "Only 1 is on top",
         text: [
-          "Make 2 and 2 out of it. Hold 2 yellow corners on top at the right, and below at the right the yellow one together with a white one, placing the bottom white corner diagonally opposite the top white corner so they meet side by side.",
-          "3 white ones are on top? It is the same upside down: 2 white ones on top at the right, and below at the right the white one together with a yellow one.",
+          "Make 2 and 2 out of it. Hold 2 yellow corners on top at the right, and below at the right the yellow one together with a white one. `/` also swaps front and back: is the white one on top in front? Then the white one below must be at the back, and the other way round.",
+          "3 white ones are on top? It is the same upside down: 2 white ones on top at the right, and below at the right the white one together with a yellow one. Now look at the 2 yellow ones: one in front, the other at the back.",
         ],
         notes: [
           "`(1,0)`: the small turn, and everything is in its place already.",

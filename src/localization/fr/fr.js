@@ -2713,7 +2713,7 @@ export const lessons = {
         title: "La tranche du milieu",
         text: [
           "`M` tourne la tranche entre la gauche et la droite, dans le même sens que `L`. Les cubeurs l'appellent le M slice.",
-          "Sur un vrai cube, pousse-la par derrière avec ton annulaire. Les centres bougent aussi, mais ils reviennent.",
+          "Sur un vrai cube, `M'` est le sens facile : pousse la tranche par derrière avec ton annulaire. Pour `M2`, fais-le deux fois : avec l'annulaire, puis avec le majeur. Les centres bougent aussi, mais ils reviennent.",
         ],
         notes: [
           "`M` descend l'avant.",

@@ -158,6 +158,48 @@ describe("the lessons for a Square-1", () => {
     expect(countWhiteCorners(slashed.top)).toBe(2);
   });
 
+  it("say how to hold 1 white corner, or 3, so that two come together", () => {
+    const [one] = getGroups("sq1Corners/one");
+    const three = { ...one, top: one.bottom, bottom: one.top };
+    const isYellow = (code) => !isWhite(code);
+    const QUARTERS = ["0", "3", "6", "-3"];
+
+    // The corners of a half, first the one in front.
+    const getCorners = (layer, half) => {
+      const corners = list(getHalf(layer, half)).filter(isCorner);
+      return half === RIGHT ? corners : corners.reverse();
+    };
+
+    for (const [start, numWhite, isOne] of [
+      [one, 1, isWhite],
+      [three, 3, isYellow],
+    ]) {
+      expect(countWhiteCorners(start.top)).toBe(numWhite);
+      const results = QUARTERS.flatMap((top) =>
+        QUARTERS.map((bottom) => turnState(start, `(${top},${bottom})`))
+      )
+        .filter(
+          ({ top, bottom }) =>
+            !getCorners(top, RIGHT).some(isOne) &&
+            getCorners(bottom, RIGHT).filter(isOne).length === 1
+        )
+        .map((state) => {
+          const isAboveInFront = isOne(getCorners(state.top, LEFT)[0]);
+          const isBelowInFront = isOne(getCorners(state.bottom, RIGHT)[0]);
+          const slashed = turnState(state, "/");
+          // Next to each other: a turn of the top brings both to the right.
+          const areTogether = QUARTERS.some((turn) =>
+            getCorners(turnState(slashed, `(${turn},0)`).top, RIGHT).every(
+              isOne
+            )
+          );
+          expect(areTogether).toBe(isAboveInFront !== isBelowInFront);
+          return areTogether;
+        });
+      expect(new Set(results)).toEqual(new Set([true, false]));
+    }
+  });
+
   it("have as many white edges on top as the text says", () => {
     expect(countWhiteEdges(getStart("sq1Edges/two").top)).toBe(2);
     const { top, bottom } = getStart("sq1Edges/one");

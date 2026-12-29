@@ -1600,7 +1600,7 @@ export const blindLessons = {
       why: {
         title: "Neuf mouvements pour deux lettres",
         text: [
-          "L'ancienne façon demande jusqu'à 21 mouvements pour chaque lettre des coins. Il y a une façon bien plus courte : un petit algorithme d'environ 9 mouvements résout deux lettres à la fois. Les cubeurs l'appellent 3-style.",
+          "L'ancienne façon demande jusqu'à 19 mouvements pour chaque lettre des coins. Il y a une façon bien plus courte : un petit algorithme d'environ 9 mouvements résout deux lettres à la fois. Les cubeurs l'appellent 3-style.",
           "Tu n'en as pas besoin pour résoudre un cube sans regarder. Mais presque tous ses algorithmes viennent d'une seule idée. Tu ne les apprends donc pas par cœur : tu apprends à les trouver.",
           "Les lettres, les histoires et le buffer restent les mêmes. Prends ton temps avec ce niveau. C'est le dernier grand pas pour les coins.",
         ],
@@ -2250,7 +2250,7 @@ export const blindLessons = {
       next: {
         title: "Et après ?",
         text: [
-          "Les plus rapides à l'aveugle utilisent exactement cette méthode. Tu sais maintenant comment tout marche, pour les coins et pour les arêtes.",
+          "Les plus rapides à l'aveugle utilisent aussi 3-style, le plus souvent avec d'autres buffers. Tu sais maintenant comment tout marche, pour les coins et pour les arêtes.",
           "À partir d'ici, l'entraînement aide plus que de nouvelles leçons : quelques paires chaque jour, et un vrai cube. D'abord les pauses raccourcissent, puis les mouvements viennent tout seuls.",
         ],
       },
@@ -2583,7 +2583,7 @@ export const blindLessons = {
         title: "Quand le buffer est bon trop tôt",
         text: [
           "Ici, l'autocollant en {A} est jaune, il est donc déjà chez lui. Mais tout n'est pas encore bon. Commence alors à n'importe quelle place fausse, d'abord à une du haut : {C} est verte. Les lettres sont donc {C}, puis {J}.",
-          "En {J}, il y en a un jaune. Comme {C} est en haut, la pièce jaune\u2060 du buffer l'a résolue tout de suite : tu n'écris donc pas {C} une deuxième fois. Tout le haut est bon maintenant, mais à gauche {E} est encore orange\u2060. Écris donc {E}. L'orange doit aller en {O}, et le rouge qui s'y trouve revient en {E} — contrairement à {C}, {E} ne garde le jaune que provisoirement, donc tu réécris {E} à la fin de son cycle. Tu écris donc {C}, {J}, {E}, {O}, {E}.",
+          "En {J}, il y en a un jaune, et tout le haut est bon maintenant. La pièce jaune\u2060 du buffer est allée en {C} et y reste : tu n'écris donc pas {C} une deuxième fois. Mais à gauche, {E} est encore orange\u2060. Écris donc {E}. L'orange doit aller en {O}, et le rouge qui s'y trouve doit aller en {E}. Cette fois, la pièce jaune\u2060 attendait seulement en {E} : tu écris donc {E} encore une fois. Les lettres sont {C}, {J}, {E}, {O}, {E}.",
           "Ne commence jamais à une place avec un autocollant jaune. Tu échangerais seulement du jaune avec du jaune.",
         ],
       },

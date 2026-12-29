@@ -1601,7 +1601,7 @@ export const blindLessons = {
       why: {
         title: "Nine moves for two letters",
         text: [
-          "The old way takes up to 21 moves for every letter of the corners. There is a much shorter way: one small algorithm of about 9 moves solves two letters at once. Cubers call it 3-style.",
+          "The old way takes up to 19 moves for every letter of the corners. There is a much shorter way: one small algorithm of about 9 moves solves two letters at once. Cubers call it 3-style.",
           "You do not need it to solve a cube without looking. But almost all of its algorithms come from one idea. So you do not learn them by heart: you learn to find them.",
           "The letters, the stories and the buffer stay as they are. Take your time with this level. It is the last big step of the corners.",
         ],
@@ -2251,7 +2251,7 @@ export const blindLessons = {
       next: {
         title: "What comes next",
         text: [
-          "The fastest blindfolded solvers use exactly this method. You now know how all of it works, for the corners and for the edges.",
+          "The fastest blindfolded solvers use 3-style too, mostly with other buffers. You now know how all of it works, for the corners and for the edges.",
           "From here on, practice helps more than new lessons: a few pairs each day, and one real cube. First the pauses get shorter, and then the moves come by themselves.",
         ],
       },
@@ -2584,7 +2584,7 @@ export const blindLessons = {
         title: "When the buffer is right too early",
         text: [
           "Here the sticker at {A} is yellow, so it is at home already. But not everything is right yet. Then begin at any wrong place, first at one on top: {C} is green. So the letters are {C} and then {J}.",
-          "At {J} there is a yellow one. Because {C} is on top, the yellow piece from the buffer solved it immediately, so you do not write {C} again. The whole top is right now, but on the left {E} is still orange. So write {E}. The orange one belongs at {O}, and the red one there goes back to {E}—unlike {C}, {E} only held yellow temporarily, so you write {E} again at the end of its cycle. So you write {C}, {J}, {E}, {O}, {E}.",
+          "At {J} there is a yellow one, and the whole top is right now. The yellow piece of the buffer went to {C} and stays there, so you do not write {C} again. But on the left, {E} is still orange. So write {E}. The orange one belongs at {O}, and the red one there belongs at {E}. This time the yellow piece only waited at {E}, so you write {E} once more. The letters are {C}, {J}, {E}, {O}, {E}.",
           "Never begin at a place with a yellow sticker. You would only exchange yellow with yellow.",
         ],
       },

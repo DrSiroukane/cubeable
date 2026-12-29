@@ -467,8 +467,8 @@ export const square1Lessons = {
       one: {
         title: "Seulement 1 est en haut",
         text: [
-          "Fais-en 2 et 2. Tiens 2 coins jaunes en haut à droite, et en bas à droite le coin jaune avec un coin blanc, en plaçant le coin blanc du bas à l'opposé en diagonale de celui du haut pour qu'ils se retrouvent côte à côte.",
-          "3 blancs sont en haut ? C'est pareil à l'envers : 2 blancs en haut à droite, et en bas à droite le blanc avec un jaune.",
+          "Fais-en 2 et 2. Tiens 2 coins jaunes en haut à droite, et en bas à droite le coin jaune avec un coin blanc. `/` échange aussi le devant et l'arrière : le coin blanc du haut est devant ? Alors celui du bas doit être derrière, et inversement.",
+          "3 blancs sont en haut ? C'est pareil à l'envers : 2 blancs en haut à droite, et en bas à droite le blanc avec un jaune. Regarde alors les 2 jaunes : l'un devant, l'autre derrière.",
         ],
         notes: [
           "`(1,0)` : le petit tour, et tout est déjà à sa place.",
