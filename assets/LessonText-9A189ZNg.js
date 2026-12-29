@@ -1,9 +1,9 @@
-import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu as l,yu as u}from"./index-Ctpsu9oA.js";var d=e(r(),1),f=d.createContext(!1),p=f.Provider,m=()=>{let e=d.useContext(f);return t=>s(t,{hasTips:e})},h=u.span`
+import{Bu as e,Cu as t,F as n,Ru as r,Tt as i,Vi as a,dn as o,na as s,q as c,ta as l,wu as u}from"./index-D7ioEgyz.js";var d=e(r(),1),f=d.createContext(!1),p=f.Provider,m=()=>{let e=d.useContext(f);return t=>i(t,{hasTips:e})},h=d.createContext(null),g=()=>d.useContext(h),_=u.span`
   &[data-colour] {
-    ${i}
+    ${n}
     color: var(--part);
   }
-`,g=u.b`
+`,v=u.b`
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -15,9 +15,9 @@ import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu 
   color: #ffffff;
   font-size: 0.9em;
   line-height: 1;
-`,_=u.span`
+`,y=u.span`
   white-space: nowrap;
-`,v=u.div`
+`,b=u.div`
   line-height: 1.5;
 
   p {
@@ -178,7 +178,7 @@ import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu 
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-`,y=u.div`
+`,x=u.div`
   border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
@@ -188,7 +188,7 @@ import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu 
   box-sizing: border-box;
 
   /* The words above it need the room. */
-  ${n} {
+  ${c} {
     padding: 0.25rem 0.75rem;
   }
 
@@ -200,7 +200,7 @@ import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu 
     border-inline-start-color: var(--bad);
     background: var(--bad-soft);
   }
-`,b=u.ol`
+`,S=u.ol`
   list-style: none;
   margin: 0.25rem 0 0;
   padding: 0.625rem 0.75rem;
@@ -219,4 +219,4 @@ import{Fu as e,Ii as t,K as n,Nu as r,P as i,Xi as a,Zi as o,bt as s,on as c,vu 
   li[data-done="false"] {
     opacity: 0.65;
   }
-`,x=l(),S=({children:e})=>{let t=m(),n=c(e);return n.every(({notations:e})=>e.length===1)?t(e):e.includes(`(`)?n.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):n.map(({start:e,notations:r,times:i,colour:a},o)=>{let s=t(r.join(` `)),c=r.length>1&&n.length>1;return x.jsxs(d.Fragment,{children:[o>0&&` `,x.jsx(h,{"data-colour":a,children:c?`(${s})`:s}),i>1&&`×${i}`]},e)})},C=e=>e.length>(e.includes(`(`)?24:36)||void 0,w=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,T=e=>e?.text.match(w)?.[0]??``,E=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>{if(n){let n=C(t),r=n?``:T(e[o+1]),i=x.jsx(`code`,{dir:`ltr`,"data-is-long":n,children:x.jsx(S,{children:t})});return r?x.jsxs(_,{children:[i,r]},o):x.jsx(d.Fragment,{children:i},o)}if(r)return x.jsxs(_,{children:[x.jsx(g,{children:t}),T(e[o+1])]},o);if(i)return x.jsx(`b`,{"data-colour":i,children:t},o);if(a)return x.jsx(`strong`,{children:t},o);let s=e[o-1];return s?.isLetter||s?.isMoves&&!C(s.text)?t.slice(T({text:t}).length):t}),D=({children:e})=>x.jsx(E,{parts:o(e,t)}),O=({texts:e})=>a(e,t).map((e,t)=>x.jsx(`p`,{children:x.jsx(E,{parts:e})},t));export{b as a,y as i,D as n,p as o,v as r,m as s,O as t};
+`,C={en:{U:[`yellow`],D:[`white`],F:[`green`],B:[`blue`],R:[`orange`],L:[`red`]},fr:{U:[`jaune`,`jaune`,`jaunes`,`jaunes`],D:[`blanc`,`blanche`,`blancs`,`blanches`],F:[`vert`,`verte`,`verts`,`vertes`],B:[`bleu`,`bleue`,`bleus`,`bleues`],R:[`orange`,`orange`,`orange`,`orange`],L:[`rouge`,`rouge`,`rouges`,`rouges`]},ar:{U:[`أصفر`,`صفراء`,`أصفران`,`أصفرين`,`أصفر`],D:[`أبيض`,`بيضاء`,`أبيضان`,`أبيضين`,`أبيض`],F:[`أخضر`,`خضراء`,`أخضران`,`أخضرين`,`أخضر`],B:[`أزرق`,`زرقاء`,`أزرقان`,`أزرقين`,`أزرق`],R:[`برتقالي`,`برتقالية`,`برتقاليان`,`برتقاليين`,`برتقاليًا`],L:[`أحمر`,`حمراء`,`أحمران`,`أحمرين`,`أحمر`]}},w={en:`an? `,fr:`(?:(?:de|à) l|[ld])['’]|(?:le|du|au|de) `,ar:`[وف]?(?:لل|[بكل]?(?:ال)?)`},T={"le ":`l’`,"du ":`de l’`,"au ":`à l’`,"de ":`d’`},E={en:(e,t)=>e?`${e[0]}${t?`n `:` `}`:``,fr:(e,t)=>{let n=e.toLowerCase().replace(`'`,`’`),r=t?T[n]:Object.keys(T).find(e=>T[e]===n);return r?e[0]===n[0]?r:r[0].toUpperCase()+r.slice(1):e},ar:e=>e},D=e=>{let t=[...new Set(Object.values(C[e]).flat())].sort((e,t)=>t.length-e.length);return RegExp(`(?<![\\p{L}\\p{M}])(${w[e]})?(${t.join(`|`)})(⁠)?(?![\\p{L}\\p{M}])`,`giu`)},O=Object.fromEntries(Object.keys(C).map(e=>[e,D(e)])),k=(e,t,n)=>{let r=C[n];return e.replace(O[n],(e,i=``,a,o)=>{let s=a.toLowerCase(),c=Object.keys(r).find(e=>r[e].includes(s)),l=r[c].indexOf(s)+ +!!o,u=r[t[c]][l],d=a[0]!==s[0];return E[n](i,t[c]===`R`)+(d?u[0].toUpperCase()+u.slice(1):u)})},A=t(),j=({children:e})=>{let t=m(),n=o(e);return n.every(({notations:e})=>e.length===1)?t(e):e.includes(`(`)?n.map(({notations:e,times:t})=>{let n=e.join(` `);return t>1?`(${n})×${t}`:n}).join(` `):n.map(({start:e,notations:r,times:i,colour:a},o)=>{let s=t(r.join(` `)),c=r.length>1&&n.length>1;return A.jsxs(d.Fragment,{children:[o>0&&` `,A.jsx(_,{"data-colour":a,children:c?`(${s})`:s}),i>1&&`×${i}`]},e)})},M=e=>e.length>(e.includes(`(`)?24:36)||void 0,N=/^[\u00a0\u202f]?[.,:;!?)،؛؟]/,P=e=>e?.text.match(N)?.[0]??``,F=({parts:e})=>e.map(({text:t,isMoves:n,isLetter:r,colour:i,isKeyWord:a},o)=>{if(n){let n=M(t),r=n?``:P(e[o+1]),i=A.jsx(`code`,{dir:`ltr`,"data-is-long":n,children:A.jsx(j,{children:t})});return r?A.jsxs(y,{children:[i,r]},o):A.jsx(d.Fragment,{children:i},o)}if(r)return A.jsxs(y,{children:[A.jsx(v,{children:t}),P(e[o+1])]},o);if(i)return A.jsx(`b`,{"data-colour":i,children:t},o);if(a)return A.jsx(`strong`,{children:t},o);let s=e[o-1];return s?.isLetter||s?.isMoves&&!M(s.text)?t.slice(P({text:t}).length):t}),I=()=>{let e=g();return t=>e?k(t,e,a.language):t},L=({children:e})=>{let t=I();return A.jsx(F,{parts:s(t(e),a)})},R=({texts:e})=>{let t=I();return l(e.map(t),a).map((e,t)=>A.jsx(`p`,{children:A.jsx(F,{parts:e})},t))};export{S as a,p as c,x as i,m as l,L as n,h as o,b as r,g as s,R as t};
