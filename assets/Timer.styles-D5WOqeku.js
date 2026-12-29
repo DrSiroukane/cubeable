@@ -1,4 +1,4 @@
-import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";var o=r.div`
+import{Iu as e,J as t,Y as n,cl as r,ot as i,sl as a}from"./index-Bq-e5gM-.js";var o=e.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -22,18 +22,18 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
   }
 
   /* Everything has to fit on a phone, down to the button for the next scramble. */
-  ${t} {
+  ${n} {
     grid-template-rows: auto auto minmax(8rem, 1fr) auto auto;
     padding-top: 0.25rem;
     gap: 0.5rem;
   }
 
-  ${a} {
+  ${r} {
     padding: 1.25rem 1.5rem;
     gap: 1rem;
   }
 
-  ${n} {
+  ${a} {
     max-width: 90rem;
     padding: 1.5rem 2rem;
     gap: 1.25rem 2.25rem;
@@ -45,7 +45,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
       / minmax(0, 1fr) min(27.5rem, 40vw);
   }
 
-  ${e} {
+  ${t} {
     max-width: none;
     gap: 0.375rem 1rem;
     grid-template:
@@ -54,7 +54,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
       "buttons buttons buttons" auto
       / minmax(0, 7fr) minmax(0, 5fr) minmax(0, 10fr);
   }
-`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=r.div`
+`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=e.div`
   grid-area: scramble;
   text-align: center;
   padding: 0.625rem 0.875rem;
@@ -64,14 +64,14 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
   box-shadow: var(--shadow-card);
 
   /* The moves need the whole width there. */
-  ${t} {
+  ${n} {
     padding: 0;
     border: 0;
     background: none;
     box-shadow: none;
   }
 
-  ${e} {
+  ${t} {
     min-height: 0;
     padding: 0.25rem 0.5rem;
     overflow-y: auto;
@@ -83,7 +83,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
       order: -1;
     }
   }
-`,l=r.div`
+`,l=e.div`
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.625rem;
@@ -101,7 +101,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
   .MuiButton-root {
     margin-inline-start: -0.5rem;
   }
-`,u=r.div`
+`,u=e.div`
   grid-area: picture;
   position: relative;
   height: clamp(5.5rem, 17vh, 11rem);
@@ -113,7 +113,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
     inset-inline-end: 0;
   }
 
-  ${n} {
+  ${a} {
     height: clamp(8rem, 26vh, 16rem);
   }
 
@@ -123,7 +123,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
     height: 100%;
   }
 
-  ${e} {
+  ${t} {
     align-self: center;
 
     /* Both layers of a Square-1 leave no corner free here. */
@@ -142,7 +142,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
       }
     }
   }
-`,d=r.div`
+`,d=e.div`
   grid-area: pad;
   min-width: 0;
   display: flex;
@@ -177,7 +177,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
     font-variant-numeric: tabular-nums;
   }
 
-  ${n} {
+  ${a} {
     [role="timer"] {
       font-size: clamp(5rem, 13vw, 13.5rem);
     }
@@ -214,7 +214,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
       visibility: visible;
     }
   }
-`,f=r.table`
+`,f=e.table`
   grid-area: results;
   position: relative;
   width: 100%;
@@ -285,7 +285,7 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
     }
   }
 
-  ${t} {
+  ${n} {
     padding: 0.125rem 0.5rem;
 
     th,
@@ -294,11 +294,11 @@ import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";v
     }
   }
 
-  ${e} {
+  ${t} {
     font-size: 0.85rem;
     padding: 0.125rem 0.5rem;
   }
-`,p=r.div`
+`,p=e.div`
   grid-area: buttons;
 
   /* The way out of the inspection. On the screen even where the page scrolls. */
