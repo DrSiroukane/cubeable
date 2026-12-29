@@ -2,6 +2,7 @@ import styled from "@emotion/styled";
 import { StyledLessonText } from "../../ui/LessonPanel.styles";
 import { FIGURE_LINES } from "../../ui/Screen.styles";
 import { INK_SAVER_COLOURS } from "../../ui/figureColours";
+import { SIGNS, getSignPath } from "../../ui/signs/shapes";
 
 const MONO_FONT =
   '"Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
@@ -9,6 +10,37 @@ const MONO_FONT =
 const INK_SAVER_FILLS = Object.entries(INK_SAVER_COLOURS)
   .map(([fill, lighter]) => `svg [fill="${fill}"] { fill: ${lighter}; }`)
   .join("\n");
+
+// The colours in the words, and the letter of the sign of each.
+const SWATCH_COLOURS = {
+  white: ["D", "#ffffff"],
+  yellow: ["U", "#ffe500"],
+  green: ["F", "#0a8a2a"],
+  blue: ["B", "#1450d8"],
+  orange: ["R", "#ff8c00"],
+  red: ["L", "#dc2626"],
+  // Only a Megaminx has these.
+  lightGreen: ["lightGreen", "#7be032"],
+  lightBlue: ["lightBlue", "#5fcbff"],
+  pink: ["pink", "#ff8ac8"],
+  cream: ["cream", "#f6dfa4"],
+  purple: ["purple", "#8a2bd0"],
+};
+
+const makeSignImage = (letter) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.6 -1.6 3.2 3.2"><path fill="${SIGNS[letter].ink}" fill-rule="evenodd" d="${getSignPath(letter)}"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+};
+
+// A small sticker before the word, with the same sign as on the cube if there are signs.
+const SWATCHES = Object.entries(SWATCH_COLOURS)
+  .map(([name, [letter, colour]]) => {
+    const swatch = `[data-colour="${name}"]:not(code *)::before`;
+    return `
+  [data-theme="light"] && ${swatch} { background-color: ${colour}; }
+  [data-signs="true"] && ${swatch} { background-image: ${makeSignImage(letter)}; }`;
+  })
+  .join("");
 
 // It looks like paper on the screen too, whatever colours the app has.
 export const StyledSheetScreen = styled.div`
@@ -170,7 +202,8 @@ export const StyledPage = styled(StyledLessonText)`
   /* Calm micro-swatch inline colour pills instead of harsh solid colour blocks. */
   [data-theme="light"] && [data-colour]:not(code *) {
     display: inline-flex;
-    align-items: center;
+    /* So that the word stays on the line of the words around it. */
+    align-items: baseline;
     gap: 0.28em;
     padding: 0.01em 0.38em 0.01em 0.3em;
     border-radius: 0.32em;
@@ -191,34 +224,14 @@ export const StyledPage = styled(StyledLessonText)`
     border-radius: 0.16em;
     box-shadow: inset 0 0 0 0.6px rgba(20, 30, 46, 0.32);
   }
-  [data-theme="light"] && [data-colour="white"]:not(code *)::before {
-    background: #ffffff;
-  }
-  [data-theme="light"] && [data-colour="yellow"]:not(code *)::before {
-    background: #ffe500;
-  }
-  [data-theme="light"] && [data-colour="green"]:not(code *)::before {
-    background: #0a8a2a;
-  }
-  [data-theme="light"] && [data-colour="blue"]:not(code *)::before {
-    background: #1450d8;
-  }
-  [data-theme="light"] && [data-colour="orange"]:not(code *)::before {
-    background: #ff8c00;
-  }
-  [data-theme="light"] && [data-colour="red"]:not(code *)::before {
-    background: #dc2626;
-  }
+  ${SWATCHES}
 
-  /* When B&W / colourblind symbols are active, show the accessible shape instead of a square dot. */
+  /* The sign needs a little more room. */
   [data-signs="true"] && [data-colour]:not(code *)::before {
-    width: auto;
-    height: auto;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    font-size: 0.85em;
-    line-height: 1;
+    position: relative;
+    top: 0.14em;
+    width: 0.95em;
+    height: 0.95em;
   }
 
   [data-on-paper] {
