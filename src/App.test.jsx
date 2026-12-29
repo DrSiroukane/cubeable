@@ -189,6 +189,7 @@ vi.mock("@mui/icons-material", async () => ({
   SkipNext: (await import("@mui/icons-material/SkipNext")).default,
   SkipPrevious: (await import("@mui/icons-material/SkipPrevious")).default,
   Slideshow: (await import("@mui/icons-material/Slideshow")).default,
+  SwitchAccount: (await import("@mui/icons-material/SwitchAccount")).default,
   Star: (await import("@mui/icons-material/Star")).default,
   SwapHoriz: (await import("@mui/icons-material/SwapHoriz")).default,
   ThreeSixty: (await import("@mui/icons-material/ThreeSixty")).default,
@@ -7004,6 +7005,49 @@ describe("coach mode", () => {
     fireEvent.click(screen.getByText("Open the pages for coaches"));
     expect(getTabs()[0]).toBe("Teach");
     expect(screen.getByText("1. Meet the cube")).toBeInTheDocument();
+  });
+
+  it("changes between both at the top, for who has been a coach", async () => {
+    openApp();
+    const findButton = () => screen.queryByLabelText("Learner or coach");
+    const getFirstTab = () =>
+      within(screen.getByLabelText("Main menu")).getAllByRole("button")[0]
+        .textContent;
+    const choose = async (name) => {
+      fireEvent.click(findButton());
+      fireEvent.click(screen.getByRole("menuitemradio", { name }));
+      await waitFor(() =>
+        expect(screen.queryByRole("menu", { hidden: true })).toBeNull()
+      );
+    };
+    // Who only learns does not need it.
+    expect(findButton()).toBeNull();
+    fireEvent.click(screen.getByText("I teach others"));
+    await choose("Learner");
+    expect(getFirstTab()).toBe("Learn");
+    // From any tab, and the one that is chosen already changes nothing.
+    openTab("Solve");
+    await choose("Learner");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Solve"
+    );
+    await choose("Coach");
+    expect(getFirstTab()).toBe("Teach");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Teach"
+    );
+  });
+
+  it.each([
+    [{ isCoach: false, session: "first" }, true],
+    [{ isCoach: true }, true],
+    // Somebody may only have opened the link of a coach.
+    [{ isCoach: false, step: "meet/turns" }, false],
+  ])("knows who was a coach before there was this button: %o", (old, was) => {
+    localStorage.setItem("rubiks-cube-coach", JSON.stringify(old));
+    openApp();
+    const buttons = screen.queryAllByLabelText("Learner or coach");
+    expect(buttons).toHaveLength(was ? 1 : 0);
   });
 });
 

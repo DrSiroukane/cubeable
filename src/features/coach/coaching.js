@@ -2,7 +2,13 @@
 // nobody has to look past what is meant for the other one.
 import { createSavedState } from "../../storage/savedState.js";
 
-const DEFAULT = { isCoach: false, session: null, step: null };
+const DEFAULT = {
+  isCoach: false,
+  // Whether the pages for coaches were ever open. Everybody else never needs a way there.
+  hasCoached: false,
+  session: null,
+  step: null,
+};
 
 const parseText = (value) => (typeof value === "string" ? value : null);
 
@@ -12,13 +18,19 @@ const {
   subscribe: subscribeToCoaching,
 } = createSavedState("rubiks-cube-coach", DEFAULT, (saved) => ({
   isCoach: saved.isCoach === true,
+  // It was not saved at first, but only a coach has a session.
+  hasCoached:
+    saved.hasCoached === true ||
+    saved.isCoach === true ||
+    parseText(saved.session) !== null,
   session: parseText(saved.session),
   step: parseText(saved.step),
 }));
 
 export { getCoaching, subscribeToCoaching };
 
-export const startCoaching = () => save({ ...getCoaching(), isCoach: true });
+export const startCoaching = () =>
+  save({ ...getCoaching(), isCoach: true, hasCoached: true });
 
 export const stopCoaching = () => save({ ...getCoaching(), isCoach: false });
 

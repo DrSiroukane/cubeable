@@ -3,6 +3,8 @@ import { minxSessions } from "./arMinxPages.js";
 
 export const coach = {
   iTeach: "أنا أعلّم الآخرين",
+  // The menu at the top, for who is sometimes the one and sometimes the other.
+  role: { choice: "متعلّم أو مدرّب", learner: "متعلّم", coach: "مدرّب" },
   start: {
     title: "هل تعلّم الآخرين؟",
     text: "إذن توجد صفحة أولى أخرى لك، فيها حصص جاهزة لصفّ أو نادٍ، ودروس كبيرة مثل الشرائح. ويبقى تقدّمك أنت كما هو.",

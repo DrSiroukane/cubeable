@@ -11,6 +11,7 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
+import RoleButton from "../coach/RoleButton";
 import TeachTab from "../coach/TeachTab";
 import DriveNotice from "../backup/DriveNotice";
 import { app } from "../../localization/words";
@@ -52,6 +53,12 @@ const HomeScreen = ({ tabs, tab, onSelectTab, onOpenScreen, onOpenStep }) => {
           </Typography>
           <div>
             <RefreshButton />
+            <RoleButton
+              onSwitch={(id) => {
+                onSelectTab(id);
+                window.scrollTo?.(0, 0);
+              }}
+            />
             <LanguageButton />
             <AppearanceButton />
           </div>

@@ -3,6 +3,8 @@ import { minxSessions } from "./enMinxPages.js";
 
 export const coach = {
   iTeach: "I teach others",
+  // The menu at the top, for who is sometimes the one and sometimes the other.
+  role: { choice: "Learner or coach", learner: "Learner", coach: "Coach" },
   start: {
     title: "Do you teach others?",
     text: "Then there is another first page for you, with ready-made sessions for a class or a club, and lessons as big as slides. Your own progress stays as it is.",

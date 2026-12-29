@@ -484,6 +484,13 @@ export const StyledHeading = styled.header`
     box-shadow: var(--shadow-card);
   }
 
+  /* A long title and four buttons beside each other, on the smallest phones. */
+  @media (max-width: 359px) {
+    h1 {
+      font-size: 1.2rem;
+    }
+  }
+
   ${WIDE} {
     h1 {
       font-size: 2rem;

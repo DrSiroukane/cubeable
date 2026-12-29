@@ -3,6 +3,8 @@ import { minxSessions } from "./frMinxPages.js";
 
 export const coach = {
   iTeach: "J'enseigne aux autres",
+  // The menu at the top, for who is sometimes the one and sometimes the other.
+  role: { choice: "Élève ou coach", learner: "Élève", coach: "Coach" },
   start: {
     title: "Tu enseignes aux autres ?",
     text: "Alors il y a une autre première page pour toi, avec des séances toutes prêtes pour une classe ou un club, et des leçons aussi grandes que des diapositives. Ta propre progression reste comme elle est.",

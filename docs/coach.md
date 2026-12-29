@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md)
 
-The app has pages for a coach and pages for a learner, so that nobody has to look past what is meant for the other one. Tap **I teach others** on the first card, or **Open the pages for coaches** on the Me tab. The way back is on the Me tab too, and your own lessons and progress stay as they are.
+The app has pages for a coach and pages for a learner, so that nobody has to look past what is meant for the other one. Tap **I teach others** on the first card, or **Open the pages for coaches** on the Me tab. The way back is on the Me tab too. After the first time, there is also a button at the top of every tab, with a menu for both kinds of pages. Learners who never teach do not see it. Your own lessons and progress stay as they are.
 
 ## Ready-made sessions
 
@@ -50,7 +50,7 @@ Nothing of this counts for you: no ticks, no days of practice, and your own less
 
 ## For developers
 
-- `src/features/coach/coaching.js` remembers whether somebody is a coach. `src/App.jsx` has the tabs for both.
+- `src/features/coach/coaching.js` remembers whether somebody is a coach. `src/App.jsx` has the tabs for both, and `RoleButton.jsx` is the menu to change between them.
 - `src/features/coach/sessions.js` has the sessions, made of the steps of the lessons. Their words are in `src/localization/en/enCoach.js` and the same files of the other languages.
 - `src/features/coach/coachSteps.js` decides where the next press leads to, and `useCoachKeys.js` has the keys.
 - `CoachPanel.jsx` takes the place of `LessonPanel.jsx` beside the same cube. Both use `src/cube/useCaseOnCube.js` to show a case, and `src/features/lessons/LessonNavigation.jsx` to choose the lesson and the step.
