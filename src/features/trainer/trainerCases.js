@@ -28,6 +28,7 @@ import {
 } from "../../solvers/blindSolver.js";
 import {
   solveFast,
+  solveFullPairs,
   solveFully,
   solveSmoothly,
   solveTopCorners,
@@ -37,12 +38,14 @@ import { solveHuge } from "../../solvers/hugeSolver.js";
 import { solveHugeYau } from "../../solvers/hugeYauSolver.js";
 import {
   CORNER_PACK_NAMES,
+  FULL_PAIR_NAMES,
   PACKS,
   TOP_PACK_NAMES,
   WINTER_PACK_NAMES,
   getMovesOfSize,
 } from "../../lessons/lessons.js";
 import { solveMiniFast } from "../../solvers/miniSolver.js";
+import { ALL_PAIRS, BASIC_PAIRS } from "../../solvers/fullPairs.js";
 import { TOP_CORNERS } from "../../solvers/topCorners.js";
 import { WHOLE_TOP } from "../../solvers/wholeTop.js";
 import { WINTER_TOP } from "../../solvers/winterTop.js";
@@ -96,6 +99,7 @@ const SETS = {
   wholeTop: WHOLE_TOP,
   topCorners: TOP_CORNERS,
   winterTop: WINTER_TOP,
+  pairs: ALL_PAIRS,
   miniTop: MINI_TOP,
   miniEnds: MINI_ENDS,
   bigEdges: {
@@ -179,6 +183,7 @@ const SET_PACKS = {
   wholeTop: TOP_PACK_NAMES,
   topCorners: CORNER_PACK_NAMES,
   winterTop: WINTER_PACK_NAMES,
+  pairs: { pairs: Object.keys(BASIC_PAIRS), ...FULL_PAIR_NAMES },
   minxFace: {
     minxFace: EASY_FACES,
     minxFaceMore: MORE_FACES,
@@ -300,6 +305,7 @@ const SOLVERS = {
   wholeTop: solveFully,
   topCorners: solveTopCorners,
   winterTop: solveWinterTop,
+  pairs: solveFullPairs,
   miniTop: solveMiniFast,
   miniEnds: solveMiniFast,
   bigEdges: solveBig,
@@ -377,6 +383,12 @@ export const getSetups = (trainerCase) => {
   if (stageId === "miniEnds") {
     return ["", "x2"].flatMap((flip) =>
       TOP_TURNS_AND_HOLDS.map((turns) => join(flip, mix, flip, turns))
+    );
+  }
+  // The colours of the pair change with the side in front.
+  if (stageId === "pairs") {
+    return HOLDS.flatMap((hold) =>
+      TOP_TURNS.map((turn) => join(hold, mix, turn))
     );
   }
   const turns = TURNS[stageId] ?? TOP_TURNS;

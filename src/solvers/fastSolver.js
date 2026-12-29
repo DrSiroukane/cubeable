@@ -10,6 +10,7 @@ import {
   YELLOW_CROSS,
   YELLOW_FACE,
 } from "./algorithms.js";
+import { FULL_PAIRS } from "./fullPairs.js";
 import { solveShortCrossPart } from "./shortCross.js";
 import {
   HOLDS,
@@ -296,6 +297,11 @@ const FREE_PLACES = {
 // Looking at the cube again after turning it costs time.
 const HOLD_COST = 3;
 
+const addHoldCost = (option) => ({
+  ...option,
+  cost: option.cost + (option.hold ? HOLD_COST : 0),
+});
+
 // The same turns without the hold before them.
 const withoutHold = (turns, hold) => {
   const faces = Object.fromEntries(
@@ -329,19 +335,13 @@ const findFreePairOption = (view, edge) => {
 };
 
 // Like solvePairsPart, but the cube stays as it is whenever that is easy.
-const solveFreePairsPart = (view) => {
-  const options = findPairOptions(view);
+const solveFreePairsPart = (view, options = findPairOptions(view)) => {
   const freeOptions = options
     .map(({ edge }) => findFreePairOption(view, edge))
     .filter(Boolean);
   if (freeOptions.length === 0) return solvePairsPart(view);
   const best = pickShortest(freeOptions);
-  const other = pickShortest(
-    options.map((option) => ({
-      ...option,
-      cost: option.cost + (option.hold ? HOLD_COST : 0),
-    }))
-  );
+  const other = pickShortest(options.map(addHoldCost));
   if (other.cost <= best.cost) return solvePairsPart(view, other);
 
   const { edge, place, steps } = best;
@@ -352,6 +352,72 @@ const solveFreePairsPart = (view) => {
         note: { id: "prepareThere", piece, place },
         moves: join(...steps.slice(0, -1)),
       };
+};
+
+// A turn of the top by none, one, two and three quarters.
+const QUARTERS = ["", "U", "U2", "U'"];
+
+// One turn of the top in place of two.
+const addTopTurn = (turn, moves) => {
+  const [first, ...others] = moves.split(" ");
+  if (!first.startsWith("U")) return join(turn, moves);
+  const amount = QUARTERS.indexOf(turn) + QUARTERS.indexOf(first);
+  return join(QUARTERS[amount % 4], ...others);
+};
+
+// The cases of full F2L, by where the two pieces are.
+const findFullPairs = () => {
+  const cases = new Map();
+  for (const turn of TOP_TURNS) {
+    for (const [name, algorithm] of Object.entries(FULL_PAIRS)) {
+      const moves = addTopTurn(turn, algorithm);
+      // The centres do not move, so put them back.
+      const view = {
+        ...turnStickers(SOLVED_PAIR, invert(moves)),
+        F: SOLVED_PAIR.F,
+        R: SOLVED_PAIR.R,
+      };
+      const key = getPairKey(view, "RF");
+      // With both pieces below, the top does not have to turn first.
+      if (!cases.has(key)) {
+        cases.set(key, { name, moves, isTurned: turn !== "" });
+      }
+    }
+  }
+  return cases;
+};
+
+let fullPairs;
+
+// One algorithm for a whole pair if its case is known. isShortest: only if no other way is
+// shorter.
+const makeFullPairsSolver = (knownNames, isShortest) => (view) => {
+  fullPairs ??= findFullPairs();
+  const options = findPairOptions(view);
+  const known = options.flatMap(({ edge, hold }) => {
+    const held = turnStickers(view, hold);
+    const { name, moves, isTurned } =
+      fullPairs.get(getPairKey(held, edge)) ?? {};
+    if (!knownNames.includes(name)) return [];
+    const note = { id: "fullPair", name, piece: getCorner(edge), isTurned };
+    return addHoldCost({
+      hold,
+      part: { note, moves: join(hold, moves) },
+      cost: moves.split(" ").length,
+    });
+  });
+  if (known.length === 0) return solveFreePairsPart(view, options);
+  const best = pickShortest(known);
+  if (!isShortest) return best.part;
+  const others = [
+    ...options.map(addHoldCost),
+    ...options
+      .map(({ edge }) => findFreePairOption(view, edge))
+      .filter(Boolean),
+  ];
+  return best.cost <= pickShortest(others).cost
+    ? best.part
+    : solveFreePairsPart(view, options);
 };
 
 const PART_SOLVERS = {
@@ -379,6 +445,24 @@ export const makeSmoothSolver = (knownIds) => {
 };
 
 export const solveSmoothly = makeSmoothSolver(Object.keys(LAST_PIECES));
+
+// The packs of full F2L solve the pairs with the cases that are known.
+export const makePairsSolver = (knownNames, isShortest = false) => {
+  const partSolvers = {
+    ...PART_SOLVERS,
+    pairs: makeFullPairsSolver(knownNames, isShortest),
+    lastPieces: makeLastPiecesSolver(Object.keys(LAST_PIECES)),
+  };
+  return (cube, lastStage) =>
+    solveInStages(cube, PLL_STAGES, partSolvers, lastStage);
+};
+
+export const solveFullPairs = makePairsSolver(Object.keys(FULL_PAIRS));
+
+export const solveWithFullPairs = makePairsSolver(
+  Object.keys(FULL_PAIRS),
+  true
+);
 
 // Where the yellow stickers of the last pieces are.
 const getTopKey = (view) =>

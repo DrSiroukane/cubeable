@@ -25,6 +25,7 @@ describe("the names that cubers use", () => {
         for (const name of [
           "CFOP",
           "F2L",
+          "Full F2L",
           "2-look OLL",
           "2-look PLL",
           "OLL",

@@ -258,6 +258,11 @@ export const sheet = {
       "Les dessins montrent le haut vu d'en haut, avec l'avant en bas. Une barre jaune est un autocollant jaune sur le côté, et le gris est une autre couleur.",
       "Tourne seulement le haut jusqu'à ce qu'il ressemble au dessin, puis fais les mouvements.",
     ],
+    fullPairs: [
+      "Les 41 cas d'une paire. Les quatre premiers sont ceux du niveau 2, et chaque autre cas finit comme l'un d'eux ou entre d'un seul coup.",
+      "Tiens la place de la paire devant à droite. Le coin est en haut ? Alors tourne le haut jusqu'à ce qu'il soit au-dessus de cette place. Tes couleurs peuvent être différentes.",
+      "« Différentes » et « même couleur » parlent du haut : compare ce que le coin et l'arête y montrent.",
+    ],
     topCorners: [
       "Quand les deux premiers étages sont finis et qu'il y a une croix jaune en haut, l'un de ces algorithmes rend le haut jaune et met les coins à leur place. Il ne reste que les arêtes.",
       "Cherche d'abord les autocollants jaunes, puis compare les barres à côté des coins. Tes couleurs peuvent être différentes. Le vert et le bleu sont opposés, l'orange et le rouge aussi. Toutes les autres sont voisines.",

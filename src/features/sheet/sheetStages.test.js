@@ -7,7 +7,7 @@ import {
   viewStickers,
 } from "../../solvers/stages";
 import { makeCube } from "../../logic/moves3x3";
-import { drawCube } from "./drawCube";
+import { drawCube } from "../../ui/drawCube";
 import { SHEET_PAGES, SHEET_STAGES, findKept } from "./sheetStages";
 
 const findCase = (stageId, caseId) => {

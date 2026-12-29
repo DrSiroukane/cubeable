@@ -221,6 +221,30 @@ export const coach = {
         },
       ],
     },
+    fullPairs: {
+      title: "Reconnaître une paire tout de suite",
+      goal: "Tout le monde sait dire quel est le cas d'une paire, et en résout quatre nouveaux avec un algorithme chacun.",
+      rounds: [
+        {
+          title: "Différentes, ou la même ?",
+          task: "C'est pour ceux qui connaissent les paires du niveau 2. Travaillez à deux, avec un cube résolu, le blanc en bas. L'un fait `R U' R' U' R U' R' U` ou `R U R' U2 R U' R' U`, et donne le cube sans le tourner. L'autre dit ce qu'il y a : des couleurs différentes en haut, ou la même ? Différentes, c'est `U' R U R' U R U R'`, et la même, c'est `U' R U R' U2 R U' R'`.",
+          checks: [
+            "Ils regardent d'abord, et tournent seulement ensuite : où est le blanc, où est l'arête, et que montrent les deux en haut ?",
+            "Ils tiennent tout le temps la place de la paire devant à droite.",
+          ],
+          help: "Ça n'a pas marché ? Alors résolvez la paire comme au niveau 2, et refaites le cas. Fais-leur faire les trois mouvements de chaque partie sans s'arrêter.",
+        },
+        {
+          title: "Une pièce est déjà dedans",
+          task: "De nouveau à deux, avec un cube résolu. L'un fait `R U R' U' R U R'` ou `R U' R' U2 R U' R' U'`. L'autre dit quelle pièce est déjà en bas, le coin ou l'arête, et résout. Pour le coin, c'est `R U' R' U R U' R'`, et pour l'arête, `U R U R' U2 R U R'`.",
+          checks: [
+            "Ils disent à voix haute quelle pièce est dedans, avant le premier mouvement.",
+            "Ils remarquent que les deux algorithmes ont deux parties : une pièce sort, et les deux entrent.",
+          ],
+          help: "Laisse-les s'arrêter après les trois premiers mouvements, et regarder où sont maintenant les deux pièces. Celui qui le voit peut retenir la suite.",
+        },
+      ],
+    },
     miniLayer: {
       title: "L’étage blanc",
       goal: "Tout le monde sait faire le premier étage d'un 2x2.",

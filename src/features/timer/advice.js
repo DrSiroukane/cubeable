@@ -34,7 +34,7 @@ const ADVICE = {
   3: [
     { id: "knowTheMoves", from: 120_000, levels: [1, 2] },
     { id: "fewerMoves", from: 45_000, levels: [2, 3, 4] },
-    { id: "moreAlgorithms", from: 0, levels: [3, 4, 2, 10, 12] },
+    { id: "moreAlgorithms", from: 0, levels: [3, 4, 2, 35, 10, 12] },
   ],
   4: [
     { id: "bigStages", from: 180_000, levels: [7, 9] },

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as en from "./en/en.js";
 import { addFrenchSigns } from "./fr/frenchSigns.js";
 import { TOP_CORNERS } from "../solvers/topCorners.js";
+import { FULL_PAIRS } from "../solvers/fullPairs.js";
 import { WHOLE_TOP } from "../solvers/wholeTop.js";
 import { WINTER_TOP } from "../solvers/winterTop.js";
 import { LANGUAGES, chooseLanguage, getLanguage } from "./words.js";
@@ -22,6 +23,7 @@ const NAMES = {
   wholeTop: Object.keys(WHOLE_TOP),
   topCorners: Object.keys(TOP_CORNERS),
   winterTop: Object.keys(WINTER_TOP),
+  fullPair: Object.keys(FULL_PAIRS),
   hugeYauLastFour: ["frontToRight", "frontToLeft", "opposite", "neighbours"],
 };
 const PIECES = [

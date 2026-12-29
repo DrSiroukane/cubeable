@@ -108,7 +108,7 @@ const SessionScreen = ({ session, onBack, onOpenScreen, onOpenNext }) => {
           >
             {sheet.open}
           </Button>
-          {next?.puzzle === session.puzzle && (
+          {next?.puzzle === session.puzzle && !next.isApart && (
             <Button
               variant="outlined"
               sx={{ minHeight: 48 }}

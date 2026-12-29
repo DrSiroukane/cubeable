@@ -51,9 +51,9 @@ describe("trainer cases", () => {
     const countCases = (size) =>
       TRAINER_CASES.filter(({ cubeSize }) => cubeSize === size).length;
     expect(TRAINER_SIZES.map(countCases)).toEqual([
-      12, 141, 5, 11, 5, 7, 9, 22,
+      12, 182, 5, 11, 5, 7, 9, 22,
     ]);
-    expect(IDS).toHaveLength(212);
+    expect(IDS).toHaveLength(253);
     expect(Object.keys(trainerTexts.cases).sort()).toEqual([...IDS].sort());
     expect(Object.keys(trainerTexts.goals)).toEqual(
       TRAINER_SETS.map(({ stageId }) => stageId)
@@ -94,14 +94,23 @@ describe("trainer cases", () => {
           true
         );
         // On a Square-1, holding it right and the first turn are one turn.
-        expect(solution).toContain(
-          cubeSize === SQUARE1
-            ? algorithm.slice(
-                algorithm.indexOf("/"),
-                algorithm.lastIndexOf("/")
-              )
-            : algorithm
-        );
+        const getMiddle = () => {
+          if (cubeSize === SQUARE1) {
+            const [first, last] = ["indexOf", "lastIndexOf"].map((find) =>
+              algorithm[find]("/")
+            );
+            return algorithm.slice(first, last);
+          }
+          // The same for the turns of the top before a pair. A joined pair can go in at
+          // once from another place too.
+          if (stageId === "pairs") {
+            return /^[RF]'? U['2]? \S+$/.test(solution)
+              ? algorithm[0]
+              : algorithm.replace(/^U['2]? /, "");
+          }
+          return algorithm;
+        };
+        expect(solution).toContain(getMiddle());
         for (const { note } of parts) {
           expect(explanations[note.id](note)).toBeTruthy();
         }
@@ -109,9 +118,13 @@ describe("trainer cases", () => {
       expect(setups.size).toBe(
         cubeSize === SQUARE1
           ? 16
-          : ({ miniEnds: 32, hugeSides: 2, pyraEdges: 9, minxLastCorners: 25 }[
-              stageId
-            ] ?? (cubeSize === MEGAMINX ? 5 : 4))
+          : ({
+              miniEnds: 32,
+              pairs: 16,
+              hugeSides: 2,
+              pyraEdges: 9,
+              minxLastCorners: 25,
+            }[stageId] ?? (cubeSize === MEGAMINX ? 5 : 4))
       );
     }
   );

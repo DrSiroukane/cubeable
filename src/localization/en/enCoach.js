@@ -222,6 +222,30 @@ export const coach = {
         },
       ],
     },
+    fullPairs: {
+      title: "Know a pair at once",
+      goal: "Everybody can say which case a pair is, and solves four new ones with one algorithm each.",
+      rounds: [
+        {
+          title: "Different, or the same?",
+          task: "This is for those who know the pairs of Level 2. Work in pairs, with a solved cube, white below. One of you does `R U' R' U' R U' R' U` or `R U R' U2 R U' R' U`, and gives the cube on without turning it. The other one says what is there: different colours on top, or the same? Different is `U' R U R' U R U R'`, and the same is `U' R U R' U2 R U' R'`.",
+          checks: [
+            "They look first and turn only then: where is white, where is the edge, and what do the two show on top?",
+            "They hold the place of the pair in front on the right all the time.",
+          ],
+          help: "Did it go wrong? Then solve the pair as in Level 2, and make the case again. Let them do the three moves of each part without a stop.",
+        },
+        {
+          title: "One piece is in already",
+          task: "In pairs again, with a solved cube. One of you does `R U R' U' R U R'` or `R U' R' U2 R U' R' U'`. The other one says which piece is below already, the corner or the edge, and solves it. For the corner it is `R U' R' U R U' R'`, and for the edge `U R U R' U2 R U R'`.",
+          checks: [
+            "They say aloud which piece is in, before the first turn.",
+            "They notice that both algorithms have two parts: one piece comes out, and both go in.",
+          ],
+          help: "Let them stop after the first three moves and look where the two pieces are now. Whoever sees that can remember the rest.",
+        },
+      ],
+    },
     miniLayer: {
       title: "The white layer",
       goal: "Everybody can make the first layer of a 2x2.",

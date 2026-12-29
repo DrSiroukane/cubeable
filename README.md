@@ -50,6 +50,7 @@ The 3×3 cube:
 | **2**     | Solve faster       | A short white cross, corner and edge pairs, 16 algorithms for the last layer, and looking ahead  |
 | **3**     | Finish in one go   | All 21 PLL cases, in five small packs                                                            |
 | **4**     | All yellow at once | All 57 OLL cases, in eleven packs made from the same parts                                       |
+| **Extra** | All the pairs      | Optional: all 41 cases of a corner and edge pair (full F2L), one algorithm each, in seven packs  |
 | **Extra** | Corners in one go  | Optional: all 40 COLL cases, which leave only the last edges, in seven packs, one for each shape |
 | **Extra** | The last pair      | Optional: all 27 Winter Variation cases, where the last pair also turns the top yellow           |
 

@@ -67,6 +67,15 @@ const LISTS = [
     ],
   },
   {
+    id: "fullPairs",
+    puzzle: 3,
+    level: 35,
+    pages: [
+      ["pairs", "pairsApart", "pairsAlike", "pairsWhiteUp"],
+      ["pairsWhiteUpMore", "pairsCornerIn", "pairsEdgeIn", "pairsBothIn"],
+    ],
+  },
+  {
     id: "topCorners",
     puzzle: 3,
     level: 10,

@@ -17,6 +17,7 @@ import { makeMiniExplanations, miniLessons } from "./enMini.js";
 import { makeQuestions, quiz } from "./enQuestions.js";
 import { cornerCases, cornerExplanations, cornerLessons } from "./enCorners.js";
 import { topCases, topExplanations, topLessons } from "./enWholeTop.js";
+import { makePairExplanations, pairCases, pairLessons } from "./enFullPairs.js";
 import { winterCases, winterExplanations, winterLessons } from "./enWinter.js";
 import {
   ownPyramid,
@@ -105,6 +106,7 @@ export const ui = {
     "Megaminx: Your first solve",
     "Megaminx: Solve faster",
     "Blindfolded: The T method",
+    "Extra: All the pairs",
   ],
   language: "Language",
   step: (number, total) => `Step ${number} of ${total}`,
@@ -725,6 +727,7 @@ export const trainer = {
     wholeTop: "Turn the whole top yellow with one algorithm.",
     topCorners: "Turn the top yellow and solve its corners in one go.",
     winterTop: "Put the last pair in and turn the whole top yellow.",
+    pairs: "Put the pair in with one algorithm.",
     miniTop: "Turn the whole top yellow.",
     miniEnds: "Finish both layers with one algorithm.",
     bigEdges: "Complete the last two edges.",
@@ -792,6 +795,12 @@ export const trainer = {
     ...Object.fromEntries(
       Object.entries(winterCases).map(([name, { title }]) => [
         `winterTop/${name}`,
+        title,
+      ])
+    ),
+    ...Object.fromEntries(
+      Object.entries(pairCases).map(([name, { title }]) => [
+        `pairs/${name}`,
         title,
       ])
     ),
@@ -1608,6 +1617,7 @@ export const explanations = {
   ...topExplanations,
   ...cornerExplanations,
   ...winterExplanations,
+  ...makePairExplanations(nameColours),
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
   ...skewbExplanations,
@@ -3302,6 +3312,7 @@ export const lessons = {
 
   ...topLessons,
   ...cornerLessons,
+  ...pairLessons,
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,

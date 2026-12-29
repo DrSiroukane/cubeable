@@ -4,13 +4,14 @@
 
 On the **Learn** tab, each puzzle shows only the lesson to go on with. **Show all lessons** opens its levels, where the lessons are on a winding path. The exercises on the **Practise** tab and the progress on the **Me** tab are sorted by puzzle too: a row for each one (`src/features/home/PuzzleRow.jsx`) opens to show its levels. A green button is done, a ring shows how much of a lesson is done, and the star is where to go on: with the last lesson, or with the next one if that is done. A small tag has the name that cubers use, such as F2L or 2-look OLL, for who wants to search for more. Nothing is locked, as some people already know the first lessons. `src/features/home/LessonPath.jsx` draws it, and `findNextLesson` in `src/lessons/lessons.js` finds the star.
 
-The 3×3 has five levels, and two extra ones:
+The 3×3 has five levels, and three extra ones:
 
 - **Level 0** — how the cube works, and how moves are written. It needs no knowledge at all: it explains what a piece, a sticker, a centre, an edge, a corner and a layer are, and ends with exercises of one and two moves.
 - **Level 1** — the beginner (layer by layer) method, in seven stages.
 - **Level 2** — a faster method in six stages: the cross, corner and edge pairs (F2L), and the last layer in four short stages with 16 algorithms. It ends with two lessons for a smoother solve: pairs at all four places, and looking ahead.
 - **Level 3** — finish the last corners and edges in one go (PLL). The algorithms come in five packs that belong together, and use as few new parts as possible. For a case that the learner does not know yet, the two steps of Level 2 always work.
 - **Level 4** — turn the whole top yellow in one go (OLL). All 57 cases, in eleven packs that are made from the same parts: the four moves, a Sune with two layers, two yellow crosses, and so on. It ends with a full solve.
+- **Extra** — one algorithm for each of the 41 cases of a corner and edge pair (full F2L). Four are known from Level 2. The others come in seven packs, sorted by where the two pieces are, with each case next to its mirror image. It saves hardly any moves, only about one in all four pairs, but the learner does not have to stop and think in the middle of a pair. The lesson says so too. This level does not count for the progress of the 3×3 either.
 - **Extra** — when the yellow cross is already there, turn the top yellow and solve its corners in one go (COLL). All 40 cases, of which seven are known from Level 2. The others come in seven packs, one for each shape. Most of them are made from the Sune, the headlights and the corner moves of Level 1. Nobody needs this level, so it does not count for the progress of the 3×3.
 - **Extra** — when the last pair is joined on top and the yellow cross is already there, put the pair in and turn the whole top yellow at once (Winter Variation). All 27 cases, of which one is the usual `R U' R'`. The others come in four packs: only inserts, an insert and a Sune, and two where another side helps. This level does not count either.
 
@@ -190,12 +191,14 @@ An exercise, moves that were watched to the end, a case of the trainer or a solv
 | `src/localization/fr/fr.js`, `ar.js`  | The same in French and Arabic. Each has its own `Mini`, `Big` …   |
 | `src/localization/fr/frenchSigns.js`  | Puts the right spaces and apostrophes in the French words         |
 | `src/localization/en/enWholeTop.js`   | The words of Level 4, which belong to `en.js`                     |
-| `src/localization/en/enCorners.js`    | The words of the first extra level, which belong to `en.js`       |
-| `src/localization/en/enWinter.js`     | The words of the second extra level, which belong to `en.js`      |
+| `src/localization/en/enFullPairs.js`  | The words of the extra level with the pairs (full F2L)            |
+| `src/localization/en/enCorners.js`    | The words of the extra level with the corners (COLL)              |
+| `src/localization/en/enWinter.js`     | The words of the extra level with the last pair                   |
 | `src/localization/en/enMini.js`       | The words of the 2×2, which belong to `en.js`                     |
 | `src/solvers/wholeTop.js`             | The algorithms of Level 4, split into their parts                 |
-| `src/solvers/topCorners.js`           | The algorithms of the first extra level, split into their parts   |
-| `src/solvers/winterTop.js`            | The same for the second extra level                               |
+| `src/solvers/fullPairs.js`            | The algorithms of all the pairs, split into their parts           |
+| `src/solvers/topCorners.js`           | The same for the corners of COLL                                  |
+| `src/solvers/winterTop.js`            | The same for the last pair (Winter Variation)                     |
 | `src/lessons/realNames.js`            | What cubers call the methods and their parts                      |
 | `src/solvers/stages.js`               | The stages of each method, and how to tell if one is done         |
 | `src/solvers/algorithms.js`           | The algorithms that the lessons and the solvers use               |
@@ -272,7 +275,9 @@ There are more layers than buttons that fit on a phone. So `BIG_LAYERS` in `less
 3. Add the pack to `PACKS` and `LESSONS` in `src/lessons/lessons.js`, its words to `src/localization/en/en.js`, and the names of the cases to `trainer.cases`. The help in a pack only uses the algorithms up to that pack.
 4. Write your own words, and add a test for what they say about the cube.
 
-The packs of Level 4 are in `TOP_PACKS` in `src/solvers/wholeTop.js`. Their words need less, because each case has one description that the lesson, the solver and the trainer share. `wholeTop.test.js` checks that each description fits its case and no other one, out of all 215 ways the top can look. The packs of the first extra level work the same way, with `CORNER_PACKS` in `src/solvers/topCorners.js`, `enCorners.js` and `topCorners.test.js`. An algorithm for them must keep the yellow cross. Those of the second one are `WINTER_PACKS` in `src/solvers/winterTop.js`. There, the name of a case says where its three corners show yellow, and its title and description are made from the name.
+The packs of Level 4 are in `TOP_PACKS` in `src/solvers/wholeTop.js`. Their words need less, because each case has one description that the lesson, the solver and the trainer share. `wholeTop.test.js` checks that each description fits its case and no other one, out of all 215 ways the top can look. The packs of COLL work the same way, with `CORNER_PACKS` in `src/solvers/topCorners.js`, `enCorners.js` and `topCorners.test.js`. An algorithm for them must keep the yellow cross. Those of the last pair are `WINTER_PACKS` in `src/solvers/winterTop.js`. There, the name of a case says where its three corners show yellow, and its title and description are made from the name.
+
+The packs of the pairs are `PAIR_PACKS` in `src/solvers/fullPairs.js`. The name of a case says where the corner shows white, where the edge is, and how their colours on top compare. `fullPairs.test.js` reads that name from the cube again, and checks that the 41 cases are all that there are, that each algorithm leaves the other pairs alone, and that what the words say about an algorithm is true.
 
 Both sites have their own texts and licences, so only link to them. Francocube asks everything that uses its texts to have the same licence (CC BY-SA), which this project does not have.
 
@@ -282,7 +287,7 @@ The app is in English, French and Arabic. Everything outside of `src/lessons` ge
 
 To add a language:
 
-1. Copy `en.js` and the ten files that belong to it, and translate the values. Moves stay the same, between backticks. `ar.js` and its files, for example, are the Arabic ones.
+1. Copy `en.js` and the other files in its folder, and translate the values. Moves stay the same, between backticks. `ar.js` and its files, for example, are the Arabic ones.
 2. Add the names of the colours and the words to learn to `markWords.js`, with all their forms.
 3. Add it to `LANGUAGES` in `words.js`. A language that is written from right to left needs `isRightToLeft`, which turns the whole layout around. Moves, times and the cube stay as they are, because they have their own `dir="ltr"`.
 4. Run `npm test`. `words.test.js` checks that no text is missing or still in English, and that every text has the same moves and numbers as the English one.
@@ -299,6 +304,7 @@ When you change an English text, change it in the other languages too. The tests
 | 3×3, Level 2                      | 2     | Cross and pairs, then 2-look OLL and PLL                  |
 | 3×3, Level 3                      | 2     | The 21 PLL cases                                          |
 | 3×3, Level 4                      | 3     | The 57 OLL cases                                          |
+| 3×3, extra: pairs                 | 2     | The 41 cases of a pair (full F2L)                         |
 | 3×3, extra: corners               | 2     | COLL                                                      |
 | 3×3, extra: last pair             | 2     | Winter Variation                                          |
 | 2×2, Level 1                      | 1     | The whole beginner method                                 |
@@ -351,6 +357,6 @@ The others are lists of cases, in the order of their lessons: the picture, the n
 - `src/features/sheet/openSides.js` says which pictures open which hidden sides. `drawCube.js` finds the stickers that matter there, and `sheets.test.js` checks that no side is open for nothing.
 - `src/features/sheet/letterSheets.js` has the blindfolded sheets. The turns are those of `src/solvers/blindSolver.js`, the pairs those of `blindPairs.js`, and `letterSheets.test.js` solves cubes with nothing but what is on the sheets. `LetterPage.jsx` shows them.
 - `src/features/sheet/sheets.js` has all the sheets, and says which lessons of a list are on which page. The cases come from the [trainer](trainer.md), so a new case there only needs its lesson on a page. `CaseList.jsx` shows them.
-- `src/features/sheet/drawCube.js` draws a cube with flat shapes, so that it stays sharp on paper. The last layer uses the flat picture of the lessons (`src/ui/FlatFigure.jsx`).
+- `src/ui/drawCube.js` draws a cube with flat shapes, so that it stays sharp on paper. `src/ui/CubePicture.jsx` shows it, also in the list of the trainer. The last layer uses the flat picture of the lessons (`src/ui/FlatFigure.jsx`).
 - The words are in `src/localization/en/enSheet.js` and the same files of the other languages.
 - `Sheet.styles.js` gives the pages their shape on a wide screen and on paper. After longer words, print it as a PDF and check that there are not more pages.

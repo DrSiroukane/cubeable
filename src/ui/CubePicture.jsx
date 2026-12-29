@@ -1,10 +1,6 @@
-import {
-  FIGURE_COLOURS,
-  FIGURE_HIDDEN,
-  PAGE_COLOURS,
-} from "../../ui/figureColours";
-import { useHoldColours } from "../../ui/useHoldColours";
-import { Sign } from "../../ui/signs/Sign";
+import { FIGURE_COLOURS, FIGURE_HIDDEN, PAGE_COLOURS } from "./figureColours";
+import { useHoldColours } from "./useHoldColours";
+import { Sign } from "./signs/Sign";
 import { drawCube, findMiddle, getRightArrow } from "./drawCube";
 
 const DARK = "#16202c";
@@ -112,7 +108,7 @@ const findView = (pages) => {
 };
 
 // label: what is said instead of the picture, or nothing if the text beside it says it.
-// size: how many layers the cube has.
+// size: how many layers the cube has. width: of the picture, if nothing else says it.
 // open: the hidden sides that are open like a page, as something there matters: "LB".
 // turn: "once", "back" or "twice" for an arrow. hasLetters: with the names of the sides.
 const CubePicture = ({
@@ -124,6 +120,7 @@ const CubePicture = ({
   open,
   turn,
   hasLetters,
+  width,
 }) => {
   const { sides, stickers, pages } = drawCube(setup, shown, {
     isLeft,
@@ -140,6 +137,8 @@ const CubePicture = ({
           ? "-3.25 -2.5 6.2 5.6"
           : view.map((value) => value.toFixed(2)).join(" ")
       }
+      width={width}
+      height={width}
       data-is-open={pages.length > 0 || undefined}
       {...(label
         ? { role: "img", "aria-label": label }

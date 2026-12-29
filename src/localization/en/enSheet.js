@@ -259,6 +259,11 @@ export const sheet = {
       "The pictures show the top from above, with the front below. A yellow bar is a yellow sticker on the side, and grey is any other colour.",
       "Turn only the top until it looks like the picture, and then make the moves.",
     ],
+    fullPairs: [
+      "All 41 cases of one pair. The first four are those of Level 2, and every other case ends like one of them or goes in at once.",
+      "Hold the place of the pair in front on the right. Is the corner on top? Then turn the top until it is above that place. Your colours can be others.",
+      "“Different” and “same colour” are about the top: compare what the corner and the edge show there.",
+    ],
     topCorners: [
       "When the first two layers are done and there is a yellow cross on top, one of these makes the top yellow and brings the corners to their places. Only the edges are left.",
       "First find the yellow stickers, then compare the bars next to the corners. Your colours can be others. Green and blue are opposite, and orange and red too. All the others are neighbours.",

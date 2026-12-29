@@ -1,6 +1,7 @@
 import { invertAlgorithm } from "../../logic/moves3x3";
 import { ALL_STICKERS, getStage, parseSticker } from "../../solvers/stages";
 import { turnStickers } from "../../solvers/stickerMoves";
+import CubePicture from "../../ui/CubePicture";
 import MinxPicture from "../../puzzles/megaminx/MinxPicture";
 import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import PyramidPicture from "../../puzzles/pyramid/PyramidPicture";
@@ -142,6 +143,17 @@ const CaseIcon = ({ trainerCase }) => {
         shown={getStage(trainerCase.stageId).shown}
         isWide
         width={96}
+      />
+    );
+  }
+  // The place of the pair is below, so the top alone does not show it.
+  if (trainerCase.stageId === "pairs") {
+    return (
+      <CubePicture
+        setup={getCaseSetup(trainerCase)}
+        shown={getStage("pairs").shown}
+        open="LB"
+        width={60}
       />
     );
   }

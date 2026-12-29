@@ -64,15 +64,19 @@ import {
   makeCornersSolver,
   makeFullSolver,
   makeSmoothSolver,
+  makePairsSolver,
   makeWinterSolver,
   solveFast,
   solveFully,
   solveSmoothly,
   solveWithCorners,
+  solveWithFullPairs,
   solveWithLastPair,
 } from "../solvers/fastSolver.js";
 import { solveMini, solveMiniFast } from "../solvers/miniSolver.js";
+import { HOLDS, join } from "../solvers/solverTools.js";
 import { turnStickers } from "../solvers/stickerMoves.js";
+import { ALL_PAIRS, FULL_PAIRS, PAIR_PACKS } from "../solvers/fullPairs.js";
 import { CORNER_PACKS, TOP_CORNERS } from "../solvers/topCorners.js";
 import { TOP_PACKS, WHOLE_TOP } from "../solvers/wholeTop.js";
 import { WINTER_PACKS, WINTER_TOP } from "../solvers/winterTop.js";
@@ -289,11 +293,39 @@ const makeWinterLesson = ([id, pack]) => ({
   ),
 });
 
+export const FULL_PAIR_NAMES = Object.fromEntries(
+  Object.entries(PAIR_PACKS).map(([id, pack]) => [id, Object.keys(pack)])
+);
+
+// Only one pair is missing. The whole cube is turned too, so that its colours change.
+const fromFourPlaces = (algorithms) =>
+  algorithms.flatMap((algorithm) =>
+    HOLDS.map((hold) => join("U2", algorithm, hold))
+  );
+
+const makePairsLesson = ([id, pack]) => ({
+  id,
+  level: 35,
+  solve: makePairsSolver(getKnownNames(FULL_PAIR_NAMES, id)),
+  steps: [
+    ...Object.entries(pack).map(([name, moves]) => ({ id: name, moves })),
+    {
+      id: "practice",
+      cases: fromFourPlaces(Object.keys(pack).map((name) => FULL_PAIRS[name])),
+    },
+    { id: "mixed", cases: fromFourPlaces(Object.values(ALL_PAIRS)) },
+  ].map((step) => ({
+    shown: getStage("pairs").shown,
+    goal: "pairs",
+    ...step,
+  })),
+});
+
 // The levels of each puzzle, which are also in en.js. Blindfolded, each size of cube is
 // a puzzle of its own.
 export const PUZZLE_LEVELS = {
   2: [5, 6],
-  3: [0, 1, 2, 3, 4, 10, 12],
+  3: [0, 1, 2, 3, 4, 35, 10, 12],
   4: [7, 9],
   5: [8, 11],
   ...forEachOther(({ levels }) => levels),
@@ -304,7 +336,7 @@ export const PUZZLE_LEVELS = {
 };
 
 // Nobody has to do these, so a cube is finished without them.
-const EXTRA_LEVELS = [10, 12, 18, 19, 20, 34];
+const EXTRA_LEVELS = [10, 12, 18, 19, 20, 34, 35];
 
 export const isExtra = ({ level }) => EXTRA_LEVELS.includes(level);
 
@@ -2206,6 +2238,42 @@ export const LESSONS = [
     ],
   },
   {
+    id: "fullPairs",
+    level: 35,
+    steps: [
+      { id: "goal", setup: invertAlgorithm(FULL_PAIRS.rightBackSame) },
+      { id: "look", setup: invertAlgorithm(FULL_PAIRS.rightLeftOther) },
+      {
+        id: "fingers",
+        setup: invertAlgorithm("y' R' U R"),
+        goal: "pairs",
+        moves: ["y'", "R' U R"],
+      },
+    ].map((step) => ({ shown: getStage("pairs").shown, ...step })),
+  },
+  ...Object.entries(PAIR_PACKS).map(makePairsLesson),
+  {
+    id: "fullPairsSolve",
+    level: 35,
+    solve: solveWithFullPairs,
+    steps: [
+      {
+        id: "four",
+        shown: getStage("pairs").shown,
+        goal: "pairs",
+        mixedStage: "pairs",
+        showPauses: true,
+      },
+      {
+        id: "full",
+        goal: SOLVED,
+        mixedStage: "cross",
+        showStages: true,
+        showPauses: true,
+      },
+    ],
+  },
+  {
     id: "topCorners",
     level: 10,
     steps: [
@@ -2304,6 +2372,7 @@ const LESSONS_WITH_MIDDLE = [
   // From the first pack with a middle layer.
   "wholeTop",
   "solveFully",
+  "fullPairsSolve",
   "solveWithCorners",
   "winterSolve",
   // With the two lower or the two left layers together.

@@ -20,6 +20,8 @@ import {
   SWAP_NONE_ON_TOP,
   SWAP_ONE_PAIR,
 } from "../../puzzles/square1/square1Stages";
+import { makeCube as makeCube3 } from "../../logic/moves3x3";
+import { FULL_PAIRS } from "../../solvers/fullPairs";
 import { SESSIONS, countMinutes, makeSlides } from "./sessions";
 import { formatLeft } from "./useCountdown";
 
@@ -150,6 +152,15 @@ describe("the sessions for a coach", () => {
       expect(isGoalReached("pyraEdges", makeCube(made))).toBe(false);
       expect(isGoalReached("pyraEdges", makeCube(solved))).toBe(true);
     });
+
+    check(["fullPairs", 0], "pairs", makeCube3, [
+      ["R U' R' U' R U' R' U", FULL_PAIRS.rightLeftOther],
+      ["R U R' U2 R U' R' U", FULL_PAIRS.frontBackSame],
+    ]);
+    check(["fullPairs", 1], "pairs", makeCube3, [
+      ["R U R' U' R U R'", FULL_PAIRS.frontCornerRight],
+      ["R U' R' U2 R U' R' U'", FULL_PAIRS.rightEdgeSolved],
+    ]);
 
     const twist = "R U' R' B x";
     const untwist = "x' B' R U R'";

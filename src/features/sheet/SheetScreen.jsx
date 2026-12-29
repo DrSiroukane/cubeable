@@ -53,7 +53,7 @@ import {
 } from "../../puzzles/square1/square1Moves";
 import { isOther } from "../../puzzles/puzzles";
 import CaseList from "./CaseList";
-import CubePicture from "./CubePicture";
+import CubePicture from "../../ui/CubePicture";
 import LetterPage from "./LetterPage";
 import MinxKey from "./MinxKey";
 import { makeQrCode } from "./qrCode";

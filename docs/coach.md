@@ -6,7 +6,7 @@ The app has pages for a coach and pages for a learner, so that nobody has to loo
 
 ## Ready-made sessions
 
-The **Teach** tab has seven sessions for the 3x3, from the first look at a cube to a whole solve, three for the 2x2, four each for the pyramid (Pyraminx) and the Skewb, five for the Square-1, and six for the Megaminx. For people who can already solve one of these last four, there are two or three more about the faster way. Each one takes at most an hour and has one or two parts:
+The **Teach** tab has seven sessions for the 3x3, from the first look at a cube to a whole solve, three for the 2x2, four each for the pyramid (Pyraminx) and the Skewb, five for the Square-1, and six for the Megaminx. For people who can already solve one of these last four, there are two or three more about the faster way, and the 3x3 has one about all the cases of a pair (full F2L). Each one takes at most an hour and has one or two parts:
 
 1. **Show it**: a few steps of the lessons, on the big screen.
 2. **Everybody tries**: a task, on a real cube. It is on the big screen too, beside the cube that they want to reach and a clock.

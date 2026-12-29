@@ -5,13 +5,14 @@ import { findFigure, hasFigure } from "../../lessons/caseFigure";
 import { lessons, sheet } from "../../localization/words";
 import { invertAlgorithm, makeCube } from "../../logic/moves3x3";
 import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
+import { getStage } from "../../solvers/stages";
 import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
 import { SKEWB } from "../../puzzles/skewb/skewbMoves";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import FlatFigure from "../../ui/FlatFigure";
 import { TRAINER_CASES } from "../trainer/trainerCases";
 import { findColours } from "./caseColours";
-import { drawCube } from "./drawCube";
+import { drawCube } from "../../ui/drawCube";
 import { OPEN_SIDES } from "./openSides";
 import { makeQrCode } from "./qrCode";
 import {
@@ -139,6 +140,8 @@ describe("the lists of cases", () => {
     expect(sheet.lists.lastPieces[0]).toMatch(/\b21\b/);
     expect(countCases("wholeTop")).toBe(57);
     expect(sheet.lists.wholeTop[0]).toMatch(/\b57\b/);
+    expect(countCases("fullPairs")).toBe(41);
+    expect(sheet.lists.fullPairs[0]).toMatch(/\b41\b/);
     for (const list of LISTS) {
       const moves = getCases(list).map(({ algorithm }) => algorithm);
       expect([list.id, new Set(moves).size]).toEqual([list.id, moves.length]);
@@ -219,6 +222,24 @@ describe("the pictures of the cases", () => {
         ]);
       });
     }
+  });
+
+  it("show every case of a pair as another cube", () => {
+    const cases = getCases(LISTS.find(({ id }) => id === "fullPairs"));
+    const drawn = cases.map(({ algorithm }) => {
+      const { stickers, pages } = drawCube(
+        invertAlgorithm(algorithm),
+        getStage("pairs").shown,
+        { open: "LB" }
+      );
+      // One page for an edge at the back or on the left, as nobody can see its side.
+      expect(pages.length).toBeLessThanOrEqual(1);
+      return JSON.stringify([
+        stickers.map(({ key, letter, face }) => [letter, face, key.length]),
+        pages.map(({ face }) => face),
+      ]);
+    });
+    expect(new Set(drawn).size).toBe(41);
   });
 
   it("show the pair in front on the left", () => {

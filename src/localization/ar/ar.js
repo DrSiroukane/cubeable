@@ -16,6 +16,7 @@ import { makeMiniExplanations, miniLessons } from "./arMini.js";
 import { makeQuestions, quiz } from "./arQuestions.js";
 import { cornerCases, cornerExplanations, cornerLessons } from "./arCorners.js";
 import { topCases, topExplanations, topLessons } from "./arWholeTop.js";
+import { makePairExplanations, pairCases, pairLessons } from "./arFullPairs.js";
 import { winterCases, winterExplanations, winterLessons } from "./arWinter.js";
 import {
   ownPyramid,
@@ -107,6 +108,7 @@ export const ui = {
     "Megaminx: أول حلّ لك",
     "Megaminx: حلّ أسرع",
     "دون نظر: طريقة T",
+    "إضافي: كل الأزواج",
   ],
   language: "اللغة",
   step: (number, total) => `الخطوة ${number} من ${total}`,
@@ -700,6 +702,7 @@ export const trainer = {
     wholeTop: "اجعل الأعلى كله أصفر بخوارزمية واحدة.",
     topCorners: "اجعل الأعلى أصفر وحُلّ زواياه دفعة واحدة.",
     winterTop: "أدخل الزوج الأخير واجعل الأعلى كله أصفر.",
+    pairs: "أدخل الزوج بخوارزمية واحدة.",
     miniTop: "اجعل الأعلى كله أصفر.",
     miniEnds: "أنهِ الطبقتين بخوارزمية واحدة.",
     bigEdges: "أكمل الحافتين الأخيرتين.",
@@ -766,6 +769,12 @@ export const trainer = {
     ...Object.fromEntries(
       Object.entries(winterCases).map(([name, { title }]) => [
         `winterTop/${name}`,
+        title,
+      ])
+    ),
+    ...Object.fromEntries(
+      Object.entries(pairCases).map(([name, { title }]) => [
+        `pairs/${name}`,
         title,
       ])
     ),
@@ -1548,6 +1557,7 @@ export const explanations = {
   ...topExplanations,
   ...cornerExplanations,
   ...winterExplanations,
+  ...makePairExplanations(nameColours),
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
   ...skewbExplanations,
@@ -3211,6 +3221,7 @@ export const lessons = {
 
   ...topLessons,
   ...cornerLessons,
+  ...pairLessons,
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,

@@ -3074,7 +3074,9 @@ describe("lessons", () => {
     showAllLessons();
     expect(screen.getByText("Extra: Corners in one go")).toBeInTheDocument();
     expect(screen.getByText("0 of 6 lessons done")).toBeInTheDocument();
-    expect(screen.getByText("0 of 9 lessons done")).toBeInTheDocument();
+    // All the pairs and the corners.
+    expect(screen.getByText("Extra: All the pairs")).toBeInTheDocument();
+    expect(screen.getAllByText("0 of 9 lessons done")).toHaveLength(2);
   });
 
   it("shows which stages are done during a full solve", async () => {
@@ -3920,7 +3922,7 @@ describe("algorithm trainer", () => {
     await goBack();
     fireEvent.click(screen.getAllByText("3x3", { selector: "button" })[0]);
     fireEvent.click(screen.getByText("Choose the cases"));
-    expect(screen.getByText("3 of 141 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("3 of 182 cases chosen")).toBeInTheDocument();
   });
 
   it("goes from a cube to a pyramid and back in one review", async () => {
@@ -4102,10 +4104,10 @@ describe("algorithm trainer", () => {
     openApp();
     openTab("Practise");
     fireEvent.click(screen.getByText("Choose the cases"));
-    expect(screen.getByText("3 of 141 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("3 of 182 cases chosen")).toBeInTheDocument();
     expect(screen.getAllByRole("checkbox", { checked: true })).toHaveLength(3);
     fireEvent.click(screen.getByText("Antisune"));
-    expect(screen.getByText("4 of 141 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("4 of 182 cases chosen")).toBeInTheDocument();
     for (const name of ["Line", "L shape", "Only the centre", "Antisune"]) {
       fireEvent.click(screen.getByText(name));
     }
@@ -4113,9 +4115,9 @@ describe("algorithm trainer", () => {
 
     const pack = "Top 2: wide Sunes";
     fireEvent.click(screen.getByLabelText(`Choose all: ${pack}`));
-    expect(screen.getByText("6 of 141 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("6 of 182 cases chosen")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText(`Choose none: ${pack}`));
-    expect(screen.getByText("0 of 141 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("0 of 182 cases chosen")).toBeInTheDocument();
   });
 });
 
@@ -6320,6 +6322,7 @@ describe("cheat sheet", () => {
       "Level 2: Solve faster (CFOP)",
       "Level 3: Finish in one go (PLL)",
       "Level 4: All yellow in one go (OLL)",
+      "Extra: All the pairs (Full F2L)",
       "Extra: Corners in one go (COLL)",
       "Extra: The last pair does more (Winter Variation)",
     ]);
@@ -6753,6 +6756,22 @@ describe("coach mode", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows a session about all the pairs, for those who know Level 2", async () => {
+    saveCoach();
+    openApp("?animationSpeed=20");
+    // A class that has just learned to solve a cube is not ready for it.
+    fireEvent.click(screen.getByText("7. A whole cube, alone"));
+    expect(await screen.findAllByText("Look at each cube")).toHaveLength(1);
+    expect(screen.queryByText(/^Next session/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Back to the menu"));
+    fireEvent.click(await screen.findByText("8. Know a pair at once"));
+    expect(await screen.findAllByText("Look at each cube")).toHaveLength(2);
+    fireEvent.click(screen.getByText("Cheat sheets to print"));
+    expect(
+      await screen.findByRole("heading", { name: /All the pairs/ })
+    ).toBeInTheDocument();
+  });
+
   it("shows a session about the pyramid", async () => {
     saveCoach();
     openApp("?animationSpeed=20");
@@ -6844,7 +6863,7 @@ describe("coach mode", () => {
     openApp("?animationSpeed=20");
     expect(
       screen.getAllByText("Faster, for those who can already solve it")
-    ).toHaveLength(4);
+    ).toHaveLength(5);
     fireEvent.click(screen.getByText("7. All the edges"));
     expect(await screen.findAllByText("Look at each Square-1")).toHaveLength(2);
     expect(screen.getByText(/^Next session/)).toHaveTextContent(

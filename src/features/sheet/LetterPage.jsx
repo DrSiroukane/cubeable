@@ -16,7 +16,7 @@ import {
   StyledReferenceBox,
   StyledTrade,
 } from "./Sheet.styles";
-import CubePicture from "./CubePicture";
+import CubePicture from "../../ui/CubePicture";
 import { findRareLetters } from "./letterSheets";
 
 // What to do from the beginning to the end, next to all the letters.

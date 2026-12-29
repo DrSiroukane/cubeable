@@ -1,12 +1,8 @@
 // A drawn cube, as it looks when it is held a bit from above and from the side. It is
 // made of flat shapes, so that it stays sharp on paper.
-import { getBigCube } from "../../solvers/bigCube.js";
-import {
-  parseSticker,
-  sortLetters,
-  viewStickers,
-} from "../../solvers/stages.js";
-import { makeCube } from "../../logic/moves3x3.js";
+import { getBigCube } from "../solvers/bigCube.js";
+import { parseSticker, sortLetters, viewStickers } from "../solvers/stages.js";
+import { makeCube } from "../logic/moves3x3.js";
 import { SEEN, VECTORS, findEdge, getAxis, getOpenAngle } from "./pageEdges.js";
 
 // How far the cube is turned, and how far it is tilted.

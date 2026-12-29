@@ -11,7 +11,8 @@ import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
 // everybody tries. The minutes come from experience with lessons in general. They are
 // only a start, and the clock on the screen can be changed. isFaster: for people who can
 // already solve the puzzle. Their tasks start with a solved one, so everybody has the
-// right case at once.
+// right case at once. isApart: needs more than the sessions before it teach, so the last
+// one of them does not lead to it.
 const makeRound = (show, goal, showMinutes, tryMinutes) => ({
   show: show.map((key) => STEPS.find((step) => step.key === key)),
   goal: STEPS.find((step) => step.key === goal),
@@ -116,6 +117,33 @@ export const SESSIONS = [
     id: "whole",
     puzzle: 3,
     rounds: [makeRound(["solve/full"], "meet/faces", 10, 30)],
+  },
+  {
+    id: "fullPairs",
+    puzzle: 3,
+    isFaster: true,
+    isApart: true,
+    rounds: [
+      makeRound(
+        [
+          "fullPairs/look",
+          ...inLesson("pairsApart", "rightLeftOther", "frontBackOther"),
+          ...inLesson("pairsAlike", "frontBackSame", "rightLeftSame"),
+        ],
+        "pairs/goal",
+        10,
+        15
+      ),
+      makeRound(
+        [
+          ...inLesson("pairsCornerIn", "frontCornerRight", "rightCornerFront"),
+          ...inLesson("pairsEdgeIn", "rightEdgeSolved", "upEdgeFlipped"),
+        ],
+        "pairs/goal",
+        10,
+        15
+      ),
+    ],
   },
   {
     id: "miniLayer",
