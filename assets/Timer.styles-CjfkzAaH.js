@@ -1,4 +1,4 @@
-import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";var o=a.div`
+import{J as e,Y as t,el as n,ku as r,ot as i,tl as a}from"./index-DJLlcZNu.js";var o=r.div`
   grid-area: cube;
   box-sizing: border-box;
   width: 100%;
@@ -22,13 +22,13 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
   }
 
   /* Everything has to fit on a phone, down to the button for the next scramble. */
-  ${i} {
+  ${t} {
     grid-template-rows: auto auto minmax(8rem, 1fr) auto auto;
     padding-top: 0.25rem;
     gap: 0.5rem;
   }
 
-  ${t} {
+  ${a} {
     padding: 1.25rem 1.5rem;
     gap: 1rem;
   }
@@ -54,7 +54,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
       "buttons buttons buttons" auto
       / minmax(0, 7fr) minmax(0, 5fr) minmax(0, 10fr);
   }
-`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=a.div`
+`,s=`"Roboto Mono", Menlo, Consolas, monospace`,c=r.div`
   grid-area: scramble;
   text-align: center;
   padding: 0.625rem 0.875rem;
@@ -64,7 +64,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
   box-shadow: var(--shadow-card);
 
   /* The moves need the whole width there. */
-  ${i} {
+  ${t} {
     padding: 0;
     border: 0;
     background: none;
@@ -83,7 +83,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
       order: -1;
     }
   }
-`,l=a.div`
+`,l=r.div`
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.625rem;
@@ -101,7 +101,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
   .MuiButton-root {
     margin-inline-start: -0.5rem;
   }
-`,u=a.div`
+`,u=r.div`
   grid-area: picture;
   position: relative;
   height: clamp(5.5rem, 17vh, 11rem);
@@ -142,7 +142,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
       }
     }
   }
-`,d=a.div`
+`,d=r.div`
   grid-area: pad;
   min-width: 0;
   display: flex;
@@ -183,7 +183,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
     }
   }
 
-  ${r} {
+  ${i} {
     [data-keyboard] {
       display: none;
     }
@@ -214,7 +214,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
       visibility: visible;
     }
   }
-`,f=a.table`
+`,f=r.table`
   grid-area: results;
   position: relative;
   width: 100%;
@@ -285,7 +285,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
     }
   }
 
-  ${i} {
+  ${t} {
     padding: 0.125rem 0.5rem;
 
     th,
@@ -298,7 +298,7 @@ import{K as e,Xc as t,Yc as n,it as r,q as i,wu as a}from"./index-tGzTaMhU.js";v
     font-size: 0.85rem;
     padding: 0.125rem 0.5rem;
   }
-`,p=a.div`
+`,p=r.div`
   grid-area: buttons;
 
   /* The way out of the inspection. On the screen even where the page scrolls. */
