@@ -91,6 +91,8 @@ const isInFolder = (path) => path.split("/").length > 2;
 const FILES_WITH_3D = [
   "src/cube/stickerLetters.js",
   "src/cube/frontLabel.js",
+  "src/cube/look.js",
+  "src/cube/lookControls.js",
   "src/puzzles/shapes.js",
   "src/puzzles/pyramid/pyramidShape.js",
   "src/ui/signs/stickerSigns.js",
@@ -144,7 +146,7 @@ const USED_FEATURES = {
   lessons: ["blind", "trainer"],
   own: [],
   sheet: ["blind", "coach", "trainer"],
-  solve: ["own"],
+  solve: ["own", "timer"],
   timer: ["own", "trainer"],
   trainer: ["blind"],
 };

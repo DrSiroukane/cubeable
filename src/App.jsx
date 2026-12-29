@@ -26,7 +26,7 @@ import { getWatchingSpeed } from "./cube/watching";
 // The example app takes its cube size from the URL and lets the user change it.
 // The other screens are each dedicated to a single cube size.
 const getScreenOptions = (
-  { isExample, cubeSize, hasPlayer },
+  { isExample, cubeSize, hasPlayer, hasLessons, isCoach },
   options,
   hasOwnSpeed
 ) =>
@@ -38,6 +38,8 @@ const getScreenOptions = (
         cubeSize,
         cubeSizeLocked: true,
         playerEnabled: Boolean(hasPlayer),
+        // The words of a lesson are about a cube that stands the right way up.
+        canTurnOver: !hasLessons && !isCoach,
       };
 
 const Screens = () => {

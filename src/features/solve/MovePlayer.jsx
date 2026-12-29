@@ -18,7 +18,9 @@ import { prepareHugeInBackground } from "../../solvers/hugeInBackground";
 import { own, timer, ui } from "../../localization/words";
 import { useWriteMoves } from "../../localization/useWriteMoves";
 import { usePieceFocus } from "../../cube/usePieceFocus";
+import ScrambleButton from "./ScrambleButton";
 import { getPlayerStatus } from "./playerStatus";
+import { useScramble } from "./useScramble";
 import { METHODS, chooseSolveMethod } from "../../cube/solveMethods";
 import { useSolvingKeys } from "../../cube/useTurnKeys";
 import { usePlayer } from "../../cube/usePlayer";
@@ -70,6 +72,12 @@ const MovePlayer = ({
   const isSquare1 = cubeSize === SQUARE1;
   const { hasSolution, hasLeftSolution, notations, currentIndex } = playerState;
   const keys = useSolvingKeys(hasSolution || hasLeftSolution);
+  const mixed = useScramble({
+    isOn: !isOwnCube && !isReplay,
+    cubeSize,
+    playerState,
+  });
+  const isBusy = isSolving || mixed.isMixing;
   const realCube = useRealCube({ isOn: isOwnCube, cubeSize, playerState });
   const litIds = usePieceFocus({
     cubeSize,
@@ -114,7 +122,14 @@ const MovePlayer = ({
           aria-live="polite"
           sx={{ textAlign: "center" }}
         >
-          {getPlayerStatus(playerState, { isSolving, hasMouse, writeMoves })}
+          {mixed.isMixing
+            ? timer.mixing
+            : getPlayerStatus(playerState, {
+                isSolving,
+                hasMouse,
+                isAlone: mixed.isAlone,
+                writeMoves,
+              })}
         </Typography>
         {isSolving && isLong && (
           <Typography variant="body2" sx={{ textAlign: "center" }}>
@@ -181,20 +196,24 @@ const MovePlayer = ({
               </Button>
             )}
             {!isOwnCube && !isReplay && (
-              <Button
-                variant="contained"
-                disabled={isSolving}
-                onClick={() => threeAppActions.setScrambleEnabled(true)}
-              >
+              <Button variant="contained" disabled={isBusy} onClick={mixed.mix}>
                 {ui.scramble}
               </Button>
+            )}
+            {mixed.scramble && !isBusy && (
+              <ScrambleButton
+                cubeSize={cubeSize}
+                scramble={mixed.scramble}
+                onShow={mixed.noteShown}
+                onUnmix={mixed.unmix}
+              />
             )}
             <Button
               variant="outlined"
               disabled={
-                isSolving || playerState.isSolved || playerState.hasSolution
+                isBusy || playerState.isSolved || playerState.hasSolution
               }
-              onClick={threeAppActions.solve}
+              onClick={mixed.help}
             >
               {ui.solve}
             </Button>

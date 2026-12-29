@@ -233,7 +233,29 @@ export const ui = {
   },
   goToMove: (number, notation) => `Go to move ${number}: ${notation}`,
   scramble: "Scramble",
-  solve: "Solve",
+  solve: "Help me solve it",
+  // How to scramble a real one in the same way.
+  mix: {
+    show: "Show the scramble",
+    title: "The scramble",
+    howToHold: {
+      cube: "Hold your cube with yellow on top and green in front. Then do these moves.",
+      pyramid:
+        "Hold your pyramid with yellow at the bottom and green in front. Then do these moves. A small letter only turns the tip.",
+      skewb:
+        "Hold your Skewb with yellow on top and a corner pointing at you: green in front on the left, orange on the right. Then do these moves.",
+      square1:
+        "Hold your Square-1 with yellow on top and red in front, with the small red part of the middle layer on the left. Then do these moves.",
+      megaminx:
+        "Hold your Megaminx with grey on top and light green in front. R++ turns everything but the left side by two, away from you. D++ turns everything but the top by two, to the right. With -- it goes the other way.",
+    },
+    compare:
+      "Yours must be solved before you begin. At the end, it looks the same as in the app right after the scramble.",
+    unmix: "Start with a solved one",
+    close: "Close",
+    confirm:
+      "You are in the middle of a solve. Do you want to start again? This one will be lost.",
+  },
   // What the player is doing.
   status: {
     solving: "Finding a solution…",
@@ -241,6 +263,10 @@ export const ui = {
     solvingLong: "This can take up to half a minute the first time.",
     start: "Scramble it, or swipe to turn it",
     startWithMouse: "Scramble it, or drag on it to turn it",
+    // After a scramble.
+    yourTurn: "Your turn! Swipe to turn it, or ask for help",
+    yourTurnWithMouse: "Your turn! Drag on it to turn it, or ask for help",
+    solvedAlone: "Solved, all by yourself!",
     undoing: (number, total, notation) =>
       `Undoing move ${number} of ${total}: ${notation}`,
     move: (number, total, notation) =>
@@ -253,7 +279,7 @@ export const ui = {
   },
   // After a turn that is not the next one.
   leftSolution: {
-    text: "This was not the next turn of the solution. Take it back, and the help goes on where you were. Or press Solve for a new way from here.",
+    text: "This was not the next turn of the solution. Take it back, and the help goes on where you were. Or press “Help me solve it” for a new way from here.",
     back: "Back to the solution",
   },
   turnTheCube: "Keys for the moves",
@@ -1004,6 +1030,8 @@ export const own = {
   // The colours of a real cube, from the camera.
   camera: {
     open: "Camera",
+    confirm:
+      "The camera begins again with the first side. Do you want to replace the colours that are already here?",
     // On the screen, the button to take a picture is on the right or on the left.
     otherHand: "Button for the other hand",
     close: "Close the camera",

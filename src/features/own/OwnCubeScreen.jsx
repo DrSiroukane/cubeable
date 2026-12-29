@@ -43,6 +43,7 @@ import {
   getFace,
   getNumOfColour,
   getSpots,
+  isFixedCentre,
   hasFixedCentres,
 } from "./facelets";
 import {
@@ -234,6 +235,14 @@ const EntryPanel = ({ stickers, cubeSize, onSolve }) => {
     setProblem(null);
   };
 
+  // It starts again with the first side, so it takes the place of all the colours.
+  const openCamera = () => {
+    const isEmpty = !stickers.some(
+      (colour, one) => colour && !isFixedCentre(one, cubeSize)
+    );
+    if (isEmpty || window.confirm(own.camera.confirm)) setIsCameraOpen(true);
+  };
+
   const clear = () => {
     if (!window.confirm(own.confirmClear)) return;
     clearStickers();
@@ -301,7 +310,7 @@ const EntryPanel = ({ stickers, cubeSize, onSolve }) => {
           <Button
             variant="outlined"
             startIcon={<CameraIcon />}
-            onClick={() => setIsCameraOpen(true)}
+            onClick={openCamera}
           >
             {own.camera.open}
           </Button>

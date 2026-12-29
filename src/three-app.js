@@ -1,6 +1,5 @@
 import EventEmitter from "events";
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import * as L from "./logic";
 import { solveLikeBeginner } from "./solvers/beginnerSolver";
@@ -26,6 +25,8 @@ import { SHAPE_MAKERS } from "./puzzles/shapes";
 import { OTHER_SOLVERS } from "./puzzles/solvers";
 import { getColourOfSide } from "./puzzles/square1/square1Colours";
 import * as square1Moves from "./puzzles/square1/square1Moves";
+import * as look from "./cube/look";
+import { LookControls } from "./cube/lookControls";
 import { findTouchedPoint, listenToSwipes } from "./cube/swipe";
 import { listenToTaps } from "./cube/taps";
 import { createMovePlayer } from "./logic/movePlayer";
@@ -197,6 +198,10 @@ const FACE_LOOKS = {
 // Low enough to see all of the bottom.
 const HEIGHT_BELOW = -0.75;
 
+// Higher than this, or as far below, the sides can hardly be seen. Further on, the cube
+// is upside down.
+const MAX_HEIGHT = 1.3;
+
 // In seconds. A long way takes longer.
 const GLIDE_TIME = 0.6;
 const GLIDE_SPEED = 2;
@@ -260,6 +265,8 @@ const threeApp = ({
   cubeSize = 3,
   cubeSizeLocked = false,
   playerEnabled = false,
+  // Whether the user can look at the cube upside down.
+  canTurnOver = false,
   animationSpeed = 400,
   scrambleMoves = 75,
   autoRotate = false,
@@ -332,6 +339,8 @@ const threeApp = ({
     // True for a clock on the face that turns, or { move, hasPath } for one that stays.
     clock: null,
     side: "right",
+    // How high the camera was at the start.
+    startHeight: 0,
     glide: null,
     tour: null,
     // Where to look at all sides before the move, and the move that waits for it.
@@ -1392,13 +1401,15 @@ const threeApp = ({
     const cameraY = getWidth() + 1;
     const cameraZ = getWidth() * 4;
     globals.camera.position.set(cameraX, cameraY, cameraZ);
+    globals.camera.up.set(0, 1, 0);
     stopCamera();
     const { angle, height } = {
       ...getLook(),
       ...(shape && { height: shape.height }),
       ...getSideLook(),
     };
-    setLook({ angle, height: isFromBelow ? HEIGHT_BELOW : height });
+    globals.startHeight = isFromBelow ? HEIGHT_BELOW : height;
+    setLook({ angle, height: globals.startHeight });
     globals.camera.lookAt(new THREE.Vector3(0, 0, 0));
   };
 
@@ -1411,22 +1422,9 @@ const threeApp = ({
       ),
     };
 
-  // How far the camera is around the cube, and how high above it.
-  const getLook = () => {
-    const { x, y, z } = globals.camera.position;
-    return { angle: Math.atan2(x, z), height: Math.atan2(y, Math.hypot(x, z)) };
-  };
+  const getLook = () => look.getLook(globals.camera);
 
-  // Goes around the cube, up and down, but not closer.
-  const setLook = ({ angle, height }) => {
-    const distance = globals.camera.position.length();
-    const flatDistance = distance * Math.cos(height);
-    globals.camera.position.set(
-      flatDistance * Math.sin(angle),
-      distance * Math.sin(height),
-      flatDistance * Math.cos(angle)
-    );
-  };
+  const setLook = (newLook) => look.setLook(globals.camera, newLook);
 
   const stopCamera = () => {
     globals.glide = null;
@@ -1526,7 +1524,11 @@ const threeApp = ({
     // Go there first, and then around the cube.
     if (isLookingRound()) globals.tour = { kind: ROUND, time: 0 };
     const from = getLook();
-    const to = { ...from, ...getSideLook() };
+    // It may still be on its way to another side.
+    const next = { ...from, height: globals.glide?.to.height ?? from.height };
+    // Whoever has turned the cube upside down gets it back as it was.
+    if (Math.abs(next.height) > MAX_HEIGHT) next.height = globals.startHeight;
+    const to = { ...next, ...getSideLook() };
     const distance = Math.hypot(to.angle - from.angle, to.height - from.height);
     const duration = Math.max(GLIDE_TIME, distance / GLIDE_SPEED);
     globals.glide = { from, to, duration, time: 0 };
@@ -1569,7 +1571,7 @@ const threeApp = ({
   };
 
   const lookFromOtherSide = () => {
-    stopCamera();
+    globals.tour = null;
     globals.hasUserLook = true;
     // On the way around the cube, it can be on another side than where it began.
     globals.side = null;
@@ -1691,10 +1693,11 @@ const threeApp = ({
     globals.animationGroup = new THREE.Group();
     holder.add(globals.animationGroup);
 
-    globals.controls = new OrbitControls(
+    globals.controls = new LookControls(
       globals.camera,
       globals.renderer.domElement
     );
+    globals.controls.canTurnOver = canTurnOver;
     globals.controls.minDistance = 5.0;
     globals.controls.maxDistance = 40.0;
     globals.controls.enableDamping = true;

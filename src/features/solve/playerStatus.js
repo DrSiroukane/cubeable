@@ -11,10 +11,14 @@ export const getPlayerStatus = (
     hasSolution,
     isSolved,
   },
-  { isSolving, hasMouse = false, writeMoves }
+  // isAlone: the user solves a scramble without the help of the app.
+  { isSolving, hasMouse = false, isAlone = false, writeMoves }
 ) => {
   const { status } = ui;
   if (isSolving) return status.solving;
+  if (total === 0 && isAlone && !isSolved) {
+    return hasMouse ? status.yourTurnWithMouse : status.yourTurn;
+  }
   if (total === 0) {
     return hasMouse ? status.startWithMouse : status.start;
   }
@@ -34,7 +38,7 @@ export const getPlayerStatus = (
   }
   if (position === total) {
     if (hasSolution) return status.solvedIn(total);
-    if (isSolved) return status.solved;
+    if (isSolved) return isAlone ? status.solvedAlone : status.solved;
     return status.yourMoves(total);
   }
   return status.nextMove(position + 1, total, writeMoves(notations[position]));

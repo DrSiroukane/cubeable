@@ -56,7 +56,7 @@ You can change your last solve:
 - **DNF**, "did not finish", keeps the solve without a time, and counts as the slowest one. An average with two of them is a DNF too.
 - **Delete** removes it. **Bring it back** undoes that until your next solve.
 
-The scramble stays when you open another page, so you can look at your times with a scrambled cube in your hands.
+The scramble stays when you open another page, so you can look at your times with a scrambled cube in your hands. After **New scramble**, **Undo** beside it brings the old one back, until the next solve.
 
 ## A hint for the start
 

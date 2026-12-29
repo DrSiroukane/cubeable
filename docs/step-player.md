@@ -2,7 +2,11 @@
 
 [← Back to the README](../README.md)
 
-On every cube screen but the playground, **Scramble** scrambles the cube and finds a solution, then waits for you to go through it at your own pace. The 3×3 has four methods:
+On every cube screen but the playground, **Scramble** scrambles the cube, and then it is your turn. It is a scramble like in competitions, the same kind as on the timer. **Show the scramble** opens its moves and says how to hold a real cube, so that you can scramble yours in the same way and follow on both. **Help me solve it** finds a solution from where you are, and waits for you to go through it at your own pace.
+
+If you are in the middle of a solve, **Scramble** asks first, as the cube would be lost. That is so when you have turned a scrambled cube, asked for help or opened the scramble. If you leave the screen, the cube is still there when you come back, until the app is closed. `src/features/solve/useScramble.js` takes care of all this, and `keptCubes.js` beside it remembers the cubes.
+
+The 3×3 has four methods:
 
 - **Beginner** — the seven stages of Level 1 of the [lessons](lessons.md), with the reason for each part and buttons to jump to a stage. It takes about 170 moves.
 - **Faster** — the same with the six stages of Level 2, in about 75 moves.
@@ -11,11 +15,11 @@ On every cube screen but the playground, **Scramble** scrambles the cube and fin
 
 The 2×2 has three of them: **Beginner** in about 85 moves, **Faster** in about 25, and **Computer**, which finds the shortest way and never needs more than 11. The 4×4 has **Beginner** in about 340, **Faster** in about 200 and **Computer** in about 60. The 5×5 has **Beginner** in about 430, **Faster** in about 340 and **Computer** in about 85. The pyramid has **Beginner** in about 29, **Faster** in about 23 and **Computer** in about 11, with the tips. The Skewb has **Beginner** in about 41, **Faster** in about 33 and **Computer** in at most 11. The Square-1 has **Beginner** in about 100, **Faster** in about 77 and **Computer** in about 23. The Megaminx only has **Beginner** in about 320 and **Faster** in about 180. The browser remembers the method for each size of cube (`src/cube/solveMethods.js`).
 
-You can also turn the cube yourself. If you make the next move of the solution, it moves on. If you turn another way, the app keeps the solution: an arrow shows how to take back your last turn, and **Back to the solution** takes back all of them. As soon as the cube is at any point of the solution again, it goes on from there, however you got back. Or **Solve** finds a new solution from where you are.
+You can also turn the cube yourself. If you make the next move of the solution, it moves on. If you turn another way, the app keeps the solution: an arrow shows how to take back your last turn, and **Back to the solution** takes back all of them. As soon as the cube is at any point of the solution again, it goes on from there, however you got back. Or **Help me solve it** finds a new solution from where you are.
 
 ## Swipe
 
-Swipe on the cube to turn the layer under your finger, in the direction of the swipe. One swipe is a quarter turn. Drag beside the cube to look at it from another side, and pinch beside it to zoom.
+Swipe on the cube to turn the layer under your finger, in the direction of the swipe. One swipe is a quarter turn. Drag beside the cube to look at it from another side, and pinch beside it to zoom. On the screens of the Solve tab and in the algorithm trainer you can go around it without an end, also over the top and below the bottom, where the cube is upside down (`src/cube/lookControls.js`). In a lesson the view stops straight above and below the cube, as its words are about a cube that stands the right way up.
 
 On the 3×3, the button beside the cube, in the corner near its front, chooses what a swipe turns, at any moment:
 
@@ -112,7 +116,7 @@ In the other corner, a flat picture shows the top layer from above, like cubers 
 
 For beginners, a small label says which side is the front. It is in Level 0, in both first solves with the beginner method, and for a real cube. `src/cube/frontLabel.js` puts it at the edge of the front face, wherever the camera is.
 
-The button in the corner beside the cube shows the other side at any time, and you can still drag beside the cube.
+The button in the corner beside the cube shows the other side at any time, and you can still drag beside the cube. The button also puts a cube right again that you have turned upside down, and so does the next cube.
 
 `src/lessons/viewSide.js` picks the side. The solvers help too: the first cross and the pairs of `src/solvers/beginnerSolver.js` and `src/solvers/fastSolver.js` never end where nobody can see them, and `src/solvers/shortCross.js` picks the shortest way that is the easiest to see.
 

@@ -50,7 +50,7 @@ The last choice at the top is the Megaminx. `OwnMinx.jsx` uses the same screen a
 
 ## With the camera
 
-**Camera** fills in the same sides in the same order. The user holds a side in the square on the screen, and dots show which colours the app sees. The pictures stay on the device: `CameraScan.jsx` only keeps the average colour of each sticker, and only until the camera is closed.
+**Camera** fills in the same sides in the same order. It begins again with the first side, so the app asks first if there are colours already. The user holds a side in the square on the screen, and dots show which colours the app sees. The pictures stay on the device: `CameraScan.jsx` only keeps the average colour of each sticker, and only until the camera is closed.
 
 In the light of a lamp, red, orange and yellow look alike, and white looks yellow. So `cameraColours.js` does not compare a sticker with fixed colours. Light changes all the colours in the same way, and a cube has nine stickers of each colour, or four on a 2×2, sixteen on a 4×4 and twenty-five on a 5×5. So their average says how the light changed them. A shadow, for example of the phone, does not matter, because only red, green and blue of the same sticker are compared with each other. Then every colour is given to as many stickers as there must be. Many newer cubes have a light green, close to yellow, and a pale blue, so until all the sides are there the app also tries these and keeps what fits best. On a 3×3 and a 5×5, the middle of each side is known too, because the app asks for one side after the other.
 

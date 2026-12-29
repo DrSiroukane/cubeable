@@ -29,6 +29,9 @@ import { BLIND_WAYS, getMovesOfLetters } from "./solvers/blindSolver";
 import { getBigMoves } from "./logic/bigMoves";
 import { invertAlgorithm, makeCube } from "./logic/moves3x3";
 import { findChecks } from "./cube/checks";
+import { keepCube } from "./features/solve/keptCubes";
+import { ALL_PUZZLES } from "./puzzles/puzzles";
+import { setLook } from "./cube/look";
 import { getSpots, isCentre, readStickers } from "./features/own/facelets";
 import {
   MINX_SIDES_TO_TYPE,
@@ -322,16 +325,30 @@ const openScreen = async (label, search) => {
   await wait(100);
 };
 
+const HELP = "Help me solve it";
+
+// Scrambles the cube, and asks for help at once.
+const scrambleAndAskForHelp = async () => {
+  fireEvent.click(screen.getByText("Scramble"));
+  await waitFor(() => expect(screen.getByText(HELP)).toBeEnabled(), {
+    timeout: 15_000,
+  });
+  fireEvent.click(screen.getByText(HELP));
+};
+
 // Scrambles a 3x3 until its solution begins with the white cross. Very rarely a scramble
 // leaves the cross solved, and then the solution begins with stage 2.
 const scrambleUntilCross = async () => {
   const findTitle = async () => {
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
     return screen.getByRole("heading", { name: /^\d\. / }).textContent;
   };
   let title = await findTitle();
-  if (title.startsWith("2. ")) title = await findTitle();
+  if (title.startsWith("2. ")) {
+    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
+    title = await findTitle();
+  }
   expect(title).toBe("1. White cross");
 };
 
@@ -438,6 +455,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  ALL_PUZZLES.forEach((puzzle) => keepCube(puzzle, null));
 });
 
 describe.each([2, 3, 4, 5])("%i cube screen", (size) => {
@@ -570,7 +588,7 @@ describe("move player", () => {
     await openScreen("3x3 cube", "?animationSpeed=100&scrambleMoves=10");
     const solved = getPieces();
     selectMethod("computer");
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     expect(screen.getByText("Finding a solution…")).toBeInTheDocument();
     await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
     return solved;
@@ -618,9 +636,10 @@ describe("move player", () => {
 
   describe("and its pauses", () => {
     const openBeginnerSolution = async () => {
+      await openScreen("2x2 cube", "?animationSpeed=10");
+      // Only now, as the screen takes some numbers too, and not always as many.
       mockMixing();
-      await openScreen("2x2 cube", "?animationSpeed=10&scrambleMoves=10");
-      fireEvent.click(screen.getByText("Scramble"));
+      await scrambleAndAskForHelp();
       await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
     };
 
@@ -751,16 +770,16 @@ describe("move player", () => {
       turnAnother(next);
       await screen.findByText("Back to the solution");
       await wait(200);
-      fireEvent.click(screen.getByText("Solve"));
+      fireEvent.click(screen.getByText(HELP));
       await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
       expect(screen.queryByText("Back to the solution")).toBeNull();
-      expect(screen.getByText("Solve")).toBeDisabled();
+      expect(screen.getByText(HELP)).toBeDisabled();
     }, 30_000);
 
     it("makes the next move at once if the user does not want to rest", async () => {
       await openScreen("3x3 cube", "?animationSpeed=300&scrambleMoves=10");
       selectMethod("computer");
-      fireEvent.click(screen.getByText("Scramble"));
+      await scrambleAndAskForHelp();
       await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
       const numMoves = getMoves().length;
       fireEvent.click(getMoves()[4]);
@@ -775,6 +794,174 @@ describe("move player", () => {
       expect(getCurrentMove()).toBe(numMoves > 6 ? 6 : -1);
     }, 20_000);
   });
+
+  describe("solving a scramble alone", () => {
+    const scrambleIt = async () => {
+      fireEvent.click(screen.getByText("Scramble"));
+      await screen.findByText(/^Your turn!/, {}, { timeout: 15_000 });
+    };
+
+    const readScramble = () => {
+      fireEvent.click(screen.getByText("Show the scramble"));
+      const dialog = within(screen.getByRole("dialog"));
+      const text = dialog.getByRole("group", {
+        name: "The scramble",
+      }).textContent;
+      return { dialog, text };
+    };
+
+    const closeDialog = async () => {
+      fireEvent.click(screen.getByText("Close"));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    };
+
+    it("shows the scramble, and leaves the solving to the user", async () => {
+      await openScreen("3x3 cube", "?animationSpeed=20");
+      expect(screen.queryByText("Show the scramble")).toBeNull();
+      const solved = getPieces();
+      await scrambleIt();
+      const scrambled = getPieces();
+      expect(scrambled).not.toEqual(solved);
+      expect(screen.queryByLabelText("Moves")).toBeNull();
+      const { dialog, text } = readScramble();
+      expect(text).toMatch(/^([UDLRFB][2']? ?){11,22}$/);
+      expect(document.body).toHaveTextContent(
+        /yellow on top and green in front/
+      );
+
+      // The moves of the dialog really lead to this cube.
+      vi.spyOn(window, "confirm").mockReturnValueOnce(true);
+      fireEvent.click(dialog.getByText("Start with a solved one"));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(getPieces()).toEqual(solved);
+      typeMoves(text);
+      await waitFor(() => expect(getPieces()).toEqual(scrambled), {
+        timeout: 10_000,
+      });
+    }, 30_000);
+
+    it("is glad when the user needed no help", async () => {
+      await openScreen("3x3 cube", "?animationSpeed=20");
+      await scrambleIt();
+      const { text } = readScramble();
+      await closeDialog();
+      typeMoves(invertAlgorithm(text));
+      await screen.findByText(/all by yourself/, {}, { timeout: 10_000 });
+      // Nothing gets lost now, so it does not ask.
+      const confirm = vi.spyOn(window, "confirm");
+      await scrambleIt();
+      expect(confirm).not.toHaveBeenCalled();
+
+      // With help it is not the same.
+      fireEvent.click(screen.getByText(HELP));
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
+      expect(screen.getByText("Show the scramble")).toBeInTheDocument();
+    }, 30_000);
+
+    it("asks before a solve gets lost", async () => {
+      await openScreen("3x3 cube", "?animationSpeed=20");
+      await scrambleIt();
+      const confirm = vi.spyOn(window, "confirm");
+      // Nothing has been done with this one yet.
+      await scrambleIt();
+      expect(confirm).not.toHaveBeenCalled();
+
+      typeMoves("R U F");
+      await screen.findByText("Your moves: 3");
+      const pieces = getPieces();
+      confirm.mockReturnValueOnce(false);
+      fireEvent.click(screen.getByText("Scramble"));
+      expect(confirm).toHaveBeenCalledTimes(1);
+      await wait(1500);
+      expect(getPieces()).toEqual(pieces);
+      expect(screen.getByText("Your moves: 3")).toBeInTheDocument();
+
+      confirm.mockReturnValueOnce(true);
+      await scrambleIt();
+      expect(getPieces()).not.toEqual(pieces);
+
+      // Somebody may have scrambled a real cube like it.
+      readScramble();
+      await closeDialog();
+      confirm.mockReturnValueOnce(false);
+      fireEvent.click(screen.getByText("Scramble"));
+      expect(confirm).toHaveBeenCalledTimes(3);
+    }, 30_000);
+
+    it("does not ask after a few turns on a solved cube", async () => {
+      await openScreen("3x3 cube", "?animationSpeed=20");
+      const confirm = vi.spyOn(window, "confirm");
+      typeMoves("R U F");
+      await screen.findByText("Your moves: 3");
+      await scrambleIt();
+      expect(confirm).not.toHaveBeenCalled();
+      expect(screen.queryByText("Your moves: 3")).toBeNull();
+    }, 30_000);
+
+    it("still has the cube after another page", async () => {
+      await openScreen("3x3 cube", "?animationSpeed=20");
+      await scrambleIt();
+      typeMoves("R U");
+      await screen.findByText("Your moves: 2");
+      const pieces = getPieces();
+      const { text } = readScramble();
+      await closeDialog();
+      await goBack();
+
+      fireEvent.click(screen.getByText("4x4 cube"));
+      await wait(100);
+      expect(screen.getByText(/^Scramble it, or/)).toBeInTheDocument();
+      await goBack();
+
+      fireEvent.click(screen.getByText("3x3 cube"));
+      await wait(200);
+      expect(getPieces()).toEqual(pieces);
+      expect(readScramble().text).toBe(text);
+      await closeDialog();
+
+      // Also the help, if it was there.
+      fireEvent.click(screen.getByText(HELP));
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
+      await goBack();
+      fireEvent.click(screen.getByText("3x3 cube"));
+      await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
+      expect(getPieces()).toEqual(pieces);
+    }, 40_000);
+  });
+
+  it("lets the user turn the cube over, and puts it right again", async () => {
+    await openScreen("3x3 cube", "?animationSpeed=20");
+    const { camera, listeners, canTurnOver } = fake.controls;
+    expect(canTurnOver).toBe(true);
+    const height = camera.position.y;
+    const turnOver = () => {
+      listeners.start();
+      setLook(camera, { angle: 0.3, height: Math.PI - 0.4 });
+      listeners.end();
+      expect(camera.up.y).toBe(-1);
+    };
+    turnOver();
+    // It stays like that for the turns of the user.
+    fireEvent.keyDown(document, { key: "u" });
+    await wait(900);
+    expect(camera.up.y).toBe(-1);
+
+    // Also when the button is tapped twice, one after the other.
+    const button = screen.getByLabelText("Look from the other side");
+    fireEvent.click(button);
+    await wait(700);
+    fireEvent.click(button);
+    await wait(2500);
+    expect(camera.up.y).toBe(1);
+    expect(camera.position.y).toBeCloseTo(height);
+
+    turnOver();
+    fireEvent.click(screen.getByText("Scramble"));
+    await screen.findByText(/^Your turn!/, {}, { timeout: 15_000 });
+    await wait(2500);
+    expect(camera.up.y).toBe(1);
+    expect(camera.position.y).toBeCloseTo(height);
+  }, 30_000);
 
   it("can restart in the middle of a move", async () => {
     await scrambleCube();
@@ -791,8 +978,11 @@ describe("move player", () => {
   it("can be scrambled again while playing", async () => {
     await scrambleCube();
     click("Play");
+    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
     fireEvent.click(screen.getByText("Scramble"));
+    await screen.findByText(/^Your turn!/, {}, { timeout: 15_000 });
     expect(screen.queryByLabelText("Moves")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(HELP));
     await screen.findByLabelText("Moves", {}, { timeout: 15_000 });
     expect(getCurrentMove()).toBe(0);
     expect(countPieces()).toBe(NUM_PIECES[3]);
@@ -802,7 +992,7 @@ describe("move player", () => {
     await openScreen("3x3 cube", "?animationSpeed=100");
     const solved = getPieces();
     selectMethod("computer");
-    expect(screen.getByText("Solve")).toBeDisabled();
+    expect(screen.getByText(HELP)).toBeDisabled();
     openKeys();
     click("Turn R");
     fireEvent.keyDown(document, { key: "u" });
@@ -823,9 +1013,9 @@ describe("move player", () => {
     for (let i = 0; i < 4; i++) click("Next move");
     await wait(900);
 
-    fireEvent.click(screen.getByText("Solve"));
+    fireEvent.click(screen.getByText(HELP));
     await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
-    expect(screen.getByText("Solve")).toBeDisabled();
+    expect(screen.getByText(HELP)).toBeDisabled();
     fireEvent.click(getMoves().at(-1));
     click("Next move");
     await wait(400);
@@ -860,7 +1050,8 @@ describe("move player", () => {
     ).not.toBeInTheDocument();
     // They close by themselves for a new solution.
     openKeys();
-    fireEvent.click(screen.getByText("Scramble"));
+    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
+    await scrambleAndAskForHelp();
     await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 });
     expect(
       screen.queryByLabelText("Keys for the moves")
@@ -906,7 +1097,7 @@ describe("move player", () => {
     fireEvent.keyDown(document, { key: "y" });
     await wait(300);
     expect(getMoves()).toHaveLength(2);
-    expect(screen.getByText("Solve")).toBeEnabled();
+    expect(screen.getByText(HELP)).toBeEnabled();
   }, 20_000);
 
   it("explains a beginner solution and can jump to a stage", async () => {
@@ -1027,7 +1218,7 @@ describe("move player", () => {
     expect(
       screen.queryByLabelText(/^What a finger or the mouse turns/)
     ).toBeNull();
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     await wait(300);
     expect(
       screen.getByRole("heading", { name: "1. White layer" })
@@ -1071,7 +1262,7 @@ describe("move player", () => {
     openKeys();
     fireEvent.click(screen.getByLabelText("Turn r"));
     await wait(200);
-    fireEvent.click(screen.getByText("Solve"));
+    fireEvent.click(screen.getByText(HELP));
     await wait(300);
     expect(
       screen.getByRole("heading", { name: "1. White and yellow centres" })
@@ -1093,7 +1284,7 @@ describe("move player", () => {
       fireEvent.click(screen.getByLabelText(`Turn ${turn}`));
     }
     await wait(800);
-    fireEvent.click(screen.getByText("Solve"));
+    fireEvent.click(screen.getByText(HELP));
     await wait(500);
     fireEvent.click(
       screen.getByRole("button", { name: /2. Three white edges/ })
@@ -1114,7 +1305,7 @@ describe("move player", () => {
       fireEvent.click(screen.getByLabelText(`Turn ${turn}`));
     }
     await wait(800);
-    fireEvent.click(screen.getByText("Solve"));
+    fireEvent.click(screen.getByText(HELP));
     await waitFor(() => expect(getMoves().length).toBeGreaterThan(0), {
       timeout: 15_000,
     });
@@ -1136,7 +1327,7 @@ describe("move player", () => {
       fireEvent.click(screen.getByLabelText(`Turn ${turn}`));
     }
     await wait(800);
-    fireEvent.click(screen.getByText("Solve"));
+    fireEvent.click(screen.getByText(HELP));
     await waitFor(() => expect(getMoves().length).toBeGreaterThan(0), {
       timeout: 40_000,
     });
@@ -1158,7 +1349,7 @@ describe("move player", () => {
     openKeys();
     fireEvent.click(screen.getByLabelText("Turn r"));
     await wait(200);
-    fireEvent.click(screen.getByText("Solve"));
+    fireEvent.click(screen.getByText(HELP));
     await wait(600);
     fireEvent.click(getMoves().at(-1));
     click("Next move");
@@ -1404,8 +1595,8 @@ describe("lessons", () => {
       expect(screen.getByText("turn a side")).toBeVisible();
       expect(screen.getByText(/drag on it to turn it$/)).toBeVisible();
       fireEvent.keyDown(document, { key: "r" });
-      await waitFor(() => expect(screen.getByText("Solve")).toBeEnabled());
-      fireEvent.click(screen.getByText("Solve"));
+      await waitFor(() => expect(screen.getByText(HELP)).toBeEnabled());
+      fireEvent.click(screen.getByText(HELP));
       await waitFor(() => expect(screen.queryByText("turn a side")).toBeNull());
     });
   });
@@ -4097,7 +4288,7 @@ describe("main menu", () => {
 
   it("scrambles a pyramid, and shows how to solve it", async () => {
     await openScreen("Pyramid (Pyraminx)", "?animationSpeed=60");
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     expect(
       await screen.findByText(/^Next move 1 of/, {}, { timeout: 5_000 })
     ).toBeInTheDocument();
@@ -4114,7 +4305,7 @@ describe("main menu", () => {
       "Computer",
     ]);
     fireEvent.change(method, { target: { value: "computer" } });
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     const status = await screen.findByText(
       /^Next move 1 of/,
       {},
@@ -4313,7 +4504,7 @@ describe("main menu", () => {
     expect(
       screen.getByRole("img", { name: /^The upper layer/ })
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     expect(
       await screen.findByText(/^Next move 1 of/, {}, { timeout: 5_000 })
     ).toBeInTheDocument();
@@ -4331,7 +4522,7 @@ describe("main menu", () => {
     // With luck, a stage is done already, and then it is not in the list. Only now, as
     // the screen takes some numbers too, and not always as many.
     mockMixing();
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     expect(
       await screen.findByText(/^Next move 1 of/, {}, { timeout: 15_000 })
     ).toBeInTheDocument();
@@ -4341,7 +4532,7 @@ describe("main menu", () => {
 
   it("scrambles a Skewb, and shows how to solve it", async () => {
     await openScreen("Skewb", "?animationSpeed=60");
-    fireEvent.click(screen.getByText("Scramble"));
+    await scrambleAndAskForHelp();
     expect(
       await screen.findByText(/^Next move 1 of/, {}, { timeout: 5_000 })
     ).toBeInTheDocument();
@@ -4544,6 +4735,16 @@ describe("main menu", () => {
       const saved = JSON.parse(window.localStorage.getItem("rubiks-cube-own"));
       expect(saved.stickers[3]).toEqual(readStickers(makeCube("R U F'")));
       await waitFor(() => expect(stopTrack).toHaveBeenCalled());
+
+      // It would take the place of these colours, so it asks first.
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+      click("Camera");
+      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("dialog")).toBeNull();
+      confirm.mockReturnValue(true);
+      click("Camera");
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
     });
 
     it("turns the sides that were held in another way", async () => {
@@ -5685,6 +5886,10 @@ describe("solve timer", () => {
     expect(screen.getByText(/^New here/)).toBeInTheDocument();
 
     // The mix of the friend comes back after another one.
+    fireEvent.click(screen.getByText("New scramble"));
+    // Also when it was a mistake.
+    fireEvent.click(screen.getByText("Undo"));
+    expect(getScramble()).toBe("R U2 F'");
     fireEvent.click(screen.getByText("New scramble"));
     fireEvent.click(screen.getByText("Use the scramble of your friend"));
     expect(getScramble()).toBe("R U2 F'");

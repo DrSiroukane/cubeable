@@ -11,8 +11,6 @@ import TopBar from "../../ui/TopBar";
 import { getProgress } from "../../lessons/progress";
 import { getTopicName, showAddress } from "../../lessons/topics";
 import { timer as texts } from "../../localization/words";
-import { MEGAMINX } from "../../puzzles/megaminx/minxMoves";
-import { PYRAMID } from "../../puzzles/pyramid/pyramidMoves";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves";
 import { useWakeLock } from "../../ui/useWakeLock";
 import { formatTime } from "../../cube/stopwatch";
@@ -24,7 +22,6 @@ import MoreSheet from "./MoreSheet";
 import ResultsTable from "./ResultsTable";
 import SolveButtons from "./SolveButtons";
 import {
-  PYRAMID_FONT,
   StyledButtons,
   StyledPad,
   StyledPicture,
@@ -43,6 +40,7 @@ import { getInspectionPenalty } from "./inspection";
 import { createSolveTimer } from "./solveTimer";
 import { markPracticeDay } from "../../storage/practiceDays";
 import { makeTimerScramble } from "./timerScramble";
+import ScrambleText from "./ScrambleText";
 import {
   addSolve,
   deleteSolve,
@@ -59,10 +57,6 @@ import {
   isNewBest,
 } from "./timerStats";
 import { getWordsOf } from "../../puzzles/puzzles";
-
-// A Megaminx has seven lines, each with a turn of the top at its end.
-const writeScramble = (cubeSize, scramble) =>
-  cubeSize === MEGAMINX ? scramble?.replace(/(U'?) /g, "$1\n") : scramble;
 
 const RunningTime = ({ timer }) => {
   const [time, setTime] = useState(0);
@@ -109,6 +103,8 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
   const [sheet, setSheet] = useState(null);
   const isSheetOpen = sheet !== null;
   const [message, setMessage] = useState(null);
+  // The one that was replaced, until the next solve.
+  const [oldScramble, setOldScramble] = useState(null);
   // A function, until the next solve.
   const [undo, setUndo] = useState(null);
   const [hasSolved, setHasSolved] = useState(false);
@@ -132,6 +128,12 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
     };
   }, [scramble, cubeSize]);
 
+  // The old one can come back, as a real cube may be mixed like that already.
+  const replaceScramble = (newScramble) => {
+    setOldScramble(scramble);
+    setScramble(newScramble);
+  };
+
   // more: such as for a time that was typed.
   const finish = (time, mix, more) => {
     // The next solve is no longer about it.
@@ -140,6 +142,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
     markPracticeDay();
     setHasSolved(true);
     setUndo(null);
+    setOldScramble(null);
     if (mix) setScramble(null);
   };
   const onFinish = useEffectEvent(finish);
@@ -247,7 +250,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
               solve={answer}
               onUseMix={
                 scramble !== challenge.scramble &&
-                (() => setScramble(challenge.scramble))
+                (() => replaceScramble(challenge.scramble))
               }
               onSend={send}
               onLearn={isNew && onLearn}
@@ -257,34 +260,13 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
           <Typography variant="body2" color="text.secondary">
             {getWordsOf(texts, cubeSize)?.howToHold ?? texts.howToHold}
           </Typography>
-          <Typography
-            aria-label={texts.scramble}
-            role="group"
-            dir={scramble ? "ltr" : undefined}
-            sx={{
-              fontSize: cubeSize > 3 ? "1rem" : "1.35rem",
-              lineHeight: cubeSize > 3 ? 1.3 : 1.4,
-              wordSpacing: "0.3em",
-              ...(cubeSize === SQUARE1 && {
-                fontSize: "1.1rem",
-                wordSpacing: "0.15em",
-              }),
-              ...(cubeSize === MEGAMINX && {
-                fontSize: { xs: "0.8rem", sm: "1rem" },
-                letterSpacing: "0.04em",
-                wordSpacing: "0.1em",
-                whiteSpace: "pre-line",
-                fontVariantNumeric: "tabular-nums",
-              }),
-              ...(cubeSize === PYRAMID && {
-                fontSize: "1.2rem",
-                fontFamily: PYRAMID_FONT,
-                wordSpacing: 0,
-              }),
-            }}
+          <ScrambleText
+            cubeSize={cubeSize}
+            scramble={scramble}
+            label={texts.scramble}
           >
-            {writeScramble(cubeSize, scramble) ?? texts.mixing}
-          </Typography>
+            {texts.mixing}
+          </ScrambleText>
         </StyledScramble>
         <StyledPicture data-wide={cubeSize === SQUARE1}>
           {scramble && (
@@ -333,9 +315,19 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
             </Button>
           )}
           <StyledRow data-spread="true">
-            <Button disabled={!scramble} onClick={() => setScramble(null)}>
+            <Button disabled={!scramble} onClick={() => replaceScramble(null)}>
               {texts.newScramble}
             </Button>
+            {oldScramble && (
+              <Button
+                onClick={() => {
+                  setScramble(oldScramble);
+                  setOldScramble(null);
+                }}
+              >
+                {texts.times.undo}
+              </Button>
+            )}
             {undo && (
               <Button onClick={takeBack}>{texts.times.undoDelete}</Button>
             )}
@@ -362,7 +354,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
         hasMix={Boolean(scramble)}
         canSend={canChallenge(cubeSize, lastSolve)}
         onUseMix={(turns) => {
-          setScramble(turns);
+          replaceScramble(turns);
           setSheet(null);
         }}
         onAdd={(time, isThisMix) => {

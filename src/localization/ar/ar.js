@@ -231,13 +231,37 @@ export const ui = {
   goToMove: (number, notation) =>
     `اذهب إلى الحركة ${number}: ${keepLeftToRight(notation)}`,
   scramble: "اخلط",
-  solve: "حُلّ",
+  solve: "ساعدني في الحلّ",
+  // How to scramble a real one in the same way.
+  mix: {
+    show: "أظهر الخلطة",
+    title: "الخلطة",
+    howToHold: {
+      cube: "أمسك مكعبك والأصفر في الأعلى والأخضر في الأمام. ثم قم بهذه الحركات.",
+      pyramid:
+        "أمسك هرمك والأصفر في الأسفل والأخضر في الأمام. ثم قم بهذه الحركات. الحرف الصغير يدير الرأس الصغير فقط.",
+      skewb:
+        "أمسك Skewb والأصفر في الأعلى وزاوية تتجه نحوك: الأخضر أمامك على اليسار، والبرتقالي على اليمين. ثم قم بهذه الحركات.",
+      square1:
+        "أمسك Square-1 والأصفر في الأعلى والأحمر في الأمام، والجزء الأحمر الصغير من الطبقة الوسطى على اليسار. ثم قم بهذه الحركات.",
+      megaminx: `أمسك Megaminx الذي معك والرمادي في الأعلى والأخضر الفاتح في الأمام. ${keepLeftToRight("R++")} تدير كل شيء ما عدا الوجه الأيسر لفّتين، بعيدًا عنك. ${keepLeftToRight("D++")} تدير كل شيء ما عدا الأعلى لفّتين، إلى اليمين. ومع ${keepLeftToRight("--")} يكون الاتجاه معاكسًا.`,
+    },
+    compare:
+      "يجب أن يكون ما في يدك محلولًا قبل أن تبدأ. وفي النهاية يصبح مثل الذي في التطبيق بعد الخلط مباشرة.",
+    unmix: "ابدأ من الحالة المحلولة",
+    close: "أغلق",
+    confirm: "أنت في منتصف الحلّ. هل تريد أن تبدأ من جديد؟ سيضيع هذا الحلّ.",
+  },
   status: {
     solving: "جارٍ البحث عن حلّ…",
     // For the 5x5, on a phone.
     solvingLong: "قد يستغرق هذا نصف دقيقة في المرة الأولى.",
     start: "اخلط، أو أدر بإصبعك",
     startWithMouse: "اخلط، أو اسحب بالفأرة لتدير",
+    // After a scramble.
+    yourTurn: "دورك! أدر بإصبعك، أو اطلب المساعدة",
+    yourTurnWithMouse: "دورك! اسحب بالفأرة لتدير، أو اطلب المساعدة",
+    solvedAlone: "تمّ الحلّ، وحدك دون مساعدة!",
     undoing: (number, total, notation) =>
       `التراجع عن الحركة ${number} من ${total}: ${keepLeftToRight(notation)}`,
     move: (number, total, notation) =>
@@ -250,7 +274,7 @@ export const ui = {
   },
   // After a turn that is not the next one.
   leftSolution: {
-    text: "لم تكن هذه هي الحركة التالية في الحل. تراجع عنها فتستمر المساعدة من حيث كنت. أو اضغط «حُلّ» لتحصل على طريق جديد من هنا.",
+    text: "لم تكن هذه هي الحركة التالية في الحل. تراجع عنها فتستمر المساعدة من حيث كنت. أو اضغط «ساعدني في الحلّ» لتحصل على طريق جديد من هنا.",
     back: "العودة إلى الحل",
   },
   turnTheCube: "أزرار الحركات",
@@ -980,6 +1004,8 @@ export const own = {
   // The colours of a real cube, from the camera.
   camera: {
     open: "الكاميرا",
+    confirm:
+      "تبدأ الكاميرا من جديد بالوجه الأول. هل تريد استبدال الألوان الموجودة هنا؟",
     // On the screen, the button to take a picture is on the right or on the left.
     otherHand: "الزر لليد الأخرى",
     close: "أغلق الكاميرا",

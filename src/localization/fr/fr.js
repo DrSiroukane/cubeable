@@ -231,13 +231,40 @@ export const ui = {
   },
   goToMove: (number, notation) => `Aller au mouvement ${number} : ${notation}`,
   scramble: "Mélanger",
-  solve: "Résoudre",
+  solve: "Aide-moi à résoudre",
+  // How to scramble a real one in the same way.
+  mix: {
+    show: "Voir le mélange",
+    title: "Le mélange",
+    howToHold: {
+      cube: "Tiens ton cube avec le jaune en haut et le vert devant. Puis fais ces mouvements.",
+      pyramid:
+        "Tiens ta pyramide avec le jaune en bas et le vert devant. Puis fais ces mouvements. Une petite lettre ne tourne que la pointe.",
+      skewb:
+        "Tiens ton Skewb avec le jaune en haut et un coin pointé vers toi : le vert devant à gauche, l'orange à droite. Puis fais ces mouvements.",
+      square1:
+        "Tiens ton Square-1 avec le jaune en haut et le rouge devant, la petite partie rouge de l'étage du milieu à gauche. Puis fais ces mouvements.",
+      megaminx:
+        "Tiens ton Megaminx avec le gris en haut et le vert clair devant. R++ tourne tout sauf la face de gauche, deux fois, en s'éloignant de toi. D++ tourne tout sauf le haut, deux fois, vers la droite. Avec --, c'est dans l'autre sens.",
+    },
+    compare:
+      "Le tien doit être résolu avant de commencer. À la fin, il est comme dans l'appli juste après le mélange.",
+    unmix: "Repartir de l'état résolu",
+    close: "Fermer",
+    confirm:
+      "Tu es en pleine résolution. Veux-tu recommencer ? Celle-ci sera perdue.",
+  },
   status: {
     solving: "Recherche d'une solution…",
     // For the 5x5, on a phone.
     solvingLong: "La première fois, cela peut prendre jusqu'à une demi-minute.",
     start: "Mélange, ou tourne avec le doigt",
     startWithMouse: "Mélange, ou fais glisser la souris dessus pour tourner",
+    // After a scramble.
+    yourTurn: "À toi ! Tourne avec le doigt, ou demande de l'aide",
+    yourTurnWithMouse:
+      "À toi ! Fais glisser la souris dessus pour tourner, ou demande de l'aide",
+    solvedAlone: "Résolu, sans aucune aide !",
     undoing: (number, total, notation) =>
       `Annulation du mouvement ${number} sur ${total} : ${notation}`,
     move: (number, total, notation) =>
@@ -251,7 +278,7 @@ export const ui = {
   },
   // After a turn that is not the next one.
   leftSolution: {
-    text: "Ce n'était pas le mouvement suivant de la solution. Annule-le, et l'aide reprend là où tu étais. Ou appuie sur Résoudre pour un nouveau chemin à partir d'ici.",
+    text: "Ce n'était pas le mouvement suivant de la solution. Annule-le, et l'aide reprend là où tu étais. Ou appuie sur « Aide-moi à résoudre » pour un nouveau chemin à partir d'ici.",
     back: "Retour à la solution",
   },
   turnTheCube: "Touches des mouvements",
@@ -1018,6 +1045,8 @@ export const own = {
   // The colours of a real cube, from the camera.
   camera: {
     open: "Caméra",
+    confirm:
+      "La caméra recommence avec la première face. Veux-tu remplacer les couleurs qui sont déjà là ?",
     // On the screen, the button to take a picture is on the right or on the left.
     otherHand: "Bouton pour l'autre main",
     close: "Fermer la caméra",
