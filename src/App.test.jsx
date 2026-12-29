@@ -1491,7 +1491,10 @@ describe("lessons", () => {
       numSteps++;
       next = screen.getByText("Next");
     }
-    expect(screen.getByText("Decide, then finish")).toBeInTheDocument();
+    expect(
+      screen.getByText("The last pieces with one hand")
+    ).toBeInTheDocument();
+    expect(screen.getByText("Practise: any case")).toBeInTheDocument();
     expect(countPieces()).toBe(NUM_PIECES[3]);
     for (let i = 1; i < numSteps; i++) click("Back");
     expect(screen.getByText("Six faces, six colours")).toBeInTheDocument();
@@ -3922,7 +3925,7 @@ describe("algorithm trainer", () => {
     await goBack();
     fireEvent.click(screen.getAllByText("3x3", { selector: "button" })[0]);
     fireEvent.click(screen.getByText("Choose the cases"));
-    expect(screen.getByText("3 of 182 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("3 of 200 cases chosen")).toBeInTheDocument();
   });
 
   it("goes from a cube to a pyramid and back in one review", async () => {
@@ -4104,10 +4107,10 @@ describe("algorithm trainer", () => {
     openApp();
     openTab("Practise");
     fireEvent.click(screen.getByText("Choose the cases"));
-    expect(screen.getByText("3 of 182 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("3 of 200 cases chosen")).toBeInTheDocument();
     expect(screen.getAllByRole("checkbox", { checked: true })).toHaveLength(3);
     fireEvent.click(screen.getByText("Antisune"));
-    expect(screen.getByText("4 of 182 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("4 of 200 cases chosen")).toBeInTheDocument();
     for (const name of ["Line", "L shape", "Only the centre", "Antisune"]) {
       fireEvent.click(screen.getByText(name));
     }
@@ -4115,9 +4118,9 @@ describe("algorithm trainer", () => {
 
     const pack = "Top 2: wide Sunes";
     fireEvent.click(screen.getByLabelText(`Choose all: ${pack}`));
-    expect(screen.getByText("6 of 182 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("6 of 200 cases chosen")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText(`Choose none: ${pack}`));
-    expect(screen.getByText("0 of 182 cases chosen")).toBeInTheDocument();
+    expect(screen.getByText("0 of 200 cases chosen")).toBeInTheDocument();
   });
 });
 
@@ -5872,6 +5875,19 @@ describe("solve timer", () => {
     expect(screen.getAllByText("18.37").length).toBeGreaterThan(0);
   });
 
+  it("keeps the 3x3 with one hand apart", async () => {
+    openApp();
+    openTab("Practise");
+    const oneHand = screen.getByRole("button", { name: "One hand" });
+    fireEvent.click(oneHand);
+    expect(oneHand).toHaveAttribute("aria-pressed", "true");
+    // It is still a 3x3, and the others have no such choice.
+    expect(screen.getAllByRole("button", { name: "3x3" })[0]).toBeVisible();
+    fireEvent.click(screen.getByText("Start the timer"));
+    await waitForText("3x3 one-handed timer");
+    expect(window.location.hash).toBe("#onehanded");
+  });
+
   it("challenges a friend with a link", async () => {
     const solve = { time: 21_000, penalty: null, scramble: "R U2 F'" };
     window.history.replaceState(null, "", makeLink(3, solve));
@@ -6325,6 +6341,7 @@ describe("cheat sheet", () => {
       "Extra: All the pairs (Full F2L)",
       "Extra: Corners in one go (COLL)",
       "Extra: The last pair does more (Winter Variation)",
+      "Extra: With one hand (OH)",
     ]);
     // The first two layers have instructions, and the last one is a list.
     fireEvent.change(picker, { target: { value: "lastLayer" } });

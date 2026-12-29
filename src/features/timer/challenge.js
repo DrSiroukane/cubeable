@@ -5,7 +5,7 @@ import { MEGAMINX } from "../../puzzles/megaminx/minxMoves.js";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
 import { keepMix } from "./currentMix.js";
 import { readTurns } from "./readTurns.js";
-import { TIMER_SIZES } from "./timerScramble.js";
+import { TIMER_CATEGORIES, getCubeOf } from "./timerCategories.js";
 import { chooseTimerSize } from "./timerSolves.js";
 import { getSolveTime } from "./timerStats.js";
 
@@ -13,13 +13,13 @@ const PARAMETER = "challenge";
 const MAX_TIME = 600 * 60_000;
 
 const isChallenge = ({ cubeSize, scramble, time, date }) =>
-  TIMER_SIZES.includes(cubeSize) &&
-  Boolean(readTurns(scramble, cubeSize).turns) &&
+  TIMER_CATEGORIES.includes(cubeSize) &&
+  Boolean(readTurns(scramble, getCubeOf(cubeSize)).turns) &&
   time > 0 &&
   time < MAX_TIME &&
   Number.isFinite(date);
 
-// { cubeSize, scramble, time, date }, with the time of the friend and when the link was
+// { cubeSize, scramble, time, date }, where the size can be any category of the timer, with the time of the friend and when the link was
 // opened.
 const { get, save, subscribe } = createSavedState(
   "rubiks-cube-challenge",
@@ -35,7 +35,7 @@ export const canChallenge = (cubeSize, solve) =>
   Boolean(solve?.scramble) &&
   Number.isFinite(getSolveTime(solve)) &&
   getSolveTime(solve) > 0 &&
-  Boolean(readTurns(solve.scramble, cubeSize).turns);
+  Boolean(readTurns(solve.scramble, getCubeOf(cubeSize)).turns);
 
 // Without signs that some apps change in a link: 3.2345.R2U-F2, or square1.2345.1x0s-3x3
 // for (1,0) / (-3,3), or megaminx.2345.RdRdu for R++ D-- R++ D-- U'.
@@ -79,10 +79,11 @@ export const makeLink = (cubeSize, solve, page = window.location.href) => {
 export const readLink = (search) => {
   const text = new URLSearchParams(search).get(PARAMETER);
   const [puzzle, time, turns = ""] = (text ?? "").split(".");
-  const cubeSize = TIMER_SIZES.find((size) => String(size) === puzzle);
+  const cubeSize = TIMER_CATEGORIES.find((size) => String(size) === puzzle);
   const challenge = {
     cubeSize,
-    scramble: readTurns(readTurnsOfLink(cubeSize, turns), cubeSize).turns,
+    scramble: readTurns(readTurnsOfLink(cubeSize, turns), getCubeOf(cubeSize))
+      .turns,
     time: Number(time) * 10,
     date: Date.now(),
   };

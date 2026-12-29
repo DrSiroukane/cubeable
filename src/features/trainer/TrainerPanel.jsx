@@ -31,6 +31,7 @@ import {
   ui,
 } from "../../localization/words";
 import {
+  getHandLayers,
   getLayersOfStage,
   isGoalReached,
   needsMiddle,
@@ -290,7 +291,11 @@ const CasePanel = ({ view, setView, source, onBack }) => {
               hasFastLayers={!step && (!letterKind || hasMiddle)}
               turnMode={settings.turnMode}
               cubeSize={cubeSize}
-              layers={isBig ? getLayersOfStage(stageId) : undefined}
+              layers={
+                isBig
+                  ? getLayersOfStage(stageId)
+                  : getHandLayers({ id: stageId })
+              }
             />
           )}
           <StyledButtonRows>

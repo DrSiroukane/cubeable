@@ -6,7 +6,7 @@
 // the functions of src/lessons/topics.js.
 import { saveClassStep } from "./features/coach/coaching";
 import { OWN_SIZES, chooseOwnSize } from "./features/own/ownCube";
-import { TIMER_SIZES } from "./features/timer/timerScramble";
+import { TIMER_CATEGORIES } from "./features/timer/timerCategories";
 import { chooseTimerSize } from "./features/timer/timerSolves";
 import { STEPS, getPuzzle } from "./lessons/lessons";
 import { getProgress, saveLastStep } from "./lessons/progress";
@@ -26,14 +26,15 @@ const findStep = (key) => STEPS.find((step) => step.key === key);
 
 const TOOLS = {
   own: { sizes: OWN_SIZES, choose: chooseOwnSize },
-  timer: { sizes: TIMER_SIZES, choose: chooseTimerSize },
+  timer: { sizes: TIMER_CATEGORIES, choose: chooseTimerSize },
 };
 
 // A tool, and the puzzle for it if there is one.
 const readTool = (screenId, hash) => {
   if (screenId === "timer" && hash === "times") return { screenId: "times" };
   const { sizes, choose } = TOOLS[screenId];
-  const puzzle = findPuzzle(hash);
+  // A category that is no puzzle has its own name there: /timer/#onehanded.
+  const puzzle = findPuzzle(hash) ?? hash;
   return {
     screenId,
     remember: sizes.includes(puzzle) ? () => choose(puzzle) : undefined,

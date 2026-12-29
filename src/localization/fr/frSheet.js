@@ -273,6 +273,11 @@ export const sheet = {
       "Tourne seulement le haut jusqu'à ce que la paire soit devant à gauche. Sa place est en dessous, devant à droite.",
       "Les noms disent où les trois autres coins montrent du jaune : devant à droite, puis derrière à droite, puis derrière à gauche.",
     ],
+    oneHand: [
+      "Quand tu résous d'une seule main, avec le cube dans la main gauche. Ces algorithmes remplacent ceux qui tournent le côté gauche, l'arrière ou la tranche du milieu. Tous les autres restent comme sur tes autres aide-mémoire.",
+      "Pour les paires, `R` et `U` suffisent. Regarde l'arête en haut, et tourne le cube entier jusqu'à ce que la couleur de son côté soit à droite. Si la place est devant, commence par `R` et finis par `R'`. Si elle est derrière, commence par `R'` et finis par `R`.",
+      "Pour les dessins, tourne seulement le haut jusqu'à ce qu'il ressemble à l'un d'eux. Ils montrent le haut vu d'en haut, avec l'avant en bas. Une barre jaune est un autocollant jaune sur le côté, et une flèche montre une pièce qui doit changer de place.",
+    ],
     mini: [
       "Pour un 2x2 avec quatre autocollants blancs en bas. Les côtés ne doivent pas encore correspondre. Rends d'abord le haut jaune, puis finis tous les côtés.",
       "Les dessins montrent le haut vu d'en haut, avec l'avant en bas. Tourne seulement le haut jusqu'à ce qu'il ressemble au dessin.",

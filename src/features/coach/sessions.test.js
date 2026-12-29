@@ -162,6 +162,11 @@ describe("the sessions for a coach", () => {
       ["R U' R' U2 R U' R' U'", FULL_PAIRS.rightEdgeSolved],
     ]);
 
+    check(["oneHand", 1], "pairs", makeCube3, [
+      ["R U R' U'", "U R U' R'"],
+      ["R' U' R", "R' U R"],
+    ]);
+
     const twist = "R U' R' B x";
     const untwist = "x' B' R U R'";
     const isSolved = (moves) => isGoalReached("skewbFive", makeSkewb(moves));

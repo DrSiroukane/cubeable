@@ -3,6 +3,7 @@ import * as en from "./en/en.js";
 import { addFrenchSigns } from "./fr/frenchSigns.js";
 import { TOP_CORNERS } from "../solvers/topCorners.js";
 import { FULL_PAIRS } from "../solvers/fullPairs.js";
+import { HAND_EDGES, HAND_LAST, HAND_TOP } from "../solvers/oneHand.js";
 import { WHOLE_TOP } from "../solvers/wholeTop.js";
 import { WINTER_TOP } from "../solvers/winterTop.js";
 import { LANGUAGES, chooseLanguage, getLanguage } from "./words.js";
@@ -24,6 +25,9 @@ const NAMES = {
   topCorners: Object.keys(TOP_CORNERS),
   winterTop: Object.keys(WINTER_TOP),
   fullPair: Object.keys(FULL_PAIRS),
+  handEdges: Object.keys(HAND_EDGES),
+  handTop: Object.keys(HAND_TOP),
+  handLast: Object.keys(HAND_LAST),
   hugeYauLastFour: ["frontToRight", "frontToLeft", "opposite", "neighbours"],
 };
 const PIECES = [
@@ -65,6 +69,9 @@ const makeNotes = (id) =>
               isTurned: is,
               isFirst: is,
               isUp: isOther,
+              side: is ? "front" : "back",
+              right: isOther ? "R" : "B",
+              insert: is ? "R U R'" : "R' U' R",
               letters: "CG",
               before: isOther ? "F" : "",
               turn: "U2",

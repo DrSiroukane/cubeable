@@ -246,6 +246,30 @@ export const coach = {
         },
       ],
     },
+    oneHand: {
+      title: "With one hand",
+      goal: "Everybody can do the four moves with the left hand only, and put in a pair with `R` and `U`.",
+      rounds: [
+        {
+          title: "One hand, four moves",
+          task: "This is for those who know Level 2. Take a solved cube in your left hand, and put the right hand behind your back. Do `R U R' U'` slowly, six times. Then the cube is solved again.",
+          checks: [
+            "The thumb is on the centre in front, and the middle finger on the centre at the back.",
+            "The ring finger turns the right side, and the index finger turns the top.",
+          ],
+          help: "Is it too heavy? Let them hold the cube against the table for a moment, or give them one that turns lightly. Stop after ten minutes and shake the hand out. Nobody goes on when it hurts.",
+        },
+        {
+          title: "A pair with two sides",
+          task: "Work in pairs, with a solved cube, white below. One of you does `R U R' U'` or `R' U' R`, turns the whole cube a little, and gives it on. The other one looks at the edge on top, and turns the whole cube until the colour on its side is on the right. Now the pair goes in with the left hand only: with `U R U' R'` in front, or with `R' U R` at the back.",
+          checks: [
+            "They say the colour on the side of the edge aloud, before the first turn.",
+            "They know whether the place is in front or at the back, before they start.",
+          ],
+          help: "Did it go wrong? Then let them do it once with both hands, and only then with one. First they have to see where the pair goes, and speed comes much later.",
+        },
+      ],
+    },
     miniLayer: {
       title: "The white layer",
       goal: "Everybody can make the first layer of a 2x2.",

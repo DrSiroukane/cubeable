@@ -46,6 +46,16 @@ import {
 } from "../../lessons/lessons.js";
 import { solveMiniFast } from "../../solvers/miniSolver.js";
 import { ALL_PAIRS, BASIC_PAIRS } from "../../solvers/fullPairs.js";
+import {
+  solveOneHanded,
+  solveOneHandedFully,
+} from "../../solvers/handSolver.js";
+import {
+  HAND_EDGES,
+  HAND_LAST,
+  HAND_TOP,
+  HAND_TOP_PACKS,
+} from "../../solvers/oneHand.js";
 import { TOP_CORNERS } from "../../solvers/topCorners.js";
 import { WHOLE_TOP } from "../../solvers/wholeTop.js";
 import { WINTER_TOP } from "../../solvers/winterTop.js";
@@ -100,6 +110,9 @@ const SETS = {
   topCorners: TOP_CORNERS,
   winterTop: WINTER_TOP,
   pairs: ALL_PAIRS,
+  handEdges: HAND_EDGES,
+  handTop: HAND_TOP,
+  handLast: HAND_LAST,
   miniTop: MINI_TOP,
   miniEnds: MINI_ENDS,
   bigEdges: {
@@ -184,6 +197,9 @@ const SET_PACKS = {
   topCorners: CORNER_PACK_NAMES,
   winterTop: WINTER_PACK_NAMES,
   pairs: { pairs: Object.keys(BASIC_PAIRS), ...FULL_PAIR_NAMES },
+  handTop: Object.fromEntries(
+    Object.entries(HAND_TOP_PACKS).map(([id, pack]) => [id, Object.keys(pack)])
+  ),
   minxFace: {
     minxFace: EASY_FACES,
     minxFaceMore: MORE_FACES,
@@ -306,6 +322,9 @@ const SOLVERS = {
   topCorners: solveTopCorners,
   winterTop: solveWinterTop,
   pairs: solveFullPairs,
+  handEdges: solveOneHanded,
+  handTop: solveOneHandedFully,
+  handLast: solveOneHandedFully,
   miniTop: solveMiniFast,
   miniEnds: solveMiniFast,
   bigEdges: solveBig,
@@ -339,6 +358,7 @@ const MINX_TOP_TURNS = ["", "U", "U2", "U2'", "U'"];
 const TURNS = {
   // The corners must stay above their centres for the last edges.
   lastEdges: HOLDS,
+  handEdges: HOLDS,
   bigEdges: HOLDS,
   hugeLast: HOLDS,
   hugeYauRest: HOLDS,

@@ -245,6 +245,30 @@ export const coach = {
         },
       ],
     },
+    oneHand: {
+      title: "D'une seule main",
+      goal: "Tout le monde sait faire les quatre mouvements avec la main gauche seulement, et insérer une paire avec `R` et `U`.",
+      rounds: [
+        {
+          title: "Une main, quatre mouvements",
+          task: "C'est pour ceux qui connaissent le niveau 2. Prends un cube résolu dans la main gauche, et mets la main droite dans le dos. Fais `R U R' U'` lentement, six fois. Le cube est alors résolu de nouveau.",
+          checks: [
+            "Le pouce est sur le centre de devant, et le majeur sur le centre de derrière.",
+            "L'annulaire tourne le côté droit, et l'index tourne le haut.",
+          ],
+          help: "C'est trop dur ? Laisse-les appuyer le cube un instant sur la table, ou donne-leur un cube qui tourne légèrement. Arrêtez après dix minutes et secouez la main. Personne ne continue si ça fait mal.",
+        },
+        {
+          title: "Une paire avec deux côtés",
+          task: "Travaillez à deux, avec un cube résolu, le blanc en bas. L'un fait `R U R' U'` ou `R' U' R`, tourne un peu le cube entier, et le donne. L'autre regarde l'arête en haut, et tourne le cube entier jusqu'à ce que la couleur de son côté soit à droite. Maintenant la paire entre avec la main gauche seulement : avec `U R U' R'` devant, ou avec `R' U R` derrière.",
+          checks: [
+            "Ils disent à voix haute la couleur sur le côté de l'arête, avant le premier mouvement.",
+            "Ils savent si la place est devant ou derrière, avant de commencer.",
+          ],
+          help: "Ça n'a pas marché ? Alors laisse-les le faire une fois avec les deux mains, et seulement ensuite avec une seule. Ils doivent d'abord voir où va la paire, et la vitesse vient bien plus tard.",
+        },
+      ],
+    },
     miniLayer: {
       title: "L’étage blanc",
       goal: "Tout le monde sait faire le premier étage d'un 2x2.",

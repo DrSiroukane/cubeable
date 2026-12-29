@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md)
 
-The timer is on the **Practise** tab. It is for a real cube, a 2×2, 3×3, 4×4 or 5×5, and for a Pyraminx, a Skewb, a Square-1 and a Megaminx. Each of them has its own times and averages.
+The timer is on the **Practise** tab. It is for a real cube, a 2×2, 3×3, 4×4 or 5×5, and for a Pyraminx, a Skewb, a Square-1 and a Megaminx. Each of them has its own times and averages. For a 3×3, choose **One hand** to keep those apart from your solves with two hands. The scrambles are the same.
 
 ## How to use it
 
@@ -76,7 +76,7 @@ For the 2×2, it is about a finished white side, with the right colours around i
 
 - **Use another scramble**: type or paste the moves, such as those of a friend. The picture shows at once how the cube will look. Spaces may be missing, and `r` is the same as `Rw`. A 2×2 and a 3×3 only have turns of one layer here. For the pyramid, a small letter is a tip. A Skewb only has the letters `R`, `L`, `U` and `B`. For the Square-1, `1,0/-3,3/` is the same as `(1,0) / (-3,3) /`, and the app says when a `/` is not possible. A Megaminx has `R++`, `D--`, `U` and so on, and the lines do not matter.
 - **Type in a time**: from another timer or a watch. It can belong to the scramble on the screen, which then gives way to the next one.
-- **Bring your solves from another timer**: from the backup file of [Twisty Timer](https://github.com/aricneto/TwistyTimer), an app for Android. In that app, choose **Export/Import**, **Export** and **For backup** in the menu. Each solve comes with its scramble, its date and its penalty, and takes its place among the others. The same file can be read again later, and only adds what is new. The solves of the Pyraminx, the Skewb, the Square-1 and the Megaminx come along too. Other puzzles, and other categories such as one-handed, are left out. The file stays on the device.
+- **Bring your solves from another timer**: from the backup file of [Twisty Timer](https://github.com/aricneto/TwistyTimer), an app for Android. In that app, choose **Export/Import**, **Export** and **For backup** in the menu. Each solve comes with its scramble, its date and its penalty, and takes its place among the others. The same file can be read again later, and only adds what is new. The solves of the Pyraminx, the Skewb, the Square-1 and the Megaminx come along too, and so do those of a 3×3 with one hand, if the category has a name like “One-handed” or “OH”. Other puzzles, and other categories such as blindfolded, are left out. The file stays on the device.
 - **Challenge a friend**: a link with the scramble and the time of your last solve. The page of each older time has this button too.
 
 The friend opens the link and gets the same scramble, without an account. After the solve, the timer says who was faster, and the friend can send their time back in the same way. Everything is in the link itself, such as `?challenge=3.2345.R2U-F2`: the cube (or `pyraminx`, `skewb`, `square1` or `megaminx`), the time in hundredths of a second, and the moves with `-` for `'`. The moves of a Square-1 look like `1x0s-3x3s`, for `(1,0) / (-3,3) /`, and those of a Megaminx like `RdRdu`, for `R++ D-- R++ D-- U'`. No server knows about it.
@@ -109,7 +109,7 @@ After five solves with a cube, the card on the **Practise** tab says what would 
 | 45 seconds or more    | The same from Level 2, as fewer moves count the most now                                   |
 | Less                  | The algorithms of Level 3 and Level 4, then the rest of Level 2, and the extra levels last |
 
-For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. For the Square-1, it starts with the beginner lessons from 90 seconds, and with the faster way below that. Below 35 seconds it says to plan the whole way to the star. For the Megaminx, it starts with the beginner lessons from 7 minutes, and with the faster way below that. Below 2 and a half minutes it also says to look for the next pair.
+For the 2×2, it starts with the beginner lessons from 30 seconds, and with the faster method below that. For the 4×4 it does the same from 3 minutes, and for the 5×5 from 6 minutes. For the pyramid, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 10 seconds it also says to look ahead. For the Skewb, it starts with the beginner lessons from 30 seconds, and with the faster way below that. Below 12 seconds it says to plan the whole white side before the start. For the Square-1, it starts with the beginner lessons from 90 seconds, and with the faster way below that. Below 35 seconds it says to plan the whole way to the star. For the Megaminx, it starts with the beginner lessons from 7 minutes, and with the faster way below that. Below 2 and a half minutes it also says to look for the next pair. For the 3×3 with one hand, it always goes on with the lessons for that, and then with Level 3 and Level 4.
 
 The limits are in `src/features/timer/advice.js`.
 
@@ -119,6 +119,7 @@ The limits are in `src/features/timer/advice.js`.
 | ---------------------------------------- | ----------------------------------------------------------- |
 | `src/features/timer/solveTimer.js`       | Holding, starting and stopping                              |
 | `src/features/timer/timerScramble.js`    | The moves to scramble each cube, and the colours after them |
+| `src/features/timer/timerCategories.js`  | The puzzles, and the 3×3 with one hand                      |
 | `src/features/timer/timerStats.js`       | Best times and averages                                     |
 | `src/features/timer/timerSolves.js`      | What the browser remembers                                  |
 | `src/features/timer/TimerScreen.jsx`     | The screen                                                  |

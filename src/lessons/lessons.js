@@ -55,6 +55,7 @@ import { BLIND_HALF_LESSONS } from "./blindHalfLessons.js";
 import { BLIND_HUGE_LESSONS } from "./blindHugeLessons.js";
 import { BLIND_PAIR_LESSONS } from "./blindPairLessons.js";
 import { BLIND_T_LESSONS } from "./blindTLessons.js";
+import { HAND_LESSONS } from "./handLessons.js";
 import { big, getBigCube, huge } from "../solvers/bigCube.js";
 import { solveBig } from "../solvers/bigSolver.js";
 import { solveYau } from "../solvers/yauSolver.js";
@@ -325,7 +326,7 @@ const makePairsLesson = ([id, pack]) => ({
 // a puzzle of its own.
 export const PUZZLE_LEVELS = {
   2: [5, 6],
-  3: [0, 1, 2, 3, 4, 35, 10, 12],
+  3: [0, 1, 2, 3, 4, 35, 10, 12, 36],
   4: [7, 9],
   5: [8, 11],
   ...forEachOther(({ levels }) => levels),
@@ -336,7 +337,7 @@ export const PUZZLE_LEVELS = {
 };
 
 // Nobody has to do these, so a cube is finished without them.
-const EXTRA_LEVELS = [10, 12, 18, 19, 20, 34, 35];
+const EXTRA_LEVELS = [10, 12, 18, 19, 20, 34, 35, 36];
 
 export const isExtra = ({ level }) => EXTRA_LEVELS.includes(level);
 
@@ -2321,6 +2322,7 @@ export const LESSONS = [
       },
     ],
   },
+  ...HAND_LESSONS,
   ...MINI_LESSONS,
   ...PYRAMID_LESSONS,
   ...SKEWB_LESSONS,
@@ -2375,6 +2377,12 @@ const LESSONS_WITH_MIDDLE = [
   "fullPairsSolve",
   "solveWithCorners",
   "winterSolve",
+  "handSolve",
+  // The names of the two stages too, for the trainer.
+  "handMiddle",
+  "handLeft",
+  "handTop",
+  "handLast",
   // With the two lower or the two left layers together.
   "blindEdges",
   "blindEdgeSolve",
@@ -2389,6 +2397,12 @@ const LESSONS_WITH_MIDDLE = [
     )
   ),
 ];
+
+// With one hand, some algorithms tilt the cube, and none turns the middle layer.
+const HAND_LAYERS = "UDLRFBxyrf";
+
+export const getHandLayers = ({ id }) =>
+  /^hand/.test(id) && needsMiddle({ id }) ? HAND_LAYERS : undefined;
 
 // Everywhere else, turning a middle layer can only be a mistake.
 export const needsMiddle = (lesson) =>

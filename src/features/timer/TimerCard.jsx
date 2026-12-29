@@ -1,11 +1,20 @@
 import { useSyncExternalStore } from "react";
-import { Button, Card, CardContent, Stack, Typography } from "@mui/material";
+import {
+  Button,
+  Card,
+  CardContent,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from "@mui/material";
 import CubeSizePicker from "../../ui/CubeSizePicker";
 import { lessons as lessonTexts, timer } from "../../localization/words";
 import { WIDE } from "../../ui/wide";
 import { getProgress, subscribeToProgress } from "../../lessons/progress";
 import { TRAINER_SIZES } from "../trainer/trainerCases";
 import { getAdvice } from "./advice";
+import { ONE_HANDED, getCubeOf } from "./timerCategories";
 import { TIMER_SIZES } from "./timerScramble";
 import {
   chooseTimerSize,
@@ -16,11 +25,12 @@ import {
 } from "./timerSolves";
 import { formatResult, getBest } from "./timerStats";
 
-const Advice = ({ cubeSize, solves, onTrain, onOpenStep }) => {
+const Advice = ({ category, solves, onTrain, onOpenStep }) => {
   const { doneSteps } = useSyncExternalStore(subscribeToProgress, getProgress);
-  const advice = getAdvice(solves, doneSteps, cubeSize);
+  const advice = getAdvice(solves, doneSteps, category);
   if (!advice) return null;
   const { id, average, step } = advice;
+  const cubeSize = getCubeOf(category);
   const hasTrainer = TRAINER_SIZES.includes(cubeSize);
   return (
     <Stack
@@ -57,8 +67,33 @@ const Advice = ({ cubeSize, solves, onTrain, onOpenStep }) => {
   );
 };
 
+// With one hand is a competition of its own, with its own averages.
+const HandPicker = ({ category, onChange }) => (
+  <ToggleButtonGroup
+    exclusive
+    fullWidth
+    size="small"
+    color="primary"
+    value={category}
+    aria-label={timer.hands.choice}
+    sx={{ mb: 1.5 }}
+    onChange={(_event, value) => value && onChange(value)}
+  >
+    {[getCubeOf(ONE_HANDED), ONE_HANDED].map((value) => (
+      <ToggleButton
+        key={value}
+        value={value}
+        sx={{ minHeight: 44, textTransform: "none" }}
+      >
+        {value === ONE_HANDED ? timer.hands.one : timer.hands.both}
+      </ToggleButton>
+    ))}
+  </ToggleButtonGroup>
+);
+
 const TimerCard = ({ onStart, onOpenTimes, onTrain, onOpenStep }) => {
-  const cubeSize = useSyncExternalStore(subscribeToTimer, getTimerSize);
+  const category = useSyncExternalStore(subscribeToTimer, getTimerSize);
+  const cubeSize = getCubeOf(category);
   const solves = useSyncExternalStore(subscribeToTimer, getTimerSolves);
   const series = useSyncExternalStore(subscribeToTimer, getSeriesSolves);
 
@@ -80,6 +115,9 @@ const TimerCard = ({ onStart, onOpenTimes, onTrain, onOpenStep }) => {
           value={cubeSize}
           onChange={chooseTimerSize}
         />
+        {cubeSize === getCubeOf(ONE_HANDED) && (
+          <HandPicker category={category} onChange={chooseTimerSize} />
+        )}
         {solves.length > 0 && (
           <Stack
             direction="row"
@@ -108,7 +146,7 @@ const TimerCard = ({ onStart, onOpenTimes, onTrain, onOpenStep }) => {
           {timer.start}
         </Button>
         <Advice
-          cubeSize={cubeSize}
+          category={category}
           solves={solves}
           onTrain={onTrain}
           onOpenStep={onOpenStep}

@@ -92,6 +92,7 @@ const MAKERS = {
   [MEGAMINX]: () => makeScramble().map(formatMinxMove).join(" "),
 };
 
+// The puzzles that somebody can choose.
 export const TIMER_SIZES = ALL_PUZZLES;
 
 export const makeTimerScramble = async (cubeSize) => MAKERS[cubeSize]();

@@ -119,6 +119,7 @@ The address follows what is on the screen, so everything can be kept as a bookma
 | `/3x3/#sheet/lastLayer`, `/5x5/#cube`   | A cheat sheet, or the cube to turn            |
 | `/3x3/#coach/meet/turns`                | A step for a class                            |
 | `/timer/#skewb`, `/solver/#4x4`         | A tool, for one puzzle                        |
+| `/timer/#onehanded`                     | The timer for the 3×3 with one hand           |
 | `/timer/#times`, `/#trainer`, `/#solve` | A screen without a puzzle, or a tab           |
 
 `src/addresses.js` writes and reads them. `App.jsx` calls it for each screen. A screen with more than one address, such as a lesson with its steps, writes the rest itself with the functions of `src/lessons/topics.js`. What is only on this device, such as the solution of the user's own cube, has no address that leads to it: the link opens the tool. `src/addresses.test.js` checks that every screen and every step can be found again. `src/pageTitle.js` makes the title that belongs to it.

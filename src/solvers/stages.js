@@ -31,6 +31,7 @@ import {
 } from "./algorithms.js";
 import { big, huge, getCubeOfColours } from "./bigCube.js";
 import { bigWhiteEdges, hugeWhiteEdges } from "./whiteEdges.js";
+import { HAND_EDGES } from "./oneHand.js";
 import { TOP_CORNERS } from "./topCorners.js";
 import { WHOLE_TOP } from "./wholeTop.js";
 import { READY_PAIR } from "./winterTop.js";
@@ -459,6 +460,28 @@ export const WINTER_STAGES = [
   PLL_STAGES.at(-1),
 ];
 
+// With one hand, the stages are the same, but some of the algorithms are not.
+const [, HAND_PAIRS, ...HAND_REST] = FAST_STAGES;
+const HAND_EDGE_STAGE = {
+  ...FAST_STAGES.at(-1),
+  id: "handEdges",
+  mixers: fromEachSide(Object.values(HAND_EDGES)),
+};
+
+export const HAND_STAGES = [
+  FAST_STAGES[0],
+  { ...HAND_PAIRS, id: "handPairs" },
+  ...HAND_REST.slice(0, -1),
+  HAND_EDGE_STAGE,
+];
+
+// For those who know Level 3 and Level 4.
+export const FULL_HAND_STAGES = [
+  ...HAND_STAGES.slice(0, 2),
+  { ...FULL_STAGES[2], id: "handTop" },
+  { ...PLL_STAGES.at(-1), id: "handLast" },
+];
+
 // On a 2x2 the corners only have to match each other.
 const amongCorners = (isReached) => (locations) =>
   isReached(nameAfterCentres(placeCentres(locations, WHITE_CORNERS[0])));
@@ -850,6 +873,9 @@ const ALL_STAGES = [
   FULL_STAGES[2],
   CORNER_STAGES[3],
   WINTER_STAGES[2],
+  HAND_STAGES[1],
+  HAND_STAGES.at(-1),
+  ...FULL_HAND_STAGES.slice(2),
   ...MINI_STAGES,
   ...FAST_MINI_STAGES,
   ...BLIND_STAGES,
@@ -887,6 +913,8 @@ export const getStagesOf = (ids) =>
     FULL_STAGES,
     CORNER_STAGES,
     WINTER_STAGES,
+    HAND_STAGES,
+    FULL_HAND_STAGES,
     MINI_STAGES,
     FAST_MINI_STAGES,
     BLIND_STAGES,

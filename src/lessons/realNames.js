@@ -37,6 +37,7 @@ const LEVEL_NAMES = {
   33: "F2L, S2L, 4-look LL",
   34: "T perm",
   35: "Full F2L",
+  36: "OH",
 };
 
 // Only where it says more than the name of the level.
@@ -54,6 +55,11 @@ const LESSON_NAMES = {
   firstGs: "PLL: G, N",
   lastGs: "PLL: G, N",
   solveFully: "CFOP",
+  handPairs: "F2L",
+  handEdges: "2-look PLL",
+  handMiddle: "OLL",
+  handLeft: "OLL",
+  handLast: "PLL: A, J, N, R",
   bigFlip: "OLL parity",
   bigSwap: "PLL parity",
   blindOdd: "Parity",

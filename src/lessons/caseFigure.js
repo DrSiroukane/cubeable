@@ -23,6 +23,9 @@ const FIGURES = {
   lastEdges: { kind: ARROWS },
   lastPieces: { kind: ARROWS },
   wholeTop: { kind: YELLOW },
+  handEdges: { kind: ARROWS },
+  handTop: { kind: YELLOW },
+  handLast: { kind: ARROWS },
   topCorners: { kind: YELLOW },
   // A corner is only right above the white corner that belongs below it.
   miniPlaces: { kind: ARROWS, isMini: true, isTopFixed: true },

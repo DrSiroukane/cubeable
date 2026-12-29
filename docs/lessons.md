@@ -4,7 +4,7 @@
 
 On the **Learn** tab, each puzzle shows only the lesson to go on with. **Show all lessons** opens its levels, where the lessons are on a winding path. The exercises on the **Practise** tab and the progress on the **Me** tab are sorted by puzzle too: a row for each one (`src/features/home/PuzzleRow.jsx`) opens to show its levels. A green button is done, a ring shows how much of a lesson is done, and the star is where to go on: with the last lesson, or with the next one if that is done. A small tag has the name that cubers use, such as F2L or 2-look OLL, for who wants to search for more. Nothing is locked, as some people already know the first lessons. `src/features/home/LessonPath.jsx` draws it, and `findNextLesson` in `src/lessons/lessons.js` finds the star.
 
-The 3×3 has five levels, and three extra ones:
+The 3×3 has five levels, and four extra ones:
 
 - **Level 0** — how the cube works, and how moves are written. It needs no knowledge at all: it explains what a piece, a sticker, a centre, an edge, a corner and a layer are, and ends with exercises of one and two moves.
 - **Level 1** — the beginner (layer by layer) method, in seven stages.
@@ -14,6 +14,7 @@ The 3×3 has five levels, and three extra ones:
 - **Extra** — one algorithm for each of the 41 cases of a corner and edge pair (full F2L). Four are known from Level 2. The others come in seven packs, sorted by where the two pieces are, with each case next to its mirror image. It saves hardly any moves, only about one in all four pairs, but the learner does not have to stop and think in the middle of a pair. The lesson says so too. This level does not count for the progress of the 3×3 either.
 - **Extra** — when the yellow cross is already there, turn the top yellow and solve its corners in one go (COLL). All 40 cases, of which seven are known from Level 2. The others come in seven packs, one for each shape. Most of them are made from the Sune, the headlights and the corner moves of Level 1. Nobody needs this level, so it does not count for the progress of the 3×3.
 - **Extra** — when the last pair is joined on top and the yellow cross is already there, put the pair in and turn the whole top yellow at once (Winter Variation). All 27 cases, of which one is the usual `R U' R'`. The others come in four packs: only inserts, an insert and a Sune, and two where another side helps. This level does not count either.
+- **Extra** — solve with one hand (OH), the left one. Four lessons only need Level 2: how to hold the cube and which finger does what, the pairs with nothing but `R` and `U`, the last edges without the middle layer, and a whole solve. The other three are for who knows Level 3 and Level 4, and replace the 14 algorithms there that turn the left side, the back or the middle layer. What the lessons say about the fingers comes from [the guide of Michael Atkinson and Chris Hardwick](https://www.speedcubing.com/chris/3x3onehand.html), and nobody can test that with a computer. This level does not count either.
 
 The 2×2 has two:
 
@@ -194,11 +195,15 @@ An exercise, moves that were watched to the end, a case of the trainer or a solv
 | `src/localization/en/enFullPairs.js`  | The words of the extra level with the pairs (full F2L)            |
 | `src/localization/en/enCorners.js`    | The words of the extra level with the corners (COLL)              |
 | `src/localization/en/enWinter.js`     | The words of the extra level with the last pair                   |
+| `src/localization/en/enHand.js`       | The words of the extra level for one hand                         |
 | `src/localization/en/enMini.js`       | The words of the 2×2, which belong to `en.js`                     |
 | `src/solvers/wholeTop.js`             | The algorithms of Level 4, split into their parts                 |
 | `src/solvers/fullPairs.js`            | The algorithms of all the pairs, split into their parts           |
 | `src/solvers/topCorners.js`           | The same for the corners of COLL                                  |
 | `src/solvers/winterTop.js`            | The same for the last pair (Winter Variation)                     |
+| `src/solvers/oneHand.js`              | The algorithms for one hand (OH)                                  |
+| `src/solvers/handSolver.js`           | Solves a cube with them, and holds it right for each pair         |
+| `src/lessons/handLessons.js`          | The lessons for one hand                                          |
 | `src/lessons/realNames.js`            | What cubers call the methods and their parts                      |
 | `src/solvers/stages.js`               | The stages of each method, and how to tell if one is done         |
 | `src/solvers/algorithms.js`           | The algorithms that the lessons and the solvers use               |
@@ -279,6 +284,8 @@ The packs of Level 4 are in `TOP_PACKS` in `src/solvers/wholeTop.js`. Their word
 
 The packs of the pairs are `PAIR_PACKS` in `src/solvers/fullPairs.js`. The name of a case says where the corner shows white, where the edge is, and how their colours on top compare. `fullPairs.test.js` reads that name from the cube again, and checks that the 41 cases are all that there are, that each algorithm leaves the other pairs alone, and that what the words say about an algorithm is true.
 
+The algorithms for one hand are in `src/solvers/oneHand.js`, under the names of the same cases in Level 2 to Level 4, although some are held in another way. For a pair, the solver turns the whole cube so that the colour on the side of the edge is on the right. Then the place is in front or at the back on the right, and `R` and `U` are enough. `oneHand.test.js` checks this for all the cases of a pair from every side, that no algorithm needs `M`, `L` or `B`, and that every case with one of them has a replacement. `hand.test.js` checks what the words say.
+
 Both sites have their own texts and licences, so only link to them. Francocube asks everything that uses its texts to have the same licence (CC BY-SA), which this project does not have.
 
 ## Languages
@@ -307,6 +314,7 @@ When you change an English text, change it in the other languages too. The tests
 | 3×3, extra: pairs                 | 2     | The 41 cases of a pair (full F2L)                         |
 | 3×3, extra: corners               | 2     | COLL                                                      |
 | 3×3, extra: last pair             | 2     | Winter Variation                                          |
+| 3×3, extra: one hand              | 1     | What is different with one hand (OH)                      |
 | 2×2, Level 1                      | 1     | The whole beginner method                                 |
 | 2×2, faster                       | 1     | Ortega                                                    |
 | Pyramid (Pyraminx)                | 1     | The whole beginner method                                 |

@@ -33,6 +33,7 @@ describe("the names that cubers use", () => {
           "COLL",
           "Winter Variation",
           "Ortega",
+          "OH",
           "Yau",
           "L3E",
           "L5C",

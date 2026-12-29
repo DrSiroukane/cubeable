@@ -1,4 +1,5 @@
 // What would save the most time now, as the timer and the lessons know it.
+import { HAND_LEVEL } from "../../lessons/handLessons.js";
 import { LESSONS, getNextStep, isLessonDone } from "../../lessons/lessons.js";
 import {
   MINX_FAST_LEVEL,
@@ -20,6 +21,7 @@ import {
   SQUARE1_LEVEL,
 } from "../../puzzles/square1/square1Lessons.js";
 import { SQUARE1 } from "../../puzzles/square1/square1Moves.js";
+import { ONE_HANDED } from "./timerCategories.js";
 import { getAverage } from "./timerStats.js";
 
 export const SOLVES_NEEDED = 5;
@@ -36,6 +38,7 @@ const ADVICE = {
     { id: "fewerMoves", from: 45_000, levels: [2, 3, 4] },
     { id: "moreAlgorithms", from: 0, levels: [3, 4, 2, 35, 10, 12] },
   ],
+  [ONE_HANDED]: [{ id: "oneHand", from: 0, levels: [HAND_LEVEL, 3, 4] }],
   4: [
     { id: "bigStages", from: 180_000, levels: [7, 9] },
     { id: "whiteEdgesFirst", from: 0, levels: [9, 7] },

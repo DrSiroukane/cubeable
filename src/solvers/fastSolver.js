@@ -42,21 +42,21 @@ import { TOP_CORNERS } from "./topCorners.js";
 import { WHOLE_TOP } from "./wholeTop.js";
 import { WINTER_TOP } from "./winterTop.js";
 
-const middleEdges = MIDDLE_EDGES.map(sortLetters);
+export const middleEdges = MIDDLE_EDGES.map(sortLetters);
 
-const getCorner = (edge) => sortLetters(`D${edge}`);
+export const getCorner = (edge) => sortLetters(`D${edge}`);
 
 // Everything needed to put in a pair whose place is in front on the right.
-const TURNS_ON_TOP = ["U", "U'", "U2"];
-const TURNS_ON_RIGHT = TURNS_ON_TOP.map((turn) => `R ${turn} R'`);
-const TURNS_IN_FRONT = TURNS_ON_TOP.map((turn) => `F' ${turn} F`);
+export const TURNS_ON_TOP = ["U", "U'", "U2"];
+export const TURNS_ON_RIGHT = TURNS_ON_TOP.map((turn) => `R ${turn} R'`);
+export const TURNS_IN_FRONT = TURNS_ON_TOP.map((turn) => `F' ${turn} F`);
 const TURNS_FOR_PAIRS = [
   ...TURNS_ON_TOP,
   ...TURNS_ON_RIGHT.flatMap((turns, index) => [turns, TURNS_IN_FRONT[index]]),
 ];
 
 // Where the two pieces are, with their colours named after where they belong.
-const getPairKey = (view, edge) => {
+export const getPairKey = (view, edge) => {
   const corner = view[getCorner(edge)];
   const [front, right] = ["F", "R"].map((face) =>
     [...edge].find((letter) => view[letter][letter] === face)
@@ -91,7 +91,7 @@ const invert = (turns) =>
     .join(" ");
 
 // The shortest way to solve each pair, found by going back from a solved one.
-const findPairSolutions = (allTurns) => {
+export const findPairSolutions = (allTurns) => {
   const centres = { F: SOLVED_PAIR.F, R: SOLVED_PAIR.R };
   const solutions = new Map();
   let queue = [{ view: SOLVED_PAIR, steps: [], cost: 0 }];
@@ -142,7 +142,7 @@ const INSERT_IDS = Object.fromEntries(
   Object.entries(PAIR_INSERTS).map(([id, moves]) => [moves, id])
 );
 
-const isSlotSolved = (view, faces) =>
+export const isSlotSolved = (view, faces) =>
   middleEdges.some(
     (edge) =>
       areCentresOn(view, edge, faces) &&
@@ -151,13 +151,13 @@ const isSlotSolved = (view, faces) =>
   );
 
 // How many pieces of the pairs are on top, where they can be used.
-const countOnTop = (view) =>
+export const countOnTop = (view) =>
   middleEdges
     .flatMap((edge) => [edge, getCorner(edge)])
     .filter((name) => Object.values(view[name]).includes("U")).length;
 
 // More than any pair costs.
-const NOT_READY_COST = 100;
+export const NOT_READY_COST = 100;
 
 // Brings a piece up that is stuck in the wrong place. Rarely a second one has to
 // come up before any pair can be put in.
@@ -295,7 +295,7 @@ const FREE_PLACES = {
 };
 
 // Looking at the cube again after turning it costs time.
-const HOLD_COST = 3;
+export const HOLD_COST = 3;
 
 const addHoldCost = (option) => ({
   ...option,
@@ -303,7 +303,7 @@ const addHoldCost = (option) => ({
 });
 
 // The same turns without the hold before them.
-const withoutHold = (turns, hold) => {
+export const withoutHold = (turns, hold) => {
   const faces = Object.fromEntries(
     [..."UDLRFB"].map((face) => [
       turnStickers({ centre: { face } }, hold).centre.face,
@@ -420,7 +420,7 @@ const makeFullPairsSolver = (knownNames, isShortest) => (view) => {
     : solveFreePairsPart(view, options);
 };
 
-const PART_SOLVERS = {
+export const PART_SOLVERS = {
   cross: solveShortCrossPart,
   pairs: solvePairsPart,
   fastYellowCross: solveYellowCrossPart,
@@ -465,7 +465,7 @@ export const solveWithFullPairs = makePairsSolver(
 );
 
 // Where the yellow stickers of the last pieces are.
-const getTopKey = (view) =>
+export const getTopKey = (view) =>
   [...YELLOW_EDGES, ...YELLOW_CORNERS]
     .map((name) => view[sortLetters(name)])
     .map(({ U, ...others }) => U + sortLetters(Object.values(others)))
@@ -482,9 +482,9 @@ const SOLVED_TOP = Object.fromEntries(
 );
 
 // The moves for each top, so that the solver does not have to try them all.
-const findTopMoves = () =>
+export const findTopMoves = (algorithms = WHOLE_TOP) =>
   new Map(
-    Object.entries(WHOLE_TOP).flatMap(([name, algorithm]) =>
+    Object.entries(algorithms).flatMap(([name, algorithm]) =>
       TOP_TURNS.map((turn) => join(turn, algorithm)).map((moves) => [
         getTopKey(turnStickers(SOLVED_TOP, invert(moves))),
         { name, moves },

@@ -1,6 +1,7 @@
 // All the cheat sheets. Those of the beginner methods have stages with instructions. The
 // others are lists of cases, with the pictures and the moves of the trainer.
 import { splitAlgorithm } from "../../lessons/algorithmParts.js";
+import { HAND_LEVEL } from "../../lessons/handLessons.js";
 import { BLIND_PUZZLES, LEVELS } from "../../lessons/lessons.js";
 import { TOPICS } from "../../lessons/topics.js";
 import { getLanguage } from "../../localization/words.js";
@@ -92,6 +93,12 @@ const LISTS = [
       ["winterInserts", "winterSunes"],
       ["winterLeft", "winterHelpers"],
     ],
+  },
+  {
+    id: "oneHand",
+    puzzle: 3,
+    level: HAND_LEVEL,
+    pages: [["handEdges", "handMiddle", "handLeft", "handLast"]],
   },
   { id: "mini", puzzle: 2, level: 6, pages: [["miniTop", "miniEnds"]] },
   {
@@ -249,6 +256,15 @@ const SHORT_NAMES = {
   "lastEdges/frontToLeft": "Ub",
   "lastEdges/opposite": "H",
   "lastEdges/neighbours": "Z",
+  "handEdges/frontToRight": "Ua",
+  "handEdges/frontToLeft": "Ub",
+  "handEdges/opposite": "H",
+  "handEdges/neighbours": "Z",
+  "handLast/aBack": "Aa",
+  "handLast/aRight": "Ab",
+  "handLast/jLeft": "Ja",
+  "handLast/rLeft": "Ra",
+  "handLast/nLeft": "Nb",
 };
 
 export const getShortName = (caseId) => SHORT_NAMES[caseId];

@@ -19,6 +19,7 @@ import {
   StyledTimes,
 } from "./Times.styles";
 import { sendChallenge } from "./challenge";
+import { getCubeOf } from "./timerCategories";
 import { formatDay, groupByDay } from "./timerDays";
 import {
   deleteSolve,
@@ -80,7 +81,8 @@ const Day = ({ day, solves, shown, best, onOpen }) => (
 // onShowMix: opens the cube that shows how to solve this mix.
 const TimesScreen = ({ openKey = null, onShowMix, onBack }) => {
   const words = timer.times;
-  const cubeSize = useSyncExternalStore(subscribeToTimer, getTimerSize);
+  const category = useSyncExternalStore(subscribeToTimer, getTimerSize);
+  const cubeSize = getCubeOf(category);
   const all = useSyncExternalStore(subscribeToTimer, getTimerSolves);
   const series = useSyncExternalStore(subscribeToTimer, getSeriesSolves);
   const hasOlder = useSyncExternalStore(subscribeToTimer, hasSeries);
@@ -107,9 +109,9 @@ const TimesScreen = ({ openKey = null, onShowMix, onBack }) => {
 
   const send = async () => {
     const how = await sendChallenge(
-      cubeSize,
+      category,
       chosen,
-      timer.challenge.message(cubeSize, formatResult(getSolveTime(chosen)))
+      timer.challenge.message(category, formatResult(getSolveTime(chosen)))
     );
     if (how === "copied") setUndo({ text: timer.challenge.copied });
   };
@@ -121,7 +123,7 @@ const TimesScreen = ({ openKey = null, onShowMix, onBack }) => {
 
   return (
     <StyledScreen>
-      <TopBar title={words.titleOf(cubeSize)} onBack={onBack} />
+      <TopBar title={words.titleOf(category)} onBack={onBack} />
       <StyledTimes>
         <div>
           <StyledSummary>

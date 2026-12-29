@@ -62,6 +62,7 @@ import { readTime, readTurns } from "./readTurns.js";
 import { readTwistyTimer } from "./twistyTimer.js";
 import { findEdgesInPicture, planStart } from "./startHint.js";
 import { formatDay, groupByDay } from "./timerDays.js";
+import { ONE_HANDED } from "./timerCategories.js";
 import {
   TIMER_SIZES,
   canMix,
@@ -788,6 +789,36 @@ describe("challenge", () => {
   });
 });
 
+describe("the 3x3 with one hand", () => {
+  const solve = { time: 40_000, penalty: null, scramble: "R U2 F'", date: 7 };
+
+  it("keeps its own times", () => {
+    chooseTimerSize(3);
+    addSolve(15_000, "R");
+    chooseTimerSize(ONE_HANDED);
+    expect(getTimerSolves()).toEqual([]);
+    addSolve(40_000, "U");
+    expect(getTimerSolves()).toHaveLength(1);
+    chooseTimerSize(3);
+    expect(getTimerSolves().at(-1).time).toBe(15_000);
+  });
+
+  it("can be sent to a friend, who gets the same", () => {
+    expect(canChallenge(ONE_HANDED, solve)).toBe(true);
+    const { search } = new URL(makeLink(ONE_HANDED, solve));
+    expect(readLink(search)).toMatchObject({
+      cubeSize: ONE_HANDED,
+      scramble: "R U2 F'",
+      time: 40_000,
+    });
+  });
+
+  it("has advice from its own lessons", () => {
+    const { step } = getAdvice(Array(5).fill(solve), [], ONE_HANDED);
+    expect(step.key).toBe("oneHand/goal");
+  });
+});
+
 describe("solves from another timer", () => {
   const HEADER =
     "Puzzle,Category,Time(millis),Date(millis),Scramble,Penalty,Comment";
@@ -802,6 +833,8 @@ describe("solves from another timer", () => {
     ["333", "Normal", 14345, DATE + 1, "R U", 1, 'a "good"; one'],
     ["333", "Normal", 9990, DATE + 2, "F", 2, "two\nlines"],
     ["333", "One-handed", 30000, DATE + 3, "F", 0, ""],
+    ["333", "Feet", 90000, DATE + 3, "F", 0, ""],
+    ["444", "OH", 200000, DATE + 3, "F", 0, ""],
     ["444", "Normal", 62800, DATE + 4, "Rw2 B Fw'", 0, ""],
     ["pyra", "Normal", 8000, DATE + 5, "R L' u", 0, ""],
     ["clock", "Normal", 9000, DATE + 6, "", 0, ""],
@@ -820,6 +853,9 @@ describe("solves from another timer", () => {
       expect(readTwistyTimer(text)).toEqual({
         solves: {
           3: SOLVES,
+          [ONE_HANDED]: [
+            { time: 30_000, penalty: null, scramble: "F", date: DATE + 3 },
+          ],
           4: [
             {
               time: 62_800,
@@ -861,7 +897,8 @@ describe("solves from another timer", () => {
             },
           ],
         },
-        numOther: 2,
+        // The feet, the 4x4 with one hand, and the Clock.
+        numOther: 3,
       });
     }
     expect(getSolveTime(SOLVES[1])).toBe(14_340);
@@ -880,10 +917,10 @@ describe("solves from another timer", () => {
     });
     expect(result).toEqual({
       added: {
-        ...{ 3: 3, 4: 1, [PYRAMID]: 1 },
+        ...{ 3: 3, 4: 1, [PYRAMID]: 1, [ONE_HANDED]: 1 },
         ...{ [SKEWB]: 1, [SQUARE1]: 1, [MEGAMINX]: 1 },
       },
-      numAdded: 8,
+      numAdded: 9,
       numKnown: 0,
       numTooOld: 0,
     });
@@ -894,7 +931,7 @@ describe("solves from another timer", () => {
     expect(bringSolves(solves)).toMatchObject({
       added: {},
       numAdded: 0,
-      numKnown: 8,
+      numKnown: 9,
     });
     expect(getTimerSolves()).toHaveLength(4);
     expect(getTimerSolves()[0].penalty).toBe(DNF);

@@ -146,6 +146,26 @@ export const SESSIONS = [
     ],
   },
   {
+    id: "oneHand",
+    puzzle: 3,
+    isFaster: true,
+    isApart: true,
+    rounds: [
+      makeRound(
+        inLesson("oneHand", "hold", "right", "push", "double", "warmUp"),
+        "meet/faces",
+        10,
+        10
+      ),
+      makeRound(
+        inLesson("handPairs", "goal", "front", "back"),
+        "pairs/goal",
+        10,
+        20
+      ),
+    ],
+  },
+  {
     id: "miniLayer",
     puzzle: 2,
     rounds: [

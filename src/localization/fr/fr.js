@@ -17,6 +17,12 @@ import { makeQuestions, quiz } from "./frQuestions.js";
 import { cornerCases, cornerExplanations, cornerLessons } from "./frCorners.js";
 import { topCases, topExplanations, topLessons } from "./frWholeTop.js";
 import { makePairExplanations, pairCases, pairLessons } from "./frFullPairs.js";
+import {
+  handCases,
+  handGoals,
+  handLessons,
+  makeHandExplanations,
+} from "./frHand.js";
 import { winterCases, winterExplanations, winterLessons } from "./frWinter.js";
 import {
   ownPyramid,
@@ -108,6 +114,7 @@ export const ui = {
     "Megaminx : résoudre plus vite",
     "À l'aveugle : la méthode T",
     "Bonus : toutes les paires",
+    "Bonus : d'une seule main",
   ],
   language: "Langue",
   step: (number, total) => `Étape ${number} sur ${total}`,
@@ -740,6 +747,7 @@ export const trainer = {
     topCorners: "Rends le haut jaune et résous ses coins d'un seul coup.",
     winterTop: "Insère la dernière paire et rends tout le haut jaune.",
     pairs: "Insère la paire avec un seul algorithme.",
+    ...handGoals,
     miniTop: "Rends tout le haut jaune.",
     miniEnds: "Termine les deux étages avec un seul algorithme.",
     bigEdges: "Complète les deux dernières arêtes.",
@@ -793,6 +801,7 @@ export const trainer = {
     "lastPieces/gBack": "G, paire derrière (Gc)",
     "lastPieces/gRightFront": "G, paire à droite, devant (Gd)",
     "lastPieces/nLeft": "N, main gauche (Nb)",
+    ...handCases,
     ...Object.fromEntries(
       Object.entries(topCases).map(([name, { title }]) => [
         `wholeTop/${name}`,
@@ -1093,10 +1102,16 @@ const namePuzzle = (size) =>
     skewb: "Skewb",
     square1: "Square-1",
     megaminx: "Megaminx",
+    onehanded: "3x3 à une main",
   })[size] ?? `${size}x${size}`;
 
 export const timer = {
   title: "Chronomètre",
+  hands: {
+    choice: "Avec une ou deux mains",
+    both: "Deux mains",
+    one: "Une main",
+  },
   titleOf: (size) => `Chronomètre ${namePuzzle(size)}`,
   intro:
     "Mélange ton propre cube, ta pyramide, ton Skewb, ton Square-1 ou ton Megaminx, et mesure le temps qu'il te faut pour la résolution. Ton record et tes moyennes sont gardés.",
@@ -1311,7 +1326,7 @@ export const timer = {
       tooOld: (count) =>
         `Laissées de côté : ${count} parmi les plus anciennes. Le chronomètre garde les 5000 dernières résolutions de chaque puzzle.`,
       other: (count) =>
-        `Laissées de côté : ${count} d'autres puzzles, ou d'une autre catégorie comme « à une main ». Ce chronomètre est fait pour les cubes du 2x2 au 5x5, le Pyraminx, le Skewb, le Square-1 et le Megaminx.`,
+        `Laissées de côté : ${count} d'autres puzzles, ou d'une autre catégorie comme « à l'aveugle ». Ce chronomètre est fait pour les cubes du 2x2 au 5x5, le 3x3 à une main, le Pyraminx, le Skewb, le Square-1 et le Megaminx.`,
       see: "Voir tes temps",
     },
     challenge: {
@@ -1362,6 +1377,8 @@ export const timer = {
   advice: {
     title: "Ce qui te rendra plus rapide maintenant",
     average: (time) => `Tes cinq dernières résolutions : ${time} en moyenne.`,
+    oneHand:
+      "D'une seule main, chaque mouvement prend plus de temps. Des algorithmes avec surtout R et U, et moins de rotations du cube entier, font donc gagner le plus.",
     knowTheMoves:
       "Tu passes surtout du temps à chercher la suite. Ça s'améliore à chaque résolution, et encore plus quand tu connais les étapes par cœur.",
     fewerMoves:
@@ -1620,6 +1637,7 @@ export const explanations = {
   ...cornerExplanations,
   ...winterExplanations,
   ...makePairExplanations(nameColours),
+  ...makeHandExplanations(nameColours, colours),
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
   ...skewbExplanations,
@@ -3321,6 +3339,7 @@ export const lessons = {
   ...topLessons,
   ...cornerLessons,
   ...pairLessons,
+  ...handLessons,
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,

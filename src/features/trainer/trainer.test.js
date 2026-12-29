@@ -51,9 +51,9 @@ describe("trainer cases", () => {
     const countCases = (size) =>
       TRAINER_CASES.filter(({ cubeSize }) => cubeSize === size).length;
     expect(TRAINER_SIZES.map(countCases)).toEqual([
-      12, 182, 5, 11, 5, 7, 9, 22,
+      12, 200, 5, 11, 5, 7, 9, 22,
     ]);
-    expect(IDS).toHaveLength(253);
+    expect(IDS).toHaveLength(271);
     expect(Object.keys(trainerTexts.cases).sort()).toEqual([...IDS].sort());
     expect(Object.keys(trainerTexts.goals)).toEqual(
       TRAINER_SETS.map(({ stageId }) => stageId)

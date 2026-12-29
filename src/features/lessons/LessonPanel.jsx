@@ -44,6 +44,7 @@ import {
   BLIND_LEVELS,
   PUZZLE_LEVELS,
   getCubeSize,
+  getHandLayers,
   getPuzzle,
   getPuzzleSteps,
   getStageLayers,
@@ -54,6 +55,7 @@ import {
   turnsInnerLayers,
   solveFrom,
 } from "../../lessons/lessons";
+import { HAND_LEVEL } from "../../lessons/handLessons";
 import { hasEdges, isWhole } from "../../solvers/blindLetters";
 import { makePairCase } from "../../solvers/blindSolver";
 import { getGroupIndex } from "../../solvers/moveGroups";
@@ -69,6 +71,7 @@ import { showLesson } from "../../lessons/topics";
 import {
   FAST_MINI_STAGES,
   FAST_STAGES,
+  HAND_STAGES,
   FULL_STAGES,
   MINI_STAGES,
   STAGES,
@@ -140,6 +143,7 @@ const STAGES_BY_LEVEL = {
   9: YAU_STAGES,
   10: FULL_STAGES,
   11: HUGE_YAU_STAGES,
+  [HAND_LEVEL]: HAND_STAGES,
   [PYRAMID_LEVEL]: PYRAMID_STAGES,
   [PYRAMID_FAST_LEVEL]: FAST_PYRAMID_STAGES,
   [SKEWB_LEVEL]: SKEWB_STAGES,
@@ -646,7 +650,7 @@ const LessonPanel = ({ puzzle, onBack, onOpenOwnCube }) => {
                     turnMode={settings.turnMode}
                     cubeSize={cubeSize}
                     hasFastLayers={lesson.level >= 2}
-                    layers={findBlindLayers(lesson)}
+                    layers={findBlindLayers(lesson) ?? getHandLayers(lesson)}
                   />
                 ))}
               {isYourTurn && step.hasSwap && (

@@ -128,6 +128,10 @@ describe("somebody who comes with a link", () => {
     await goBack();
     expect(getAddress()).toBe("/cubeable/fr/");
     expect(window.history.state).toBeNull();
+
+    visit("/timer/#onehanded");
+    readPlace().remember();
+    expect(getTimerSize()).toBe("onehanded");
   });
 
   it("opens a step, a lesson for a class, or the solver for a puzzle", () => {

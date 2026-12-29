@@ -142,6 +142,7 @@ describe("the lists of cases", () => {
     expect(sheet.lists.wholeTop[0]).toMatch(/\b57\b/);
     expect(countCases("fullPairs")).toBe(41);
     expect(sheet.lists.fullPairs[0]).toMatch(/\b41\b/);
+    expect(countCases("oneHand")).toBe(18);
     for (const list of LISTS) {
       const moves = getCases(list).map(({ algorithm }) => algorithm);
       expect([list.id, new Set(moves).size]).toEqual([list.id, moves.length]);

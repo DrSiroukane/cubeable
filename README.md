@@ -53,6 +53,7 @@ The 3×3 cube:
 | **Extra** | All the pairs      | Optional: all 41 cases of a corner and edge pair (full F2L), one algorithm each, in seven packs  |
 | **Extra** | Corners in one go  | Optional: all 40 COLL cases, which leave only the last edges, in seven packs, one for each shape |
 | **Extra** | The last pair      | Optional: all 27 Winter Variation cases, where the last pair also turns the top yellow           |
+| **Extra** | With one hand      | Optional: solve with the left hand only, with 18 algorithms that need no middle layer            |
 
 The 2×2 cube:
 

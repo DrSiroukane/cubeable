@@ -17,6 +17,12 @@ import { makeQuestions, quiz } from "./arQuestions.js";
 import { cornerCases, cornerExplanations, cornerLessons } from "./arCorners.js";
 import { topCases, topExplanations, topLessons } from "./arWholeTop.js";
 import { makePairExplanations, pairCases, pairLessons } from "./arFullPairs.js";
+import {
+  handCases,
+  handGoals,
+  handLessons,
+  makeHandExplanations,
+} from "./arHand.js";
 import { winterCases, winterExplanations, winterLessons } from "./arWinter.js";
 import {
   ownPyramid,
@@ -109,6 +115,7 @@ export const ui = {
     "Megaminx: حلّ أسرع",
     "دون نظر: طريقة T",
     "إضافي: كل الأزواج",
+    "إضافي: بيد واحدة",
   ],
   language: "اللغة",
   step: (number, total) => `الخطوة ${number} من ${total}`,
@@ -703,6 +710,7 @@ export const trainer = {
     topCorners: "اجعل الأعلى أصفر وحُلّ زواياه دفعة واحدة.",
     winterTop: "أدخل الزوج الأخير واجعل الأعلى كله أصفر.",
     pairs: "أدخل الزوج بخوارزمية واحدة.",
+    ...handGoals,
     miniTop: "اجعل الأعلى كله أصفر.",
     miniEnds: "أنهِ الطبقتين بخوارزمية واحدة.",
     bigEdges: "أكمل الحافتين الأخيرتين.",
@@ -754,6 +762,7 @@ export const trainer = {
     "lastPieces/gBack": "G، الزوج في الخلف (Gc)",
     "lastPieces/gRightFront": "G، الزوج على اليمين، في الأمام (Gd)",
     "lastPieces/nLeft": "N، اليد اليسرى (Nb)",
+    ...handCases,
     ...Object.fromEntries(
       Object.entries(topCases).map(([name, { title }]) => [
         `wholeTop/${name}`,
@@ -1050,10 +1059,12 @@ const namePuzzle = (size) =>
     skewb: "Skewb",
     square1: "Square-1",
     megaminx: "Megaminx",
+    onehanded: "3x3 بيد واحدة",
   })[size] ?? `${size}x${size}`;
 
 export const timer = {
   title: "مؤقّت الحلّ",
+  hands: { choice: "بيد واحدة أو بيدين", both: "بيدين", one: "بيد واحدة" },
   titleOf: (size) => `مؤقّت ${namePuzzle(size)}`,
   intro:
     "اخلط مكعبك أو هرمك أو Skewb أو Square-1 أو Megaminx وحُلّه، وانظر كم أنت سريع. يحفظ أفضل وقت لك ومتوسطاتك.",
@@ -1259,7 +1270,7 @@ export const timer = {
       tooOld: (count) =>
         `حلول قديمة لم تُضف: ${count}. يحتفظ المؤقّت بآخر 5000 حلّ لكل لغز.`,
       other: (count) =>
-        `حلول لم تُضف: ${count}، لأنها لألغاز أخرى أو لفئة أخرى مثل الحلّ بيد واحدة. هذا المؤقّت للمكعبات من 2x2 إلى 5x5 وللهرم (Pyraminx) ولمكعب Skewb وللغزي Square-1 و Megaminx.`,
+        `حلول لم تُضف: ${count}، لأنها لألغاز أخرى أو لفئة أخرى مثل الحلّ دون نظر. هذا المؤقّت للمكعبات من 2x2 إلى 5x5 ولمكعب 3x3 بيد واحدة وللهرم (Pyraminx) ولمكعب Skewb وللغزي Square-1 و Megaminx.`,
       see: "انظر إلى أوقاتك",
     },
     challenge: {
@@ -1307,6 +1318,8 @@ export const timer = {
   advice: {
     title: "ما الذي يجعلك أسرع الآن",
     average: (time) => `متوسط آخر خمسة حلول لك: ${time}.`,
+    oneHand:
+      "بيد واحدة تأخذ كل حركة وقتًا أطول. لذلك فإن الخوارزميات التي معظمها من R و U، وتقليل إدارات المكعب كله، توفّر أكثر شيء.",
     knowTheMoves:
       "معظم وقتك يذهب في التفكير في الخطوة التالية. يتحسّن ذلك مع كل حلّ، وأكثر من ذلك حين تحفظ المراحل عن ظهر قلب.",
     fewerMoves:
@@ -1558,6 +1571,7 @@ export const explanations = {
   ...cornerExplanations,
   ...winterExplanations,
   ...makePairExplanations(nameColours),
+  ...makeHandExplanations(nameColours, colours),
   ...makeMiniExplanations(nameColours),
   ...pyramidExplanations,
   ...skewbExplanations,
@@ -3222,6 +3236,7 @@ export const lessons = {
   ...topLessons,
   ...cornerLessons,
   ...pairLessons,
+  ...handLessons,
   ...winterLessons,
   ...miniLessons,
   ...pyramidLessons,

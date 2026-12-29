@@ -1,6 +1,6 @@
 // Remembers the solves of each cube in the browser, from the first to the last.
 import { createSavedState } from "../../storage/savedState.js";
-import { TIMER_SIZES } from "./timerScramble.js";
+import { TIMER_CATEGORIES } from "./timerCategories.js";
 import { DNF, PLUS_TWO } from "./timerStats.js";
 
 // starts: when the user began a new series with a cube, from the first to the last. The
@@ -24,7 +24,7 @@ const cleanSolve = ({ scramble, date, ...solve }) => ({
 
 const cleanStarts = (starts) =>
   Object.fromEntries(
-    TIMER_SIZES.filter((size) => Array.isArray(starts?.[size]))
+    TIMER_CATEGORIES.filter((size) => Array.isArray(starts?.[size]))
       .map((size) => [
         size,
         [...new Set(starts[size].filter(Number.isFinite))].sort(
@@ -41,12 +41,11 @@ const { get, save, subscribe, clean } = createSavedState(
     // It was a list when the timer was only for the 3x3.
     const lists = Array.isArray(solves) ? { 3: solves } : solves;
     return {
-      cubeSize: TIMER_SIZES.includes(cubeSize) ? cubeSize : EMPTY.cubeSize,
+      cubeSize: TIMER_CATEGORIES.includes(cubeSize) ? cubeSize : EMPTY.cubeSize,
       solves: Object.fromEntries(
-        TIMER_SIZES.filter((size) => Array.isArray(lists[size])).map((size) => [
-          size,
-          lists[size].filter(isSolve).map(cleanSolve),
-        ])
+        TIMER_CATEGORIES.filter((size) => Array.isArray(lists[size])).map(
+          (size) => [size, lists[size].filter(isSolve).map(cleanSolve)]
+        )
       ),
       starts: cleanStarts(starts),
       ...(hasInspection === true && { hasInspection }),
@@ -56,7 +55,7 @@ const { get, save, subscribe, clean } = createSavedState(
 
 export const getTimerState = get;
 
-// The cube to time. Everything else here is about this one.
+// The cube to time, or one of the other categories. Everything else here is about this one.
 export const getTimerSize = () => get().cubeSize;
 
 export const chooseTimerSize = (cubeSize) => save({ ...get(), cubeSize });
@@ -174,7 +173,7 @@ export const addSavedSolves = (value) => {
       .sort((one, other) => (one.date ?? 0) - (other.date ?? 0))
       .slice(-MAX_SOLVES);
   };
-  const sizes = TIMER_SIZES.filter(
+  const sizes = TIMER_CATEGORIES.filter(
     (size) => solves[size] || saved.solves[size]
   );
   save({
@@ -182,7 +181,7 @@ export const addSavedSolves = (value) => {
     solves: Object.fromEntries(sizes.map((size) => [size, join(size)])),
     starts: cleanStarts(
       Object.fromEntries(
-        TIMER_SIZES.map((size) => [
+        TIMER_CATEGORIES.map((size) => [
           size,
           [...(starts[size] ?? []), ...(saved.starts[size] ?? [])],
         ])

@@ -36,6 +36,7 @@ import {
   subscribeToChallenge,
 } from "./challenge";
 import { getMix, keepMix } from "./currentMix";
+import { getCubeOf } from "./timerCategories";
 import { getInspectionPenalty } from "./inspection";
 import { createSolveTimer } from "./solveTimer";
 import { markPracticeDay } from "../../storage/practiceDays";
@@ -89,15 +90,19 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
     subscribeToTimer,
     getHasInspection
   );
-  const cubeSize = useSyncExternalStore(subscribeToTimer, getTimerSize);
-  useEffect(() => showAddress("timer", getTopicName(cubeSize)), [cubeSize]);
+  const category = useSyncExternalStore(subscribeToTimer, getTimerSize);
+  const cubeSize = getCubeOf(category);
+  useEffect(
+    () => showAddress("timer", getTopicName(category) ?? category),
+    [category]
+  );
   const solves = useSyncExternalStore(subscribeToTimer, getTimerSolves);
   const series = useSyncExternalStore(subscribeToTimer, getSeriesSolves);
   const anyChallenge = useSyncExternalStore(subscribeToChallenge, getChallenge);
-  const challenge = anyChallenge?.cubeSize === cubeSize ? anyChallenge : null;
+  const challenge = anyChallenge?.cubeSize === category ? anyChallenge : null;
   const answer = challenge && findAnswer(challenge, solves);
   const [scramble, setScramble] = useState(
-    () => getMix(cubeSize) ?? (answer ? null : (challenge?.scramble ?? null))
+    () => getMix(category) ?? (answer ? null : (challenge?.scramble ?? null))
   );
   // "more", "hint" or null
   const [sheet, setSheet] = useState(null);
@@ -112,7 +117,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
   const lastSolve = solves.at(-1);
 
   useWakeLock(true);
-  useEffect(() => keepMix(cubeSize, scramble), [cubeSize, scramble]);
+  useEffect(() => keepMix(category, scramble), [category, scramble]);
 
   useEffect(() => {
     if (scramble) return;
@@ -222,9 +227,9 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
     const solve = answer ?? lastSolve;
     setSheet(null);
     const how = await sendChallenge(
-      cubeSize,
+      category,
       solve,
-      texts.challenge.message(cubeSize, formatResult(getSolveTime(solve)))
+      texts.challenge.message(category, formatResult(getSolveTime(solve)))
     );
     if (how === "copied") setMessage(texts.challenge.copied);
   };
@@ -234,7 +239,7 @@ const TimerScreen = ({ onOpenTimes, onShowMix, onLearn, onBack }) => {
   return (
     <StyledScreen data-busy={isBusy}>
       <TopBar
-        title={texts.titleOf(cubeSize)}
+        title={texts.titleOf(category)}
         actions={
           <Button color="inherit" onClick={() => setSheet("more")}>
             {texts.extras.open}

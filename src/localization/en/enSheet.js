@@ -274,6 +274,11 @@ export const sheet = {
       "Turn only the top until the pair is in front on the left. Its place is below, in front on the right.",
       "The names say where the other three corners show yellow: in front on the right, then at the back on the right, then at the back on the left.",
     ],
+    oneHand: [
+      "When you solve with one hand and the cube is in your left hand. These algorithms take the place of those that turn the left side, the back or the middle layer. All the others stay as on your other sheets.",
+      "For the pairs, `R` and `U` are enough. Look at the edge on top, and turn the whole cube until the colour on its side is on the right. If the place is in front, start with `R` and end with `R'`. If it is at the back, start with `R'` and end with `R`.",
+      "For the pictures, turn only the top until it looks like one of them. They show the top from above, with the front below. A yellow bar is a yellow sticker on the side, and an arrow shows a piece that has to change places.",
+    ],
     mini: [
       "For a 2x2 with four white stickers below. The sides do not have to match yet. First make the top yellow, and then finish all the sides.",
       "The pictures show the top from above, with the front below. Turn only the top until it looks like the picture.",
